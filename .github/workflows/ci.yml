@@ -1,0 +1,93 @@
+# Checks that run on every push and pull request without Unreal Engine (PLAN.md M0.10).
+# Unreal compile and automation tests run in unreal.yml on a self-hosted Windows runner with the engine installed.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data:
+    name: Content data
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate tables and check generated files are current
+        run: node Tools/DataBuild/build.mjs --check
+      - name: Data build tests
+        run: node --test Tools/DataBuild
+
+  rules:
+    name: C++ rules (native)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run BharatRules tests with g++ (warnings are errors)
+        run: bash Scripts/test_rules.sh
+
+  python:
+    name: Map pipeline (Python)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: bash Scripts/test_python.sh
+
+  tools:
+    name: Perf and cost tools
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test Tools/Perf
+
+  backend:
+    name: Nakama backend
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: Server/nakama
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Server/nakama/package-lock.json
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit and PGlite integration tests
+        run: npm test
+      - name: Bundle the runtime module
+        run: npm run build
+      - name: Start Nakama and Postgres
+        run: |
+          cp .env.example .env
+          docker compose up -d --wait
+      - name: Live tests against Nakama
+        env:
+          BHARAT_NAKAMA_URL: http://127.0.0.1:7350
+        run: npm run test:live
+      - name: Nakama logs on failure
+        if: failure()
+        run: docker compose logs nakama
+      - name: Stop services
+        if: always()
+        run: docker compose down -v

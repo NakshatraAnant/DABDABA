@@ -1,0 +1,71 @@
+# Unreal Engine compile and automation tests. Needs a self-hosted Windows runner with UE 5.7 (plus Android SDK/NDK and
+# the Linux cross-compile toolchain for the packaging jobs). Register the runner with the labels below (MANUAL_STEPS.md).
+name: unreal
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Also package the Linux server and the Android bundle
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unreal-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  editor:
+    name: Compile editor and run automation tests
+    runs-on: [self-hosted, windows, unreal]
+    timeout-minutes: 180
+    env:
+      UE_ROOT: ${{ vars.UE_ROOT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Regenerate content data
+        run: node Tools/DataBuild/build.mjs
+      - name: Compile BharatEditor (Win64 Development)
+        shell: cmd
+        run: Scripts\build_editor_win64.bat
+      - name: Run Bharat.* automation tests headless
+        shell: cmd
+        run: Scripts\run_automation_tests.bat
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: automation-report
+          path: Build/TestReports
+
+  package:
+    name: Package Linux server and Android bundle
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.package }}
+    needs: editor
+    runs-on: [self-hosted, windows, unreal]
+    timeout-minutes: 360
+    env:
+      UE_ROOT: ${{ vars.UE_ROOT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Linux dedicated server
+        shell: cmd
+        run: Scripts\build_server_linux.bat
+      - name: Android app bundle
+        shell: cmd
+        run: Scripts\build_android.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: builds
+          path: |
+            Build/LinuxServer
+            Build/Android

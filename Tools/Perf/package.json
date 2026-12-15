@@ -1,0 +1,12 @@
+{
+  "name": "bharat-perf-tools",
+  "private": true,
+  "type": "module",
+  "description": "Performance budget gate for CSV profiler captures and the server cost estimator (PLAN.md M10).",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "node check_budgets.mjs",
+    "cost": "node server_cost.mjs",
+    "test": "node --test"
+  }
+}

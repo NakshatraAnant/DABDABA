@@ -1,0 +1,4 @@
+FrameTime,GameThreadTime,RHI/DrawCalls,RHI/PrimitivesDrawn,PhysicalUsedMB
+36.2,9.1,260,450000,1900
+38.0,9.5,250,460000,1950
+37.8,9.9,255,470000,1930
