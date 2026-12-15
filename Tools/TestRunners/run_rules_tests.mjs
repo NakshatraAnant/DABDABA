@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Builds and runs the BharatRules native tests with clang compiled to WebAssembly (DECISIONS.md D-047).
-// Same flags as Scripts/test_rules.sh: warnings are errors. Usage: node run_rules_tests.mjs [name-filter]
+// Same flags as Scripts/test_rules.sh: warnings are errors.
+// Usage: node run_rules_tests.mjs [--only Prefix1,Prefix2] [test-name-filter]
+//   --only compiles just the .cpp files whose names start with a prefix (plus the shared GameClock, RulesCommon
+//   and TestMain), so one area can be tested while another area's files are being written.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,7 +32,16 @@ const files = {
   ...collect(path.join(RULES, 'Private', 'Rules'), ['.h', '.cpp']),
   ...collect(path.join(RULES, 'Tests'), ['.h', '.cpp']),
 };
-const sources = Object.keys(files).filter((f) => f.endsWith('.cpp'));
+const argv = process.argv.slice(2);
+const onlyIndex = argv.indexOf('--only');
+const only = onlyIndex >= 0 ? argv.splice(onlyIndex, 2)[1].split(',').map((p) => p.trim()).filter(Boolean) : null;
+const shared = ['GameClock', 'RulesCommon', 'TestMain'];
+const wanted = (file) => {
+  if (!only) return true;
+  const base = file.split('/').at(-1);
+  return [...shared, ...only].some((prefix) => base.startsWith(prefix));
+};
+const sources = Object.keys(files).filter((f) => f.endsWith('.cpp') && wanted(f));
 
 // The YoWASP virtual filesystem takes a directory tree of nested objects.
 const tree = {};
@@ -56,7 +68,7 @@ if (!wasm) {
   process.exit(1);
 }
 
-const filter = process.argv[2];
+const filter = argv[0];
 const wasi = new WASI({ version: 'preview1', args: ['rules_tests', ...(filter ? [filter] : [])], returnOnExit: true });
 const instance = await WebAssembly.instantiate(await WebAssembly.compile(wasm), { wasi_snapshot_preview1: wasi.wasiImport });
 const code = wasi.start(instance);

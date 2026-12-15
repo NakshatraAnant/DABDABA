@@ -184,3 +184,58 @@ struct BHARAT_API FBharatPlayerProfile
 
 	bool IsNewPlayerProtected(int64 NowUnix) const { return NowUnix < NewPlayerUntilUnix; }
 };
+
+/** What caused damage. Decides injuries (bleeding, fractures) and evidence (casings only for firearms). */
+UENUM(BlueprintType)
+enum class EBharatDamageKind : uint8
+{
+	Bullet,
+	Pellet,
+	Melee,
+	Crash,
+	Fall,
+	Bleeding,
+	Environment
+};
+
+/**
+ * One server-side hit on a body part. Produced by Combat (validated hits), Vehicles (crashes) and the world (falls),
+ * consumed by ABharatCharacter::ApplyBodyDamage on the server only. Clients never construct these.
+ */
+USTRUCT(BlueprintType)
+struct BHARAT_API FBharatDamageEvent
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadOnly, Category = "Damage")
+	EBharatBodyPart BodyPart = EBharatBodyPart::Torso;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Damage")
+	EBharatDamageKind Kind = EBharatDamageKind::Bullet;
+
+	/** Health points after body-part multipliers and armour, already decided by the rules. */
+	UPROPERTY(BlueprintReadOnly, Category = "Damage")
+	float Damage = 0.f;
+
+	/** Probability 0..1 that this hit starts bleeding / breaks a bone; rolled by the injury component. */
+	UPROPERTY(BlueprintReadOnly, Category = "Damage")
+	float BleedChance = 0.f;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Damage")
+	float FractureChance = 0.f;
+
+	/** True when armour stopped the projectile (blunt damage only, no bleeding). */
+	UPROPERTY(BlueprintReadOnly, Category = "Damage")
+	bool bStoppedByArmour = false;
+
+	/** Who caused it (a pawn, a vehicle or null for the environment). Used for FIRs and evidence. */
+	UPROPERTY(BlueprintReadOnly, Category = "Damage")
+	TWeakObjectPtr<AActor> Instigator;
+
+	/** Weapon or vehicle row id from the content tables, for evidence and the kill feed of the moderation log. */
+	UPROPERTY(BlueprintReadOnly, Category = "Damage")
+	FName SourceId;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Damage")
+	FVector_NetQuantize HitLocation = FVector::ZeroVector;
+};

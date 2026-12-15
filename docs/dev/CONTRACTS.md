@@ -173,3 +173,56 @@ The client opens `<host>:<port>?nk=<session token>?char=<character id>`. `ABhara
 | `NAKAMA_*`, `POSTGRES_*` | docker compose (see `Server/nakama/.env.example`) |
 | `EDGEGAP_API_TOKEN`, `EDGEGAP_APP_NAME`, `EDGEGAP_APP_VERSION`, `EDGEGAP_REGISTRY` | deploy scripts |
 | `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | Nakama IAP validation |
+
+## 9. Shared classes and cross-system APIs
+
+These names and signatures are fixed so workstreams can call each other before the other side exists. The owner implements exactly this surface (more is fine); callers use only this surface.
+
+### Net and Character (WS-D)
+
+| Class (header) | Must provide |
+| --- | --- |
+| `ABharatGameMode : AGameModeBase` (`Net/BharatGameMode.h`) | `PreLogin` validation through `srv_session_validate`; spawn at the station for new characters, hospital after collapse, home if owned. `RespawnAtHospital(AController*)`. |
+| `ABharatGameState : AGameStateBase` (`Net/BharatGameState.h`) | Replicated `int64 ServerUnixSeconds` (1 Hz) that sets `UBharatTimeSubsystem::SetServerClockOffsetSeconds` on clients. |
+| `ABharatPlayerState : APlayerState` (`Net/BharatPlayerState.h`) | `const FBharatPlayerProfile& GetProfile() const` (owner-only replication), `const FString& GetCharacterId() const`, `bool IsNewPlayerProtected() const`, `FText GetPublicName() const`, `EBharatFaction GetPublicFaction() const` (replicated to all). Server-only `void SetProfile(const FBharatPlayerProfile&)`. |
+| `ABharatPlayerController : APlayerController` (`Net/BharatPlayerController.h`) | Modular receiver (`AddGameFrameworkComponentReceiver`). |
+| `ABharatCharacter : ACharacter, IAbilitySystemInterface` (`Character/BharatCharacter.h`) | Modular receiver. `UBharatAbilitySystemComponent* GetBharatAbilitySystem() const`, `UBharatInjuryComponent* GetInjuries() const`, `UBharatNeedsComponent* GetNeeds() const`, `ABharatPlayerState* GetBharatPlayerState() const`, `bool IsDowned() const`, `AActor* GetCurrentVehicle() const`, server `void SetCurrentVehicle(AActor*)`, `bool IsWearingHelmet() const`, `bool IsWearingSeatbelt() const`, server `void ApplyBodyDamage(const FBharatDamageEvent&)`, event `OnDowned`, `OnRevived`. |
+| `UBharatBackendSubsystem` (`Backend/BharatBackendSubsystem.h`, game instance, clients) | `void CallRpc(const FString& RpcId, const TSharedRef<FJsonObject>& Payload, FBharatRpcComplete OnComplete)`; session state; `OnSessionChanged`. |
+| `UBharatServerBackendSubsystem` (`Backend/BharatServerBackendSubsystem.h`, game instance, dedicated server) | `void CallServerRpc(const FString& RpcId, const TSharedRef<FJsonObject>& Payload, FBharatRpcComplete OnComplete)`; retries with the same idempotency key. |
+| `FBharatRpcResult`, `FBharatRpcComplete` (`Backend/BharatBackendTypes.h`) | `struct FBharatRpcResult { bool bOk; int32 HttpStatus; FString Reason; TSharedPtr<FJsonObject> Payload; }`, `DECLARE_DELEGATE_OneParam(FBharatRpcComplete, const FBharatRpcResult&)`, `FString BharatNewIdempotencyKey()`. |
+| `UBharatServerTravelSubsystem` (`Net/BharatServerTravelSubsystem.h`, game instance, clients) | `void TravelToSession(const FString& Host, int32 Port, const FString& Ticket, const FTransform& ReturnTransform)`, `void ReturnToCity()`; remembers the return spot. |
+
+### Vehicles and World (WS-E)
+
+| Class | Must provide |
+| --- | --- |
+| `ABharatVehiclePawn : AWheeledVehiclePawn` (`Vehicles/BharatVehiclePawn.h`) | `FName GetVehicleRowId() const`, `const FString& GetOwnedVehicleId() const`, `EBharatVehicleClass GetVehicleClass() const`, `ABharatCharacter* GetDriver() const`, `TArray<ABharatCharacter*> GetPassengers() const`, `float GetSpeedKmh() const`, `int32 GetGear() const`, `float GetFuelLitres() const`, `bool IsBrokenDown() const`, events `OnCrash(const FBharatCrashInfo&)`, `OnDriverChanged`. |
+| `UBharatTrafficLawSubsystem` (`Law/BharatTrafficLawSubsystem.h`, world, server) | `void IssueChallan(ABharatCharacter* Offender, FName OffenceId, AActor* IssuedBy, FName EvidenceKind)` (calls `srv_challan_issue`, notifies the phone). |
+| `UBharatZoneSubsystem` (`World/BharatZoneSubsystem.h`, world) | `EBharatZone GetZoneAt(const FVector&) const`, `FText GetZoneDisplayName(EBharatZone) const`. |
+| `UBharatWeatherSubsystem` (`World/BharatWeatherSubsystem.h`, world) | `bool IsRaining() const`, `float GetRainIntensity() const`, `float GetTemperatureC() const`. |
+
+### Law, Combat, Jobs, Economy (WS-F)
+
+| Class | Must provide |
+| --- | --- |
+| `UBharatLawSubsystem` (`Law/BharatLawSubsystem.h`, world, server) | `void ReportCrime(APawn* Offender, FName CrimeId, const FVector& Location, AActor* Victim = nullptr)`, `int32 GetFirLevel(const APawn*) const`, `bool IsInSafeZone(const FVector&) const`, event `OnFirLevelChanged(APawn*, int32 NewLevel)`. |
+| `UBharatWantedComponent` (`Law/BharatWantedComponent.h`, on `ABharatCharacter`) | replicated `int32 FirLevel`, `bool bPoliceNearby`. |
+| `UBharatEconomySubsystem` (`Economy/BharatEconomySubsystem.h`, game instance, clients) | `const FBharatWallet& GetWallet() const`, `void RefreshWallet()`, `void BuyItem(FName ShopId, FName ItemId, int32 Quantity, EBharatCurrency PayFrom, FBharatRpcComplete OnComplete)`, event `OnWalletChanged(const FBharatWallet&)`. |
+| `UBharatJobSubsystem` (`Jobs/BharatJobSubsystem.h`, world, server) | `bool StartShift(ABharatCharacter*, FName JobId, FText& OutReason)`, `void EndShift(ABharatCharacter*)`, `FName GetActiveJob(const ABharatCharacter*) const`. |
+
+### Phone, UI, Social, Platform (WS-G)
+
+| Class | Must provide |
+| --- | --- |
+| `UBharatPhoneComponent` (`Phone/BharatPhoneComponent.h`, on `ABharatPlayerController`) | Server-callable `static void PushNotification(APlayerController* Target, const FBharatPhoneNotification& Notification)`; `FBharatPhoneNotification { FName App; FText Title; FText Body; EBharatNotificationSeverity Severity; }` in `Phone/BharatPhoneTypes.h`. |
+| `UBharatAnalyticsSubsystem` (`Platform/BharatAnalyticsSubsystem.h`, game instance) | `void LogEvent(FName EventName, const TMap<FString, FString>& Params)` (respects consent). |
+| `UBharatRemoteConfigSubsystem` (`Platform/BharatRemoteConfigSubsystem.h`, game instance) | `int32 GetInt(FName Key, int32 Default) const`, `float GetFloat(...)`, `bool GetBool(...)`, `FString GetString(...)`, event `OnRemoteConfigUpdated`. |
+| `UBharatGraphicsTierSubsystem` (`Platform/BharatGraphicsTierSubsystem.h`, game instance) | `EBharatGraphicsTier GetTier() const`, `int32 GetMaxNpcs() const`, `int32 GetMaxCars() const`, `float GetDrawDistanceMeters() const`. |
+
+### History (WS-H) and backend additions (WS-C)
+
+| Item | Must provide |
+| --- | --- |
+| RPC `history_start_session` (client) | `{mission_id, party_user_ids[], return:{server_id, x, y, z, yaw}}` → `{session_id, host, port, ticket}`. Nakama deploys an Edgegap session server through the Edgegap API (`EDGEGAP_API_TOKEN` on the backend), or returns a fixed local server when `BHARAT_HISTORY_LOCAL_SERVER` is set. |
+| RPC `srv_history_session_ticket` (server) | `{ticket}` → `{user_id, mission_id, session_id, return}`; the session server checks each joining player. |
+| `UBharatHistorySubsystem` (`History/BharatHistorySubsystem.h`, world) | `bool CanStartMission(FName MissionId, FText& OutReason) const`, `void StartMission(FName MissionId)`, event `OnMissionCompleted`. |
