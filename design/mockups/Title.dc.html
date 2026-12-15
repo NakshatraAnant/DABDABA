@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Title and server select</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Mukta:wght@400;600;700&display=swap">
+<style>
+body{margin:0}
+button{font-family:'Mukta',Arial,sans-serif;cursor:pointer}
+a{color:#F2A33A}a:hover{color:#F4EFE6}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; position: relative; overflow: hidden; background: #2A2340; font-family: 'Mukta', Arial, sans-serif; color: #F4EFE6">
+<div data-picture-slot style="position: absolute; inset: 0; background: #2B2E36; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 40px; box-sizing: border-box; color: #8A8F99; font-size: 13px">Key art: in-game Ultra render of the Mumbai sea face at dusk</div>
+<div style="position: absolute; left: 28px; top: 28px; width: 360px; display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: 'Teko', Arial, sans-serif; font-weight: 600; font-size: 72px; line-height: 0.9">[Working title]</h1>
+<p style="margin: 0; font-size: 18px">Live a second life in India.</p>
+<div style="display: flex; gap: 8px; align-items: center; margin-top: 8px">
+<span style="border: 2px solid #F4EFE6; padding: 2px 8px; font-weight: 700; font-size: 14px">16+</span>
+<span style="font-size: 12px; color: #F4EFE6">Violence, strong language, online interactions</span>
+</div>
+</div>
+<div style="position: absolute; right: 24px; top: 24px; width: 300px; background: rgba(20,22,28,0.92); border-radius: 12px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #F2A33A">CHOOSE A CITY SERVER</span>
+<sc-for list="{{servers}}" as="s" hint-placeholder-count="4">
+<button style="height: 44px; border-radius: 8px; border: {{s.border}}; background: #22252D; color: {{s.color}}; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 14px">
+<span style="font-weight: 600">{{s.name}}</span>
+<span style="font-size: 12px">{{s.meta}}</span>
+</button>
+</sc-for>
+<button style="height: 44px; border-radius: 22px; border: none; background: #F2A33A; color: #14161C; font-size: 16px; font-weight: 700">Play as Arjun Patil</button>
+</div>
+<span style="position: absolute; left: 28px; bottom: 14px; font-size: 11px; color: #C9C4BA">Signed in with Google Play Games · v0.1 closed test</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+servers: [
+{ name: 'Mumbai 1', meta: '84/100 · 24 ms', border: '2px solid #F2A33A', color: '#F4EFE6' },
+{ name: 'Mumbai 2', meta: '61/100 · 26 ms', border: '1px solid #3A3E48', color: '#F4EFE6' },
+{ name: 'Mumbai 3', meta: 'Full · queue 4 min', border: '1px solid #3A3E48', color: '#C9C4BA' },
+{ name: 'Pune', meta: 'Opens in Season 6', border: '1px dashed #3A3E48', color: '#C9C4BA' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

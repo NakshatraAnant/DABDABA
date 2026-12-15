@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store, festival collection</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Mukta:wght@400;600;700&display=swap">
+<style>
+body{margin:0}
+button{font-family:'Mukta',Arial,sans-serif;cursor:pointer}
+a{color:#F2A33A}a:hover{color:#F4EFE6}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; position: relative; overflow: hidden; background: #14161C; font-family: 'Mukta', Arial, sans-serif; color: #F4EFE6; box-sizing: border-box; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; gap: 12px; align-items: baseline">
+<h1 style="margin: 0; font-family: 'Teko', Arial, sans-serif; font-weight: 600; font-size: 32px; line-height: 1">Store</h1>
+<span style="font-size: 12px; color: #C9C4BA">Looks only. Nothing here makes you stronger or faster.</span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<span style="font-size: 14px; font-weight: 700; color: #E8C547">320 Gold</span>
+<button style="height: 36px; padding: 0 14px; border-radius: 18px; border: none; background: #E8C547; color: #14161C; font-size: 13px; font-weight: 700">Get Gold</button>
+<button aria-label="Close store" style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid #3A3E48; background: none; color: #F4EFE6; font-size: 18px">×</button>
+</div>
+</div>
+<div style="display: flex; gap: 6px">
+<button style="height: 32px; padding: 0 14px; border-radius: 16px; border: none; background: #F2A33A; color: #14161C; font-size: 13px; font-weight: 700">Diwali collection</button>
+<button style="height: 32px; padding: 0 14px; border-radius: 16px; border: 1px solid #3A3E48; background: none; color: #F4EFE6; font-size: 13px">Outfits</button>
+<button style="height: 32px; padding: 0 14px; border-radius: 16px; border: 1px solid #3A3E48; background: none; color: #F4EFE6; font-size: 13px">Vehicle skins</button>
+<button style="height: 32px; padding: 0 14px; border-radius: 16px; border: 1px solid #3A3E48; background: none; color: #F4EFE6; font-size: 13px">Emotes</button>
+<button style="height: 32px; padding: 0 14px; border-radius: 16px; border: 1px solid #3A3E48; background: none; color: #F4EFE6; font-size: 13px">Home decor</button>
+</div>
+<div style="display: flex; gap: 14px; flex: 1; min-height: 0">
+<div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{items}}" as="item" hint-placeholder-count="3">
+<div style="background: #22252D; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px">
+<div style="height: 120px; border-radius: 8px; background: {{item.bg}}; display: flex; align-items: center; justify-content: center">
+<div style="width: 56px; height: 56px; border-radius: 28px; background: {{item.dot}}"></div>
+</div>
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #F2A33A">{{item.kind}}</span>
+<span style="font-size: 14px; font-weight: 600; line-height: 1.2">{{item.name}}</span>
+<button style="margin-top: auto; height: 34px; border-radius: 17px; border: 1.5px solid #E8C547; background: none; color: #E8C547; font-size: 13px; font-weight: 700">{{item.price}}</button>
+</div>
+</sc-for>
+</div>
+<div style="width: 220px; background: #2A2340; border-radius: 10px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #F2A33A">SEASON 5 · UTSAV</span>
+<span style="font-family: 'Teko', Arial, sans-serif; font-size: 26px; line-height: 1">Season pass</span>
+<span style="font-size: 12px; line-height: 1.35; color: #C9C4BA">50 tiers of festival outfits, auto lights, emotes and Gold back. A free track for everyone.</span>
+<div style="height: 6px; background: #14161C; border-radius: 3px; margin-top: 4px"><div style="width: 24%; height: 6px; background: #F2A33A; border-radius: 3px"></div></div>
+<span style="font-size: 11px; color: #C9C4BA">Tier 12 of 50</span>
+<button style="margin-top: auto; height: 44px; border-radius: 22px; border: none; background: #F2A33A; color: #14161C; font-size: 14px; font-weight: 700">Unlock Premium · ₹149</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+items: [
+{ kind: 'OUTFIT', name: 'Diya Gold kurta set', price: '450 Gold', bg: '#3B2F55', dot: '#E8C547' },
+{ kind: 'VEHICLE SKIN', name: 'Festival lights for your auto', price: '300 Gold', bg: '#1F2A24', dot: '#F2A33A' },
+{ kind: 'EMOTE', name: 'Phuljhadi spin', price: '120 Gold', bg: '#33283A', dot: '#E5484D' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

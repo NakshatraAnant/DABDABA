@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Realistic HUD while riding</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Mukta:wght@400;600;700&display=swap">
+<style>
+body{margin:0}
+button{font-family:'Mukta',Arial,sans-serif;cursor:pointer}
+a{color:#F2A33A}a:hover{color:#F4EFE6}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; position: relative; overflow: hidden; background: #1E2026; font-family: 'Mukta', Arial, sans-serif; color: #F4EFE6">
+<div data-picture-slot style="position: absolute; inset: 0; background: #2B2E36; display: flex; align-items: center; justify-content: center; color: #8A8F99; font-size: 14px">In-game render: riding a scooter through Bazaar Lanes at dusk, light rain</div>
+
+<div style="position: absolute; left: 14px; top: 12px; display: flex; gap: 10px; align-items: flex-start">
+<div style="width: 92px; height: 92px; border-radius: 46px; background: rgba(12,13,16,0.6); border: 1px solid rgba(244,239,230,0.6); overflow: hidden">
+<svg width="92" height="92" viewBox="0 0 92 92" aria-hidden="true">
+<path d="M0 54 L92 40" stroke="rgba(244,239,230,0.35)" stroke-width="7"></path>
+<path d="M28 0 L40 92" stroke="rgba(244,239,230,0.3)" stroke-width="5"></path>
+<path d="M40 50 L56 36 L74 28" stroke="#2BB5A8" stroke-width="3" fill="none"></path>
+<polygon points="40,42 46,56 40,52 34,56" fill="#F4EFE6"></polygon>
+</svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 0; padding-top: 4px; text-shadow: 0 1px 3px rgba(0,0,0,0.9)">
+<span style="font-size: 14px; font-weight: 600">Bazaar Lanes</span>
+<span style="font-size: 12px">Sat 14 Jun · 7:42 PM · Rain · 29°C</span>
+</div>
+</div>
+
+<div style="position: absolute; right: 14px; top: 12px; display: flex; gap: 8px; align-items: center">
+<span style="font-size: 13px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,0.9)">₹12,450</span>
+<button aria-label="Open phone" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(244,239,230,0.7); background: rgba(12,13,16,0.6); display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4EFE6" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg>
+</button>
+</div>
+
+<div style="position: absolute; right: 70px; top: 62px; width: 230px; background: rgba(12,13,16,0.82); border-radius: 10px; padding: 8px 10px; display: flex; gap: 8px; align-items: flex-start; border-left: 3px solid #E5484D">
+<div style="display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #E5484D">KAAGAZ · E-CHALLAN</span>
+<span style="font-size: 12px; line-height: 1.3">Pillion rider without helmet. Camera at Bazaar junction. ₹1,000 due in 7 game days.</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 14px; top: 116px; display: flex; flex-direction: column; gap: 4px; background: rgba(12,13,16,0.6); border-radius: 10px; padding: 8px" role="img" aria-label="Body status: left arm bleeding, everything else fine">
+<svg width="44" height="86" viewBox="0 0 44 86" aria-hidden="true">
+<circle cx="22" cy="9" r="7" fill="none" stroke="#F4EFE6" stroke-width="1.5"></circle>
+<rect x="14" y="18" width="16" height="28" rx="5" fill="none" stroke="#F4EFE6" stroke-width="1.5"></rect>
+<rect x="4" y="20" width="7" height="24" rx="3" fill="#E5484D"></rect>
+<rect x="33" y="20" width="7" height="24" rx="3" fill="none" stroke="#F4EFE6" stroke-width="1.5"></rect>
+<rect x="14" y="48" width="7" height="34" rx="3" fill="none" stroke="#F4EFE6" stroke-width="1.5"></rect>
+<rect x="23" y="48" width="7" height="34" rx="3" fill="none" stroke="#F4EFE6" stroke-width="1.5"></rect>
+</svg>
+<span style="font-size: 10px; font-weight: 700; color: #E5484D">L ARM · BLEEDING</span>
+</div>
+
+<div style="position: absolute; left: 30px; bottom: 26px; width: 116px; height: 116px; border-radius: 58px; border: 1.5px solid rgba(244,239,230,0.45); display: flex; align-items: center; justify-content: center" role="img" aria-label="Steering joystick">
+<div style="width: 48px; height: 48px; border-radius: 24px; background: rgba(244,239,230,0.55); transform: translateX(12px)"></div>
+</div>
+
+<div style="position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 14px; background: rgba(12,13,16,0.6); border-radius: 10px; padding: 6px 14px; text-shadow: 0 1px 2px rgba(0,0,0,0.9)">
+<div style="display: flex; flex-direction: column; align-items: center"><span style="font-family: 'Teko', Arial, sans-serif; font-size: 30px; line-height: 1">34</span><span style="font-size: 10px">km/h</span></div>
+<div style="display: flex; flex-direction: column; align-items: center"><span style="font-family: 'Teko', Arial, sans-serif; font-size: 30px; line-height: 1">3</span><span style="font-size: 10px">gear</span></div>
+<div style="display: flex; flex-direction: column; align-items: center"><span style="font-family: 'Teko', Arial, sans-serif; font-size: 30px; line-height: 1; color: #F2A33A">1.4 L</span><span style="font-size: 10px">fuel · reserve</span></div>
+<div style="display: flex; flex-direction: column; align-items: center"><span style="font-size: 12px; font-weight: 700; color: #2BB5A8; line-height: 1.6">HELMET ON</span><span style="font-size: 10px">pillion: none</span></div>
+</div>
+
+<div style="position: absolute; right: 18px; bottom: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button style="width: 60px; height: 60px; border-radius: 30px; border: 1.5px solid rgba(244,239,230,0.7); background: rgba(12,13,16,0.5); color: #F4EFE6; font-size: 11px; font-weight: 700">HORN</button>
+<button style="width: 60px; height: 60px; border-radius: 30px; border: none; background: rgba(244,239,230,0.85); color: #14161C; font-size: 11px; font-weight: 700">THROTTLE</button>
+<button style="width: 60px; height: 60px; border-radius: 30px; border: 1.5px solid rgba(244,239,230,0.7); background: rgba(12,13,16,0.5); color: #F4EFE6; font-size: 11px; font-weight: 700">GEAR</button>
+<button style="width: 60px; height: 60px; border-radius: 30px; border: 1.5px solid rgba(244,239,230,0.7); background: rgba(12,13,16,0.5); color: #F4EFE6; font-size: 11px; font-weight: 700">BRAKE</button>
+</div>
+
+<button style="position: absolute; right: 166px; bottom: 90px; height: 44px; padding: 0 16px; border-radius: 22px; border: 1.5px solid rgba(244,239,230,0.7); background: rgba(12,13,16,0.6); color: #F4EFE6; font-size: 13px; font-weight: 700">Use first-aid kit</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

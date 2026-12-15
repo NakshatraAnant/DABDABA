@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Map app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Mukta:wght@400;600;700&display=swap">
+<style>
+body{margin:0}
+button{font-family:'Mukta',Arial,sans-serif;cursor:pointer}
+a{color:#F2A33A}a:hover{color:#F4EFE6}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; position: relative; overflow: hidden; background: #14161C; font-family: 'Mukta', Arial, sans-serif; color: #F4EFE6; display: flex">
+<div style="width: 220px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 10px; border-right: 1px solid #3A3E48">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-family: 'Teko', Arial, sans-serif; font-weight: 600; font-size: 28px; line-height: 1">Map</h1>
+<button aria-label="Close map" style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid #3A3E48; background: none; color: #F4EFE6; font-size: 18px">×</button>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #C9C4BA">Search places
+<input type="text" placeholder="Garage, chai, police…" style="height: 34px; border-radius: 8px; border: 1px solid #3A3E48; background: #22252D; color: #F4EFE6; padding: 0 10px; font-family: 'Mukta', Arial, sans-serif; font-size: 13px">
+</label>
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #F2A33A">LEGEND</span>
+<div style="display: flex; flex-direction: column; gap: 7px; font-size: 13px">
+<div style="display: flex; gap: 8px; align-items: center"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#2BB5A8"></circle></svg>Jobs</div>
+<div style="display: flex; gap: 8px; align-items: center"><svg width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#F2A33A"></rect></svg>Shops and food</div>
+<div style="display: flex; gap: 8px; align-items: center"><svg width="16" height="16" aria-hidden="true"><path d="M8 1 L14 4 V9 C14 12 11 14 8 15 C5 14 2 12 2 9 V4 Z" fill="#4F8DF7"></path></svg>Police</div>
+<div style="display: flex; gap: 8px; align-items: center"><svg width="16" height="16" aria-hidden="true"><path d="M8 1 L15 15 H1 Z" fill="#E5484D"></path></svg>Gang turf (danger)</div>
+<div style="display: flex; gap: 8px; align-items: center"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#F4EFE6" stroke-width="2"></circle><path d="M5 8h6" stroke="#F4EFE6" stroke-width="2"></path></svg>Safe zone</div>
+</div>
+<button style="margin-top: auto; height: 44px; border-radius: 22px; border: none; background: #F2A33A; color: #14161C; font-size: 14px; font-weight: 700">Set GPS to Pinto's stand</button>
+</div>
+<div style="flex: 1; position: relative">
+<svg width="624" height="390" viewBox="0 0 624 390" role="img" aria-label="Map of the launch district: Terminus Square, Bazaar Lanes, Chawl Blocks, Sea Face, Harbour Docks and Business Strip">
+<rect x="0" y="0" width="624" height="390" fill="#1C2230"></rect>
+<path d="M470 0 C520 120 560 220 624 300 V0 Z" fill="#143A44"></path>
+<path d="M0 330 C200 300 420 330 624 300 V390 H0 Z" fill="#143A44"></path>
+<rect x="40" y="40" width="170" height="110" rx="6" fill="#2A2F3D"></rect>
+<rect x="230" y="40" width="200" height="110" rx="6" fill="#33283A"></rect>
+<rect x="40" y="170" width="170" height="120" rx="6" fill="#33283A"></rect>
+<rect x="230" y="170" width="200" height="120" rx="6" fill="#2A2F3D"></rect>
+<rect x="450" y="170" width="120" height="110" rx="6" fill="#33283A"></rect>
+<path d="M20 160 H600 M220 20 V310 M440 20 V300" stroke="#4A4F5A" stroke-width="8" fill="none"></path>
+<path d="M30 305 C200 280 420 300 600 270" stroke="#F2A33A" stroke-width="3" stroke-dasharray="6 6" fill="none"></path>
+<text x="56" y="66" fill="#F4EFE6" font-size="13" font-weight="700" font-family="Mukta, Arial">Terminus Square</text>
+<text x="246" y="66" fill="#F4EFE6" font-size="13" font-weight="700" font-family="Mukta, Arial">Bazaar Lanes</text>
+<text x="56" y="196" fill="#F4EFE6" font-size="13" font-weight="700" font-family="Mukta, Arial">Chawl Blocks</text>
+<text x="246" y="196" fill="#F4EFE6" font-size="13" font-weight="700" font-family="Mukta, Arial">Business Strip</text>
+<text x="462" y="196" fill="#F4EFE6" font-size="13" font-weight="700" font-family="Mukta, Arial">Harbour Docks</text>
+<text x="300" y="322" fill="#F4EFE6" font-size="13" font-weight="700" font-family="Mukta, Arial">Sea Face</text>
+<circle cx="120" cy="110" r="24" fill="none" stroke="#F4EFE6" stroke-width="2"></circle>
+<circle cx="90" cy="100" r="7" fill="#2BB5A8"></circle>
+<circle cx="150" cy="240" r="7" fill="#2BB5A8"></circle>
+<circle cx="380" cy="240" r="7" fill="#2BB5A8"></circle>
+<rect x="290" y="94" width="13" height="13" fill="#F2A33A"></rect>
+<rect x="360" y="110" width="13" height="13" fill="#F2A33A"></rect>
+<rect x="330" y="300" width="13" height="13" fill="#F2A33A"></rect>
+<path d="M330 220 L338 224 V231 C338 235 334 238 330 239 C326 238 322 235 322 231 V224 Z" fill="#4F8DF7"></path>
+<path d="M300 92 L312 112 H288 Z" fill="#E5484D" opacity="0.9"></path>
+<path d="M510 220 L522 240 H498 Z" fill="#E5484D" opacity="0.9"></path>
+<path d="M110 256 L122 276 H98 Z" fill="#E5484D" opacity="0.9"></path>
+<polygon points="226,148 236,172 226,166 216,172" fill="#F2A33A" stroke="#14161C" stroke-width="1.5"></polygon>
+</svg>
+<div style="position: absolute; right: 12px; bottom: 12px; background: rgba(20,22,28,0.9); border-radius: 8px; padding: 6px 10px; font-size: 10px; color: #C9C4BA">Map data © OpenStreetMap contributors, ODbL</div>
+<div style="position: absolute; left: 12px; top: 12px; background: rgba(20,22,28,0.9); border-radius: 8px; padding: 6px 10px; font-size: 12px">You are here · Bazaar Lanes junction</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

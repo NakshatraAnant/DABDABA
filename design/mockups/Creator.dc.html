@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Character creator</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Mukta:wght@400;600;700&display=swap">
+<style>
+body{margin:0}
+button{font-family:'Mukta',Arial,sans-serif;cursor:pointer}
+a{color:#F2A33A}a:hover{color:#F4EFE6}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; position: relative; overflow: hidden; background: #1B1826; font-family: 'Mukta', Arial, sans-serif; color: #F4EFE6; display: flex">
+<div style="width: 150px; box-sizing: border-box; padding: 16px 12px; display: flex; flex-direction: column; gap: 6px; background: #14161C">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #F2A33A">CREATE · 1 OF 3</span>
+<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="5">
+<button onClick="{{tab.pick}}" style="height: 44px; border-radius: 8px; border: {{tab.border}}; background: {{tab.bg}}; color: #F4EFE6; font-size: 14px; font-weight: 600; text-align: left; padding: 0 12px">{{tab.label}}</button>
+</sc-for>
+</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; position: relative">
+<div data-picture-slot style="width: 240px; height: 330px; border-radius: 12px; background: #2B2E36; display: flex; align-items: center; justify-content: center; text-align: center; color: #8A8F99; font-size: 13px; padding: 16px; box-sizing: border-box">Character preview: realistic MetaHuman render, skin tone {{toneNo}} of 12</div>
+<div style="position: absolute; bottom: 16px; display: flex; gap: 8px">
+<button aria-label="Rotate left" style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid #3A3E48; background: #14161C; color: #F4EFE6; font-size: 18px">⟲</button>
+<button aria-label="Rotate right" style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid #3A3E48; background: #14161C; color: #F4EFE6; font-size: 18px">⟳</button>
+</div>
+</div>
+<div style="width: 300px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #14161C">
+<h1 style="margin: 0; font-family: 'Teko', Arial, sans-serif; font-weight: 600; font-size: 28px; line-height: 1">Skin tone</h1>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{tones}}" as="tone" hint-placeholder-count="12">
+<button onClick="{{tone.pick}}" aria-label="{{tone.label}}" style="width: 36px; height: 36px; border-radius: 18px; background: {{tone.hex}}; border: {{tone.ring}}; padding: 0"></button>
+</sc-for>
+</div>
+<span style="font-size: 12px; color: #C9C4BA">Body type</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<button style="height: 36px; border-radius: 8px; border: 2px solid #F2A33A; background: none; color: #F4EFE6; font-size: 13px">A</button>
+<button style="height: 36px; border-radius: 8px; border: 1px solid #3A3E48; background: none; color: #F4EFE6; font-size: 13px">B</button>
+<button style="height: 36px; border-radius: 8px; border: 1px solid #3A3E48; background: none; color: #F4EFE6; font-size: 13px">C</button>
+<button style="height: 36px; border-radius: 8px; border: 1px solid #3A3E48; background: none; color: #F4EFE6; font-size: 13px">D</button>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #C9C4BA">Character name
+<input type="text" value="Arjun Patil" style="height: 34px; border-radius: 8px; border: 1px solid #3A3E48; background: #22252D; color: #F4EFE6; padding: 0 10px; font-family: 'Mukta', Arial, sans-serif; font-size: 14px">
+</label>
+<button style="margin-top: auto; height: 44px; border-radius: 22px; border: none; background: #F2A33A; color: #14161C; font-size: 15px; font-weight: 700">Arrive in the city</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const tab = st.tab || 'Skin';
+const tone = st.tone ?? 5;
+const hexes = ['#F3D9C4','#EBC7A8','#E0B48F','#D4A27A','#C68E63','#B77B52','#A66A45','#94593A','#80492F','#6C3B26','#58301F','#45261A'];
+const tabs = ['Body','Face','Skin','Hair','Clothes'].map((label) => ({
+label,
+bg: label === tab ? '#2A2340' : 'transparent',
+border: label === tab ? '2px solid #F2A33A' : '1px solid #3A3E48',
+pick: () => this.setState({ tab: label })
+}));
+const tones = hexes.map((hex, i) => ({
+hex,
+label: 'Skin tone ' + (i + 1),
+ring: i === tone ? '3px solid #F4EFE6' : '2px solid transparent',
+pick: () => this.setState({ tone: i })
+}));
+return { tabs, tones, skin: hexes[tone], toneNo: tone + 1 };
+}
+}
+</script>
+</body>
+</html>
