@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "note": "Supply is limited per server: each flat id exists once per city server. Flat prices are compressed from real Mumbai prices so that a committed player can buy at level 20 (DECISIONS.md D-031). Rooms are rented per game week.",
+  "rooms": [
+    { "id": "room_chawl_a1", "zone": "chawl_blocks", "name": "Chawl room A-1", "rent_item": "rent_chawl_room", "storage_slots": 10, "min_level": 10 },
+    { "id": "room_chawl_a2", "zone": "chawl_blocks", "name": "Chawl room A-2", "rent_item": "rent_chawl_room", "storage_slots": 10, "min_level": 10 },
+    { "id": "room_chawl_a3", "zone": "chawl_blocks", "name": "Chawl room A-3", "rent_item": "rent_chawl_room", "storage_slots": 10, "min_level": 10 },
+    { "id": "room_chawl_a4", "zone": "chawl_blocks", "name": "Chawl room A-4", "rent_item": "rent_chawl_room", "storage_slots": 10, "min_level": 10 },
+    { "id": "room_chawl_b1", "zone": "chawl_blocks", "name": "Chawl room B-1", "rent_item": "rent_chawl_room", "storage_slots": 10, "min_level": 10 },
+    { "id": "room_chawl_b2", "zone": "chawl_blocks", "name": "Chawl room B-2", "rent_item": "rent_chawl_room", "storage_slots": 10, "min_level": 10 },
+    { "id": "room_chawl_b3", "zone": "chawl_blocks", "name": "Chawl room B-3", "rent_item": "rent_chawl_room", "storage_slots": 10, "min_level": 10 },
+    { "id": "room_chawl_b4", "zone": "chawl_blocks", "name": "Chawl room B-4", "rent_item": "rent_chawl_room", "storage_slots": 10, "min_level": 10 }
+  ],
+  "room_overflow": { "description": "When all fixed rooms are taken, a private instanced room in the same chawl is offered at the same rent.", "instanced": true },
+  "flats": [
+    { "id": "flat_bs_101", "zone": "business_strip", "name": "Business Strip 1BHK, 1st floor", "bhk": 1, "price": 1200000, "storage_slots": 30, "garage_slots": 1, "min_level": 20 },
+    { "id": "flat_bs_102", "zone": "business_strip", "name": "Business Strip 1BHK, 1st floor east", "bhk": 1, "price": 1250000, "storage_slots": 30, "garage_slots": 1, "min_level": 20 },
+    { "id": "flat_bs_201", "zone": "business_strip", "name": "Business Strip 1BHK, 2nd floor", "bhk": 1, "price": 1300000, "storage_slots": 30, "garage_slots": 1, "min_level": 20 },
+    { "id": "flat_bs_202", "zone": "business_strip", "name": "Business Strip 2BHK, 2nd floor", "bhk": 2, "price": 2100000, "storage_slots": 45, "garage_slots": 1, "min_level": 20 },
+    { "id": "flat_bs_301", "zone": "business_strip", "name": "Business Strip 2BHK, 3rd floor", "bhk": 2, "price": 2200000, "storage_slots": 45, "garage_slots": 2, "min_level": 20 },
+    { "id": "flat_bs_302", "zone": "business_strip", "name": "Business Strip 2BHK, 3rd floor corner", "bhk": 2, "price": 2350000, "storage_slots": 45, "garage_slots": 2, "min_level": 20 },
+    { "id": "flat_sf_401", "zone": "sea_face", "name": "Sea Face Art Deco 2BHK", "bhk": 2, "price": 3200000, "storage_slots": 50, "garage_slots": 2, "min_level": 20 },
+    { "id": "flat_sf_402", "zone": "sea_face", "name": "Sea Face Art Deco 2BHK, sea view", "bhk": 2, "price": 3600000, "storage_slots": 50, "garage_slots": 2, "min_level": 20 },
+    { "id": "flat_sf_501", "zone": "sea_face", "name": "Sea Face Art Deco 3BHK", "bhk": 3, "price": 4500000, "storage_slots": 70, "garage_slots": 2, "min_level": 20 },
+    { "id": "flat_sf_502", "zone": "sea_face", "name": "Sea Face Art Deco 3BHK, balcony", "bhk": 3, "price": 4800000, "storage_slots": 70, "garage_slots": 3, "min_level": 20 },
+    { "id": "flat_ts_601", "zone": "terminus_square", "name": "Terminus heritage loft", "bhk": 2, "price": 2800000, "storage_slots": 50, "garage_slots": 1, "min_level": 20 },
+    { "id": "flat_sf_ph1", "zone": "sea_face", "name": "Sea Face penthouse", "bhk": 4, "price": 7500000, "storage_slots": 100, "garage_slots": 4, "min_level": 20 }
+  ]
+}

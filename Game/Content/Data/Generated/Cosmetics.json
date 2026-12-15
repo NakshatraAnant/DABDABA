@@ -1,0 +1,293 @@
+[
+  {
+    "Name": "outfit_starter_mumbai",
+    "Id": "outfit_starter_mumbai",
+    "Kind": "outfit",
+    "DisplayName": "Mumbai monsoon starter outfit",
+    "Gold": 0,
+    "bStore": false
+  },
+  {
+    "Name": "skin_scooter_monsoon_teal",
+    "Id": "skin_scooter_monsoon_teal",
+    "Kind": "vehicle_skin",
+    "DisplayName": "Monsoon teal scooter paint",
+    "Gold": 0,
+    "bStore": false,
+    "Vehicle": "scooter_110"
+  },
+  {
+    "Name": "outfit_diya_gold_kurta",
+    "Id": "outfit_diya_gold_kurta",
+    "Kind": "outfit",
+    "DisplayName": "Diya Gold kurta set",
+    "Gold": 450,
+    "bStore": true,
+    "Collection": "diwali"
+  },
+  {
+    "Name": "skin_auto_festival_lights",
+    "Id": "skin_auto_festival_lights",
+    "Kind": "vehicle_skin",
+    "DisplayName": "Festival lights for your auto",
+    "Gold": 300,
+    "bStore": true,
+    "Collection": "diwali",
+    "Vehicle": "auto_cng"
+  },
+  {
+    "Name": "emote_phuljhadi_spin",
+    "Id": "emote_phuljhadi_spin",
+    "Kind": "emote",
+    "DisplayName": "Phuljhadi spin",
+    "Gold": 120,
+    "bStore": true,
+    "Collection": "diwali"
+  },
+  {
+    "Name": "outfit_rangoli_saree",
+    "Id": "outfit_rangoli_saree",
+    "Kind": "outfit",
+    "DisplayName": "Rangoli silk saree",
+    "Gold": 600,
+    "bStore": true,
+    "Collection": "diwali"
+  },
+  {
+    "Name": "decor_diya_string",
+    "Id": "decor_diya_string",
+    "Kind": "home_decor",
+    "DisplayName": "Diya string lights",
+    "Gold": 80,
+    "bStore": true,
+    "Collection": "diwali"
+  },
+  {
+    "Name": "outfit_holi_white",
+    "Id": "outfit_holi_white",
+    "Kind": "outfit",
+    "DisplayName": "Holi whites",
+    "Gold": 250,
+    "bStore": true,
+    "Collection": "holi"
+  },
+  {
+    "Name": "emote_gulal_toss",
+    "Id": "emote_gulal_toss",
+    "Kind": "emote",
+    "DisplayName": "Gulal toss",
+    "Gold": 100,
+    "bStore": true,
+    "Collection": "holi"
+  },
+  {
+    "Name": "outfit_kite_runner",
+    "Id": "outfit_kite_runner",
+    "Kind": "outfit",
+    "DisplayName": "Rooftop kite flyer",
+    "Gold": 220,
+    "bStore": true,
+    "Collection": "sankranti"
+  },
+  {
+    "Name": "outfit_cricket_whites",
+    "Id": "outfit_cricket_whites",
+    "Kind": "outfit",
+    "DisplayName": "Gully cricket whites",
+    "Gold": 300,
+    "bStore": true,
+    "Collection": "stadium"
+  },
+  {
+    "Name": "emote_cover_drive",
+    "Id": "emote_cover_drive",
+    "Kind": "emote",
+    "DisplayName": "Cover drive",
+    "Gold": 90,
+    "bStore": true,
+    "Collection": "stadium"
+  },
+  {
+    "Name": "outfit_raincoat_yellow",
+    "Id": "outfit_raincoat_yellow",
+    "Kind": "outfit",
+    "DisplayName": "Yellow raincoat",
+    "Gold": 180,
+    "bStore": true,
+    "Collection": "monsoon"
+  },
+  {
+    "Name": "item_umbrella_floral",
+    "Id": "item_umbrella_floral",
+    "Kind": "accessory",
+    "DisplayName": "Floral umbrella",
+    "Gold": 60,
+    "bStore": true,
+    "Collection": "monsoon"
+  },
+  {
+    "Name": "outfit_garba_chaniya",
+    "Id": "outfit_garba_chaniya",
+    "Kind": "outfit",
+    "DisplayName": "Garba chaniya choli",
+    "Gold": 550,
+    "bStore": true,
+    "Collection": "utsav"
+  },
+  {
+    "Name": "outfit_garba_kediyu",
+    "Id": "outfit_garba_kediyu",
+    "Kind": "outfit",
+    "DisplayName": "Garba kediyu",
+    "Gold": 500,
+    "bStore": true,
+    "Collection": "utsav"
+  },
+  {
+    "Name": "emote_garba_step",
+    "Id": "emote_garba_step",
+    "Kind": "emote",
+    "DisplayName": "Garba step",
+    "Gold": 120,
+    "bStore": true,
+    "Collection": "utsav"
+  },
+  {
+    "Name": "outfit_office_sharp",
+    "Id": "outfit_office_sharp",
+    "Kind": "outfit",
+    "DisplayName": "Sharp office suit",
+    "Gold": 700,
+    "bStore": true,
+    "Collection": "outfits"
+  },
+  {
+    "Name": "outfit_street_hoodie",
+    "Id": "outfit_street_hoodie",
+    "Kind": "outfit",
+    "DisplayName": "Gully hoodie set",
+    "Gold": 350,
+    "bStore": true,
+    "Collection": "outfits"
+  },
+  {
+    "Name": "outfit_wedding_sherwani",
+    "Id": "outfit_wedding_sherwani",
+    "Kind": "outfit",
+    "DisplayName": "Wedding sherwani",
+    "Gold": 1500,
+    "bStore": true,
+    "Collection": "outfits"
+  },
+  {
+    "Name": "outfit_wedding_lehenga",
+    "Id": "outfit_wedding_lehenga",
+    "Kind": "outfit",
+    "DisplayName": "Wedding lehenga",
+    "Gold": 1500,
+    "bStore": true,
+    "Collection": "outfits"
+  },
+  {
+    "Name": "skin_bike_chrome",
+    "Id": "skin_bike_chrome",
+    "Kind": "vehicle_skin",
+    "DisplayName": "Chrome tank wrap",
+    "Gold": 400,
+    "bStore": true,
+    "Collection": "vehicle_skins",
+    "Vehicle": "cruiser_350"
+  },
+  {
+    "Name": "skin_hatch_kaali_peeli",
+    "Id": "skin_hatch_kaali_peeli",
+    "Kind": "vehicle_skin",
+    "DisplayName": "Black-and-yellow taxi paint",
+    "Gold": 450,
+    "bStore": true,
+    "Collection": "vehicle_skins",
+    "Vehicle": "car_hatch"
+  },
+  {
+    "Name": "skin_auto_filmi",
+    "Id": "skin_auto_filmi",
+    "Kind": "vehicle_skin",
+    "DisplayName": "Filmi poster auto",
+    "Gold": 350,
+    "bStore": true,
+    "Collection": "vehicle_skins",
+    "Vehicle": "auto_cng"
+  },
+  {
+    "Name": "horn_tune_dhol",
+    "Id": "horn_tune_dhol",
+    "Kind": "horn",
+    "DisplayName": "Dhol horn",
+    "Gold": 150,
+    "bStore": true,
+    "Collection": "vehicle_skins"
+  },
+  {
+    "Name": "emote_head_wobble",
+    "Id": "emote_head_wobble",
+    "Kind": "emote",
+    "DisplayName": "Auto driver's head-wobble",
+    "Gold": 0,
+    "bStore": false,
+    "Collection": "default"
+  },
+  {
+    "Name": "emote_dance_bhangra",
+    "Id": "emote_dance_bhangra",
+    "Kind": "emote",
+    "DisplayName": "Bhangra",
+    "Gold": 150,
+    "bStore": true,
+    "Collection": "emotes"
+  },
+  {
+    "Name": "emote_dance_lungi",
+    "Id": "emote_dance_lungi",
+    "Kind": "emote",
+    "DisplayName": "Lungi shuffle",
+    "Gold": 150,
+    "bStore": true,
+    "Collection": "emotes"
+  },
+  {
+    "Name": "decor_cricket_poster",
+    "Id": "decor_cricket_poster",
+    "Kind": "home_decor",
+    "DisplayName": "Gully cricket poster",
+    "Gold": 30,
+    "bStore": true,
+    "Collection": "home_decor"
+  },
+  {
+    "Name": "decor_brass_lamp",
+    "Id": "decor_brass_lamp",
+    "Kind": "home_decor",
+    "DisplayName": "Brass lamp",
+    "Gold": 120,
+    "bStore": true,
+    "Collection": "home_decor"
+  },
+  {
+    "Name": "decor_jhoola",
+    "Id": "decor_jhoola",
+    "Kind": "home_decor",
+    "DisplayName": "Wooden jhoola",
+    "Gold": 800,
+    "bStore": true,
+    "Collection": "home_decor"
+  },
+  {
+    "Name": "wallpaper_seaface_dusk",
+    "Id": "wallpaper_seaface_dusk",
+    "Kind": "phone_wallpaper",
+    "DisplayName": "Sea Face at dusk wallpaper",
+    "Gold": 30,
+    "bStore": true,
+    "Collection": "outfits"
+  }
+]

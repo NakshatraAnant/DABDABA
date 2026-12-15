@@ -1,0 +1,66 @@
+{
+  "$schema": "../schemas/economy.schema.json",
+  "version": 1,
+  "currency": {
+    "cash_unit": "whole rupees (integer)",
+    "gold_unit": "whole Gold (integer)",
+    "starting_cash": 500,
+    "starting_bank": 0,
+    "starting_gold": 0
+  },
+  "time": {
+    "real_seconds_per_game_day": 14400,
+    "game_week_days": 7,
+    "timezone": "Asia/Kolkata",
+    "server_event_hour_ist": 21
+  },
+  "transfers": {
+    "fee_percent": 5,
+    "min_level_both_parties": 10,
+    "daily_cap_cash": 50000,
+    "min_amount": 10
+  },
+  "gates": {
+    "weapon_licence_level": 5,
+    "rent_room_level": 10,
+    "buy_property_level": 20,
+    "own_business_level": 30,
+    "trade_level": 10
+  },
+  "new_player_protection": {
+    "playtime_minutes": 180,
+    "tag": "New in town"
+  },
+  "progression": {
+    "max_level": 100,
+    "xp_curve": "xp_to_next = 250 + 50 * (level - 1) ^ 1.35, rounded down",
+    "skills": ["Driving", "Shooting", "Fitness", "Mechanics", "Charisma", "Business"],
+    "skill_max": 100,
+    "skill_perk_cap_percent": 10,
+    "reputation_axes": ["Civic", "Street"],
+    "reputation_min": -100,
+    "reputation_max": 100
+  },
+  "inflation_guard": {
+    "max_weekly_median_cash_growth_percent": 10,
+    "response": "raise sinks before cutting pay"
+  },
+  "characters": {
+    "max_per_account": 3,
+    "name_min_length": 3,
+    "name_max_length": 24
+  },
+  "property": {
+    "safe_zone_radius_m": 50,
+    "room_rent_period_game_days": 7,
+    "property_tax_percent_per_game_week": 0.1
+  },
+  "death": {
+    "downed_window_seconds": 300,
+    "permanent_death_requires_player_choice": true
+  },
+  "licence": {
+    "serious_offences_for_suspension": 3,
+    "suspension_game_days": 7
+  }
+}

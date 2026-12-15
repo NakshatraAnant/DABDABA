@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "note": "Every payout is computed and capped by the backend (Server/nakama). The dedicated server reports task events; it never sends an amount. See docs/dev/CONTRACTS.md.",
+  "shift": { "nominal_minutes": 20, "min_minutes_for_salary": 15 },
+  "jobs": [
+    {
+      "id": "auto_driver", "name": "Auto-rickshaw driver", "unlock_level": 1, "requires": { "licence": "auto", "street_rep_min": null, "application": false },
+      "pay_band": [800, 1500], "max_pay_per_minute": 100, "task_cooldown_s": 20,
+      "task": {
+        "type": "fare",
+        "meter": { "base_fare": 26, "base_km": 1.5, "per_km": 17.14, "distance_multiplier": 4.0, "night_surcharge_percent": 25, "night_hours_ist": [0, 5] },
+        "bargain_range_percent": [-30, 30],
+        "tip_max_percent": 20, "tip_rules": { "fast_bonus_percent": 10, "no_crash_bonus_percent": 10 },
+        "max_plausible_speed_kmh": 75, "min_distance_m": 150
+      },
+      "xp_per_task": 25, "skill": "Driving", "vehicle": "auto_cng", "clip_moment": "Squeezing an auto through a traffic jam"
+    },
+    {
+      "id": "delivery_rider", "name": "Delivery rider", "unlock_level": 1, "requires": { "licence": "mcwog", "street_rep_min": null, "application": false },
+      "pay_band": [700, 1400], "max_pay_per_minute": 95, "task_cooldown_s": 15,
+      "task": {
+        "type": "delivery",
+        "base_pay": 60, "per_km": 30, "distance_multiplier": 2.0, "on_time_bonus_percent": 25, "late_penalty_percent": 40,
+        "rain_multiplier": 2.0, "timer_seconds_per_km": 240, "max_plausible_speed_kmh": 95, "min_distance_m": 200
+      },
+      "xp_per_task": 20, "skill": "Driving", "vehicle": "scooter_110", "clip_moment": "Monsoon run through a flooded lane"
+    },
+    {
+      "id": "street_vendor", "name": "Street-food vendor", "unlock_level": 2, "requires": { "licence": null, "street_rep_min": null, "application": false, "permit": "doc_vendor_permit" },
+      "pay_band": [600, 2000], "max_pay_per_minute": 140, "task_cooldown_s": 4,
+      "task": {
+        "type": "sale",
+        "sellable": ["food_chai", "food_cutting_chai", "food_vada_pav"],
+        "max_markup_percent": 50, "min_price_percent": 60, "max_sales_per_minute": 10
+      },
+      "xp_per_task": 3, "skill": "Business", "vehicle": null, "clip_moment": "Crowd at the cart after a server event"
+    },
+    {
+      "id": "mechanic", "name": "Mechanic", "unlock_level": 4, "requires": { "licence": null, "street_rep_min": null, "application": false },
+      "pay_band": [1000, 2500], "max_pay_per_minute": 170, "task_cooldown_s": 30,
+      "task": {
+        "type": "repair",
+        "pay_by_repair": { "puncture": 150, "battery": 300, "body_panel": 250, "engine": 600, "radiator": 400, "full_service": 500, "tune": 450 },
+        "minigame_score_bonus_percent_max": 30, "player_customer_tip_max": 500
+      },
+      "xp_per_task": 30, "skill": "Mechanics", "vehicle": null, "clip_moment": "Saving a car mid-chase"
+    },
+    {
+      "id": "police_constable", "name": "Police constable", "unlock_level": 5, "requires": { "licence": null, "street_rep_min": null, "application": true, "faction": "police", "civic_rep_min": 0 },
+      "pay_band": [2000, 3500], "max_pay_per_minute": 175, "task_cooldown_s": 0,
+      "task": {
+        "type": "duty",
+        "salary_per_shift": 2000,
+        "bonuses": { "challan_issued": 50, "arrest": 300, "arrest_with_warrant": 500, "evidence_logged": 40, "case_closed": 500 },
+        "max_bonus_per_shift": 1500
+      },
+      "xp_per_task": 15, "skill": "Charisma", "vehicle": "police_jeep", "clip_moment": "Chase ending in a dramatic arrest"
+    },
+    {
+      "id": "street_courier", "name": "Courier for the street", "unlock_level": 5, "requires": { "licence": null, "street_rep_min": 10, "application": false, "faction": null },
+      "pay_band": [2000, 5000], "max_pay_per_minute": 330, "task_cooldown_s": 60,
+      "task": {
+        "type": "package",
+        "base_pay": 400, "per_km": 120, "distance_multiplier": 2.0, "heat_bonus_percent_per_fir_level": 25,
+        "fir_on_caught": 2, "max_plausible_speed_kmh": 140, "min_distance_m": 400
+      },
+      "xp_per_task": 40, "skill": "Driving", "vehicle": null, "clip_moment": "Cops chasing a courier through the market"
+    }
+  ]
+}

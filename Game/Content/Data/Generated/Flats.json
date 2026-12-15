@@ -1,0 +1,134 @@
+[
+  {
+    "Name": "flat_bs_101",
+    "Id": "flat_bs_101",
+    "Zone": "business_strip",
+    "DisplayName": "Business Strip 1BHK, 1st floor",
+    "Bhk": 1,
+    "Price": 1200000,
+    "StorageSlots": 30,
+    "GarageSlots": 1,
+    "MinLevel": 20
+  },
+  {
+    "Name": "flat_bs_102",
+    "Id": "flat_bs_102",
+    "Zone": "business_strip",
+    "DisplayName": "Business Strip 1BHK, 1st floor east",
+    "Bhk": 1,
+    "Price": 1250000,
+    "StorageSlots": 30,
+    "GarageSlots": 1,
+    "MinLevel": 20
+  },
+  {
+    "Name": "flat_bs_201",
+    "Id": "flat_bs_201",
+    "Zone": "business_strip",
+    "DisplayName": "Business Strip 1BHK, 2nd floor",
+    "Bhk": 1,
+    "Price": 1300000,
+    "StorageSlots": 30,
+    "GarageSlots": 1,
+    "MinLevel": 20
+  },
+  {
+    "Name": "flat_bs_202",
+    "Id": "flat_bs_202",
+    "Zone": "business_strip",
+    "DisplayName": "Business Strip 2BHK, 2nd floor",
+    "Bhk": 2,
+    "Price": 2100000,
+    "StorageSlots": 45,
+    "GarageSlots": 1,
+    "MinLevel": 20
+  },
+  {
+    "Name": "flat_bs_301",
+    "Id": "flat_bs_301",
+    "Zone": "business_strip",
+    "DisplayName": "Business Strip 2BHK, 3rd floor",
+    "Bhk": 2,
+    "Price": 2200000,
+    "StorageSlots": 45,
+    "GarageSlots": 2,
+    "MinLevel": 20
+  },
+  {
+    "Name": "flat_bs_302",
+    "Id": "flat_bs_302",
+    "Zone": "business_strip",
+    "DisplayName": "Business Strip 2BHK, 3rd floor corner",
+    "Bhk": 2,
+    "Price": 2350000,
+    "StorageSlots": 45,
+    "GarageSlots": 2,
+    "MinLevel": 20
+  },
+  {
+    "Name": "flat_sf_401",
+    "Id": "flat_sf_401",
+    "Zone": "sea_face",
+    "DisplayName": "Sea Face Art Deco 2BHK",
+    "Bhk": 2,
+    "Price": 3200000,
+    "StorageSlots": 50,
+    "GarageSlots": 2,
+    "MinLevel": 20
+  },
+  {
+    "Name": "flat_sf_402",
+    "Id": "flat_sf_402",
+    "Zone": "sea_face",
+    "DisplayName": "Sea Face Art Deco 2BHK, sea view",
+    "Bhk": 2,
+    "Price": 3600000,
+    "StorageSlots": 50,
+    "GarageSlots": 2,
+    "MinLevel": 20
+  },
+  {
+    "Name": "flat_sf_501",
+    "Id": "flat_sf_501",
+    "Zone": "sea_face",
+    "DisplayName": "Sea Face Art Deco 3BHK",
+    "Bhk": 3,
+    "Price": 4500000,
+    "StorageSlots": 70,
+    "GarageSlots": 2,
+    "MinLevel": 20
+  },
+  {
+    "Name": "flat_sf_502",
+    "Id": "flat_sf_502",
+    "Zone": "sea_face",
+    "DisplayName": "Sea Face Art Deco 3BHK, balcony",
+    "Bhk": 3,
+    "Price": 4800000,
+    "StorageSlots": 70,
+    "GarageSlots": 3,
+    "MinLevel": 20
+  },
+  {
+    "Name": "flat_ts_601",
+    "Id": "flat_ts_601",
+    "Zone": "terminus_square",
+    "DisplayName": "Terminus heritage loft",
+    "Bhk": 2,
+    "Price": 2800000,
+    "StorageSlots": 50,
+    "GarageSlots": 1,
+    "MinLevel": 20
+  },
+  {
+    "Name": "flat_sf_ph1",
+    "Id": "flat_sf_ph1",
+    "Zone": "sea_face",
+    "DisplayName": "Sea Face penthouse",
+    "Bhk": 4,
+    "Price": 7500000,
+    "StorageSlots": 100,
+    "GarageSlots": 4,
+    "MinLevel": 20
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "Name": "heist_jeweller",
+    "Id": "heist_jeweller",
+    "DisplayName": "Sona Jewellers",
+    "Zone": "business_strip",
+    "CrewMin": 3,
+    "CrewMax": 6,
+    "Stages": [
+      "scout",
+      "gear",
+      "entry",
+      "vault",
+      "getaway"
+    ],
+    "PoliceAlertStage": "vault",
+    "LootCash": [
+      180000,
+      320000
+    ],
+    "LootSplit": "equal_among_present_crew",
+    "CooldownGameDays": 3,
+    "bServerWideCooldown": true,
+    "FirLevel": 4,
+    "MinPoliceOnline": 4,
+    "MinCrewLevel": 10
+  }
+]

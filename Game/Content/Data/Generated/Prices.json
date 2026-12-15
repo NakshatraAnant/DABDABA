@@ -1,0 +1,538 @@
+[
+  {
+    "Name": "food_cutting_chai",
+    "Id": "food_cutting_chai",
+    "DisplayName": "Cutting chai",
+    "Category": "drink",
+    "Price": 12,
+    "EffectsThirst": 15,
+    "EffectsEnergy": 5
+  },
+  {
+    "Name": "food_chai",
+    "Id": "food_chai",
+    "DisplayName": "Chai",
+    "Category": "drink",
+    "Price": 15,
+    "EffectsThirst": 20,
+    "EffectsEnergy": 5
+  },
+  {
+    "Name": "food_water_1l",
+    "Id": "food_water_1l",
+    "DisplayName": "Water bottle (1 L)",
+    "Category": "drink",
+    "Price": 20,
+    "EffectsThirst": 45
+  },
+  {
+    "Name": "food_nimbu_pani",
+    "Id": "food_nimbu_pani",
+    "DisplayName": "Nimbu pani",
+    "Category": "drink",
+    "Price": 25,
+    "EffectsThirst": 35
+  },
+  {
+    "Name": "food_sugarcane_juice",
+    "Id": "food_sugarcane_juice",
+    "DisplayName": "Sugarcane juice",
+    "Category": "drink",
+    "Price": 30,
+    "EffectsThirst": 40,
+    "EffectsHunger": 5
+  },
+  {
+    "Name": "food_vada_pav",
+    "Id": "food_vada_pav",
+    "DisplayName": "Vada pav",
+    "Category": "food",
+    "Price": 20,
+    "EffectsHunger": 20
+  },
+  {
+    "Name": "food_samosa",
+    "Id": "food_samosa",
+    "DisplayName": "Samosa",
+    "Category": "food",
+    "Price": 20,
+    "EffectsHunger": 15
+  },
+  {
+    "Name": "food_pav_bhaji",
+    "Id": "food_pav_bhaji",
+    "DisplayName": "Pav bhaji",
+    "Category": "food",
+    "Price": 120,
+    "EffectsHunger": 50
+  },
+  {
+    "Name": "food_misal_pav",
+    "Id": "food_misal_pav",
+    "DisplayName": "Misal pav",
+    "Category": "food",
+    "Price": 90,
+    "EffectsHunger": 45
+  },
+  {
+    "Name": "food_thali",
+    "Id": "food_thali",
+    "DisplayName": "Veg thali",
+    "Category": "food",
+    "Price": 180,
+    "EffectsHunger": 80,
+    "EffectsThirst": 10
+  },
+  {
+    "Name": "food_biryani",
+    "Id": "food_biryani",
+    "DisplayName": "Biryani plate",
+    "Category": "food",
+    "Price": 220,
+    "EffectsHunger": 85
+  },
+  {
+    "Name": "food_grocery_kit",
+    "Id": "food_grocery_kit",
+    "DisplayName": "Groceries for home cooking (3 meals)",
+    "Category": "food",
+    "Price": 300,
+    "EffectsHunger": 0
+  },
+  {
+    "Name": "fuel_petrol_l",
+    "Id": "fuel_petrol_l",
+    "DisplayName": "Petrol (per litre)",
+    "Category": "fuel",
+    "PricePerUnit": 104.21,
+    "Unit": "litre"
+  },
+  {
+    "Name": "fuel_diesel_l",
+    "Id": "fuel_diesel_l",
+    "DisplayName": "Diesel (per litre)",
+    "Category": "fuel",
+    "PricePerUnit": 90.03,
+    "Unit": "litre"
+  },
+  {
+    "Name": "fuel_cng_kg",
+    "Id": "fuel_cng_kg",
+    "DisplayName": "CNG (per kg)",
+    "Category": "fuel",
+    "PricePerUnit": 77,
+    "Unit": "kg"
+  },
+  {
+    "Name": "svc_bath_public",
+    "Id": "svc_bath_public",
+    "DisplayName": "Public bath and toilet",
+    "Category": "service",
+    "Price": 20,
+    "EffectsHygiene": 100
+  },
+  {
+    "Name": "svc_haircut",
+    "Id": "svc_haircut",
+    "DisplayName": "Haircut",
+    "Category": "service",
+    "Price": 150
+  },
+  {
+    "Name": "svc_vehicle_service_2w",
+    "Id": "svc_vehicle_service_2w",
+    "DisplayName": "Two-wheeler service",
+    "Category": "service",
+    "Price": 900
+  },
+  {
+    "Name": "svc_vehicle_service_3w",
+    "Id": "svc_vehicle_service_3w",
+    "DisplayName": "Auto-rickshaw service",
+    "Category": "service",
+    "Price": 1500
+  },
+  {
+    "Name": "svc_vehicle_service_car",
+    "Id": "svc_vehicle_service_car",
+    "DisplayName": "Car service",
+    "Category": "service",
+    "Price": 3500
+  },
+  {
+    "Name": "svc_puncture_repair",
+    "Id": "svc_puncture_repair",
+    "DisplayName": "Puncture repair",
+    "Category": "service",
+    "Price": 100
+  },
+  {
+    "Name": "svc_battery_replace",
+    "Id": "svc_battery_replace",
+    "DisplayName": "Battery replacement",
+    "Category": "service",
+    "Price": 2800
+  },
+  {
+    "Name": "svc_tow",
+    "Id": "svc_tow",
+    "DisplayName": "Towing",
+    "Category": "service",
+    "Price": 1200
+  },
+  {
+    "Name": "svc_impound_release",
+    "Id": "svc_impound_release",
+    "DisplayName": "Release from impound",
+    "Category": "service",
+    "Price": 2000
+  },
+  {
+    "Name": "doc_learner_licence",
+    "Id": "doc_learner_licence",
+    "DisplayName": "Learner's licence fee",
+    "Category": "document",
+    "Price": 200
+  },
+  {
+    "Name": "doc_driving_test",
+    "Id": "doc_driving_test",
+    "DisplayName": "Driving test fee (per class)",
+    "Category": "document",
+    "Price": 300
+  },
+  {
+    "Name": "doc_licence_issue",
+    "Id": "doc_licence_issue",
+    "DisplayName": "Driving licence issue",
+    "Category": "document",
+    "Price": 200
+  },
+  {
+    "Name": "doc_licence_renewal",
+    "Id": "doc_licence_renewal",
+    "DisplayName": "Driving licence renewal",
+    "Category": "document",
+    "Price": 200
+  },
+  {
+    "Name": "doc_puc_2w",
+    "Id": "doc_puc_2w",
+    "DisplayName": "Pollution certificate (two-wheeler)",
+    "Category": "document",
+    "Price": 100,
+    "ValidGameDays": 30
+  },
+  {
+    "Name": "doc_puc_car",
+    "Id": "doc_puc_car",
+    "DisplayName": "Pollution certificate (car, auto)",
+    "Category": "document",
+    "Price": 150,
+    "ValidGameDays": 30
+  },
+  {
+    "Name": "doc_insurance_2w",
+    "Id": "doc_insurance_2w",
+    "DisplayName": "Third-party insurance (two-wheeler)",
+    "Category": "document",
+    "Price": 750,
+    "ValidGameDays": 60
+  },
+  {
+    "Name": "doc_insurance_3w",
+    "Id": "doc_insurance_3w",
+    "DisplayName": "Third-party insurance (auto-rickshaw)",
+    "Category": "document",
+    "Price": 1800,
+    "ValidGameDays": 60
+  },
+  {
+    "Name": "doc_insurance_car",
+    "Id": "doc_insurance_car",
+    "DisplayName": "Third-party insurance (car)",
+    "Category": "document",
+    "Price": 2500,
+    "ValidGameDays": 60
+  },
+  {
+    "Name": "doc_weapon_licence",
+    "Id": "doc_weapon_licence",
+    "DisplayName": "Weapon licence (police check)",
+    "Category": "document",
+    "Price": 5000
+  },
+  {
+    "Name": "doc_vendor_permit",
+    "Id": "doc_vendor_permit",
+    "DisplayName": "Street-vendor permit",
+    "Category": "document",
+    "Price": 500,
+    "ValidGameDays": 30
+  },
+  {
+    "Name": "med_first_aid_kit",
+    "Id": "med_first_aid_kit",
+    "DisplayName": "First-aid kit",
+    "Category": "medical",
+    "Price": 450
+  },
+  {
+    "Name": "med_bandage",
+    "Id": "med_bandage",
+    "DisplayName": "Bandage roll",
+    "Category": "medical",
+    "Price": 60
+  },
+  {
+    "Name": "med_painkiller",
+    "Id": "med_painkiller",
+    "DisplayName": "Painkillers",
+    "Category": "medical",
+    "Price": 40
+  },
+  {
+    "Name": "hosp_emergency",
+    "Id": "hosp_emergency",
+    "DisplayName": "Emergency treatment after collapse",
+    "Category": "hospital",
+    "Price": 3000
+  },
+  {
+    "Name": "hosp_bleeding",
+    "Id": "hosp_bleeding",
+    "DisplayName": "Wound treatment",
+    "Category": "hospital",
+    "Price": 800
+  },
+  {
+    "Name": "hosp_fracture",
+    "Id": "hosp_fracture",
+    "DisplayName": "Fracture treatment (cast)",
+    "Category": "hospital",
+    "Price": 4500
+  },
+  {
+    "Name": "hosp_head_injury",
+    "Id": "hosp_head_injury",
+    "DisplayName": "Head injury observation",
+    "Category": "hospital",
+    "Price": 2500
+  },
+  {
+    "Name": "hosp_surgery",
+    "Id": "hosp_surgery",
+    "DisplayName": "Surgery",
+    "Category": "hospital",
+    "Price": 12000
+  },
+  {
+    "Name": "svc_ambulance",
+    "Id": "svc_ambulance",
+    "DisplayName": "Ambulance call-out",
+    "Category": "hospital",
+    "Price": 500
+  },
+  {
+    "Name": "gear_helmet",
+    "Id": "gear_helmet",
+    "DisplayName": "Helmet",
+    "Category": "gear",
+    "Price": 1200
+  },
+  {
+    "Name": "gear_radio",
+    "Id": "gear_radio",
+    "DisplayName": "Handheld radio",
+    "Category": "gear",
+    "Price": 2500
+  },
+  {
+    "Name": "gear_armour_vest",
+    "Id": "gear_armour_vest",
+    "DisplayName": "Armour vest",
+    "Category": "gear",
+    "Price": 18000,
+    "Requires": "weapon_licence"
+  },
+  {
+    "Name": "gear_phone_basic",
+    "Id": "gear_phone_basic",
+    "DisplayName": "Basic phone",
+    "Category": "gear",
+    "Price": 1500
+  },
+  {
+    "Name": "gear_umbrella",
+    "Id": "gear_umbrella",
+    "DisplayName": "Umbrella",
+    "Category": "gear",
+    "Price": 250
+  },
+  {
+    "Name": "gear_jerrycan_5l",
+    "Id": "gear_jerrycan_5l",
+    "DisplayName": "Jerrycan (5 L, empty)",
+    "Category": "gear",
+    "Price": 400
+  },
+  {
+    "Name": "ammo_9mm",
+    "Id": "ammo_9mm",
+    "DisplayName": "9x19mm rounds (box of 15)",
+    "Category": "ammo",
+    "Price": 900,
+    "Units": 15,
+    "Requires": "weapon_licence"
+  },
+  {
+    "Name": "ammo_45",
+    "Id": "ammo_45",
+    "DisplayName": ".45 ACP rounds (box of 8)",
+    "Category": "ammo",
+    "Price": 720,
+    "Units": 8,
+    "Requires": "weapon_licence"
+  },
+  {
+    "Name": "ammo_32",
+    "Id": "ammo_32",
+    "DisplayName": ".32 rounds (box of 6)",
+    "Category": "ammo",
+    "Price": 420,
+    "Units": 6,
+    "Requires": "weapon_licence"
+  },
+  {
+    "Name": "ammo_12g",
+    "Id": "ammo_12g",
+    "DisplayName": "12 gauge shells (box of 5)",
+    "Category": "ammo",
+    "Price": 600,
+    "Units": 5,
+    "Requires": "weapon_licence"
+  },
+  {
+    "Name": "cloth_tshirt",
+    "Id": "cloth_tshirt",
+    "DisplayName": "T-shirt",
+    "Category": "clothing",
+    "Price": 300
+  },
+  {
+    "Name": "cloth_jeans",
+    "Id": "cloth_jeans",
+    "DisplayName": "Jeans",
+    "Category": "clothing",
+    "Price": 900
+  },
+  {
+    "Name": "cloth_kurta",
+    "Id": "cloth_kurta",
+    "DisplayName": "Cotton kurta",
+    "Category": "clothing",
+    "Price": 650
+  },
+  {
+    "Name": "cloth_pyjama",
+    "Id": "cloth_pyjama",
+    "DisplayName": "Pyjama",
+    "Category": "clothing",
+    "Price": 350
+  },
+  {
+    "Name": "cloth_saree_cotton",
+    "Id": "cloth_saree_cotton",
+    "DisplayName": "Cotton saree",
+    "Category": "clothing",
+    "Price": 1200
+  },
+  {
+    "Name": "cloth_salwar_set",
+    "Id": "cloth_salwar_set",
+    "DisplayName": "Salwar kameez set",
+    "Category": "clothing",
+    "Price": 1100
+  },
+  {
+    "Name": "cloth_office_shirt",
+    "Id": "cloth_office_shirt",
+    "DisplayName": "Office shirt",
+    "Category": "clothing",
+    "Price": 800
+  },
+  {
+    "Name": "cloth_chappals",
+    "Id": "cloth_chappals",
+    "DisplayName": "Chappals",
+    "Category": "clothing",
+    "Price": 250
+  },
+  {
+    "Name": "cloth_sneakers",
+    "Id": "cloth_sneakers",
+    "DisplayName": "Sneakers",
+    "Category": "clothing",
+    "Price": 1800
+  },
+  {
+    "Name": "cloth_cap",
+    "Id": "cloth_cap",
+    "DisplayName": "Cap",
+    "Category": "clothing",
+    "Price": 200
+  },
+  {
+    "Name": "vendor_stock_chai",
+    "Id": "vendor_stock_chai",
+    "DisplayName": "Chai stock (40 cups)",
+    "Category": "vendor_stock",
+    "Price": 240,
+    "YieldsItem": "food_chai",
+    "YieldsUnits": 40
+  },
+  {
+    "Name": "vendor_stock_vada_pav",
+    "Id": "vendor_stock_vada_pav",
+    "DisplayName": "Vada pav stock (30 pieces)",
+    "Category": "vendor_stock",
+    "Price": 300,
+    "YieldsItem": "food_vada_pav",
+    "YieldsUnits": 30
+  },
+  {
+    "Name": "rent_chawl_room",
+    "Id": "rent_chawl_room",
+    "DisplayName": "Chawl room rent (per game week)",
+    "Category": "rent",
+    "Price": 2000
+  },
+  {
+    "Name": "bail_level_1",
+    "Id": "bail_level_1",
+    "DisplayName": "Bail, FIR level 1",
+    "Category": "bail",
+    "Price": 1000
+  },
+  {
+    "Name": "bail_level_2",
+    "Id": "bail_level_2",
+    "DisplayName": "Bail, FIR level 2",
+    "Category": "bail",
+    "Price": 5000
+  },
+  {
+    "Name": "bail_level_3",
+    "Id": "bail_level_3",
+    "DisplayName": "Bail, FIR level 3",
+    "Category": "bail",
+    "Price": 20000
+  },
+  {
+    "Name": "bail_level_4",
+    "Id": "bail_level_4",
+    "DisplayName": "Bail, FIR level 4",
+    "Category": "bail",
+    "Price": 50000
+  }
+]

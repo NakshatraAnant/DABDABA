@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "note": "All designs are fictional, inspired by Indian classics; no real names, badges or shapes. 'player_drivable' false means NPC-driven in v1 (DECISIONS.md D-021).",
+  "licence_classes": [
+    { "id": "mcwog", "name": "Motorcycle without gear (scooter)" },
+    { "id": "mcwg", "name": "Motorcycle with gear" },
+    { "id": "auto", "name": "Three-wheeler with auto badge" },
+    { "id": "lmv", "name": "Light motor vehicle (car)" }
+  ],
+  "vehicles": [
+    {
+      "id": "bike_commuter_100", "name": "Sarathi 100", "class": "two_wheeler", "licence": "mcwg",
+      "mass_kg": 112, "power_kw": 5.9, "torque_nm": 8.0, "top_speed_kmh": 90, "gearbox": "manual", "gears": 4, "abs": false,
+      "fuel": "petrol", "tank_l": 10.0, "economy_km_per_unit": 65.0, "seats": 2, "helmet_required": true, "seatbelt": false,
+      "price_new": 72000, "price_used": 35000, "insurance_item": "doc_insurance_2w", "puc_item": "doc_puc_2w", "service_item": "svc_vehicle_service_2w",
+      "service_interval_km": 3000, "player_drivable": true, "faction_only": null, "tip_over_lateral_g": null
+    },
+    {
+      "id": "scooter_110", "name": "Chetna 110", "class": "two_wheeler", "licence": "mcwog",
+      "mass_kg": 106, "power_kw": 5.8, "torque_nm": 8.7, "top_speed_kmh": 85, "gearbox": "cvt", "gears": 1, "abs": false,
+      "fuel": "petrol", "tank_l": 5.3, "economy_km_per_unit": 50.0, "seats": 2, "helmet_required": true, "seatbelt": false,
+      "price_new": 78000, "price_used": 40000, "insurance_item": "doc_insurance_2w", "puc_item": "doc_puc_2w", "service_item": "svc_vehicle_service_2w",
+      "service_interval_km": 3000, "player_drivable": true, "faction_only": null, "tip_over_lateral_g": null
+    },
+    {
+      "id": "cruiser_350", "name": "Garuda 350", "class": "two_wheeler", "licence": "mcwg",
+      "mass_kg": 195, "power_kw": 14.9, "torque_nm": 27.0, "top_speed_kmh": 115, "gearbox": "manual", "gears": 5, "abs": true,
+      "fuel": "petrol", "tank_l": 13.0, "economy_km_per_unit": 35.0, "seats": 2, "helmet_required": true, "seatbelt": false,
+      "price_new": 195000, "price_used": 110000, "insurance_item": "doc_insurance_2w", "puc_item": "doc_puc_2w", "service_item": "svc_vehicle_service_2w",
+      "service_interval_km": 5000, "player_drivable": true, "faction_only": null, "tip_over_lateral_g": null
+    },
+    {
+      "id": "sports_200", "name": "Vega 200R", "class": "two_wheeler", "licence": "mcwg",
+      "mass_kg": 155, "power_kw": 18.5, "torque_nm": 18.5, "top_speed_kmh": 135, "gearbox": "manual", "gears": 6, "abs": true,
+      "fuel": "petrol", "tank_l": 12.0, "economy_km_per_unit": 35.0, "seats": 2, "helmet_required": true, "seatbelt": false,
+      "price_new": 155000, "price_used": 90000, "insurance_item": "doc_insurance_2w", "puc_item": "doc_puc_2w", "service_item": "svc_vehicle_service_2w",
+      "service_interval_km": 5000, "player_drivable": true, "faction_only": null, "tip_over_lateral_g": null
+    },
+    {
+      "id": "auto_cng", "name": "Tipu-Tipu CNG auto", "class": "three_wheeler", "licence": "auto",
+      "mass_kg": 375, "power_kw": 7.0, "torque_nm": 19.0, "top_speed_kmh": 60, "gearbox": "manual", "gears": 4, "abs": false,
+      "fuel": "cng", "tank_l": 8.0, "economy_km_per_unit": 32.0, "seats": 4, "helmet_required": false, "seatbelt": false,
+      "price_new": 260000, "price_used": 140000, "insurance_item": "doc_insurance_3w", "puc_item": "doc_puc_car", "service_item": "svc_vehicle_service_3w",
+      "service_interval_km": 4000, "player_drivable": true, "faction_only": null, "tip_over_lateral_g": 0.55
+    },
+    {
+      "id": "car_hatch", "name": "Kiran hatchback", "class": "car", "licence": "lmv",
+      "mass_kg": 880, "power_kw": 50.0, "torque_nm": 90.0, "top_speed_kmh": 150, "gearbox": "manual", "gears": 5, "abs": true,
+      "fuel": "petrol", "tank_l": 35.0, "economy_km_per_unit": 20.0, "seats": 5, "helmet_required": false, "seatbelt": true,
+      "price_new": 550000, "price_used": 280000, "insurance_item": "doc_insurance_car", "puc_item": "doc_puc_car", "service_item": "svc_vehicle_service_car",
+      "service_interval_km": 10000, "player_drivable": true, "faction_only": null, "tip_over_lateral_g": null
+    },
+    {
+      "id": "car_sedan", "name": "Sitara sedan", "class": "car", "licence": "lmv",
+      "mass_kg": 1100, "power_kw": 75.0, "torque_nm": 140.0, "top_speed_kmh": 175, "gearbox": "automatic", "gears": 6, "abs": true,
+      "fuel": "petrol", "tank_l": 42.0, "economy_km_per_unit": 17.0, "seats": 5, "helmet_required": false, "seatbelt": true,
+      "price_new": 900000, "price_used": 480000, "insurance_item": "doc_insurance_car", "puc_item": "doc_puc_car", "service_item": "svc_vehicle_service_car",
+      "service_interval_km": 10000, "player_drivable": true, "faction_only": null, "tip_over_lateral_g": null
+    },
+    {
+      "id": "car_suv", "name": "Bheem SUV", "class": "car", "licence": "lmv",
+      "mass_kg": 1800, "power_kw": 100.0, "torque_nm": 300.0, "top_speed_kmh": 165, "gearbox": "manual", "gears": 6, "abs": true,
+      "fuel": "diesel", "tank_l": 57.0, "economy_km_per_unit": 14.0, "seats": 7, "helmet_required": false, "seatbelt": true,
+      "price_new": 1600000, "price_used": 850000, "insurance_item": "doc_insurance_car", "puc_item": "doc_puc_car", "service_item": "svc_vehicle_service_car",
+      "service_interval_km": 10000, "player_drivable": true, "faction_only": null, "tip_over_lateral_g": null
+    },
+    {
+      "id": "police_jeep", "name": "City Police patrol jeep", "class": "service", "licence": "lmv",
+      "mass_kg": 1750, "power_kw": 90.0, "torque_nm": 280.0, "top_speed_kmh": 140, "gearbox": "manual", "gears": 5, "abs": true,
+      "fuel": "diesel", "tank_l": 60.0, "economy_km_per_unit": 12.0, "seats": 6, "helmet_required": false, "seatbelt": true,
+      "price_new": 0, "price_used": 0, "insurance_item": null, "puc_item": null, "service_item": "svc_vehicle_service_car",
+      "service_interval_km": 10000, "player_drivable": true, "faction_only": "police", "tip_over_lateral_g": null
+    },
+    {
+      "id": "ambulance", "name": "City Hospital ambulance", "class": "service", "licence": "lmv",
+      "mass_kg": 2400, "power_kw": 75.0, "torque_nm": 220.0, "top_speed_kmh": 120, "gearbox": "manual", "gears": 5, "abs": true,
+      "fuel": "diesel", "tank_l": 60.0, "economy_km_per_unit": 10.0, "seats": 4, "helmet_required": false, "seatbelt": true,
+      "price_new": 0, "price_used": 0, "insurance_item": null, "puc_item": null, "service_item": "svc_vehicle_service_car",
+      "service_interval_km": 10000, "player_drivable": false, "faction_only": "medics", "tip_over_lateral_g": null
+    }
+  ]
+}

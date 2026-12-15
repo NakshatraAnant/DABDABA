@@ -1,0 +1,171 @@
+[
+  {
+    "Name": "auto_driver",
+    "Id": "auto_driver",
+    "DisplayName": "Auto-rickshaw driver",
+    "UnlockLevel": 1,
+    "RequiresLicence": "auto",
+    "bRequiresApplication": false,
+    "PayBand": [
+      800,
+      1500
+    ],
+    "MaxPayPerMinute": 100,
+    "TaskCooldownS": 20,
+    "TaskType": "fare",
+    "TaskMeterBaseFare": 26,
+    "TaskMeterBaseKm": 1.5,
+    "TaskMeterPerKm": 17.14,
+    "TaskMeterDistanceMultiplier": 4,
+    "TaskMeterNightSurchargePercent": 25,
+    "TaskMeterNightHoursIst": [
+      0,
+      5
+    ],
+    "TaskBargainRangePercent": [
+      -30,
+      30
+    ],
+    "TaskTipMaxPercent": 20,
+    "TaskTipRulesFastBonusPercent": 10,
+    "TaskTipRulesNoCrashBonusPercent": 10,
+    "TaskMaxPlausibleSpeedKmh": 75,
+    "TaskMinDistanceM": 150,
+    "XpPerTask": 25,
+    "Skill": "Driving",
+    "Vehicle": "auto_cng",
+    "ClipMoment": "Squeezing an auto through a traffic jam"
+  },
+  {
+    "Name": "delivery_rider",
+    "Id": "delivery_rider",
+    "DisplayName": "Delivery rider",
+    "UnlockLevel": 1,
+    "RequiresLicence": "mcwog",
+    "bRequiresApplication": false,
+    "PayBand": [
+      700,
+      1400
+    ],
+    "MaxPayPerMinute": 95,
+    "TaskCooldownS": 15,
+    "TaskType": "delivery",
+    "TaskBasePay": 60,
+    "TaskPerKm": 30,
+    "TaskDistanceMultiplier": 2,
+    "TaskOnTimeBonusPercent": 25,
+    "TaskLatePenaltyPercent": 40,
+    "TaskRainMultiplier": 2,
+    "TaskTimerSecondsPerKm": 240,
+    "TaskMaxPlausibleSpeedKmh": 95,
+    "TaskMinDistanceM": 200,
+    "XpPerTask": 20,
+    "Skill": "Driving",
+    "Vehicle": "scooter_110",
+    "ClipMoment": "Monsoon run through a flooded lane"
+  },
+  {
+    "Name": "street_vendor",
+    "Id": "street_vendor",
+    "DisplayName": "Street-food vendor",
+    "UnlockLevel": 2,
+    "bRequiresApplication": false,
+    "RequiresPermit": "doc_vendor_permit",
+    "PayBand": [
+      600,
+      2000
+    ],
+    "MaxPayPerMinute": 140,
+    "TaskCooldownS": 4,
+    "TaskType": "sale",
+    "TaskSellable": [
+      "food_chai",
+      "food_cutting_chai",
+      "food_vada_pav"
+    ],
+    "TaskMaxMarkupPercent": 50,
+    "TaskMinPricePercent": 60,
+    "TaskMaxSalesPerMinute": 10,
+    "XpPerTask": 3,
+    "Skill": "Business",
+    "ClipMoment": "Crowd at the cart after a server event"
+  },
+  {
+    "Name": "mechanic",
+    "Id": "mechanic",
+    "DisplayName": "Mechanic",
+    "UnlockLevel": 4,
+    "bRequiresApplication": false,
+    "PayBand": [
+      1000,
+      2500
+    ],
+    "MaxPayPerMinute": 170,
+    "TaskCooldownS": 30,
+    "TaskType": "repair",
+    "TaskPayByRepairPuncture": 150,
+    "TaskPayByRepairBattery": 300,
+    "TaskPayByRepairBodyPanel": 250,
+    "TaskPayByRepairEngine": 600,
+    "TaskPayByRepairRadiator": 400,
+    "TaskPayByRepairFullService": 500,
+    "TaskPayByRepairTune": 450,
+    "TaskMinigameScoreBonusPercentMax": 30,
+    "TaskPlayerCustomerTipMax": 500,
+    "XpPerTask": 30,
+    "Skill": "Mechanics",
+    "ClipMoment": "Saving a car mid-chase"
+  },
+  {
+    "Name": "police_constable",
+    "Id": "police_constable",
+    "DisplayName": "Police constable",
+    "UnlockLevel": 5,
+    "bRequiresApplication": true,
+    "RequiresFaction": "police",
+    "RequiresCivicRepMin": 0,
+    "PayBand": [
+      2000,
+      3500
+    ],
+    "MaxPayPerMinute": 175,
+    "TaskCooldownS": 0,
+    "TaskType": "duty",
+    "TaskSalaryPerShift": 2000,
+    "TaskBonusesChallanIssued": 50,
+    "TaskBonusesArrest": 300,
+    "TaskBonusesArrestWithWarrant": 500,
+    "TaskBonusesEvidenceLogged": 40,
+    "TaskBonusesCaseClosed": 500,
+    "TaskMaxBonusPerShift": 1500,
+    "XpPerTask": 15,
+    "Skill": "Charisma",
+    "Vehicle": "police_jeep",
+    "ClipMoment": "Chase ending in a dramatic arrest"
+  },
+  {
+    "Name": "street_courier",
+    "Id": "street_courier",
+    "DisplayName": "Courier for the street",
+    "UnlockLevel": 5,
+    "RequiresStreetRepMin": 10,
+    "bRequiresApplication": false,
+    "PayBand": [
+      2000,
+      5000
+    ],
+    "MaxPayPerMinute": 330,
+    "TaskCooldownS": 60,
+    "TaskType": "package",
+    "TaskBasePay": 400,
+    "TaskPerKm": 120,
+    "TaskDistanceMultiplier": 2,
+    "TaskHeatBonusPercentPerFirLevel": 25,
+    "TaskFirOnCaught": 2,
+    "TaskMaxPlausibleSpeedKmh": 140,
+    "TaskMinDistanceM": 400,
+    "XpPerTask": 40,
+    "Skill": "Driving",
+    "ClipMoment": "Cops chasing a courier through the market"
+  }
+]

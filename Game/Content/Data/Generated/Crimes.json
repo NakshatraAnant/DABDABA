@@ -1,0 +1,94 @@
+[
+  {
+    "Name": "traffic_offence",
+    "Id": "traffic_offence",
+    "FirLevel": 1,
+    "StreetRep": 0,
+    "CivicRep": -1
+  },
+  {
+    "Name": "minor_theft",
+    "Id": "minor_theft",
+    "FirLevel": 1,
+    "StreetRep": 1,
+    "CivicRep": -3
+  },
+  {
+    "Name": "pickpocket",
+    "Id": "pickpocket",
+    "FirLevel": 1,
+    "StreetRep": 1,
+    "CivicRep": -3
+  },
+  {
+    "Name": "vehicle_theft",
+    "Id": "vehicle_theft",
+    "FirLevel": 2,
+    "StreetRep": 3,
+    "CivicRep": -5
+  },
+  {
+    "Name": "assault",
+    "Id": "assault",
+    "FirLevel": 2,
+    "StreetRep": 2,
+    "CivicRep": -5
+  },
+  {
+    "Name": "resisting_arrest",
+    "Id": "resisting_arrest",
+    "FirLevel": 2,
+    "StreetRep": 2,
+    "CivicRep": -5
+  },
+  {
+    "Name": "unlicensed_weapon",
+    "Id": "unlicensed_weapon",
+    "FirLevel": 2,
+    "StreetRep": 2,
+    "CivicRep": -5
+  },
+  {
+    "Name": "courier_caught",
+    "Id": "courier_caught",
+    "FirLevel": 2,
+    "StreetRep": 0,
+    "CivicRep": -5
+  },
+  {
+    "Name": "armed_robbery_shop",
+    "Id": "armed_robbery_shop",
+    "FirLevel": 3,
+    "StreetRep": 5,
+    "CivicRep": -10
+  },
+  {
+    "Name": "shooting_civilian",
+    "Id": "shooting_civilian",
+    "FirLevel": 3,
+    "StreetRep": -5,
+    "CivicRep": -15
+  },
+  {
+    "Name": "murder",
+    "Id": "murder",
+    "FirLevel": 3,
+    "StreetRep": -10,
+    "CivicRep": -20,
+    "bFlagsModerationReviewIfNoRpContext": true
+  },
+  {
+    "Name": "shooting_police",
+    "Id": "shooting_police",
+    "FirLevel": 4,
+    "StreetRep": 3,
+    "CivicRep": -25
+  },
+  {
+    "Name": "heist",
+    "Id": "heist",
+    "FirLevel": 4,
+    "StreetRep": 10,
+    "CivicRep": -20
+  }
+]

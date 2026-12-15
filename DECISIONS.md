@@ -1,0 +1,87 @@
+# Decisions
+
+Choices made where the design documents are silent or ambiguous. Each entry gives the choice, the reason, and whether the founder should confirm it (**Confirm**). Newer entries are appended at the end; earlier ones are never rewritten, only superseded by a later entry.
+
+## Project and tooling
+
+**D-001 Project and module name: `Bharat`.** The Technical design names `Game/Source/Bharat/` with "name to change with the game". The project file is `Game/Bharat.uproject`; the player-facing title stays "[Working title]" in a localised string (`Title.GameName`) so renaming the game is a one-line change. Renaming the C++ module later uses Core Redirects. **Confirm** the working title when you have one.
+
+**D-002 Engine version 5.7.** `EngineAssociation` is `5.7`, the latest stable line we can target from December 2026 documentation. The project uses no 5.7-only API in a way that blocks 5.6; switching is a one-line change in `Bharat.uproject`. **Confirm** the version you install.
+
+**D-003 Engine-free rules library (`BharatRules`).** Fines, prices, injuries, needs drain, wanted levels, ballistics falloff, TTK, fare meters and history playability rules are written as plain C++17 functions with no Unreal types, in a separate module that the game module calls. They are unit-tested natively with a g++ build (in Docker on machines without a compiler) and again through Unreal automation tests. Reason: this machine has no Unreal Engine, and a senior team keeps rules testable without booting the engine anyway.
+
+**D-004 One content source for client and server.** `data/tables/*.json` feeds both the Unreal DataTables (via generated JSON, built into `UDataTable` at runtime or baked by an editor script) and the Nakama backend (generated TypeScript). A price exists in exactly one place.
+
+**D-005 Own thin Nakama client.** The game talks to Nakama through a small client in `Source/Bharat/Backend` built on Unreal's `HTTP` and `WebSockets` modules instead of the Heroic Labs Unreal SDK plugin. Reason: no plugin to install or keep in step with engine versions, and the surface we need (auth, RPC, realtime chat) is small. Swapping to the official SDK later only touches `Backend/`.
+
+**D-006 Server-to-backend calls use Nakama's runtime HTTP key.** Dedicated servers call `srv_*` RPCs with `http_key`; those RPCs reject any call that carries a user session, and client RPCs reject calls without one.
+
+**D-007 Money is integer rupees.** Ledger amounts are whole rupees and whole Gold. Per-unit prices with paise (petrol ₹104.21/L) are multiplied out and rounded half-up once per purchase.
+
+**D-008 Cash and bank per character, Gold per account.** One character per server means Cash belongs to the character's life on that server. Gold is bought with real money by the account holder, so all of an account's characters share it.
+
+**D-009 Ledger in SQL functions.** Nakama's TypeScript runtime has no multi-statement transactions, so each money move is a single call to a PL/pgSQL function (`ledger_post_group`) that locks, checks and writes atomically. Migrations are plain `.sql` files applied in order at module start-up and tracked in `bharat_schema_migrations`. Nakama's built-in wallet is not used.
+
+**D-010 Commits by the orchestrator.** Parallel workstreams (subagents) write into disjoint folders and do not commit. The lead reviews each one and commits it as a task, so `git` never sees concurrent writers.
+
+**D-011 Tests run in Docker where tools are missing.** This machine has Node 24 but no Python or C++ compiler. Python tests run in `python:3.12-slim`, rule tests in `gcc:14`, and server tests against the real Nakama and Postgres containers from `Server/nakama/docker-compose.yml`. Scripts in `Scripts/` do this for you.
+
+**D-012 Localisation uses Unreal String Tables.** The World and story document mentions "Unity Localization tables", left over from the Unity plan. All strings go into Unreal String Tables under `Game/Content/Localization/StringTables/` (English, Hindi, Hinglish) with keys from day one.
+
+## Gameplay numbers
+
+**D-020 Game time.** 1 game day = 14,400 real seconds (4 hours). The game calendar follows the real IST date; the time of day runs 6× faster than real time, anchored so that game midnight lines up with real 00:00, 04:00, 08:00, 12:00, 16:00 and 20:00 IST.
+
+**D-021 Ten vehicle rows, nine player vehicles.** The design lists 4 + 1 + 3 + 2 = 10 vehicles and calls them "9 version-1 vehicles". The ambulance is NPC-driven in v1, so there are nine player-drivable vehicles and the ambulance is an NPC vehicle. **Confirm.**
+
+**D-022 Licence classes.** Scooter: MCWOG; geared bikes: MCWG; auto-rickshaw: auto badge; cars and the police jeep: LMV. A learner's licence lets you ride only with an L-plate and without a pillion, as in real rules.
+
+**D-023 Extra challans.** Beyond the design's eight rows, fines.json adds the ones the mockups and real rules need: pillion without helmet (₹1,000), no pollution certificate (₹10,000, MV Act s.190(2)), no parking (₹500), wrong way (₹1,000), triple riding (₹1,000), unregistered vehicle (₹2,000) and wrong licence class (₹5,000). Serious offences (counting towards suspension) are over-speeding, red signal, phone, drunk driving and wrong way. **Confirm** the ₹10,000 PUC fine; it is the national figure, but it may feel harsh next to a ₹100 certificate.
+
+**D-024 FIR level 5 built but off.** Version 1 ships FIR levels 1–4; level 5 is implemented and switched off by the remote-config key `law.max_fir_level = 4`.
+
+**D-025 Fare meter compression.** The auto meter uses the real Mumbai tariff (₹26 for the first 1.5 km, then ₹17.14/km). Because the city is at 1:2 scale and play time is compressed, metered distance = game distance × 4, so a 20-minute shift pays inside the design's ₹800–1,500 band.
+
+**D-026 Shift and rate caps.** A nominal shift is 20 minutes. The backend caps every job's pay per minute (jobs.json `max_pay_per_minute`) and checks plausible speed and minimum distance on every task, as the Technical design asks.
+
+**D-027 Health model.** Health is 100. Handgun torso damage 40–50, head ×3, arm ×0.6, leg ×0.7, so a handgun downs an unarmoured player in 2–3 torso hits or one head hit. Armour stops handgun rounds to the torso (15% blunt damage) and halves rifle damage.
+
+**D-028 Launch slice contents.** The 0.75 km² slice holds Terminus Square, Bazaar Lanes and the Sea Face strip at full size, plus one-block edges of Chawl Blocks, Business Strip and Harbour Docks, because v1 features (rooms, police HQ, jeweller heist, flats, courier runs) live there and the map mockup shows all six zones. The 6 launch turf blocks are Bazaar Lanes ×3, Chawl Blocks ×1, Sea Face ×1 and Harbour Docks ×1. **Confirm.**
+
+**D-029 Mumbai slice location.** The slice is centred on the real area around the main terminus in south Mumbai. The pipeline config holds the exact bounding box, which covers 3.0 km² of real ground so that it is 0.75 km² at 1:2 scale.
+
+**D-030 Prices.** prices.json pegs street prices to December 2026 Mumbai (cutting chai ₹12, vada pav ₹20, petrol ₹104.21/L, CNG ₹77/kg). Rent for a chawl room is ₹2,000 per game week.
+
+**D-031 Flat prices compressed.** Real south-Mumbai flats cost crores, which no one could earn in play. Flats cost ₹12 lakh–₹75 lakh so a committed level-20 player can buy one after weeks of play; supply is one of each flat per server. **Confirm.**
+
+**D-032 Gold packs.** ₹10 → 12, ₹49 → 60, ₹99 → 125, ₹199 → 260, ₹499 → 675, ₹999 → 1,400, ₹1,999 → 2,900 Gold. "First purchase doubled" applies to the first purchase of each pack. **Confirm.**
+
+**D-033 VIP gives XP only.** VIP Basic gives +5% XP and VIP Plus +10% XP, and neither gives a Cash bonus. That stays inside the design's +10% ceiling and keeps the economy's Cash line clean.
+
+**D-034 Rewarded ads trusted with caps.** Ad rewards are small and capped (5 a day, ₹300 at most for double tips, 2 L of fuel, 1 jail minute per sentence). The backend records each ad impression id once. Server-side verification of ad callbacks needs ECDSA, which the TypeScript runtime lacks, so it is planned as a Go module later.
+
+**D-035 Verified 18+ for voice.** A self-declared age does not unlock voice. Voice needs `verified_adult`, which is set only when Google Play's age signals say the user is a verified adult. Until then, voice stays off and the player keeps text chat and quick phrases.
+
+**D-036 Player-facing names.** Vehicles, weapons, gangs and shops use fictional names (for example Sarathi 100, Kestrel 9, Sona Jewellers). The police are "City Police" with a fictional star badge and no State Emblem.
+
+## Online and platform
+
+**D-040 Proximity voice provider.** Voice sits behind `IBharatVoiceProvider`, with an Epic Online Services voice implementation (free) and a null provider. The Technical design leaves the provider choice to month 2, and the interface keeps that open.
+
+**D-041 Firebase through a custom UPL plugin.** No official Unreal Firebase plugin exists. `Plugins/BharatPlatform` adds the Firebase Android SDK (Analytics, Crashlytics, Remote Config) through Gradle with Unreal Plugin Language and a small JNI bridge. Play Billing and Play Games sign-in use Unreal's built-in `OnlineSubsystemGooglePlay`.
+
+**D-042 UI widgets built in C++.** Every mockup screen is a `UUserWidget` subclass that builds its widget tree in C++ (no Widget Blueprint needed to run), using a shared style set for the palette and fonts. Designers can subclass any screen in a Widget Blueprint to restyle it without code.
+
+**D-043 Lag test.** The 150 ms lag test runs a dedicated server and a client with Unreal packet simulation on both sides (`-PktLag=75` each way, 10 ms variance, 1% loss, so about 150 ms round trip) on an automatically generated `LagTest` map; `Scripts/run_lag_test.bat` starts both. Packet simulation is never set in the shipped config.
+
+**D-044 Report clips.** A dedicated server keeps a rolling 60-second in-memory replay; a report saves the clip to `BHARAT_CLIP_STORAGE_DIR` (an India-hosted disk or bucket in production) and deletes it after 30 days. Voice is not part of the clip, because voice never passes through the game server.
+
+**D-045 Cloth and shading per tier.** The Technical design says Chaos Cloth runs on High and Ultra; the Art document says the saree and dupatta are simulated only on Ultra. Both hold: garment cloth simulation is on for High and Ultra, and the saree and dupatta use full simulation only on Ultra (`bharat.ClothSaree`), with baked animation below that. Standard uses forward shading through its device profile (`r.Mobile.ShadingPath=0`) and High/Ultra use deferred. If a build shows the forward path is not compiled when the project default is deferred, set the project to compile both mobile shading paths (MANUAL_STEPS.md).
+
+**D-046 Modular components.** Systems attach their components to the shared actors (character, player state, controller, vehicle) through Unreal's Modular Gameplay framework (`BHARAT_INJECT_COMPONENT`), so no system edits another system's class to add itself.
+
+**D-047 Test runners without Docker (supersedes the Docker part of D-011).** Docker Desktop cannot start on the build machine because WSL is not installed, which needs administrator rights and a reboot. Every suite therefore also runs on Node alone: C++ rule tests compile with clang built for WebAssembly (`@yowasp/clang`, the same warnings-as-errors flags), Python tests run in Pyodide (CPython 3.14 for WebAssembly), and the backend's SQL migrations and ledger functions run in PGlite (PostgreSQL compiled to WebAssembly) behind a fake Nakama runtime. Real Nakama + Postgres in Docker stays the CI path (`.github/workflows/ci.yml`) and the manual check in MANUAL_STEPS.md. Python test suites use `unittest` (pytest also runs them) and every `tests/` folder has an `__init__.py`.
+
+**D-048 Map pipeline core uses the Python standard library.** Projection, scaling, tiling, road-graph cleaning, extrusion and history placement are pure Python so they run and test anywhere (including Pyodide). Heavy I/O has optional fast paths: `pyosmium` for `.osm.pbf` extracts and `rasterio` for GeoTIFF elevation, used when installed; without them the pipeline reads OSM XML and SRTM `.hgt` tiles with the standard library.
+
+**D-049 Backend build.** TypeScript 5.x type-checks the Nakama module and esbuild bundles it into one flat ES2015 script (`build/index.js`), which keeps every registered RPC function at top level as Nakama's JavaScript runtime requires. TypeScript 7 is not used because it drops the older output targets this runtime needs. Nakama runtime types are declared in `Server/nakama/src/nakama.d.ts` for the APIs the module uses.

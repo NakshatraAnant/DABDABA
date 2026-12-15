@@ -1,0 +1,434 @@
+[
+  {
+    "Name": "shop_tapri_terminus",
+    "Id": "shop_tapri_terminus",
+    "DisplayName": "Terminus chai tapri",
+    "Zone": "terminus_square",
+    "Type": "food",
+    "Items": [
+      "food_cutting_chai",
+      "food_chai",
+      "food_water_1l",
+      "food_samosa"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": false
+  },
+  {
+    "Name": "shop_vadapav_bazaar",
+    "Id": "shop_vadapav_bazaar",
+    "DisplayName": "Bazaar vada pav stall",
+    "Zone": "bazaar_lanes",
+    "Type": "food",
+    "Items": [
+      "food_vada_pav",
+      "food_samosa",
+      "food_chai",
+      "food_water_1l"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": false
+  },
+  {
+    "Name": "shop_juice_seaface",
+    "Id": "shop_juice_seaface",
+    "DisplayName": "Sea Face juice centre",
+    "Zone": "sea_face",
+    "Type": "food",
+    "Items": [
+      "food_sugarcane_juice",
+      "food_nimbu_pani",
+      "food_water_1l"
+    ],
+    "PriceModifierPercent": 10,
+    "bRobbable": false
+  },
+  {
+    "Name": "shop_bhaji_seaface",
+    "Id": "shop_bhaji_seaface",
+    "DisplayName": "Sea Face pav bhaji corner",
+    "Zone": "sea_face",
+    "Type": "food",
+    "Items": [
+      "food_pav_bhaji",
+      "food_misal_pav",
+      "food_water_1l"
+    ],
+    "PriceModifierPercent": 10,
+    "bRobbable": false
+  },
+  {
+    "Name": "shop_mess_chawl",
+    "Id": "shop_mess_chawl",
+    "DisplayName": "Shanta Tai's mess",
+    "Zone": "chawl_blocks",
+    "Type": "food",
+    "Items": [
+      "food_thali",
+      "food_chai",
+      "food_water_1l"
+    ],
+    "PriceModifierPercent": -10,
+    "bRobbable": false
+  },
+  {
+    "Name": "shop_biryani_docks",
+    "Id": "shop_biryani_docks",
+    "DisplayName": "Docks biryani house",
+    "Zone": "harbour_docks",
+    "Type": "food",
+    "Items": [
+      "food_biryani",
+      "food_water_1l",
+      "food_chai"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": true,
+    "TillCash": [
+      1500,
+      6000
+    ],
+    "FirLevel": 3
+  },
+  {
+    "Name": "shop_kirana_bazaar",
+    "Id": "shop_kirana_bazaar",
+    "DisplayName": "Bazaar kirana store",
+    "Zone": "bazaar_lanes",
+    "Type": "general",
+    "Items": [
+      "food_water_1l",
+      "food_grocery_kit",
+      "gear_umbrella",
+      "med_bandage",
+      "med_painkiller",
+      "gear_jerrycan_5l",
+      "vendor_stock_chai",
+      "vendor_stock_vada_pav"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": true,
+    "TillCash": [
+      2000,
+      8000
+    ],
+    "FirLevel": 3
+  },
+  {
+    "Name": "shop_chemist_bazaar",
+    "Id": "shop_chemist_bazaar",
+    "DisplayName": "Bazaar chemist",
+    "Zone": "bazaar_lanes",
+    "Type": "medical",
+    "Items": [
+      "med_first_aid_kit",
+      "med_bandage",
+      "med_painkiller"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": true,
+    "TillCash": [
+      3000,
+      9000
+    ],
+    "FirLevel": 3
+  },
+  {
+    "Name": "shop_clothes_bazaar",
+    "Id": "shop_clothes_bazaar",
+    "DisplayName": "Bazaar cloth market",
+    "Zone": "bazaar_lanes",
+    "Type": "clothing",
+    "Items": [
+      "cloth_tshirt",
+      "cloth_jeans",
+      "cloth_kurta",
+      "cloth_pyjama",
+      "cloth_saree_cotton",
+      "cloth_salwar_set",
+      "cloth_chappals",
+      "cloth_cap"
+    ],
+    "PriceModifierPercent": -10,
+    "bRobbable": true,
+    "TillCash": [
+      3000,
+      10000
+    ],
+    "FirLevel": 3
+  },
+  {
+    "Name": "shop_outfitters_strip",
+    "Id": "shop_outfitters_strip",
+    "DisplayName": "Strip outfitters",
+    "Zone": "business_strip",
+    "Type": "clothing",
+    "Items": [
+      "cloth_office_shirt",
+      "cloth_jeans",
+      "cloth_sneakers",
+      "cloth_kurta",
+      "cloth_saree_cotton"
+    ],
+    "PriceModifierPercent": 20,
+    "bRobbable": true,
+    "TillCash": [
+      5000,
+      15000
+    ],
+    "FirLevel": 3
+  },
+  {
+    "Name": "shop_electronics_strip",
+    "Id": "shop_electronics_strip",
+    "DisplayName": "Strip mobile and radio shop",
+    "Zone": "business_strip",
+    "Type": "gear",
+    "Items": [
+      "gear_phone_basic",
+      "gear_radio"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": true,
+    "TillCash": [
+      5000,
+      15000
+    ],
+    "FirLevel": 3
+  },
+  {
+    "Name": "shop_helmets_bazaar",
+    "Id": "shop_helmets_bazaar",
+    "DisplayName": "Bazaar helmet and auto parts",
+    "Zone": "bazaar_lanes",
+    "Type": "gear",
+    "Items": [
+      "gear_helmet",
+      "gear_jerrycan_5l"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": true,
+    "TillCash": [
+      2000,
+      7000
+    ],
+    "FirLevel": 3
+  },
+  {
+    "Name": "shop_petrol_seaface",
+    "Id": "shop_petrol_seaface",
+    "DisplayName": "Sea Face fuel station",
+    "Zone": "sea_face",
+    "Type": "fuel",
+    "Items": [
+      "fuel_petrol_l",
+      "fuel_diesel_l",
+      "fuel_cng_kg",
+      "doc_puc_2w",
+      "doc_puc_car"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": true,
+    "TillCash": [
+      4000,
+      12000
+    ],
+    "FirLevel": 3
+  },
+  {
+    "Name": "shop_petrol_docks",
+    "Id": "shop_petrol_docks",
+    "DisplayName": "Docks fuel station",
+    "Zone": "harbour_docks",
+    "Type": "fuel",
+    "Items": [
+      "fuel_petrol_l",
+      "fuel_diesel_l",
+      "fuel_cng_kg",
+      "doc_puc_2w",
+      "doc_puc_car"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": true,
+    "TillCash": [
+      4000,
+      12000
+    ],
+    "FirLevel": 3
+  },
+  {
+    "Name": "shop_insurance_strip",
+    "Id": "shop_insurance_strip",
+    "DisplayName": "Suraksha insurance desk",
+    "Zone": "business_strip",
+    "Type": "documents",
+    "Items": [
+      "doc_insurance_2w",
+      "doc_insurance_3w",
+      "doc_insurance_car"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": false
+  },
+  {
+    "Name": "shop_rto",
+    "Id": "shop_rto",
+    "DisplayName": "RTO office",
+    "Zone": "business_strip",
+    "Type": "documents",
+    "Items": [
+      "doc_learner_licence",
+      "doc_driving_test",
+      "doc_licence_issue",
+      "doc_licence_renewal"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": false
+  },
+  {
+    "Name": "shop_ward_office",
+    "Id": "shop_ward_office",
+    "DisplayName": "Ward office",
+    "Zone": "terminus_square",
+    "Type": "documents",
+    "Items": [
+      "doc_vendor_permit"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": false
+  },
+  {
+    "Name": "shop_police_hq",
+    "Id": "shop_police_hq",
+    "DisplayName": "Police HQ licensing desk",
+    "Zone": "business_strip",
+    "Type": "documents",
+    "Items": [
+      "doc_weapon_licence"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": false
+  },
+  {
+    "Name": "shop_gun_strip",
+    "Id": "shop_gun_strip",
+    "DisplayName": "Licensed arms dealer",
+    "Zone": "business_strip",
+    "Type": "weapons",
+    "Items": [
+      "pistol_compact",
+      "pistol_service",
+      "revolver_32",
+      "shotgun_12g",
+      "gear_armour_vest",
+      "ammo_9mm",
+      "ammo_45",
+      "ammo_32",
+      "ammo_12g"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": false,
+    "Requires": "weapon_licence"
+  },
+  {
+    "Name": "shop_garage_zoya",
+    "Id": "shop_garage_zoya",
+    "DisplayName": "Zoya's garage",
+    "Zone": "chawl_blocks",
+    "Type": "service",
+    "Items": [
+      "svc_vehicle_service_2w",
+      "svc_vehicle_service_3w",
+      "svc_vehicle_service_car",
+      "svc_puncture_repair",
+      "svc_battery_replace",
+      "svc_tow"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": true,
+    "TillCash": [
+      3000,
+      9000
+    ],
+    "FirLevel": 3
+  },
+  {
+    "Name": "shop_barber_bazaar",
+    "Id": "shop_barber_bazaar",
+    "DisplayName": "Bazaar barber",
+    "Zone": "bazaar_lanes",
+    "Type": "service",
+    "Items": [
+      "svc_haircut"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": true,
+    "TillCash": [
+      800,
+      3000
+    ],
+    "FirLevel": 3
+  },
+  {
+    "Name": "shop_public_bath_terminus",
+    "Id": "shop_public_bath_terminus",
+    "DisplayName": "Terminus public facilities",
+    "Zone": "terminus_square",
+    "Type": "service",
+    "Items": [
+      "svc_bath_public"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": false
+  },
+  {
+    "Name": "shop_hospital",
+    "Id": "shop_hospital",
+    "DisplayName": "City Hospital",
+    "Zone": "terminus_square",
+    "Type": "hospital",
+    "Items": [
+      "hosp_emergency",
+      "hosp_bleeding",
+      "hosp_fracture",
+      "hosp_head_injury",
+      "hosp_surgery",
+      "svc_ambulance",
+      "med_first_aid_kit"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": false
+  },
+  {
+    "Name": "shop_vehicles_strip",
+    "Id": "shop_vehicles_strip",
+    "DisplayName": "Strip pre-owned vehicles",
+    "Zone": "business_strip",
+    "Type": "vehicles",
+    "Items": [
+      "bike_commuter_100",
+      "scooter_110",
+      "cruiser_350",
+      "sports_200",
+      "auto_cng",
+      "car_hatch",
+      "car_sedan",
+      "car_suv"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": false,
+    "VehiclePrice": "price_used"
+  },
+  {
+    "Name": "shop_impound",
+    "Id": "shop_impound",
+    "DisplayName": "Police impound yard",
+    "Zone": "harbour_docks",
+    "Type": "service",
+    "Items": [
+      "svc_impound_release"
+    ],
+    "PriceModifierPercent": 0,
+    "bRobbable": false
+  }
+]

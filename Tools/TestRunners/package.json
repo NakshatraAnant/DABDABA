@@ -1,0 +1,15 @@
+{
+  "name": "bharat-test-runners",
+  "private": true,
+  "type": "module",
+  "description": "Runs the native C++ rule tests (clang compiled to WebAssembly) and the Python tests (Pyodide) on machines without a C++ compiler or Python (DECISIONS.md D-047).",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "rules": "node run_rules_tests.mjs",
+    "python": "node run_python_tests.mjs"
+  },
+  "devDependencies": {
+    "@yowasp/clang": "22.0.0-git20695-13",
+    "pyodide": "314.0.8"
+  }
+}

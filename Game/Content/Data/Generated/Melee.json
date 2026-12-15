@@ -1,0 +1,36 @@
+[
+  {
+    "Name": "fists",
+    "Id": "fists",
+    "DisplayName": "Fists",
+    "Damage": 6,
+    "RangeCm": 120,
+    "CooldownS": 0.6,
+    "StaminaCost": 6,
+    "FractureChancePercent": 0,
+    "BleedChancePercent": 0
+  },
+  {
+    "Name": "lathi",
+    "Id": "lathi",
+    "DisplayName": "Lathi",
+    "Damage": 14,
+    "RangeCm": 180,
+    "CooldownS": 0.9,
+    "StaminaCost": 10,
+    "FractureChancePercent": 8,
+    "BleedChancePercent": 5,
+    "bPoliceIssue": true
+  },
+  {
+    "Name": "bat",
+    "Id": "bat",
+    "DisplayName": "Cricket bat",
+    "Damage": 16,
+    "RangeCm": 170,
+    "CooldownS": 1,
+    "StaminaCost": 12,
+    "FractureChancePercent": 10,
+    "BleedChancePercent": 5
+  }
+]

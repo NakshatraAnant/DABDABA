@@ -1,0 +1,80 @@
+[
+  {
+    "Name": "1",
+    "Level": 1,
+    "Examples": [
+      "traffic offence",
+      "minor theft"
+    ],
+    "Response": "ticket_if_caught",
+    "ClearOutOfSightS": 180,
+    "NpcUnits": 0,
+    "bNotifyPlayerPolice": false,
+    "bRoadblocks": false,
+    "bServerWideAlert": false,
+    "BailItem": "bail_level_1",
+    "JailMinutes": 2
+  },
+  {
+    "Name": "2",
+    "Level": 2,
+    "Examples": [
+      "vehicle theft",
+      "assault"
+    ],
+    "Response": "player_police_plus_npc",
+    "ClearOutOfSightS": 300,
+    "NpcUnits": 1,
+    "bNotifyPlayerPolice": true,
+    "bRoadblocks": false,
+    "bServerWideAlert": false,
+    "BailItem": "bail_level_2",
+    "JailMinutes": 5
+  },
+  {
+    "Name": "3",
+    "Level": 3,
+    "Examples": [
+      "armed robbery of a shop"
+    ],
+    "Response": "all_on_duty_police",
+    "ClearOutOfSightS": 600,
+    "NpcUnits": 3,
+    "bNotifyPlayerPolice": true,
+    "bRoadblocks": true,
+    "bServerWideAlert": false,
+    "BailItem": "bail_level_3",
+    "JailMinutes": 10
+  },
+  {
+    "Name": "4",
+    "Level": 4,
+    "Examples": [
+      "shooting a police officer",
+      "heist"
+    ],
+    "Response": "special_unit",
+    "ClearOutOfSightS": 900,
+    "NpcUnits": 5,
+    "bNotifyPlayerPolice": true,
+    "bRoadblocks": true,
+    "SpecialUnitMinRank": 6,
+    "bServerWideAlert": false,
+    "BailItem": "bail_level_4",
+    "JailMinutes": 20
+  },
+  {
+    "Name": "5",
+    "Level": 5,
+    "Examples": [
+      "repeated level 4"
+    ],
+    "Response": "server_wide_alert",
+    "NpcUnits": 8,
+    "bNotifyPlayerPolice": true,
+    "bRoadblocks": true,
+    "SpecialUnitMinRank": 6,
+    "bServerWideAlert": true,
+    "JailMinutes": 30
+  }
+]

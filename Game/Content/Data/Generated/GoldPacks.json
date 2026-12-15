@@ -1,0 +1,51 @@
+[
+  {
+    "Name": "gold_pack_10",
+    "Sku": "gold_pack_10",
+    "PriceInr": 10,
+    "Gold": 12,
+    "bFirstPurchaseDouble": true
+  },
+  {
+    "Name": "gold_pack_49",
+    "Sku": "gold_pack_49",
+    "PriceInr": 49,
+    "Gold": 60,
+    "bFirstPurchaseDouble": true
+  },
+  {
+    "Name": "gold_pack_99",
+    "Sku": "gold_pack_99",
+    "PriceInr": 99,
+    "Gold": 125,
+    "bFirstPurchaseDouble": true
+  },
+  {
+    "Name": "gold_pack_199",
+    "Sku": "gold_pack_199",
+    "PriceInr": 199,
+    "Gold": 260,
+    "bFirstPurchaseDouble": true
+  },
+  {
+    "Name": "gold_pack_499",
+    "Sku": "gold_pack_499",
+    "PriceInr": 499,
+    "Gold": 675,
+    "bFirstPurchaseDouble": true
+  },
+  {
+    "Name": "gold_pack_999",
+    "Sku": "gold_pack_999",
+    "PriceInr": 999,
+    "Gold": 1400,
+    "bFirstPurchaseDouble": true
+  },
+  {
+    "Name": "gold_pack_1999",
+    "Sku": "gold_pack_1999",
+    "PriceInr": 1999,
+    "Gold": 2900,
+    "bFirstPurchaseDouble": true
+  }
+]

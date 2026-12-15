@@ -1,0 +1,40 @@
+# Unreal
+Game/Binaries/
+Game/Intermediate/
+Game/Saved/
+Game/DerivedDataCache/
+Game/Build/
+Game/Plugins/*/Binaries/
+Game/Plugins/*/Intermediate/
+Game/.vs/
+*.sln
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+*.xcworkspace
+.idea/
+.vscode/
+# Generated data is rebuilt by Tools/DataBuild but committed so the editor works without Node.
+# Node / TypeScript
+node_modules/
+Server/nakama/build/
+coverage/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+Tools/MapPipeline/cache/
+Tools/MapPipeline/out/
+# Native rule tests
+Game/Source/BharatRules/Tests/bin/
+# Secrets and local env
+.env
+*.env.local
+*.keystore
+*.jks
+service-account*.json
+# OS
+.DS_Store
+Thumbs.db

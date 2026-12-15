@@ -1,0 +1,26 @@
+[
+  {
+    "Name": "vip_basic_monthly",
+    "Sku": "vip_basic_monthly",
+    "PriceInr": 99,
+    "Days": 30,
+    "DailyGold": 8,
+    "QueuePriority": 1,
+    "ExtraGarageSlots": 2,
+    "Badge": "vip_basic",
+    "XpBonusPercent": 5,
+    "CashBonusPercent": 0
+  },
+  {
+    "Name": "vip_plus_monthly",
+    "Sku": "vip_plus_monthly",
+    "PriceInr": 249,
+    "Days": 30,
+    "DailyGold": 25,
+    "QueuePriority": 2,
+    "ExtraGarageSlots": 2,
+    "Badge": "vip_plus",
+    "XpBonusPercent": 10,
+    "CashBonusPercent": 0
+  }
+]

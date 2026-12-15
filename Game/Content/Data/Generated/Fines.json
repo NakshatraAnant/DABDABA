@@ -1,0 +1,207 @@
+[
+  {
+    "Name": "no_helmet",
+    "Id": "no_helmet",
+    "DisplayName": "Riding without a helmet",
+    "Fine": 1000,
+    "bSerious": false,
+    "AppliesTo": [
+      "two_wheeler"
+    ],
+    "RepeatFine": 1000,
+    "bCourtOnRepeat": false
+  },
+  {
+    "Name": "pillion_no_helmet",
+    "Id": "pillion_no_helmet",
+    "DisplayName": "Pillion rider without a helmet",
+    "Fine": 1000,
+    "bSerious": false,
+    "AppliesTo": [
+      "two_wheeler"
+    ],
+    "RepeatFine": 1000,
+    "bCourtOnRepeat": false
+  },
+  {
+    "Name": "no_seatbelt",
+    "Id": "no_seatbelt",
+    "DisplayName": "Driving without a seatbelt",
+    "Fine": 1000,
+    "bSerious": false,
+    "AppliesTo": [
+      "car",
+      "service"
+    ],
+    "RepeatFine": 1000,
+    "bCourtOnRepeat": false
+  },
+  {
+    "Name": "overspeed",
+    "Id": "overspeed",
+    "DisplayName": "Over-speeding",
+    "Fine": 1000,
+    "bSerious": true,
+    "AppliesTo": [
+      "two_wheeler",
+      "three_wheeler",
+      "car"
+    ],
+    "RepeatFine": 2000,
+    "bCourtOnRepeat": false
+  },
+  {
+    "Name": "red_signal",
+    "Id": "red_signal",
+    "DisplayName": "Jumping a red signal",
+    "Fine": 500,
+    "bSerious": true,
+    "AppliesTo": [
+      "two_wheeler",
+      "three_wheeler",
+      "car",
+      "service"
+    ],
+    "RepeatFine": 500,
+    "bCourtOnRepeat": true
+  },
+  {
+    "Name": "no_insurance",
+    "Id": "no_insurance",
+    "DisplayName": "No insurance",
+    "Fine": 2000,
+    "bSerious": false,
+    "AppliesTo": [
+      "two_wheeler",
+      "three_wheeler",
+      "car"
+    ],
+    "RepeatFine": 4000,
+    "bCourtOnRepeat": false
+  },
+  {
+    "Name": "no_licence",
+    "Id": "no_licence",
+    "DisplayName": "Driving without a licence",
+    "Fine": 5000,
+    "bSerious": false,
+    "AppliesTo": [
+      "two_wheeler",
+      "three_wheeler",
+      "car"
+    ],
+    "RepeatFine": 5000,
+    "bCourtOnRepeat": false
+  },
+  {
+    "Name": "phone_driving",
+    "Id": "phone_driving",
+    "DisplayName": "Using a phone while driving",
+    "Fine": 5000,
+    "bSerious": true,
+    "AppliesTo": [
+      "two_wheeler",
+      "three_wheeler",
+      "car"
+    ],
+    "RepeatFine": 10000,
+    "bCourtOnRepeat": false
+  },
+  {
+    "Name": "drunk_driving",
+    "Id": "drunk_driving",
+    "DisplayName": "Drunk driving",
+    "Fine": 10000,
+    "bSerious": true,
+    "AppliesTo": [
+      "two_wheeler",
+      "three_wheeler",
+      "car"
+    ],
+    "RepeatFine": 15000,
+    "bCourtOnRepeat": false,
+    "bSuspendsLicence": true
+  },
+  {
+    "Name": "no_puc",
+    "Id": "no_puc",
+    "DisplayName": "No valid pollution certificate",
+    "Fine": 10000,
+    "bSerious": false,
+    "AppliesTo": [
+      "two_wheeler",
+      "three_wheeler",
+      "car"
+    ],
+    "RepeatFine": 10000,
+    "bCourtOnRepeat": false
+  },
+  {
+    "Name": "no_parking",
+    "Id": "no_parking",
+    "DisplayName": "Parking in a no-parking zone",
+    "Fine": 500,
+    "bSerious": false,
+    "AppliesTo": [
+      "two_wheeler",
+      "three_wheeler",
+      "car"
+    ],
+    "RepeatFine": 1500,
+    "bCourtOnRepeat": false
+  },
+  {
+    "Name": "wrong_way",
+    "Id": "wrong_way",
+    "DisplayName": "Driving the wrong way on a one-way street",
+    "Fine": 1000,
+    "bSerious": true,
+    "AppliesTo": [
+      "two_wheeler",
+      "three_wheeler",
+      "car"
+    ],
+    "RepeatFine": 2000,
+    "bCourtOnRepeat": false
+  },
+  {
+    "Name": "triple_riding",
+    "Id": "triple_riding",
+    "DisplayName": "Triple riding on a two-wheeler",
+    "Fine": 1000,
+    "bSerious": false,
+    "AppliesTo": [
+      "two_wheeler"
+    ],
+    "RepeatFine": 1000,
+    "bCourtOnRepeat": false
+  },
+  {
+    "Name": "no_registration",
+    "Id": "no_registration",
+    "DisplayName": "Unregistered vehicle",
+    "Fine": 2000,
+    "bSerious": false,
+    "AppliesTo": [
+      "two_wheeler",
+      "three_wheeler",
+      "car"
+    ],
+    "RepeatFine": 5000,
+    "bCourtOnRepeat": false
+  },
+  {
+    "Name": "licence_class",
+    "Id": "licence_class",
+    "DisplayName": "Driving a class the licence does not cover",
+    "Fine": 5000,
+    "bSerious": false,
+    "AppliesTo": [
+      "two_wheeler",
+      "three_wheeler",
+      "car"
+    ],
+    "RepeatFine": 5000,
+    "bCourtOnRepeat": false
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "rules": [
+    "Gold never converts to Cash and neither converts to real money.",
+    "Nothing sold changes who wins a fight, a race or a job.",
+    "No random paid rewards (no loot boxes).",
+    "VIP gives no XP or Cash multiplier above +10%."
+  ],
+  "gold_packs": [
+    { "sku": "gold_pack_10", "price_inr": 10, "gold": 12, "first_purchase_double": true },
+    { "sku": "gold_pack_49", "price_inr": 49, "gold": 60, "first_purchase_double": true },
+    { "sku": "gold_pack_99", "price_inr": 99, "gold": 125, "first_purchase_double": true },
+    { "sku": "gold_pack_199", "price_inr": 199, "gold": 260, "first_purchase_double": true },
+    { "sku": "gold_pack_499", "price_inr": 499, "gold": 675, "first_purchase_double": true },
+    { "sku": "gold_pack_999", "price_inr": 999, "gold": 1400, "first_purchase_double": true },
+    { "sku": "gold_pack_1999", "price_inr": 1999, "gold": 2900, "first_purchase_double": true }
+  ],
+  "season_pass": {
+    "sku": "season_pass_premium", "price_inr": 149, "tiers": 50, "xp_per_tier": 1000, "season_weeks": 10,
+    "gold_back_total_premium": 150, "gold_back_total_free": 30
+  },
+  "vip": [
+    { "sku": "vip_basic_monthly", "price_inr": 99, "days": 30, "daily_gold": 8, "queue_priority": 1, "extra_garage_slots": 2, "badge": "vip_basic", "xp_bonus_percent": 5, "cash_bonus_percent": 0 },
+    { "sku": "vip_plus_monthly", "price_inr": 249, "days": 30, "daily_gold": 25, "queue_priority": 2, "extra_garage_slots": 2, "badge": "vip_plus", "xp_bonus_percent": 10, "cash_bonus_percent": 0 }
+  ],
+  "starter_pack": {
+    "sku": "starter_pack", "price_inr": 49, "once_per_account": true, "min_playtime_minutes": 60,
+    "contents": { "gold": 100, "cosmetics": ["outfit_starter_mumbai", "skin_scooter_monsoon_teal"] }
+  },
+  "rewarded_ads": {
+    "daily_max": 5,
+    "rewards": [
+      { "id": "double_tips", "description": "Double this shift's tips", "max_value_cash": 300 },
+      { "id": "skip_jail_minute", "description": "Skip one jail minute", "max_per_sentence": 1 },
+      { "id": "fuel_topup", "description": "Free fuel top-up", "litres": 2 }
+    ],
+    "never_forced": true,
+    "banner_ads": false
+  },
+  "cosmetics": [
+    { "id": "outfit_starter_mumbai", "kind": "outfit", "name": "Mumbai monsoon starter outfit", "gold": 0, "store": false },
+    { "id": "skin_scooter_monsoon_teal", "kind": "vehicle_skin", "name": "Monsoon teal scooter paint", "gold": 0, "store": false, "vehicle": "scooter_110" },
+    { "id": "outfit_diya_gold_kurta", "kind": "outfit", "name": "Diya Gold kurta set", "gold": 450, "store": true, "collection": "diwali" },
+    { "id": "skin_auto_festival_lights", "kind": "vehicle_skin", "name": "Festival lights for your auto", "gold": 300, "store": true, "collection": "diwali", "vehicle": "auto_cng" },
+    { "id": "emote_phuljhadi_spin", "kind": "emote", "name": "Phuljhadi spin", "gold": 120, "store": true, "collection": "diwali" },
+    { "id": "outfit_rangoli_saree", "kind": "outfit", "name": "Rangoli silk saree", "gold": 600, "store": true, "collection": "diwali" },
+    { "id": "decor_diya_string", "kind": "home_decor", "name": "Diya string lights", "gold": 80, "store": true, "collection": "diwali" },
+    { "id": "outfit_holi_white", "kind": "outfit", "name": "Holi whites", "gold": 250, "store": true, "collection": "holi" },
+    { "id": "emote_gulal_toss", "kind": "emote", "name": "Gulal toss", "gold": 100, "store": true, "collection": "holi" },
+    { "id": "outfit_kite_runner", "kind": "outfit", "name": "Rooftop kite flyer", "gold": 220, "store": true, "collection": "sankranti" },
+    { "id": "outfit_cricket_whites", "kind": "outfit", "name": "Gully cricket whites", "gold": 300, "store": true, "collection": "stadium" },
+    { "id": "emote_cover_drive", "kind": "emote", "name": "Cover drive", "gold": 90, "store": true, "collection": "stadium" },
+    { "id": "outfit_raincoat_yellow", "kind": "outfit", "name": "Yellow raincoat", "gold": 180, "store": true, "collection": "monsoon" },
+    { "id": "item_umbrella_floral", "kind": "accessory", "name": "Floral umbrella", "gold": 60, "store": true, "collection": "monsoon" },
+    { "id": "outfit_garba_chaniya", "kind": "outfit", "name": "Garba chaniya choli", "gold": 550, "store": true, "collection": "utsav" },
+    { "id": "outfit_garba_kediyu", "kind": "outfit", "name": "Garba kediyu", "gold": 500, "store": true, "collection": "utsav" },
+    { "id": "emote_garba_step", "kind": "emote", "name": "Garba step", "gold": 120, "store": true, "collection": "utsav" },
+    { "id": "outfit_office_sharp", "kind": "outfit", "name": "Sharp office suit", "gold": 700, "store": true, "collection": "outfits" },
+    { "id": "outfit_street_hoodie", "kind": "outfit", "name": "Gully hoodie set", "gold": 350, "store": true, "collection": "outfits" },
+    { "id": "outfit_wedding_sherwani", "kind": "outfit", "name": "Wedding sherwani", "gold": 1500, "store": true, "collection": "outfits" },
+    { "id": "outfit_wedding_lehenga", "kind": "outfit", "name": "Wedding lehenga", "gold": 1500, "store": true, "collection": "outfits" },
+    { "id": "skin_bike_chrome", "kind": "vehicle_skin", "name": "Chrome tank wrap", "gold": 400, "store": true, "collection": "vehicle_skins", "vehicle": "cruiser_350" },
+    { "id": "skin_hatch_kaali_peeli", "kind": "vehicle_skin", "name": "Black-and-yellow taxi paint", "gold": 450, "store": true, "collection": "vehicle_skins", "vehicle": "car_hatch" },
+    { "id": "skin_auto_filmi", "kind": "vehicle_skin", "name": "Filmi poster auto", "gold": 350, "store": true, "collection": "vehicle_skins", "vehicle": "auto_cng" },
+    { "id": "horn_tune_dhol", "kind": "horn", "name": "Dhol horn", "gold": 150, "store": true, "collection": "vehicle_skins" },
+    { "id": "emote_head_wobble", "kind": "emote", "name": "Auto driver's head-wobble", "gold": 0, "store": false, "collection": "default" },
+    { "id": "emote_dance_bhangra", "kind": "emote", "name": "Bhangra", "gold": 150, "store": true, "collection": "emotes" },
+    { "id": "emote_dance_lungi", "kind": "emote", "name": "Lungi shuffle", "gold": 150, "store": true, "collection": "emotes" },
+    { "id": "decor_cricket_poster", "kind": "home_decor", "name": "Gully cricket poster", "gold": 30, "store": true, "collection": "home_decor" },
+    { "id": "decor_brass_lamp", "kind": "home_decor", "name": "Brass lamp", "gold": 120, "store": true, "collection": "home_decor" },
+    { "id": "decor_jhoola", "kind": "home_decor", "name": "Wooden jhoola", "gold": 800, "store": true, "collection": "home_decor" },
+    { "id": "wallpaper_seaface_dusk", "kind": "phone_wallpaper", "name": "Sea Face at dusk wallpaper", "gold": 30, "store": true, "collection": "outfits" }
+  ],
+  "rotation": { "weekday": "Monday", "hour_ist": 10, "featured_count": 6 }
+}

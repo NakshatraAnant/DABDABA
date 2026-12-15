@@ -1,0 +1,22 @@
+[
+  {
+    "Name": "mcwog",
+    "Id": "mcwog",
+    "DisplayName": "Motorcycle without gear (scooter)"
+  },
+  {
+    "Name": "mcwg",
+    "Id": "mcwg",
+    "DisplayName": "Motorcycle with gear"
+  },
+  {
+    "Name": "auto",
+    "Id": "auto",
+    "DisplayName": "Three-wheeler with auto badge"
+  },
+  {
+    "Name": "lmv",
+    "Id": "lmv",
+    "DisplayName": "Light motor vehicle (car)"
+  }
+]

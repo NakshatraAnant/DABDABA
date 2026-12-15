@@ -1,0 +1,74 @@
+[
+  {
+    "Name": "room_chawl_a1",
+    "Id": "room_chawl_a1",
+    "Zone": "chawl_blocks",
+    "DisplayName": "Chawl room A-1",
+    "RentItem": "rent_chawl_room",
+    "StorageSlots": 10,
+    "MinLevel": 10
+  },
+  {
+    "Name": "room_chawl_a2",
+    "Id": "room_chawl_a2",
+    "Zone": "chawl_blocks",
+    "DisplayName": "Chawl room A-2",
+    "RentItem": "rent_chawl_room",
+    "StorageSlots": 10,
+    "MinLevel": 10
+  },
+  {
+    "Name": "room_chawl_a3",
+    "Id": "room_chawl_a3",
+    "Zone": "chawl_blocks",
+    "DisplayName": "Chawl room A-3",
+    "RentItem": "rent_chawl_room",
+    "StorageSlots": 10,
+    "MinLevel": 10
+  },
+  {
+    "Name": "room_chawl_a4",
+    "Id": "room_chawl_a4",
+    "Zone": "chawl_blocks",
+    "DisplayName": "Chawl room A-4",
+    "RentItem": "rent_chawl_room",
+    "StorageSlots": 10,
+    "MinLevel": 10
+  },
+  {
+    "Name": "room_chawl_b1",
+    "Id": "room_chawl_b1",
+    "Zone": "chawl_blocks",
+    "DisplayName": "Chawl room B-1",
+    "RentItem": "rent_chawl_room",
+    "StorageSlots": 10,
+    "MinLevel": 10
+  },
+  {
+    "Name": "room_chawl_b2",
+    "Id": "room_chawl_b2",
+    "Zone": "chawl_blocks",
+    "DisplayName": "Chawl room B-2",
+    "RentItem": "rent_chawl_room",
+    "StorageSlots": 10,
+    "MinLevel": 10
+  },
+  {
+    "Name": "room_chawl_b3",
+    "Id": "room_chawl_b3",
+    "Zone": "chawl_blocks",
+    "DisplayName": "Chawl room B-3",
+    "RentItem": "rent_chawl_room",
+    "StorageSlots": 10,
+    "MinLevel": 10
+  },
+  {
+    "Name": "room_chawl_b4",
+    "Id": "room_chawl_b4",
+    "Zone": "chawl_blocks",
+    "DisplayName": "Chawl room B-4",
+    "RentItem": "rent_chawl_room",
+    "StorageSlots": 10,
+    "MinLevel": 10
+  }
+]

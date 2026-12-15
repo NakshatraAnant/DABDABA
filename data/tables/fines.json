@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "source_note": "Follows the Motor Vehicles Act (as amended 2019) and Maharashtra where they differ. Game design table in docs/01_Game_design.md is authoritative for the first eight rows.",
+  "due_game_days": 7,
+  "offences": [
+    { "id": "no_helmet", "name": "Riding without a helmet", "fine": 1000, "serious": false, "applies_to": ["two_wheeler"], "repeat_fine": 1000, "court_on_repeat": false },
+    { "id": "pillion_no_helmet", "name": "Pillion rider without a helmet", "fine": 1000, "serious": false, "applies_to": ["two_wheeler"], "repeat_fine": 1000, "court_on_repeat": false },
+    { "id": "no_seatbelt", "name": "Driving without a seatbelt", "fine": 1000, "serious": false, "applies_to": ["car", "service"], "repeat_fine": 1000, "court_on_repeat": false },
+    { "id": "overspeed", "name": "Over-speeding", "fine": 1000, "serious": true, "applies_to": ["two_wheeler", "three_wheeler", "car"], "repeat_fine": 2000, "court_on_repeat": false },
+    { "id": "red_signal", "name": "Jumping a red signal", "fine": 500, "serious": true, "applies_to": ["two_wheeler", "three_wheeler", "car", "service"], "repeat_fine": 500, "court_on_repeat": true },
+    { "id": "no_insurance", "name": "No insurance", "fine": 2000, "serious": false, "applies_to": ["two_wheeler", "three_wheeler", "car"], "repeat_fine": 4000, "court_on_repeat": false },
+    { "id": "no_licence", "name": "Driving without a licence", "fine": 5000, "serious": false, "applies_to": ["two_wheeler", "three_wheeler", "car"], "repeat_fine": 5000, "court_on_repeat": false },
+    { "id": "phone_driving", "name": "Using a phone while driving", "fine": 5000, "serious": true, "applies_to": ["two_wheeler", "three_wheeler", "car"], "repeat_fine": 10000, "court_on_repeat": false },
+    { "id": "drunk_driving", "name": "Drunk driving", "fine": 10000, "serious": true, "applies_to": ["two_wheeler", "three_wheeler", "car"], "repeat_fine": 15000, "court_on_repeat": false, "suspends_licence": true },
+    { "id": "no_puc", "name": "No valid pollution certificate", "fine": 10000, "serious": false, "applies_to": ["two_wheeler", "three_wheeler", "car"], "repeat_fine": 10000, "court_on_repeat": false },
+    { "id": "no_parking", "name": "Parking in a no-parking zone", "fine": 500, "serious": false, "applies_to": ["two_wheeler", "three_wheeler", "car"], "repeat_fine": 1500, "court_on_repeat": false },
+    { "id": "wrong_way", "name": "Driving the wrong way on a one-way street", "fine": 1000, "serious": true, "applies_to": ["two_wheeler", "three_wheeler", "car"], "repeat_fine": 2000, "court_on_repeat": false },
+    { "id": "triple_riding", "name": "Triple riding on a two-wheeler", "fine": 1000, "serious": false, "applies_to": ["two_wheeler"], "repeat_fine": 1000, "court_on_repeat": false },
+    { "id": "no_registration", "name": "Unregistered vehicle", "fine": 2000, "serious": false, "applies_to": ["two_wheeler", "three_wheeler", "car"], "repeat_fine": 5000, "court_on_repeat": false },
+    { "id": "licence_class", "name": "Driving a class the licence does not cover", "fine": 5000, "serious": false, "applies_to": ["two_wheeler", "three_wheeler", "car"], "repeat_fine": 5000, "court_on_repeat": false }
+  ],
+  "speed_limits_kmh": {
+    "default_city": 50,
+    "bazaar_lanes": 20,
+    "sea_face": 50,
+    "highway": 80,
+    "tolerance_kmh": 5
+  }
+}

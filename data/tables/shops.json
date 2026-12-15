@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "note": "Shops sell items from prices.json at the listed price (price_modifier_percent adjusts per shop). Robbery payouts come from the shop's till, decided by the backend. Places of worship, hospitals, the station and the job centre are safe zones and hold no robbable shops.",
+  "shops": [
+    { "id": "shop_tapri_terminus", "name": "Terminus chai tapri", "zone": "terminus_square", "type": "food", "items": ["food_cutting_chai", "food_chai", "food_water_1l", "food_samosa"], "price_modifier_percent": 0, "robbable": false },
+    { "id": "shop_vadapav_bazaar", "name": "Bazaar vada pav stall", "zone": "bazaar_lanes", "type": "food", "items": ["food_vada_pav", "food_samosa", "food_chai", "food_water_1l"], "price_modifier_percent": 0, "robbable": false },
+    { "id": "shop_juice_seaface", "name": "Sea Face juice centre", "zone": "sea_face", "type": "food", "items": ["food_sugarcane_juice", "food_nimbu_pani", "food_water_1l"], "price_modifier_percent": 10, "robbable": false },
+    { "id": "shop_bhaji_seaface", "name": "Sea Face pav bhaji corner", "zone": "sea_face", "type": "food", "items": ["food_pav_bhaji", "food_misal_pav", "food_water_1l"], "price_modifier_percent": 10, "robbable": false },
+    { "id": "shop_mess_chawl", "name": "Shanta Tai's mess", "zone": "chawl_blocks", "type": "food", "items": ["food_thali", "food_chai", "food_water_1l"], "price_modifier_percent": -10, "robbable": false },
+    { "id": "shop_biryani_docks", "name": "Docks biryani house", "zone": "harbour_docks", "type": "food", "items": ["food_biryani", "food_water_1l", "food_chai"], "price_modifier_percent": 0, "robbable": true, "till_cash": [1500, 6000], "fir_level": 3 },
+    { "id": "shop_kirana_bazaar", "name": "Bazaar kirana store", "zone": "bazaar_lanes", "type": "general", "items": ["food_water_1l", "food_grocery_kit", "gear_umbrella", "med_bandage", "med_painkiller", "gear_jerrycan_5l", "vendor_stock_chai", "vendor_stock_vada_pav"], "price_modifier_percent": 0, "robbable": true, "till_cash": [2000, 8000], "fir_level": 3 },
+    { "id": "shop_chemist_bazaar", "name": "Bazaar chemist", "zone": "bazaar_lanes", "type": "medical", "items": ["med_first_aid_kit", "med_bandage", "med_painkiller"], "price_modifier_percent": 0, "robbable": true, "till_cash": [3000, 9000], "fir_level": 3 },
+    { "id": "shop_clothes_bazaar", "name": "Bazaar cloth market", "zone": "bazaar_lanes", "type": "clothing", "items": ["cloth_tshirt", "cloth_jeans", "cloth_kurta", "cloth_pyjama", "cloth_saree_cotton", "cloth_salwar_set", "cloth_chappals", "cloth_cap"], "price_modifier_percent": -10, "robbable": true, "till_cash": [3000, 10000], "fir_level": 3 },
+    { "id": "shop_outfitters_strip", "name": "Strip outfitters", "zone": "business_strip", "type": "clothing", "items": ["cloth_office_shirt", "cloth_jeans", "cloth_sneakers", "cloth_kurta", "cloth_saree_cotton"], "price_modifier_percent": 20, "robbable": true, "till_cash": [5000, 15000], "fir_level": 3 },
+    { "id": "shop_electronics_strip", "name": "Strip mobile and radio shop", "zone": "business_strip", "type": "gear", "items": ["gear_phone_basic", "gear_radio"], "price_modifier_percent": 0, "robbable": true, "till_cash": [5000, 15000], "fir_level": 3 },
+    { "id": "shop_helmets_bazaar", "name": "Bazaar helmet and auto parts", "zone": "bazaar_lanes", "type": "gear", "items": ["gear_helmet", "gear_jerrycan_5l"], "price_modifier_percent": 0, "robbable": true, "till_cash": [2000, 7000], "fir_level": 3 },
+    { "id": "shop_petrol_seaface", "name": "Sea Face fuel station", "zone": "sea_face", "type": "fuel", "items": ["fuel_petrol_l", "fuel_diesel_l", "fuel_cng_kg", "doc_puc_2w", "doc_puc_car"], "price_modifier_percent": 0, "robbable": true, "till_cash": [4000, 12000], "fir_level": 3 },
+    { "id": "shop_petrol_docks", "name": "Docks fuel station", "zone": "harbour_docks", "type": "fuel", "items": ["fuel_petrol_l", "fuel_diesel_l", "fuel_cng_kg", "doc_puc_2w", "doc_puc_car"], "price_modifier_percent": 0, "robbable": true, "till_cash": [4000, 12000], "fir_level": 3 },
+    { "id": "shop_insurance_strip", "name": "Suraksha insurance desk", "zone": "business_strip", "type": "documents", "items": ["doc_insurance_2w", "doc_insurance_3w", "doc_insurance_car"], "price_modifier_percent": 0, "robbable": false },
+    { "id": "shop_rto", "name": "RTO office", "zone": "business_strip", "type": "documents", "items": ["doc_learner_licence", "doc_driving_test", "doc_licence_issue", "doc_licence_renewal"], "price_modifier_percent": 0, "robbable": false },
+    { "id": "shop_ward_office", "name": "Ward office", "zone": "terminus_square", "type": "documents", "items": ["doc_vendor_permit"], "price_modifier_percent": 0, "robbable": false },
+    { "id": "shop_police_hq", "name": "Police HQ licensing desk", "zone": "business_strip", "type": "documents", "items": ["doc_weapon_licence"], "price_modifier_percent": 0, "robbable": false },
+    { "id": "shop_gun_strip", "name": "Licensed arms dealer", "zone": "business_strip", "type": "weapons", "items": ["pistol_compact", "pistol_service", "revolver_32", "shotgun_12g", "gear_armour_vest", "ammo_9mm", "ammo_45", "ammo_32", "ammo_12g"], "price_modifier_percent": 0, "robbable": false, "requires": "weapon_licence" },
+    { "id": "shop_garage_zoya", "name": "Zoya's garage", "zone": "chawl_blocks", "type": "service", "items": ["svc_vehicle_service_2w", "svc_vehicle_service_3w", "svc_vehicle_service_car", "svc_puncture_repair", "svc_battery_replace", "svc_tow"], "price_modifier_percent": 0, "robbable": true, "till_cash": [3000, 9000], "fir_level": 3 },
+    { "id": "shop_barber_bazaar", "name": "Bazaar barber", "zone": "bazaar_lanes", "type": "service", "items": ["svc_haircut"], "price_modifier_percent": 0, "robbable": true, "till_cash": [800, 3000], "fir_level": 3 },
+    { "id": "shop_public_bath_terminus", "name": "Terminus public facilities", "zone": "terminus_square", "type": "service", "items": ["svc_bath_public"], "price_modifier_percent": 0, "robbable": false },
+    { "id": "shop_hospital", "name": "City Hospital", "zone": "terminus_square", "type": "hospital", "items": ["hosp_emergency", "hosp_bleeding", "hosp_fracture", "hosp_head_injury", "hosp_surgery", "svc_ambulance", "med_first_aid_kit"], "price_modifier_percent": 0, "robbable": false },
+    { "id": "shop_vehicles_strip", "name": "Strip pre-owned vehicles", "zone": "business_strip", "type": "vehicles", "items": ["bike_commuter_100", "scooter_110", "cruiser_350", "sports_200", "auto_cng", "car_hatch", "car_sedan", "car_suv"], "price_modifier_percent": 0, "robbable": false, "vehicle_price": "price_used" },
+    { "id": "shop_impound", "name": "Police impound yard", "zone": "harbour_docks", "type": "service", "items": ["svc_impound_release"], "price_modifier_percent": 0, "robbable": false }
+  ],
+  "heists": [
+    {
+      "id": "heist_jeweller", "name": "Sona Jewellers", "zone": "business_strip", "crew_min": 3, "crew_max": 6,
+      "stages": ["scout", "gear", "entry", "vault", "getaway"], "police_alert_stage": "vault",
+      "loot_cash": [180000, 320000], "loot_split": "equal_among_present_crew", "cooldown_game_days": 3, "server_wide_cooldown": true,
+      "fir_level": 4, "min_police_online": 4, "min_crew_level": 10
+    }
+  ]
+}
