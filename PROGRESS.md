@@ -17,19 +17,23 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 - M0.7 `Tools/DataBuild` (validate + generate) with tests; shared economy tables in `data/tables`.
 - M0.8 rules harness (`BharatRules`, native test framework, wasm clang runner). 6 rule tests pass.
 - M0.9 build scripts (`Scripts/`).
+- M0.10 CI workflows; M10 perf budget gate, server cost estimator, compliance and store documents.
+- M0.11 and M2.1–M2.4, M2.6 (WS-B) map pipeline, history importer, editor import tools, zones table. Written but never compiled or run in Unreal, and no real map data downloaded yet: see `docs/manual/WS-B.md`. M2.5 waits for the map credit on the map screen (WS-G).
 
 ## In progress
 
-- Parallel workstreams B–H (see PLAN.md table).
+- Workstreams C, D and H are running. E, F and G are paused part-way (all seven at once used up the usage limit before any finished); their files are on disk, uncommitted and unreviewed. Resume each when a slot is free.
+- Merge routine per workstream: review, apply its shared-file requests, add its decisions, rebuild data, run tests, commit only its files.
 
 ## Next
 
-- M0.10 CI workflows, M0.11 map creation script (WS-B), then milestones M1–M9 via workstreams, then M10 and handover.
+- Merge C, D and H, then E, F and G. Align `ci.yml` with the backend npm scripts. Write `Scripts/test_all.sh`. Then the final `MANUAL_STEPS.md` and `HANDOVER.md`.
 
 ## Test status
 
 | Suite | Command | Last result |
 | --- | --- | --- |
 | Data validation + generation | `node --test Tools/DataBuild` | 4/4 pass |
+| Map pipeline (Python) | `node Tools/TestRunners/run_python_tests.mjs Tools/MapPipeline` | 88/88 pass |
 | C++ rules (native) | `bash Scripts/test_rules.sh` | 6/6 pass |
 | Unreal compile + automation | `Scripts\build_editor_win64.bat`, `Scripts\run_automation_tests.bat` | not run: Unreal Engine not installed |
