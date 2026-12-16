@@ -242,5 +242,6 @@ These names and signatures are fixed so workstreams can call each other before t
 | --- | --- |
 | RPC `history_start_session` (client) | `{mission_id, party_user_ids[], return:{server_id, x, y, z, yaw}}` → `{session_id, host, port, ticket}`. Nakama deploys an Edgegap session server through the Edgegap API (`EDGEGAP_API_TOKEN` on the backend), or returns a fixed local server when `BHARAT_HISTORY_LOCAL_SERVER` is set. |
 | `history_start_session` limits | The reply also has `status` (`ready` or `starting`). One start a minute and five an hour per leader, otherwise `cooldown` (D-227). |
+| History session server | Reads `BHARAT_HISTORY_MISSION_ID` and `BHARAT_HISTORY_SESSION_ID`; the join URL option is `ticket`. `history_progress` returns lists of objects. Every damage path asks `UBharatLawSubsystem::CanPlayerHarm`, which asks `UBharatHistorySubsystem::IsDamageAllowed`; `ApplyBodyDamage` ignores actors that cannot be damaged. |
 | RPC `srv_history_session_ticket` (server) | `{ticket}` → `{user_id, mission_id, session_id, return}`; the session server checks each joining player. |
 | `UBharatHistorySubsystem` (`History/BharatHistorySubsystem.h`, world) | `bool CanStartMission(FName MissionId, FText& OutReason) const`, `void StartMission(FName MissionId)`, event `OnMissionCompleted`. |

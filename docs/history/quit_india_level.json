@@ -1,0 +1,57 @@
+{
+  "$comment": "Placement plan for Game/Content/Python/history_mission_quit_india.py. 'at' is [lat, lon] of a real spot; 'offset_m' moves the actor by [east, north] metres in the level, which is built at 1:2. Places marked approximate are stand-ins until the historian panel confirms the addresses.",
+  "mission_id": "quit_india_radio_1942",
+  "place_id": "H122",
+  "region": "quit_india_1942",
+  "map": "/Game/Maps/History/QuitIndia1942/QuitIndia1942",
+  "today_map": "/Game/Maps/History/QuitIndia1942/QuitIndia1942_Today",
+  "game_mode": "/Script/Bharat.BharatHistoryGameMode",
+  "sun": { "pitch": -12, "yaw": 245, "intensity": 1.2 },
+  "remove_from_import": { "tags": ["BharatProp", "BharatPCG"], "tag_prefixes": ["Brand."] },
+  "anchors": {
+    "maidan": { "at": [18.962, 72.81], "note": "Gowalia Tank Maidan, the dataset coordinates of H122" },
+    "shops": { "at": [18.9572, 72.8165], "approximate": true },
+    "station_1": { "at": [18.9555, 72.8125], "approximate": true },
+    "station_2": { "at": [18.9575, 72.8195], "approximate": true }
+  },
+  "points": [
+    { "id": "pt_start", "kind": "SPAWN", "anchor": "maidan", "offset_m": [-70, -60], "radius_m": 5, "yaw": 45 },
+    { "id": "pt_maidan_crowd", "kind": "LOCATION", "anchor": "maidan", "offset_m": [0, 0], "radius_m": 12 },
+    { "id": "scene_resolution", "kind": "SCENE", "anchor": "maidan", "offset_m": [10, 15], "radius_m": 15 },
+    { "id": "scene_flag_hoisting", "kind": "SCENE", "anchor": "maidan", "offset_m": [-20, 25], "radius_m": 15 },
+    { "id": "pt_tram_stop", "kind": "SPAWN", "anchor": "maidan", "offset_m": [40, -55], "radius_m": 5 },
+    { "id": "npc_madhav", "kind": "SPEAKER", "anchor": "maidan", "offset_m": [46, -57], "radius_m": 3 },
+    { "id": "pt_part_valves", "kind": "GATHER_ITEM", "item": "item_radio_part", "anchor": "shops", "offset_m": [-30, 10], "radius_m": 2 },
+    { "id": "pt_part_crystal", "kind": "GATHER_ITEM", "item": "item_radio_part", "anchor": "shops", "offset_m": [-26, 12], "radius_m": 2 },
+    { "id": "pt_part_coil", "kind": "GATHER_ITEM", "item": "item_radio_part", "anchor": "shops", "offset_m": [15, -20], "radius_m": 2 },
+    { "id": "pt_part_microphone", "kind": "GATHER_ITEM", "item": "item_radio_part", "anchor": "shops", "offset_m": [45, 25], "radius_m": 2 },
+    { "id": "pt_station_1", "kind": "LOCATION", "anchor": "station_1", "offset_m": [0, 0], "radius_m": 8 },
+    { "id": "pt_station_2", "kind": "LOCATION", "anchor": "station_2", "offset_m": [0, 0], "radius_m": 8 },
+    { "id": "scene_raid", "kind": "SCENE", "anchor": "station_2", "offset_m": [4, 6], "radius_m": 12 }
+  ],
+  "transmitter": { "anchor": "station_1", "offset_m": [2, 1], "yaw": 0 },
+  "police_checks": [
+    { "id": "check_shops_west", "anchor": "shops", "offset_m": [-90, -30], "yaw": 0 },
+    { "id": "check_station_1_lane", "anchor": "station_1", "offset_m": [45, 20], "yaw": 20 },
+    { "id": "check_station_2_lane", "anchor": "station_2", "offset_m": [-70, -15], "yaw": 180 }
+  ],
+  "vans": [
+    { "id": "van_north", "anchor": "maidan", "offset_m": [90, -120], "yaw": 180 },
+    { "id": "van_sea_face", "anchor": "station_1", "offset_m": [-160, -110], "yaw": 60 },
+    { "id": "van_east", "anchor": "station_2", "offset_m": [140, 60], "yaw": 200 }
+  ],
+  "people": [
+    { "id": "madhav", "role": "Ally", "anchor": "maidan", "offset_m": [46, -57], "count": 1, "spread_m": 0, "blueprint": "/Game/Characters/History/QuitIndia/BP_Madhav" },
+    { "id": "courier", "role": "Escort", "objective": "o10_escort_recording", "anchor": "shops", "offset_m": [60, 40], "count": 1, "spread_m": 0, "blueprint": "/Game/Characters/History/QuitIndia/BP_Courier" },
+    { "id": "maidan_crowd", "role": "Civilian", "anchor": "maidan", "offset_m": [4, 8], "count": 40, "spread_m": 14, "blueprint": "/Game/Characters/History/QuitIndia/BP_Civilian1942" },
+    { "id": "shop_crowd", "role": "Civilian", "anchor": "shops", "offset_m": [-60, -15], "count": 12, "spread_m": 12, "blueprint": "/Game/Characters/History/QuitIndia/BP_Civilian1942" },
+    { "id": "station_crowd", "role": "Civilian", "anchor": "station_1", "offset_m": [50, 22], "count": 10, "spread_m": 10, "blueprint": "/Game/Characters/History/QuitIndia/BP_Civilian1942" }
+  ],
+  "today": {
+    "points": [
+      { "id": "pt_memorial_today", "kind": "LOCATION", "anchor": "maidan", "offset_m": [0, 30], "radius_m": 8 }
+    ],
+    "heritage_site": { "anchor": "maidan", "offset_m": [3, 33], "radius_m": 15 },
+    "memorial": { "anchor": "maidan", "offset_m": [0, 36], "height_m": 12, "width_m": 1.5, "mesh": "/Game/World/Landmarks/Mumbai/SM_LM_AugustKrantiMemorial" }
+  }
+}

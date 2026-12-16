@@ -173,3 +173,37 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-226 Purchases recorded by Google's token.** The backend extracts Google's purchase token from what the client sends (bare token, receipt JSON, or Unreal's base64 envelope) and records purchases only under that. The receipt must name this app and product, and Google's order id is unique in the database too. Recording the client's raw text would let one purchase be claimed many times.
 
 **D-227 History session limits.** A leader can start one session a minute and five an hour, because each one is a paid server. Players who blocked each other cannot be put in one party, and the caller only sees `user_not_found`.
+
+## History missions (WS-H)
+
+**D-701 High-sensitivity rows get no mission.** Seven High rows name a mission type and stay data only until the founder decides: H026, H045, H059, H080, H095, H104, H114. No flagship place is High.
+
+**D-702 Review flags.** Flagships at Medium places (H012, H040, H041, H052, H061, H072, H085, H090, H125) carry the legal and community review flags.
+
+**D-703 Outline or full.** Missions are `outline` or `full`. The client, session server and backend all refuse outlines.
+
+**D-704 Fixed outcomes.** Every mission keeps its recorded outcome. Score reflects only optional tasks, restarts and detections.
+
+**D-705 Unnamed commanders.** A commander may be marked `attested: false` only where the record gives no name (Kalinga).
+
+**D-706 Raiding officer.** The raiding officer in Quit India is a labelled composite until historians confirm the names.
+
+**D-707 Detection vans.** They are a game device. The debrief says the record credits an informant.
+
+**D-708 Kohima and Pratapgad.** Kohima's Japanese side is not playable. The killing at Pratapgad is a cutscene.
+
+**D-709 Ending distance.** A mission must end within 15 km of its dataset place.
+
+**D-710 Quiz.** Answers ship in client data but are graded on the server. A pass gives only a guide licence.
+
+**D-711 Damage in missions.** Untagged actors can never be damaged in a mission. Non-violent and witness missions also disable fists.
+
+**D-712 One server build.** The same server build runs the city and missions; an environment variable picks the mission. An empty session server exits after 2 minutes, or after 10 if nobody ever joins.
+
+**D-713 Dropped players.** Mission items of a player who drops out pass to another player, or wait for a reconnect.
+
+**D-714 1942 map.** It is its own map-pipeline region, not part of the launch slice.
+
+**D-715 Player component.** The history game mode adds its player component itself, because it exists only in history sessions. This departs from D-046.
+
+**D-716 Editor play.** Standalone editor play needs no ticket and records nothing. Networked servers always need one.

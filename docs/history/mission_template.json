@@ -1,0 +1,188 @@
+{
+  "$comment": "Copy into data/tables/history_missions.json and fill every <value>. docs/history/MISSION_TEMPLATE.md explains each field.",
+  "id": "my_mission_id",
+  "name": "Mission name",
+  "status": "outline",
+  "flagship": false,
+  "flagship_number": 0,
+  "place_ids": [
+    "H000"
+  ],
+  "era": "Colonial",
+  "year": 1900,
+  "date_label": "1 January 1900",
+  "mission_type": "battle",
+  "max_players": 4,
+  "duration_minutes": {
+    "min": 35,
+    "max": 45
+  },
+  "level": "/Game/Maps/History/MyMission/MyMission",
+  "ending_level": "/Game/Maps/History/MyMission/MyMission_Today",
+  "script_doc": "docs/history/my_mission.md",
+  "summary": "<summary>",
+  "sides": [
+    {
+      "id": "<id>",
+      "name": "<name>",
+      "kind": "<kind>",
+      "playable": true,
+      "commanders": [
+        {
+          "name": "<name>",
+          "role": "<role>",
+          "attested": true
+        }
+      ],
+      "motive": "<motive>"
+    }
+  ],
+  "characters": [
+    {
+      "id": "<id>",
+      "name": "<name>",
+      "kind": "<kind>",
+      "depiction": "<depiction>",
+      "playable": false,
+      "combatant": false
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o01_first",
+      "kind": "<kind>",
+      "title": "<title>",
+      "target": "<target>",
+      "target_kind": "<target_kind>",
+      "count": 1,
+      "requires": [],
+      "title_hi": "<title_hi>"
+    },
+    {
+      "id": "o02_site_today",
+      "kind": "reach",
+      "title": "<title>",
+      "target": "pt_site_today",
+      "target_kind": "location",
+      "count": 1,
+      "requires": [
+        "o01_first"
+      ],
+      "title_hi": "<title_hi>",
+      "final": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "<id>",
+      "after": "<after>",
+      "title": "<title>",
+      "spawn": "<spawn>"
+    }
+  ],
+  "fail_states": [
+    {
+      "id": "<id>",
+      "trigger": "<trigger>",
+      "consequence": "<consequence>"
+    }
+  ],
+  "loadouts": [
+    {
+      "side": "<side>",
+      "clothing": [
+        "<clothing>"
+      ],
+      "weapons": [
+        "<weapons>"
+      ],
+      "items": [
+        "<items>"
+      ]
+    }
+  ],
+  "weather": {
+    "season": "<season>",
+    "condition": "<condition>",
+    "month": 1
+  },
+  "languages": {
+    "spoken": [
+      "<spoken>"
+    ],
+    "subtitles": [
+      "<subtitles>"
+    ]
+  },
+  "historical_outcome": "<historical_outcome>",
+  "outcome_locked": true,
+  "what_really_happened": "<what_really_happened>",
+  "sources": [
+    {
+      "author": "<author>",
+      "title": "<title>",
+      "year": 1900,
+      "kind": "<kind>"
+    }
+  ],
+  "disagreements": [
+    {
+      "topic": "<topic>",
+      "note": "<note>"
+    }
+  ],
+  "ending": {
+    "place_id": "<place_id>",
+    "site_today": "<site_today>",
+    "lat": 0,
+    "lon": 0,
+    "description": "<description>"
+  },
+  "protected_sites": [
+    "<protected_sites>"
+  ],
+  "rewards": [
+    {
+      "kind": "<kind>",
+      "id": "<id>",
+      "name": "<name>"
+    }
+  ],
+  "quiz": {
+    "pass_percent": 66,
+    "questions": [
+      {
+        "q": "<q>",
+        "options": [
+          "<options>"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  "review": {
+    "legal_bns_196_299": true,
+    "community_readers": true,
+    "historian_reviews_required": 2,
+    "location_check": true,
+    "notes": "<notes>"
+  },
+  "sensitivity_notes": "<sensitivity_notes>",
+  "scoring": {
+    "base_points": 60,
+    "points_per_optional": 10,
+    "penalty_per_restart": 5,
+    "penalty_per_detection": 0
+  },
+  "dialogue": [
+    {
+      "id": "<id>",
+      "objective": "<objective>",
+      "speaker": "<speaker>",
+      "language": "<language>",
+      "attested": false,
+      "en": "<en>",
+      "hi": "<hi>"
+    }
+  ]
+}
