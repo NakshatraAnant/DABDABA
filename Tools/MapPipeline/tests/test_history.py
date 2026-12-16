@@ -102,6 +102,7 @@ class TestHistoryImport(unittest.TestCase):
         self.assertEqual(len(true_site), 1)
         self.assertTrue(true_site[0]["plaque"])
         self.assertEqual(true_site[0]["region_hint"], "mumbai_city")
+        self.assertFalse(self.result["regions"].get("quit_india_1942"), "a 1942 map takes no present-day plaques")
         self.assertEqual(true_site[0]["mission_id"], b["mission_id"])
 
     def test_gateway_pending_for_full_city(self):

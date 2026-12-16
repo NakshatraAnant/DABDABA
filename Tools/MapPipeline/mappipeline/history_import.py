@@ -138,8 +138,11 @@ def import_history(config, rows, missions_by_place=None, heightfields=None):
     heightfields = heightfields or {}
     verified = verified_positions(config.verifications)
     size = config.tile_size
-    built = [r for r in config.regions.values() if r.get("status") == "built"]
-    planned = [r for r in config.regions.values() if r.get("status") != "built"]
+    # Present-day plaques belong on present-day maps. A mission's period map covers the same ground but takes none,
+    # otherwise the real site would count as placed and go missing from the modern city.
+    modern = [r for r in config.regions.values() if not r.get("period_map")]
+    built = [r for r in modern if r.get("status") == "built"]
+    planned = [r for r in modern if r.get("status") != "built"]
     frames = {}
 
     def frame_of(region):

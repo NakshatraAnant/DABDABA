@@ -1,9 +1,10 @@
 {
-  "$comment": "Map pipeline region for the Quit India mission (docs/history/quit_india_secret_radio.md). Copy to Tools/MapPipeline/config/regions/quit_india_1942.json, which belongs to the map workstream. The box holds August Kranti Maidan and the streets down to Girgaon and Chowpatty.",
+  "$comment": "Map pipeline region for the Quit India mission (docs/history/quit_india_secret_radio.md). The box holds August Kranti Maidan and the streets down to Girgaon and Chowpatty.",
   "id": "quit_india_1942",
   "name": "Bombay 1942 (Quit India mission)",
   "city": "mumbai",
   "status": "built",
+  "period_map": true,
   "map": "/Game/Maps/History/QuitIndia1942/QuitIndia1942",
   "kit_region": "mumbai",
   "geofabrik_extract": "asia/india/western-zone",
