@@ -1,0 +1,21 @@
+{
+  "$comment": "Mesh section name -> Unreal material. Artists replace these material instances; the names stay.",
+  "fallback": "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial",
+  "sections": {
+    "road_asphalt": "/Game/World/Materials/Roads/MI_Road_Asphalt",
+    "road_sidewalk": "/Game/World/Materials/Roads/MI_Road_Sidewalk",
+    "road_kerb": "/Game/World/Materials/Roads/MI_Road_Kerb",
+    "road_footpath": "/Game/World/Materials/Roads/MI_Road_Footpath",
+    "road_marking_white": "/Game/World/Materials/Roads/MI_Road_Marking_White",
+    "road_marking_yellow": "/Game/World/Materials/Roads/MI_Road_Marking_Yellow",
+    "bld_roof": "/Game/World/Kits/Mumbai/Shared/MI_Roof_Concrete",
+    "bld_chawl_wall": "/Game/World/Kits/Mumbai/Chawl/MI_Chawl_Plaster",
+    "bld_art_deco_wall": "/Game/World/Kits/Mumbai/ArtDeco/MI_Deco_Cream",
+    "bld_colonial_wall": "/Game/World/Kits/Mumbai/Colonial/MI_Colonial_Basalt",
+    "bld_market_wall": "/Game/World/Kits/Mumbai/Market/MI_Market_Paint",
+    "bld_industrial_wall": "/Game/World/Kits/Mumbai/Docks/MI_Warehouse_Tin",
+    "bld_office_wall": "/Game/World/Kits/Mumbai/Office/MI_Office_Glass",
+    "bld_worship_wall": "/Game/World/Kits/Mumbai/Worship/MI_Worship_Lime"
+  },
+  "landscape": "/Game/World/Materials/Landscape/M_Landscape_Mumbai"
+}

@@ -1,0 +1,27 @@
+{
+  "$comment": "Map pipeline constants. The Mumbai frame centre sits 2 m south-west of the launch slice corner so the slice starts exactly at tile (0, 0) and fills 5 x 3 tiles. Projection and city frames are documented in Tools/MapPipeline/README.md ('Projection and scale'). Changing a city frame after content is placed moves every placed actor: never edit a frame of a city that has shipped.",
+  "version": 1,
+  "projection": {
+    "name": "WGS 84 / India NSF LCC (EPSG:7755)",
+    "lat0": 24.0,
+    "lon0": 80.0,
+    "lat1": 12.472955,
+    "lat2": 35.1728044444,
+    "false_easting": 4000000.0,
+    "false_northing": 4000000.0
+  },
+  "tile_size_m": 256.0,
+  "highway_ratio": 20.0,
+  "cities": [
+    {
+      "id": "mumbai",
+      "name": "Mumbai",
+      "centre": [18.93556, 72.82261],
+      "city_ratio": 2.0,
+      "core_radius_m": 36000.0,
+      "transition_m": 24000.0,
+      "vertical_scale": 0.5,
+      "seed": 1001
+    }
+  ]
+}

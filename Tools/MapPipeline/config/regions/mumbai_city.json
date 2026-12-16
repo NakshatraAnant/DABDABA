@@ -1,0 +1,18 @@
+{
+  "$comment": "The full city (Season 5, docs/03_World_and_story.md). Planned: no tiles are built from it yet; history places inside it are kept in the pending list with this region as their hint.",
+  "id": "mumbai_city",
+  "name": "Mumbai (full city)",
+  "city": "mumbai",
+  "status": "planned",
+  "opens": "Season 5",
+  "map": "/Game/Maps/Mumbai/Mumbai_WP",
+  "kit_region": "mumbai",
+  "geofabrik_extract": "asia/india/western-zone",
+  "bbox": { "south": 18.89, "west": 72.77, "north": 19.30, "east": 73.00 },
+  "terrain": { "resolution": 256, "sea_floor_m": -4.0, "water_depth_m": 1.5, "road_flatten_margin_m": 2.0 },
+  "zones": [],
+  "turf_blocks": [],
+  "safe_zones": [],
+  "landmarks": [],
+  "heritage_boards": []
+}

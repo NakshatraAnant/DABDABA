@@ -1,0 +1,90 @@
+[
+  {
+    "Name": "terminus_square",
+    "Id": "terminus_square",
+    "DisplayName": "Terminus Square",
+    "bSafe": true,
+    "TurfBlocksFull": 0,
+    "TurfBlocksLaunch": 0,
+    "TurfBlockIds": [],
+    "SpeedLimitKmh": 50,
+    "AmbientProfile": "terminus_crowd",
+    "DataLayer": "DL_TerminusSquare",
+    "Feel": "Grand old station, crowds, taxis, bus depot"
+  },
+  {
+    "Name": "bazaar_lanes",
+    "Id": "bazaar_lanes",
+    "DisplayName": "Bazaar Lanes",
+    "bSafe": false,
+    "TurfBlocksFull": 3,
+    "TurfBlocksLaunch": 3,
+    "TurfBlockIds": [
+      "turf_bazaar_1",
+      "turf_bazaar_2",
+      "turf_bazaar_3"
+    ],
+    "SpeedLimitKmh": 20,
+    "AmbientProfile": "bazaar_market",
+    "DataLayer": "DL_BazaarLanes",
+    "Feel": "Narrow market streets, stalls, wires overhead"
+  },
+  {
+    "Name": "chawl_blocks",
+    "Id": "chawl_blocks",
+    "DisplayName": "Chawl Blocks",
+    "bSafe": false,
+    "TurfBlocksFull": 3,
+    "TurfBlocksLaunch": 1,
+    "TurfBlockIds": [
+      "turf_chawl_1"
+    ],
+    "SpeedLimitKmh": 50,
+    "AmbientProfile": "chawl_courtyard",
+    "DataLayer": "DL_ChawlBlocks",
+    "Feel": "Old 4-storey chawls, courtyards, cricket in lanes"
+  },
+  {
+    "Name": "sea_face",
+    "Id": "sea_face",
+    "DisplayName": "Sea Face",
+    "bSafe": false,
+    "TurfBlocksFull": 1,
+    "TurfBlocksLaunch": 1,
+    "TurfBlockIds": [
+      "turf_sea_face_1"
+    ],
+    "SpeedLimitKmh": 50,
+    "AmbientProfile": "sea_face_promenade",
+    "DataLayer": "DL_SeaFace",
+    "Feel": "Promenade, sunsets, joggers, street food"
+  },
+  {
+    "Name": "harbour_docks",
+    "Id": "harbour_docks",
+    "DisplayName": "Harbour Docks",
+    "bSafe": false,
+    "TurfBlocksFull": 3,
+    "TurfBlocksLaunch": 1,
+    "TurfBlockIds": [
+      "turf_harbour_1"
+    ],
+    "SpeedLimitKmh": 50,
+    "AmbientProfile": "harbour_industrial",
+    "DataLayer": "DL_HarbourDocks",
+    "Feel": "Cranes, containers, fishing boats, warehouses"
+  },
+  {
+    "Name": "business_strip",
+    "Id": "business_strip",
+    "DisplayName": "Business Strip",
+    "bSafe": false,
+    "TurfBlocksFull": 2,
+    "TurfBlocksLaunch": 0,
+    "TurfBlockIds": [],
+    "SpeedLimitKmh": 50,
+    "AmbientProfile": "business_district",
+    "DataLayer": "DL_BusinessStrip",
+    "Feel": "Glass offices, banks, jewellers, a police station"
+  }
+]

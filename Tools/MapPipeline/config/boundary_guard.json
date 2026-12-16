@@ -1,0 +1,14 @@
+{
+  "$comment": "CLAUDE.md: never draw India's national boundary. The guard fails the run if anything below reaches the export.",
+  "forbidden_tags": [
+    { "key": "boundary", "values": ["administrative"], "when": { "admin_level": ["2", "4"] } },
+    { "key": "boundary", "values": ["national", "disputed", "maritime", "border_zone"] },
+    { "key": "admin_level", "values": ["2", "4"] },
+    { "key": "border_type", "values": ["*"] },
+    { "key": "place", "values": ["country", "state"] },
+    { "key": "type", "values": ["boundary"] }
+  ],
+  "allowed_layers": ["road", "rail", "water", "waterway", "coastline", "park", "landuse", "parking", "building", "poi", "worship"],
+  "forbidden_layer_words": ["boundary", "border", "country", "national_outline", "admin", "state_outline"],
+  "max_feature_extent_real_km": 30.0
+}

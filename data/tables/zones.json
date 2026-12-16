@@ -1,0 +1,20 @@
+{
+  "$comment": "Zones of the Mumbai launch slice (docs/03_World_and_story.md, DECISIONS.md D-028). turf_blocks_full is the design count for the whole district; turf_blocks_launch is what the 0.75 km2 slice holds. Polygons live in Tools/MapPipeline/config/regions/mumbai_slice.json; ids must match.",
+  "region": "mumbai_slice",
+  "zones": [
+    { "id": "terminus_square", "name": "Terminus Square", "safe": true, "turf_blocks_full": 0, "turf_blocks_launch": 0, "turf_block_ids": [], "speed_limit_kmh": 50, "ambient_profile": "terminus_crowd", "data_layer": "DL_TerminusSquare", "feel": "Grand old station, crowds, taxis, bus depot" },
+    { "id": "bazaar_lanes", "name": "Bazaar Lanes", "safe": false, "turf_blocks_full": 3, "turf_blocks_launch": 3, "turf_block_ids": ["turf_bazaar_1", "turf_bazaar_2", "turf_bazaar_3"], "speed_limit_kmh": 20, "ambient_profile": "bazaar_market", "data_layer": "DL_BazaarLanes", "feel": "Narrow market streets, stalls, wires overhead" },
+    { "id": "chawl_blocks", "name": "Chawl Blocks", "safe": false, "turf_blocks_full": 3, "turf_blocks_launch": 1, "turf_block_ids": ["turf_chawl_1"], "speed_limit_kmh": 50, "ambient_profile": "chawl_courtyard", "data_layer": "DL_ChawlBlocks", "feel": "Old 4-storey chawls, courtyards, cricket in lanes" },
+    { "id": "sea_face", "name": "Sea Face", "safe": false, "turf_blocks_full": 1, "turf_blocks_launch": 1, "turf_block_ids": ["turf_sea_face_1"], "speed_limit_kmh": 50, "ambient_profile": "sea_face_promenade", "data_layer": "DL_SeaFace", "feel": "Promenade, sunsets, joggers, street food" },
+    { "id": "harbour_docks", "name": "Harbour Docks", "safe": false, "turf_blocks_full": 3, "turf_blocks_launch": 1, "turf_block_ids": ["turf_harbour_1"], "speed_limit_kmh": 50, "ambient_profile": "harbour_industrial", "data_layer": "DL_HarbourDocks", "feel": "Cranes, containers, fishing boats, warehouses" },
+    { "id": "business_strip", "name": "Business Strip", "safe": false, "turf_blocks_full": 2, "turf_blocks_launch": 0, "turf_block_ids": [], "speed_limit_kmh": 50, "ambient_profile": "business_district", "data_layer": "DL_BusinessStrip", "feel": "Glass offices, banks, jewellers, a police station" }
+  ],
+  "turf_blocks": [
+    { "id": "turf_bazaar_1", "zone": "bazaar_lanes", "name": "Bazaar Lanes west" },
+    { "id": "turf_bazaar_2", "zone": "bazaar_lanes", "name": "Bazaar Lanes east" },
+    { "id": "turf_bazaar_3", "zone": "bazaar_lanes", "name": "Bazaar Lanes harbour arm" },
+    { "id": "turf_chawl_1", "zone": "chawl_blocks", "name": "Chawl Blocks edge" },
+    { "id": "turf_sea_face_1", "zone": "sea_face", "name": "Sea Face promenade" },
+    { "id": "turf_harbour_1", "zone": "harbour_docks", "name": "Harbour Docks gate" }
+  ]
+}

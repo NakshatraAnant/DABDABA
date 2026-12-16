@@ -85,3 +85,35 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-048 Map pipeline core uses the Python standard library.** Projection, scaling, tiling, road-graph cleaning, extrusion and history placement are pure Python so they run and test anywhere (including Pyodide). Heavy I/O has optional fast paths: `pyosmium` for `.osm.pbf` extracts and `rasterio` for GeoTIFF elevation, used when installed; without them the pipeline reads OSM XML and SRTM `.hgt` tiles with the standard library.
 
 **D-049 Backend build.** TypeScript 5.x type-checks the Nakama module and esbuild bundles it into one flat ES2015 script (`build/index.js`), which keeps every registered RPC function at top level as Nakama's JavaScript runtime requires. TypeScript 7 is not used because it drops the older output targets this runtime needs. Nakama runtime types are declared in `Server/nakama/src/nakama.d.ts` for the APIs the module uses.
+
+## Map pipeline (WS-B)
+
+**D-101 Map projection and scale.** Cities are projected with EPSG:7755 and then placed in a local frame in true metres with north up. Scale is 1:2 within 36 km of the city centre, easing to 1:20 over the next 24 km. Each city is its own World Partition map.
+
+**D-102 Tile grid.** Tiles are 256 m, anchored at the city centre. Mumbai's centre is set at the slice's south-west corner, so the slice is exactly 15 tiles. One tile is one 255-quad landscape component.
+
+**D-103 Heights.** Terrain height is halved for Mumbai. Buildings and road widths keep real size; only footprints and distances shrink.
+
+**D-104 Data that is dropped.** Military, sensitive and private features, every administrative boundary, and brand and contact tags are removed in the clean stage.
+
+**D-105 Quit India board.** The H122 site lies outside the launch slice, so a heritage board at Terminus Square opens the mission. The plaque at the true site waits for the full city.
+
+**D-106 Mission id fallback.** A playable place with no entry in `history_missions.json` uses `history_<id>`.
+
+**D-107 Places of worship.** They are found from OSM tags, keywords in the history dataset and an explicit list. All become safe zones.
+
+**D-108 Zones.** `zones.json` holds the six Mumbai zones, their speed limits, ambient profiles and turf blocks. Zone data layers are Editor layers, so no zone can be left switched off in a running game; World Partition streams by distance.
+
+**D-109 Baked tile meshes.** Roads and building shells are baked as one static mesh per tile. Facade pieces and props are instanced on top when their art exists.
+
+**D-110 Elevation source.** SRTM from AWS Terrain Tiles is the default because it needs no packages. Copernicus GLO-30 is used when `rasterio` is installed. Both are free.
+
+**D-111 Hoardings.** They use eight invented brands only, subject to a trademark search before release.
+
+**D-112 Boundary guard.** Every export is refused if it has a boundary-like tag, layer or name, or any feature longer than 30 km.
+
+**D-113 Runtime road graph.** Lanes are cut at tile borders and turns through junctions are lanes of their own, so cars do not jump across junctions. Parking is banned on junctions and within 5 m of them. Junctions with more than four signal phases use the four-phase plan, with the extra phases sharing the last green.
+
+**D-114 Sea as a lake body.** The sea uses `WaterBodyLake` with a closed outline, because `WaterBodyOcean` expects its spline around land.
+
+**D-115 One set of speed limits.** `fines.json` is the source: 50 km/h in the city and 20 km/h in Bazaar Lanes. `zones.json` must match it, and the data build fails if it does not, so traffic never drives to one limit while players are fined at another.

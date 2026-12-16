@@ -1,0 +1,17 @@
+{
+  "id": "chawl_courtyard",
+  "description": "Courtyard life in Chawl Blocks: water drums, clothes lines, bicycles, potted tulsi.",
+  "asset": "/Game/PCG/Rules/PCG_ChawlCourtyard",
+  "zones": ["chawl_blocks"],
+  "points_per_m2": 0.08,
+  "point_extents_m": 0.5,
+  "exclude_actor_tags": ["BharatRoad", "BharatBuilding"],
+  "exclude_radius_m": 0.8,
+  "seed_offset": 37,
+  "spawn": [
+    { "mesh": "/Game/World/Props/Chawl/SM_WaterDrum_Blue", "weight": 3, "scale": [0.95, 1.05], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Chawl/SM_ClothesLine", "weight": 2, "scale": [1.0, 1.0], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Chawl/SM_Bicycle_Old", "weight": 1, "scale": [1.0, 1.0], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Chawl/SM_Pot_Plant", "weight": 2, "scale": [0.8, 1.2], "random_yaw": true }
+  ]
+}

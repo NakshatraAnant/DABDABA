@@ -1,0 +1,16 @@
+{
+  "id": "ground_litter",
+  "description": "Small debris on bare ground everywhere outside roads and buildings: leaves, paper, stones.",
+  "asset": "/Game/PCG/Rules/PCG_GroundLitter",
+  "zones": ["*"],
+  "points_per_m2": 0.05,
+  "point_extents_m": 0.3,
+  "exclude_actor_tags": ["BharatRoad", "BharatBuilding", "BharatWater"],
+  "exclude_radius_m": 0.5,
+  "seed_offset": 11,
+  "spawn": [
+    { "mesh": "/Game/World/Props/Litter/SM_Leaves_Pile", "weight": 3, "scale": [0.7, 1.3], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Litter/SM_Paper_Crumpled", "weight": 2, "scale": [0.8, 1.2], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Litter/SM_Stones_Small", "weight": 2, "scale": [0.6, 1.4], "random_yaw": true }
+  ]
+}

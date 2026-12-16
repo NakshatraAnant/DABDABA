@@ -35,6 +35,8 @@ Every C++ file lives in the folder of the system it belongs to. Tests live next 
 2. Writes `Game/Content/Data/Generated/<Table>.json` in Unreal DataTable JSON format (array of rows with a `Name` key). `UBharatContentSubsystem` turns these into `UDataTable`s at start-up with the registered row struct, then applies remote-config overrides. The editor script `Content/Python/bharat_import_data.py` also bakes them into `.uasset` DataTables for designers.
 3. Writes `Server/nakama/src/generated/data.ts` so the backend prices things from the same numbers.
 
+`Tools/MapPipeline` export writes `roads/tile_<x>_<y>.json` (schema `bharat.roadgraph/1`, metres, X east, Y south); the map import copies it to `Content/Data/Roads/<Map>/`. Zone speed limits in `zones.json` must equal `speed_limits_kmh` in `fines.json`.
+
 Row structs are declared by the system that owns the table (for example `FBharatVehicleRow` in `Vehicles/BharatVehicleTypes.h`) and registered with `UBharatContentSubsystem::RegisterTable(TableId, RowStruct, FileName)` in the module start-up list in `Core/BharatContentRegistry.cpp`.
 
 | Table id | Source file → array | Key | Owner (C++ row struct) |

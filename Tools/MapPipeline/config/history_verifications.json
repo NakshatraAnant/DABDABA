@@ -1,0 +1,4 @@
+{
+  "$comment": "Places with 'Approximate' coordinates that a researcher has checked on site or against ASI records. Each entry: {\"id\": \"H126\", \"lat\": 18.94, \"lon\": 72.84, \"verified_by\": \"name\", \"date\": \"YYYY-MM-DD\", \"source\": \"...\"}. Only verified rows get mission triggers.",
+  "verified": []
+}

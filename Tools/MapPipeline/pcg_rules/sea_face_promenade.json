@@ -1,0 +1,16 @@
+{
+  "id": "sea_face_promenade",
+  "description": "Promenade dressing on the Sea Face: tetrapods at the waterline, bins, low palms.",
+  "asset": "/Game/PCG/Rules/PCG_SeaFacePromenade",
+  "zones": ["sea_face"],
+  "points_per_m2": 0.03,
+  "point_extents_m": 1.0,
+  "exclude_actor_tags": ["BharatRoad", "BharatBuilding"],
+  "exclude_radius_m": 1.5,
+  "seed_offset": 41,
+  "spawn": [
+    { "mesh": "/Game/World/Props/SeaFace/SM_Tetrapod", "weight": 4, "scale": [0.9, 1.1], "random_yaw": true },
+    { "mesh": "/Game/World/Props/SeaFace/SM_Bin_Municipal", "weight": 1, "scale": [1.0, 1.0], "random_yaw": false },
+    { "mesh": "/Game/World/Props/Nature/SM_Palm_Low", "weight": 2, "scale": [0.8, 1.2], "random_yaw": true }
+  ]
+}

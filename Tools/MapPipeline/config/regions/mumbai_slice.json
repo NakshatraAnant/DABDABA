@@ -1,0 +1,43 @@
+{
+  "$comment": "Version 1 launch slice (DECISIONS.md D-028, D-029). The bounding box covers 2.5 km x 1.2 km = 3.0 km2 of real ground around the main terminus in south Mumbai, which is 0.75 km2 at 1:2. Polygons are [lon, lat] rings.",
+  "id": "mumbai_slice",
+  "name": "Mumbai launch slice",
+  "city": "mumbai",
+  "status": "built",
+  "map": "/Game/Maps/Mumbai/Mumbai_WP",
+  "kit_region": "mumbai",
+  "geofabrik_extract": "asia/india/western-zone",
+  "bbox": { "south": 18.93558, "west": 72.822632, "north": 18.94642, "east": 72.846368 },
+  "expected_game_area_km2": 0.75,
+  "terrain": { "resolution": 256, "sea_floor_m": -4.0, "water_depth_m": 1.5, "road_flatten_margin_m": 2.0 },
+  "zones": [
+    { "id": "sea_face", "polygon": [[72.822632,18.93558],[72.827379,18.93558],[72.827379,18.94642],[72.822632,18.94642]] },
+    { "id": "business_strip", "polygon": [[72.827379,18.93558],[72.843519,18.93558],[72.843519,18.937838],[72.827379,18.937838]] },
+    { "id": "terminus_square", "polygon": [[72.827379,18.937838],[72.838298,18.937838],[72.838298,18.942807],[72.827379,18.942807]] },
+    { "id": "bazaar_lanes", "polygon": [[72.827379,18.942807],[72.838298,18.942807],[72.838298,18.937838],[72.843519,18.937838],[72.843519,18.941],[72.840671,18.941],[72.840671,18.94642],[72.827379,18.94642]] },
+    { "id": "chawl_blocks", "polygon": [[72.840671,18.941],[72.843519,18.941],[72.843519,18.94642],[72.840671,18.94642]] },
+    { "id": "harbour_docks", "polygon": [[72.843519,18.93558],[72.846368,18.93558],[72.846368,18.94642],[72.843519,18.94642]] }
+  ],
+  "turf_blocks": [
+    { "id": "turf_bazaar_1", "zone": "bazaar_lanes", "polygon": [[72.828329,18.943259],[72.832601,18.943259],[72.832601,18.945969],[72.828329,18.945969]] },
+    { "id": "turf_bazaar_2", "zone": "bazaar_lanes", "polygon": [[72.833551,18.943259],[72.837823,18.943259],[72.837823,18.945969],[72.833551,18.945969]] },
+    { "id": "turf_bazaar_3", "zone": "bazaar_lanes", "polygon": [[72.838772,18.93829],[72.843045,18.93829],[72.843045,18.940639],[72.838772,18.940639]] },
+    { "id": "turf_chawl_1", "zone": "chawl_blocks", "polygon": [[72.840956,18.941452],[72.843235,18.941452],[72.843235,18.945969],[72.840956,18.945969]] },
+    { "id": "turf_sea_face_1", "zone": "sea_face", "polygon": [[72.823392,18.93829],[72.826905,18.93829],[72.826905,18.94371],[72.823392,18.94371]] },
+    { "id": "turf_harbour_1", "zone": "harbour_docks", "polygon": [[72.843804,18.937838],[72.846083,18.937838],[72.846083,18.944162],[72.843804,18.944162]] }
+  ],
+  "safe_zones": [
+    { "id": "safe_terminus_station", "kind": "spawn_station", "zone": "terminus_square", "polygon": [[72.83431,18.939012],[72.837063,18.939012],[72.837063,18.941181],[72.83431,18.941181]] },
+    { "id": "safe_job_centre", "kind": "job_centre", "zone": "terminus_square", "centre": [72.831177, 18.941], "radius_m": 40.0 },
+    { "id": "safe_city_hospital", "kind": "hospital", "zone": "bazaar_lanes", "polygon": [[72.838772,18.944614],[72.840196,18.944614],[72.840196,18.945969],[72.838772,18.945969]] }
+  ],
+  "landmarks": [
+    { "id": "lm_grand_terminus", "name": "Grand Terminus (altered)", "zone": "terminus_square", "centre": [72.835497, 18.939997], "footprint_m": [260.0, 120.0], "yaw_deg": 0.0, "asset": "/Game/World/Landmarks/Mumbai/BP_LM_GrandTerminus" },
+    { "id": "lm_municipal_hq", "name": "Municipal Headquarters (altered)", "zone": "terminus_square", "centre": [72.833835, 18.938832], "footprint_m": [90.0, 70.0], "yaw_deg": 0.0, "asset": "/Game/World/Landmarks/Mumbai/BP_LM_MunicipalHQ" },
+    { "id": "lm_sea_face_deco_row", "name": "Sea Face Art Deco row", "zone": "sea_face", "centre": [72.825101, 18.941903], "footprint_m": [60.0, 300.0], "yaw_deg": 0.0, "asset": "/Game/World/Landmarks/Mumbai/BP_LM_SeaFaceDecoRow" }
+  ],
+  "heritage_boards": [
+    { "id": "hb_quit_india_terminus", "place_id": "H122", "zone": "terminus_square", "centre": [72.834975, 18.93829], "yaw_deg": 0.0,
+      "reason": "The real site (Gowalia Tank Maidan, now August Kranti Maidan) is outside the v1 slice. The board offers the mission at Terminus Square; the true-site plaque waits in the pending list (DECISIONS.md D-105)." }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$comment": "History importer rules (docs/05_History_and_heritage.md). Places of worship are found by keyword and by the explicit list; both are safe zones in every era.",
+  "mission_playabilities": ["Playable mission", "Witness mission (no player violence)", "Exploration mission"],
+  "plaque_only_playabilities": ["Visit + lore", "Lore only"],
+  "memorial_types": ["Battle", "Event", "Uprising", "Movement"],
+  "worship_keywords": ["temple", "mandir", "mosque", "masjid", "dargah", "gurdwara", "sahib", "church", "cathedral", "basilica", "chapel", "synagogue", "stupa", "vihara", "monastery", "chaitya", "shrine", "sacred", "pilgrimage"],
+  "worship_ids": ["H015", "H023", "H025", "H031", "H033", "H042", "H060", "H063", "H067", "H071"],
+  "mission_id_fallback": "history_{id_lower}",
+  "safe_zone_radius_m": 60.0,
+  "trigger_radius_m": 8.0,
+  "board_trigger_radius_m": 4.0
+}

@@ -1,0 +1,61 @@
+{
+  "$comment": "What the clean stage keeps and drops (docs/02_Technical_design.md, pipeline step 2). Widths and lane sizes are real-world metres: the map is compressed, people and cars are not.",
+  "road_classes": {
+    "motorway":      { "rank": 1, "lanes": 3, "lane_width_m": 3.5, "speed_kmh": 80, "sidewalk": false, "centre_line": "double_solid", "signal_major": true },
+    "trunk":         { "rank": 2, "lanes": 2, "lane_width_m": 3.5, "speed_kmh": 60, "sidewalk": true,  "centre_line": "double_solid", "signal_major": true },
+    "primary":       { "rank": 3, "lanes": 2, "lane_width_m": 3.25, "speed_kmh": 50, "sidewalk": true, "centre_line": "solid", "signal_major": true },
+    "secondary":     { "rank": 4, "lanes": 1, "lane_width_m": 3.25, "speed_kmh": 40, "sidewalk": true, "centre_line": "solid", "signal_major": true },
+    "tertiary":      { "rank": 5, "lanes": 1, "lane_width_m": 3.0, "speed_kmh": 40, "sidewalk": true, "centre_line": "dashed", "signal_major": true },
+    "unclassified":  { "rank": 6, "lanes": 1, "lane_width_m": 3.0, "speed_kmh": 30, "sidewalk": true, "centre_line": "dashed", "signal_major": false },
+    "residential":   { "rank": 6, "lanes": 1, "lane_width_m": 2.75, "speed_kmh": 25, "sidewalk": true, "centre_line": "none", "signal_major": false },
+    "living_street": { "rank": 7, "lanes": 1, "lane_width_m": 2.5, "speed_kmh": 15, "sidewalk": false, "centre_line": "none", "signal_major": false },
+    "service":       { "rank": 7, "lanes": 1, "lane_width_m": 2.5, "speed_kmh": 15, "sidewalk": false, "centre_line": "none", "signal_major": false },
+    "pedestrian":    { "rank": 8, "lanes": 0, "lane_width_m": 3.0, "speed_kmh": 0, "sidewalk": false, "centre_line": "none", "signal_major": false, "pedestrian_only": true },
+    "footway":       { "rank": 9, "lanes": 0, "lane_width_m": 2.0, "speed_kmh": 0, "sidewalk": false, "centre_line": "none", "signal_major": false, "pedestrian_only": true },
+    "steps":         { "rank": 9, "lanes": 0, "lane_width_m": 2.0, "speed_kmh": 0, "sidewalk": false, "centre_line": "none", "signal_major": false, "pedestrian_only": true }
+  },
+  "road_class_aliases": { "motorway_link": "motorway", "trunk_link": "trunk", "primary_link": "primary", "secondary_link": "secondary", "tertiary_link": "tertiary", "path": "footway", "cycleway": "footway", "track": "service", "road": "unclassified" },
+  "sidewalk_width_m": 2.5,
+  "kerb_height_m": 0.15,
+  "keep": {
+    "railway": ["rail", "light_rail", "subway", "tram", "narrow_gauge", "platform"],
+    "water_polygon": { "natural": ["water", "bay"], "waterway": ["riverbank", "dock", "basin"], "landuse": ["reservoir", "basin"] },
+    "waterway_line": ["river", "stream", "canal", "drain"],
+    "park": { "leisure": ["park", "garden", "playground", "pitch", "recreation_ground", "common"], "landuse": ["grass", "recreation_ground", "village_green", "cemetery"], "natural": ["wood", "scrub", "grassland", "beach", "sand"] },
+    "landuse": ["residential", "commercial", "retail", "industrial", "port", "railway", "construction", "brownfield", "garages"],
+    "poi": { "amenity": ["place_of_worship", "parking", "fuel", "hospital", "clinic", "bus_station", "taxi", "marketplace", "school", "bank"], "natural": ["tree"], "highway": ["traffic_signals", "crossing", "bus_stop"], "historic": ["memorial", "monument"] }
+  },
+  "drop_sensitive": [
+    { "key": "landuse", "values": ["military"], "reason": "military land" },
+    { "key": "military", "values": ["*"], "reason": "military site" },
+    { "key": "amenity", "values": ["prison"], "reason": "prison" },
+    { "key": "building", "values": ["prison", "military", "barracks", "bunker"], "reason": "prison or military building" },
+    { "key": "police", "values": ["barracks", "detention", "range", "training_area", "storage", "naval_base", "car_pound", "checkpoint"], "reason": "police-sensitive facility" },
+    { "key": "government", "values": ["intelligence", "border_control", "prosecutor", "military"], "reason": "restricted government office" },
+    { "key": "office", "values": ["government"], "when": { "access": ["private", "no", "restricted"] }, "reason": "restricted government office" },
+    { "key": "landuse", "values": ["government"], "when": { "access": ["private", "no", "restricted"] }, "reason": "restricted government land" },
+    { "key": "generator:source", "values": ["nuclear"], "reason": "nuclear installation" },
+    { "key": "plant:source", "values": ["nuclear"], "reason": "nuclear installation" },
+    { "key": "aeroway", "values": ["aerodrome", "runway", "taxiway", "apron", "helipad"], "when": { "military": ["*"] }, "reason": "military airfield" },
+    { "key": "man_made", "values": ["surveillance"], "reason": "surveillance equipment" }
+  ],
+  "drop_private": [
+    { "key": "access", "values": ["private", "no"], "applies_to": ["road", "park", "landuse"] },
+    { "key": "service", "values": ["driveway"], "applies_to": ["road"] }
+  ],
+  "drop_always": [
+    { "key": "boundary", "values": ["*"] },
+    { "key": "admin_level", "values": ["*"] },
+    { "key": "border_type", "values": ["*"] },
+    { "key": "place", "values": ["country", "state", "region", "province"] }
+  ],
+  "keep_name_for": ["road", "rail", "water", "park", "worship"],
+  "strip_tags": ["brand", "brand:wikidata", "brand:wikipedia", "operator", "operator:wikidata", "phone", "contact:phone", "contact:email", "email", "website", "contact:website", "addr:housenumber", "addr:flats", "addr:unit", "opening_hours"],
+  "clean": {
+    "snap_radius_m": 3.0,
+    "min_dead_end_m": 15.0,
+    "simplify_tolerance_m": 0.5,
+    "min_building_area_m2": 12.0,
+    "min_water_area_m2": 50.0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "park_grass",
+  "description": "Grass tufts and shrubs on park land use, any zone.",
+  "asset": "/Game/PCG/Rules/PCG_ParkGrass",
+  "zones": ["*"],
+  "landuse": ["park"],
+  "points_per_m2": 0.6,
+  "point_extents_m": 0.25,
+  "exclude_actor_tags": ["BharatRoad", "BharatBuilding", "BharatWater"],
+  "exclude_radius_m": 0.3,
+  "seed_offset": 83,
+  "spawn": [
+    { "mesh": "/Game/World/Props/Nature/SM_Grass_Tuft", "weight": 8, "scale": [0.7, 1.3], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Nature/SM_Shrub_Small", "weight": 1, "scale": [0.8, 1.2], "random_yaw": true }
+  ]
+}

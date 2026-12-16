@@ -1,0 +1,15 @@
+{
+  "id": "business_planters",
+  "description": "Tidy Business Strip dressing: planters, ATM kiosks, signboards for fictional banks.",
+  "asset": "/Game/PCG/Rules/PCG_BusinessPlanters",
+  "zones": ["business_strip"],
+  "points_per_m2": 0.02,
+  "point_extents_m": 0.6,
+  "exclude_actor_tags": ["BharatRoad", "BharatBuilding"],
+  "exclude_radius_m": 1.0,
+  "seed_offset": 71,
+  "spawn": [
+    { "mesh": "/Game/World/Props/Business/SM_Planter_Concrete", "weight": 4, "scale": [1.0, 1.0], "random_yaw": false },
+    { "mesh": "/Game/World/Props/Business/SM_Kiosk_ATM", "weight": 1, "scale": [1.0, 1.0], "random_yaw": false }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$comment": "Where extract downloads from. Nothing is downloaded until a person runs 'python -m mappipeline extract'. Files are cached under Tools/MapPipeline/cache/.",
+  "osm": {
+    "overpass_url": "https://overpass-api.de/api/interpreter",
+    "overpass_timeout_s": 180,
+    "geofabrik_base": "https://download.geofabrik.de/",
+    "licence": "ODbL-1.0",
+    "attribution": "Map data © OpenStreetMap contributors, available under the Open Database License (ODbL). openstreetmap.org/copyright"
+  },
+  "dem": {
+    "preferred": "copernicus_glo30",
+    "copernicus_glo30": {
+      "url_template": "https://copernicus-dem-30m.s3.amazonaws.com/{name}/{name}.tif",
+      "name_template": "Copernicus_DSM_COG_10_{ns}{lat:02d}_00_{ew}{lon:03d}_00_DEM",
+      "needs": "rasterio",
+      "licence": "Copernicus DEM licence (free for any use with attribution)",
+      "attribution": "Copernicus DEM GLO-30: © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved."
+    },
+    "srtm_hgt": {
+      "url_template": "https://elevation-tiles-prod.s3.amazonaws.com/skadi/{ns}{lat:02d}/{ns}{lat:02d}{ew}{lon:03d}.hgt.gz",
+      "needs": null,
+      "licence": "SRTM: public domain (NASA/USGS); Terrain Tiles on AWS Open Data",
+      "attribution": "SRTM elevation data courtesy of NASA/USGS, distributed through the Terrain Tiles open dataset on AWS."
+    }
+  },
+  "user_agent": "BharatMapPipeline/1 (offline game asset build)"
+}

@@ -1,0 +1,13 @@
+{
+  "$comment": "Hoarding brands. All invented (CLAUDE.md: no real brand logos). Run a trademark search on each before release (docs/manual/WS-B.md).",
+  "brands": [
+    { "id": "brand_chaiwave", "name": "Chaiwave Tea", "category": "drink", "texture": "/Game/World/Props/Hoardings/T_Hoarding_Chaiwave" },
+    { "id": "brand_raftaarx", "name": "RaftaarX Scooters", "category": "vehicle", "texture": "/Game/World/Props/Hoardings/T_Hoarding_RaftaarX" },
+    { "id": "brand_sitara_mobile", "name": "Sitaraphone Mobile", "category": "telecom", "texture": "/Game/World/Props/Hoardings/T_Hoarding_Sitaraphone" },
+    { "id": "brand_gullu_biscuit", "name": "Gullu Glucose Biscuits", "category": "food", "texture": "/Game/World/Props/Hoardings/T_Hoarding_Gullu" },
+    { "id": "brand_khabar247", "name": "Khabar 24x7", "category": "news", "texture": "/Game/World/Props/Hoardings/T_Hoarding_Khabar" },
+    { "id": "brand_nimbu_fizz", "name": "Nimbu Fizzz", "category": "drink", "texture": "/Game/World/Props/Hoardings/T_Hoarding_NimbuFizzz" },
+    { "id": "brand_sona_jewellers", "name": "Sona Jewellers", "category": "retail", "texture": "/Game/World/Props/Hoardings/T_Hoarding_SonaJewellers" },
+    { "id": "brand_filmi_fm", "name": "Filmi FM", "category": "radio", "texture": "/Game/World/Props/Hoardings/T_Hoarding_FilmiFM" }
+  ]
+}

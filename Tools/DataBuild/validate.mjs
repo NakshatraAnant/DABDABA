@@ -1,5 +1,7 @@
 // Content validation. Every rule here mirrors a rule in the design documents; the message says which.
 
+import { validateZones } from './validate_zones.mjs';
+
 const ZONES = ['terminus_square', 'bazaar_lanes', 'chawl_blocks', 'sea_face', 'harbour_docks', 'business_strip'];
 const VEHICLE_CLASSES = ['two_wheeler', 'three_wheeler', 'car', 'service'];
 const PLAYABILITY = ['Playable mission', 'Witness mission (no player violence)', 'Lore only', 'Visit + lore', 'Exploration mission'];
@@ -212,5 +214,6 @@ export function validate(sources) {
     }
   }
 
+  errors.push(...validateZones(sources));
   return errors;
 }

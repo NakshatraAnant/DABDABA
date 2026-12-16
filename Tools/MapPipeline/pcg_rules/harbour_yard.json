@@ -1,0 +1,17 @@
+{
+  "id": "harbour_yard",
+  "description": "Dock yard dressing in Harbour Docks: pallets, drums, coiled rope, containers on open ground.",
+  "asset": "/Game/PCG/Rules/PCG_HarbourYard",
+  "zones": ["harbour_docks"],
+  "points_per_m2": 0.04,
+  "point_extents_m": 1.5,
+  "exclude_actor_tags": ["BharatRoad", "BharatBuilding", "BharatWater"],
+  "exclude_radius_m": 2.0,
+  "seed_offset": 53,
+  "spawn": [
+    { "mesh": "/Game/World/Props/Docks/SM_Container_20ft", "weight": 2, "scale": [1.0, 1.0], "random_yaw": false },
+    { "mesh": "/Game/World/Props/Docks/SM_Pallet_Stack", "weight": 3, "scale": [0.9, 1.1], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Docks/SM_Oil_Drum", "weight": 3, "scale": [1.0, 1.0], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Docks/SM_Rope_Coil", "weight": 1, "scale": [0.9, 1.1], "random_yaw": true }
+  ]
+}

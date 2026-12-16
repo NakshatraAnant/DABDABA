@@ -1,0 +1,16 @@
+{
+  "id": "terminus_forecourt",
+  "description": "Station forecourt in Terminus Square: luggage, newspaper stands, bollards. Safe zone: no weapons props.",
+  "asset": "/Game/PCG/Rules/PCG_TerminusForecourt",
+  "zones": ["terminus_square"],
+  "points_per_m2": 0.04,
+  "point_extents_m": 0.5,
+  "exclude_actor_tags": ["BharatRoad", "BharatBuilding", "BharatLandmark"],
+  "exclude_radius_m": 1.0,
+  "seed_offset": 67,
+  "spawn": [
+    { "mesh": "/Game/World/Props/Station/SM_Luggage_Trunk", "weight": 2, "scale": [0.9, 1.1], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Station/SM_NewsStand", "weight": 1, "scale": [1.0, 1.0], "random_yaw": false },
+    { "mesh": "/Game/World/Props/Street/SM_Bollard", "weight": 3, "scale": [1.0, 1.0], "random_yaw": false }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$comment": "Street props placed deterministically per tile (seed = city seed + tile id). Distances are game metres along the road; clearances are real metres.",
+  "meshes": {
+    "pole":     "/Game/World/Props/Street/SM_ElectricPole",
+    "lamp":     "/Game/World/Props/Street/SM_StreetLamp",
+    "tree":     "/Game/World/Props/Nature/SM_Tree_Gulmohar",
+    "tree_alt": "/Game/World/Props/Nature/SM_Tree_Peepal",
+    "stall":    "/Game/World/Props/Market/SM_Stall_Cart",
+    "stall_alt":"/Game/World/Props/Market/SM_Stall_Tarp",
+    "hoarding": "/Game/World/Props/Hoardings/SM_Hoarding_Rooftop",
+    "signal":   "/Game/World/Props/Street/SM_TrafficSignal",
+    "bollard":  "/Game/World/Props/Street/SM_Bollard",
+    "bench":    "/Game/World/Props/Street/SM_SeaFaceBench"
+  },
+  "poles":     { "spacing_m": 18.0, "min_rank": 3, "wires_in_zones": ["bazaar_lanes", "chawl_blocks", "terminus_square", "harbour_docks"], "wire_sag_m": 0.6, "pole_height_m": 8.0 },
+  "lamps":     { "spacing_m": 15.0, "max_rank": 5 },
+  "trees":     { "spacing_m": 9.0, "zones": ["sea_face", "terminus_square", "business_strip"], "probability": 0.6 },
+  "park_trees":{ "density_per_100m2": 0.25 },
+  "stalls":    { "spacing_m": 4.0, "zones": ["bazaar_lanes", "terminus_square", "sea_face"], "probability": { "bazaar_lanes": 0.7, "terminus_square": 0.25, "sea_face": 0.2 } },
+  "hoardings": { "per_major_junction": 1, "min_building_height_m": 9.0, "search_radius_m": 40.0 },
+  "benches":   { "spacing_m": 20.0, "zones": ["sea_face"] },
+  "clearance": { "junction_m": 10.0, "building_m": 0.5, "prop_m": 1.5 }
+}

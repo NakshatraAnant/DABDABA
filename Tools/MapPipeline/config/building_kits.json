@@ -1,0 +1,37 @@
+{
+  "$comment": "Regional building kits (docs/02_Technical_design.md, pipeline step 4). Module meshes are made by artists; until one exists the editor import leaves its facade out, and the extruded building shell shows the massing. Floor heights are real metres.",
+  "fallback_module_mesh": "/Engine/BasicShapes/Cube.Cube",
+  "default_level_height_m": 3.2,
+  "regions": {
+    "mumbai": {
+      "kits": {
+        "chawl":    { "level_height_m": 3.0, "default_levels": 4, "module_width_m": 3.0, "ground": "/Game/World/Kits/Mumbai/Chawl/SM_Chawl_Ground", "upper": "/Game/World/Kits/Mumbai/Chawl/SM_Chawl_Gallery", "corner": "/Game/World/Kits/Mumbai/Chawl/SM_Chawl_Corner", "roof": "flat_parapet", "material": "/Game/World/Kits/Mumbai/Chawl/MI_Chawl_Plaster" },
+        "art_deco": { "level_height_m": 3.4, "default_levels": 5, "module_width_m": 4.0, "ground": "/Game/World/Kits/Mumbai/ArtDeco/SM_Deco_Ground", "upper": "/Game/World/Kits/Mumbai/ArtDeco/SM_Deco_Balcony", "corner": "/Game/World/Kits/Mumbai/ArtDeco/SM_Deco_CornerCurve", "roof": "flat_parapet", "material": "/Game/World/Kits/Mumbai/ArtDeco/MI_Deco_Cream" },
+        "colonial": { "level_height_m": 4.5, "default_levels": 3, "module_width_m": 5.0, "ground": "/Game/World/Kits/Mumbai/Colonial/SM_Colonial_Arcade", "upper": "/Game/World/Kits/Mumbai/Colonial/SM_Colonial_Window", "corner": "/Game/World/Kits/Mumbai/Colonial/SM_Colonial_Corner", "roof": "pitched", "material": "/Game/World/Kits/Mumbai/Colonial/MI_Colonial_Basalt" },
+        "market":   { "level_height_m": 3.2, "default_levels": 3, "module_width_m": 3.0, "ground": "/Game/World/Kits/Mumbai/Market/SM_Market_Shopfront", "upper": "/Game/World/Kits/Mumbai/Market/SM_Market_Upper", "corner": "/Game/World/Kits/Mumbai/Market/SM_Market_Corner", "roof": "flat_tank", "material": "/Game/World/Kits/Mumbai/Market/MI_Market_Paint" },
+        "industrial": { "level_height_m": 6.0, "default_levels": 2, "module_width_m": 6.0, "ground": "/Game/World/Kits/Mumbai/Docks/SM_Warehouse_Door", "upper": "/Game/World/Kits/Mumbai/Docks/SM_Warehouse_Wall", "corner": "/Game/World/Kits/Mumbai/Docks/SM_Warehouse_Corner", "roof": "pitched", "material": "/Game/World/Kits/Mumbai/Docks/MI_Warehouse_Tin" },
+        "office":   { "level_height_m": 3.6, "default_levels": 10, "module_width_m": 3.0, "ground": "/Game/World/Kits/Mumbai/Office/SM_Office_Lobby", "upper": "/Game/World/Kits/Mumbai/Office/SM_Office_Glass", "corner": "/Game/World/Kits/Mumbai/Office/SM_Office_Corner", "roof": "flat", "material": "/Game/World/Kits/Mumbai/Office/MI_Office_Glass" },
+        "worship":  { "level_height_m": 4.0, "default_levels": 2, "module_width_m": 3.0, "ground": "/Game/World/Kits/Mumbai/Worship/SM_Worship_Wall", "upper": "/Game/World/Kits/Mumbai/Worship/SM_Worship_Wall", "corner": "/Game/World/Kits/Mumbai/Worship/SM_Worship_Corner", "roof": "flat", "material": "/Game/World/Kits/Mumbai/Worship/MI_Worship_Lime" }
+      },
+      "zone_weights": {
+        "terminus_square": { "colonial": 0.6, "market": 0.3, "art_deco": 0.1 },
+        "bazaar_lanes":    { "market": 0.7, "chawl": 0.2, "colonial": 0.1 },
+        "chawl_blocks":    { "chawl": 0.85, "market": 0.15 },
+        "sea_face":        { "art_deco": 0.9, "colonial": 0.1 },
+        "harbour_docks":   { "industrial": 0.8, "colonial": 0.2 },
+        "business_strip":  { "colonial": 0.5, "office": 0.4, "art_deco": 0.1 },
+        "": { "chawl": 0.5, "market": 0.3, "colonial": 0.2 }
+      },
+      "tag_rules": [
+        { "tags": { "building:architecture": ["art_deco"] }, "kit": "art_deco" },
+        { "tags": { "building:architecture": ["colonial", "victorian", "neo-gothic", "gothic_revival", "indo-saracenic"] }, "kit": "colonial" },
+        { "tags": { "historic": ["*"] }, "kit": "colonial" },
+        { "tags": { "building": ["warehouse", "industrial", "hangar", "shed"] }, "kit": "industrial" },
+        { "tags": { "building": ["temple", "mosque", "church", "cathedral", "chapel", "synagogue", "gurdwara", "shrine"] }, "kit": "worship" },
+        { "tags": { "amenity": ["place_of_worship"] }, "kit": "worship" },
+        { "tags": { "building": ["office"] }, "kit": "office" },
+        { "tags": { "building": ["retail", "commercial", "kiosk"], "shop": ["*"] }, "kit": "market" }
+      ]
+    }
+  }
+}
