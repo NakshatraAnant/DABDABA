@@ -1,0 +1,421 @@
+{
+  "version": 1,
+  "rules": [
+    "40 emotes at launch (Game design, \"Emotes and animations\").",
+    "Emotes sold in the store have default_owned false and cosmetic equal to their store.json cosmetic id.",
+    "An emote is cosmetic: it never changes a fight, a race or a job."
+  ],
+  "wheel": {
+    "slots": 40,
+    "slots_per_page": 8,
+    "cooldown_s": 1.5
+  },
+  "emotes": [
+    {
+      "id": "emote_namaste",
+      "name": "Namaste",
+      "category": "greeting",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Namaste",
+      "duration_s": 2,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_adaab",
+      "name": "Adaab",
+      "category": "greeting",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Adaab",
+      "duration_s": 2,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_wave",
+      "name": "Wave",
+      "category": "greeting",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Wave",
+      "duration_s": 2,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_salute",
+      "name": "Salute",
+      "category": "greeting",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Salute",
+      "duration_s": 2,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_fist_bump",
+      "name": "Fist bump",
+      "category": "greeting",
+      "anim": "/Game/Characters/Animations/Emotes/AM_FistBump",
+      "duration_s": 1.5,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_hand_on_heart",
+      "name": "Hand on heart",
+      "category": "greeting",
+      "anim": "/Game/Characters/Animations/Emotes/AM_HandOnHeart",
+      "duration_s": 2,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_head_wobble",
+      "name": "Auto driver's head-wobble",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_HeadWobble",
+      "duration_s": 2,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_facepalm",
+      "name": "Facepalm",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Facepalm",
+      "duration_s": 2,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_shrug",
+      "name": "Shrug",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Shrug",
+      "duration_s": 1.5,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_clap",
+      "name": "Clap",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Clap",
+      "duration_s": 3,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_thumbs_up",
+      "name": "Thumbs up",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_ThumbsUp",
+      "duration_s": 1.5,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_laugh",
+      "name": "Laugh",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Laugh",
+      "duration_s": 3,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_think",
+      "name": "Stroke your chin",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Think",
+      "duration_s": 3,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_point",
+      "name": "Point",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Point",
+      "duration_s": 1.5,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_come_here",
+      "name": "Come here",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_ComeHere",
+      "duration_s": 2,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_finger_wag",
+      "name": "Not happening",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_FingerWag",
+      "duration_s": 2,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_bargain",
+      "name": "Bargain",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Bargain",
+      "duration_s": 3,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_phone_call",
+      "name": "Take a call",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_PhoneCall",
+      "duration_s": 6,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_chai_sip",
+      "name": "Sip chai",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_ChaiSip",
+      "duration_s": 4,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_cross_arms",
+      "name": "Cross your arms",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_CrossArms",
+      "duration_s": 4,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_sit_ground",
+      "name": "Sit on the ground",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_SitGround",
+      "duration_s": 6,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_squat",
+      "name": "Squat and wait",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Squat",
+      "duration_s": 6,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_lean_wall",
+      "name": "Lean on the wall",
+      "category": "reaction",
+      "anim": "/Game/Characters/Animations/Emotes/AM_LeanWall",
+      "duration_s": 6,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_dance_bhangra",
+      "name": "Bhangra",
+      "category": "dance",
+      "anim": "/Game/Characters/Animations/Emotes/AM_DanceBhangra",
+      "duration_s": 6,
+      "loop": true,
+      "default_owned": false,
+      "allowed_in_vehicle": false,
+      "cosmetic": "emote_dance_bhangra"
+    },
+    {
+      "id": "emote_dance_lungi",
+      "name": "Lungi shuffle",
+      "category": "dance",
+      "anim": "/Game/Characters/Animations/Emotes/AM_DanceLungi",
+      "duration_s": 6,
+      "loop": true,
+      "default_owned": false,
+      "allowed_in_vehicle": false,
+      "cosmetic": "emote_dance_lungi"
+    },
+    {
+      "id": "emote_garba_step",
+      "name": "Garba step",
+      "category": "dance",
+      "anim": "/Game/Characters/Animations/Emotes/AM_GarbaStep",
+      "duration_s": 6,
+      "loop": true,
+      "default_owned": false,
+      "allowed_in_vehicle": false,
+      "cosmetic": "emote_garba_step"
+    },
+    {
+      "id": "emote_dance_naagin",
+      "name": "Naagin dance",
+      "category": "dance",
+      "anim": "/Game/Characters/Animations/Emotes/AM_DanceNaagin",
+      "duration_s": 6,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_dance_thumka",
+      "name": "Thumka",
+      "category": "dance",
+      "anim": "/Game/Characters/Animations/Emotes/AM_DanceThumka",
+      "duration_s": 5,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_dance_filmi_hero",
+      "name": "Filmi hero entry",
+      "category": "dance",
+      "anim": "/Game/Characters/Animations/Emotes/AM_DanceFilmiHero",
+      "duration_s": 5,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_dance_tapori",
+      "name": "Tapori step",
+      "category": "dance",
+      "anim": "/Game/Characters/Animations/Emotes/AM_DanceTapori",
+      "duration_s": 6,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_cover_drive",
+      "name": "Cover drive",
+      "category": "cricket",
+      "anim": "/Game/Characters/Animations/Emotes/AM_CoverDrive",
+      "duration_s": 2.5,
+      "loop": false,
+      "default_owned": false,
+      "allowed_in_vehicle": false,
+      "cosmetic": "emote_cover_drive"
+    },
+    {
+      "id": "emote_helicopter_shot",
+      "name": "Helicopter shot",
+      "category": "cricket",
+      "anim": "/Game/Characters/Animations/Emotes/AM_HelicopterShot",
+      "duration_s": 2.5,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_bowling_action",
+      "name": "Bowling run-up",
+      "category": "cricket",
+      "anim": "/Game/Characters/Animations/Emotes/AM_BowlingAction",
+      "duration_s": 3,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_umpire_out",
+      "name": "Umpire: out!",
+      "category": "cricket",
+      "anim": "/Game/Characters/Animations/Emotes/AM_UmpireOut",
+      "duration_s": 2,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_howzat",
+      "name": "Howzat appeal",
+      "category": "cricket",
+      "anim": "/Game/Characters/Animations/Emotes/AM_Howzat",
+      "duration_s": 2,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_six_signal",
+      "name": "Six signal",
+      "category": "cricket",
+      "anim": "/Game/Characters/Animations/Emotes/AM_SixSignal",
+      "duration_s": 2,
+      "loop": false,
+      "default_owned": true,
+      "allowed_in_vehicle": true
+    },
+    {
+      "id": "emote_phuljhadi_spin",
+      "name": "Phuljhadi spin",
+      "category": "festival",
+      "anim": "/Game/Characters/Animations/Emotes/AM_PhuljhadiSpin",
+      "duration_s": 5,
+      "loop": true,
+      "default_owned": false,
+      "allowed_in_vehicle": false,
+      "cosmetic": "emote_phuljhadi_spin"
+    },
+    {
+      "id": "emote_gulal_toss",
+      "name": "Gulal toss",
+      "category": "festival",
+      "anim": "/Game/Characters/Animations/Emotes/AM_GulalToss",
+      "duration_s": 3,
+      "loop": false,
+      "default_owned": false,
+      "allowed_in_vehicle": false,
+      "cosmetic": "emote_gulal_toss"
+    },
+    {
+      "id": "emote_kite_pull",
+      "name": "Kite pull",
+      "category": "festival",
+      "anim": "/Game/Characters/Animations/Emotes/AM_KitePull",
+      "duration_s": 5,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    },
+    {
+      "id": "emote_traffic_direct",
+      "name": "Direct traffic",
+      "category": "job",
+      "anim": "/Game/Characters/Animations/Emotes/AM_TrafficDirect",
+      "duration_s": 6,
+      "loop": true,
+      "default_owned": true,
+      "allowed_in_vehicle": false
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+[
+  {
+    "Name": "daily_evening_event",
+    "Id": "daily_evening_event",
+    "DisplayName": "Evening server event",
+    "Kind": "daily",
+    "StartHourIst": 21,
+    "StartMinute": 0,
+    "DurationMinutes": 45,
+    "Variants": [
+      "police_raid",
+      "vip_convoy",
+      "flash_market"
+    ],
+    "NotifyMinutesBefore": 10,
+    "bPush": true
+  },
+  {
+    "Name": "weekly_store_rotation",
+    "Id": "weekly_store_rotation",
+    "DisplayName": "Store rotation",
+    "Kind": "store_rotation",
+    "Weekday": 0,
+    "StartHourIst": 10,
+    "StartMinute": 0,
+    "DurationMinutes": 0,
+    "NotifyMinutesBefore": 0,
+    "bPush": false
+  },
+  {
+    "Name": "weekly_roleplay_night",
+    "Id": "weekly_roleplay_night",
+    "DisplayName": "Community roleplay night",
+    "Kind": "weekly",
+    "Weekday": 2,
+    "StartHourIst": 19,
+    "StartMinute": 30,
+    "DurationMinutes": 90,
+    "Variants": [
+      "wedding",
+      "film_shoot",
+      "election_debate"
+    ],
+    "NotifyMinutesBefore": 30,
+    "bPush": true
+  },
+  {
+    "Name": "weekly_heist_weekend",
+    "Id": "weekly_heist_weekend",
+    "DisplayName": "Heist weekend",
+    "Kind": "weekly",
+    "Weekday": 4,
+    "StartHourIst": 18,
+    "StartMinute": 0,
+    "DurationMinutes": 3240,
+    "NotifyMinutesBefore": 30,
+    "bPush": true
+  },
+  {
+    "Name": "weekly_turf_war_afternoon",
+    "Id": "weekly_turf_war_afternoon",
+    "DisplayName": "Turf war window",
+    "Kind": "weekly",
+    "Weekday": 5,
+    "StartHourIst": 15,
+    "StartMinute": 0,
+    "DurationMinutes": 120,
+    "NotifyMinutesBefore": 15,
+    "bPush": true
+  },
+  {
+    "Name": "weekly_turf_war_night",
+    "Id": "weekly_turf_war_night",
+    "DisplayName": "Turf war window",
+    "Kind": "weekly",
+    "Weekday": 5,
+    "StartHourIst": 22,
+    "StartMinute": 0,
+    "DurationMinutes": 120,
+    "NotifyMinutesBefore": 15,
+    "bPush": true
+  },
+  {
+    "Name": "weekly_race_finals",
+    "Id": "weekly_race_finals",
+    "DisplayName": "Street race league finals",
+    "Kind": "weekly",
+    "Weekday": 6,
+    "StartHourIst": 19,
+    "StartMinute": 0,
+    "DurationMinutes": 90,
+    "NotifyMinutesBefore": 30,
+    "bPush": true
+  },
+  {
+    "Name": "season_1_arrival",
+    "Id": "season_1_arrival",
+    "DisplayName": "Season 1: Arrival",
+    "Kind": "season",
+    "StartDate": "2027-10-25",
+    "EndDate": "2028-01-02",
+    "Theme": "Launch city opens",
+    "Collection": "outfits",
+    "NotifyMinutesBefore": 0,
+    "bPush": true
+  },
+  {
+    "Name": "season_2_patang",
+    "Id": "season_2_patang",
+    "DisplayName": "Season 2: Patang",
+    "Kind": "season",
+    "StartDate": "2028-01-03",
+    "EndDate": "2028-03-19",
+    "Theme": "Makar Sankranti kite battles on rooftops, then Holi colours",
+    "Collection": "sankranti",
+    "NotifyMinutesBefore": 0,
+    "bPush": true
+  },
+  {
+    "Name": "season_3_stadium",
+    "Id": "season_3_stadium",
+    "DisplayName": "Season 3: Stadium",
+    "Kind": "season",
+    "StartDate": "2028-03-20",
+    "EndDate": "2028-05-28",
+    "Theme": "Cricket season: street cricket and watch parties",
+    "Collection": "stadium",
+    "NotifyMinutesBefore": 0,
+    "bPush": true
+  },
+  {
+    "Name": "season_4_monsoon",
+    "Id": "season_4_monsoon",
+    "DisplayName": "Season 4: Monsoon",
+    "Kind": "season",
+    "StartDate": "2028-05-29",
+    "EndDate": "2028-08-13",
+    "Theme": "Floods, landslides on the ghats, umbrella fashion",
+    "Collection": "monsoon",
+    "NotifyMinutesBefore": 0,
+    "bPush": true
+  },
+  {
+    "Name": "season_5_utsav",
+    "Id": "season_5_utsav",
+    "DisplayName": "Season 5: Utsav",
+    "Kind": "season",
+    "StartDate": "2028-08-14",
+    "EndDate": "2028-10-29",
+    "Theme": "Ganesh pandals, Navratri garba nights, Diwali lights",
+    "Collection": "diwali",
+    "NotifyMinutesBefore": 0,
+    "bPush": true
+  },
+  {
+    "Name": "season_6_highway",
+    "Id": "season_6_highway",
+    "DisplayName": "Season 6: Highway",
+    "Kind": "season",
+    "StartDate": "2028-10-30",
+    "EndDate": "2029-01-07",
+    "Theme": "The first intercity highway and the second city",
+    "Collection": "vehicle_skins",
+    "NotifyMinutesBefore": 0,
+    "bPush": true
+  }
+]

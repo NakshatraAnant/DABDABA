@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "note": "Body needs (docs/01_Game_design.md, 'Body needs'). Values run 0 (empty) to 100 (satisfied). drain_real_seconds is the real time from 100 to 0 while awake and at rest. Below low_threshold the 'low' effects apply; below critical_threshold the 'critical' effects apply instead. Rules and tests: Game/Source/BharatRules/*/NeedsRules.*.",
+  "needs": [
+    {
+      "id": "hunger", "name": "Hunger", "fixed_by": "Food stalls, restaurants, home cooking",
+      "drain_real_seconds": 7200, "heat_drain_multiplier": 1.0, "heat_threshold_c": 32, "exertion_drain_multiplier": 1.5,
+      "sleep_drain_multiplier": 0.5, "sleep_restore_real_seconds": 0,
+      "low_threshold": 30, "critical_threshold": 10,
+      "low": { "stamina_max_multiplier": 0.85, "stamina_regen_multiplier": 0.8, "edge_blur": 0, "reaction_delay_s": 0, "driving_blur": 0, "npc_reacts": false, "job_refusal": false },
+      "critical": { "stamina_max_multiplier": 0.6, "stamina_regen_multiplier": 0.5, "edge_blur": 0, "reaction_delay_s": 0, "driving_blur": 0, "npc_reacts": false, "job_refusal": false },
+      "health_loss_per_minute_at_zero": 1.0
+    },
+    {
+      "id": "thirst", "name": "Thirst", "fixed_by": "Water, chai, juice",
+      "drain_real_seconds": 5400, "heat_drain_multiplier": 1.5, "heat_threshold_c": 32, "exertion_drain_multiplier": 2.0,
+      "sleep_drain_multiplier": 0.5, "sleep_restore_real_seconds": 0,
+      "low_threshold": 30, "critical_threshold": 10,
+      "low": { "stamina_max_multiplier": 0.9, "stamina_regen_multiplier": 1.0, "edge_blur": 0.25, "reaction_delay_s": 0, "driving_blur": 0, "npc_reacts": false, "job_refusal": false },
+      "critical": { "stamina_max_multiplier": 0.7, "stamina_regen_multiplier": 0.7, "edge_blur": 0.6, "reaction_delay_s": 0, "driving_blur": 0, "npc_reacts": false, "job_refusal": false },
+      "health_loss_per_minute_at_zero": 0
+    },
+    {
+      "id": "energy", "name": "Energy", "fixed_by": "Sleep at home or a rented room",
+      "drain_real_seconds": 14400, "heat_drain_multiplier": 1.0, "heat_threshold_c": 32, "exertion_drain_multiplier": 1.25,
+      "sleep_drain_multiplier": 1.0, "sleep_restore_real_seconds": 3600,
+      "low_threshold": 25, "critical_threshold": 10,
+      "low": { "stamina_max_multiplier": 1.0, "stamina_regen_multiplier": 0.85, "edge_blur": 0, "reaction_delay_s": 0.15, "driving_blur": 0, "npc_reacts": false, "job_refusal": false },
+      "critical": { "stamina_max_multiplier": 1.0, "stamina_regen_multiplier": 0.6, "edge_blur": 0, "reaction_delay_s": 0.35, "driving_blur": 0.5, "npc_reacts": false, "job_refusal": false },
+      "health_loss_per_minute_at_zero": 0
+    },
+    {
+      "id": "hygiene", "name": "Hygiene", "fixed_by": "Bath at home, public facilities",
+      "drain_real_seconds": 21600, "heat_drain_multiplier": 1.0, "heat_threshold_c": 32, "exertion_drain_multiplier": 1.5,
+      "sleep_drain_multiplier": 0.5, "sleep_restore_real_seconds": 0,
+      "low_threshold": 30, "critical_threshold": 15,
+      "low": { "stamina_max_multiplier": 1.0, "stamina_regen_multiplier": 1.0, "edge_blur": 0, "reaction_delay_s": 0, "driving_blur": 0, "npc_reacts": true, "job_refusal": false },
+      "critical": { "stamina_max_multiplier": 1.0, "stamina_regen_multiplier": 1.0, "edge_blur": 0, "reaction_delay_s": 0, "driving_blur": 0, "npc_reacts": true, "job_refusal": true },
+      "health_loss_per_minute_at_zero": 0
+    }
+  ]
+}

@@ -117,3 +117,59 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-114 Sea as a lake body.** The sea uses `WaterBodyLake` with a closed outline, because `WaterBodyOcean` expects its spline around land.
 
 **D-115 One set of speed limits.** `fines.json` is the source: 50 km/h in the city and 20 km/h in Bazaar Lanes. `zones.json` must match it, and the data build fails if it does not, so traffic never drives to one limit while players are fined at another.
+
+## Nakama backend (WS-C)
+
+**D-201 Double-entry ledger.** Every posting sums to zero. `mint` and `sink` are system owners for money created and spent. Cash and bank balance together as rupees; Gold balances alone and never becomes Cash.
+
+**D-202 One atomic statement.** Nakama's TypeScript runtime has no SQL transactions, so money, items and guarded side effects run inside one SQL function, `ledger_post_group`.
+
+**D-203 Idempotency.** Client keys are scoped to account and RPC. A repeat returns the first stored reply. VIP daily and pass claims use natural keys, so a repeat grants nothing.
+
+**D-204 Shop and service split.** `shop_buy` sells counter goods. Fuel, hospital and towing go through `srv_charge`. Unavoidable hospital and towing bills take what the player has and waive the rest.
+
+**D-205 Transfers.** Bank to bank, on the same server, between different accounts. The sender pays the 5% fee. The daily cap applies to both sides.
+
+**D-206 New-player protection.** It counts account playtime, not character age.
+
+**D-207 Age from birth year.** The minimum age uses the oldest possible age. Adult features use the youngest, so they unlock a year late rather than early.
+
+**D-208 Account deletion.** There is a 7-day grace period. Ledger, purchase and moderation rows stay under a pseudonymous id.
+
+**D-209 Licences.** Learner and full licences use up fee receipts bought at the counter. Driving jobs need a full licence. A suspended licence must be renewed, and unpaid challans block renewal.
+
+**D-210 Weapon licence.** It needs level 5 and a clean police check.
+
+**D-211 Robbery.** A shop till cools down for 1 game day per server. Heists pay only after the final stage.
+
+**D-212 Shifts.** A shift starts with the first task and ends after 20 idle minutes. Minted pay is capped per minute across the shift. Salary is paid once a shift.
+
+**D-213 Property.** One flat per character. Tax builds up and is worked out when read. Rent can be paid up to 2 periods ahead.
+
+**D-214 Store rotation.** Only featured cosmetics can be bought.
+
+**D-215 VIP.** A 30-day product that does not renew; buying again adds time.
+
+**D-216 Refunds.** Refunded Gold is taken back. Gold already spent becomes a debt that later Gold settles first.
+
+**D-217 Season pass.** Ten-week seasons start from `BHARAT_SEASON1_START`. Until the table lists rewards, free rewards come every 10th tier and paid ones every 5th.
+
+**D-218 Strikes.** Warning, 24 h mute, 3-day ban, 7-day ban, then permanent ban.
+
+**D-219 Moderation reaching game servers.** Game servers poll `srv_moderation_poll` to kick players. Nakama does not call them.
+
+**D-220 History missions.** Only rows with status `full` can start. Any mission touching a High-sensitivity place is refused. Rewards are a badge, guide knowledge and listed period clothing.
+
+**D-221 Edgegap start.** Nakama polls briefly, then returns `starting`, and the client polls `history_session_status`.
+
+**D-222 Number plates.** Plates use the invented prefix "CT".
+
+**D-223 Client age reports.** `account_age_signal` can only remove `verified_adult`. Granting it needs proof the backend checks itself. Reported ages are neither stored nor logged. Until that check exists, voice (D-035) is off for everyone.
+
+**D-224 Refused shots.** Repeated `hit_validation` events open one automatic cheating report and do not change reputation.
+
+**D-225 Deployment keys.** The container refuses to start if a required key is missing. `npm run dev-env` makes random development keys.
+
+**D-226 Purchases recorded by Google's token.** The backend extracts Google's purchase token from what the client sends (bare token, receipt JSON, or Unreal's base64 envelope) and records purchases only under that. The receipt must name this app and product, and Google's order id is unique in the database too. Recording the client's raw text would let one purchase be claimed many times.
+
+**D-227 History session limits.** A leader can start one session a minute and five an hour, because each one is a paid server. Players who blocked each other cannot be put in one party, and the caller only sees `user_not_found`.

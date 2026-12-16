@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "note": "Injuries per body part, crash injuries and treatment (docs/01_Game_design.md 'Injuries' and 'Death'; DECISIONS.md D-027). Treatment items are prices.json ids priced by Nakama through srv_charge. Crash bands: the fastest band of the exposure at or below the impact speed applies; open = two- and three-wheelers and pedestrians (helmet matters), enclosed = cars (seatbelt matters). Rules and tests: Game/Source/BharatRules/*/InjuryRules.*.",
+  "injuries": [
+    {
+      "id": "bleeding_minor",
+      "name": "Bleeding",
+      "kind": "bleeding",
+      "health_per_second": 0.1,
+      "treatment_item": "hosp_bleeding",
+      "first_aid_stops": true,
+      "speed_multiplier": 1,
+      "blocks_sprint": false,
+      "blocks_two_wheeler": false,
+      "blocks_aim": false,
+      "vision_blur": 0,
+      "hud_text": "Losing health slowly. Bandage now."
+    },
+    {
+      "id": "bleeding_severe",
+      "name": "Heavy bleeding",
+      "kind": "bleeding",
+      "health_per_second": 0.4,
+      "treatment_item": "hosp_bleeding",
+      "first_aid_stops": true,
+      "speed_multiplier": 1,
+      "blocks_sprint": false,
+      "blocks_two_wheeler": false,
+      "blocks_aim": false,
+      "vision_blur": 0,
+      "hud_text": "Losing health fast. Bandage now."
+    },
+    {
+      "id": "fracture_arm",
+      "name": "Broken arm",
+      "kind": "fracture",
+      "health_per_second": 0,
+      "treatment_item": "hosp_fracture",
+      "first_aid_stops": false,
+      "speed_multiplier": 1,
+      "blocks_sprint": false,
+      "blocks_two_wheeler": false,
+      "blocks_aim": true,
+      "vision_blur": 0,
+      "hud_text": "Can't aim."
+    },
+    {
+      "id": "fracture_leg",
+      "name": "Broken leg",
+      "kind": "fracture",
+      "health_per_second": 0,
+      "treatment_item": "hosp_fracture",
+      "first_aid_stops": false,
+      "speed_multiplier": 0.45,
+      "blocks_sprint": true,
+      "blocks_two_wheeler": true,
+      "blocks_aim": false,
+      "vision_blur": 0,
+      "hud_text": "Limping, no running, can't ride two-wheelers."
+    },
+    {
+      "id": "head_injury",
+      "name": "Head injury",
+      "kind": "head",
+      "health_per_second": 0,
+      "treatment_item": "hosp_head_injury",
+      "first_aid_stops": false,
+      "speed_multiplier": 1,
+      "blocks_sprint": false,
+      "blocks_two_wheeler": false,
+      "blocks_aim": false,
+      "vision_blur": 0.5,
+      "hud_text": "Blurred vision."
+    },
+    {
+      "id": "collapse",
+      "name": "Collapsed",
+      "kind": "collapse",
+      "health_per_second": 0,
+      "treatment_item": "hosp_emergency",
+      "first_aid_stops": false,
+      "speed_multiplier": 0,
+      "blocks_sprint": true,
+      "blocks_two_wheeler": true,
+      "blocks_aim": true,
+      "vision_blur": 0.8,
+      "hud_text": "Waiting for help."
+    }
+  ],
+  "crash_bands": [
+    {
+      "id": "open_15",
+      "exposure": "open",
+      "min_speed_kmh": 15,
+      "head_damage": 8,
+      "torso_damage": 6,
+      "limb_damage": 10,
+      "limb_hits": 1,
+      "bleed_chance": 0.4,
+      "fracture_chance": 0.1,
+      "head_injury_chance": 0.25,
+      "helmet_head_damage_multiplier": 0.3,
+      "helmet_head_injury_multiplier": 0.1,
+      "seatbelt_damage_multiplier": 1,
+      "seatbelt_head_injury_multiplier": 1
+    },
+    {
+      "id": "open_30",
+      "exposure": "open",
+      "min_speed_kmh": 30,
+      "head_damage": 20,
+      "torso_damage": 12,
+      "limb_damage": 18,
+      "limb_hits": 2,
+      "bleed_chance": 0.6,
+      "fracture_chance": 0.35,
+      "head_injury_chance": 0.6,
+      "helmet_head_damage_multiplier": 0.3,
+      "helmet_head_injury_multiplier": 0.1,
+      "seatbelt_damage_multiplier": 1,
+      "seatbelt_head_injury_multiplier": 1
+    },
+    {
+      "id": "open_50",
+      "exposure": "open",
+      "min_speed_kmh": 50,
+      "head_damage": 45,
+      "torso_damage": 25,
+      "limb_damage": 28,
+      "limb_hits": 2,
+      "bleed_chance": 0.8,
+      "fracture_chance": 0.6,
+      "head_injury_chance": 0.9,
+      "helmet_head_damage_multiplier": 0.35,
+      "helmet_head_injury_multiplier": 0.15,
+      "seatbelt_damage_multiplier": 1,
+      "seatbelt_head_injury_multiplier": 1
+    },
+    {
+      "id": "open_80",
+      "exposure": "open",
+      "min_speed_kmh": 80,
+      "head_damage": 90,
+      "torso_damage": 45,
+      "limb_damage": 40,
+      "limb_hits": 3,
+      "bleed_chance": 0.95,
+      "fracture_chance": 0.85,
+      "head_injury_chance": 1,
+      "helmet_head_damage_multiplier": 0.45,
+      "helmet_head_injury_multiplier": 0.3,
+      "seatbelt_damage_multiplier": 1,
+      "seatbelt_head_injury_multiplier": 1
+    },
+    {
+      "id": "enclosed_25",
+      "exposure": "enclosed",
+      "min_speed_kmh": 25,
+      "head_damage": 6,
+      "torso_damage": 8,
+      "limb_damage": 6,
+      "limb_hits": 1,
+      "bleed_chance": 0.2,
+      "fracture_chance": 0.05,
+      "head_injury_chance": 0.2,
+      "helmet_head_damage_multiplier": 1,
+      "helmet_head_injury_multiplier": 1,
+      "seatbelt_damage_multiplier": 0.4,
+      "seatbelt_head_injury_multiplier": 0.2
+    },
+    {
+      "id": "enclosed_50",
+      "exposure": "enclosed",
+      "min_speed_kmh": 50,
+      "head_damage": 25,
+      "torso_damage": 25,
+      "limb_damage": 15,
+      "limb_hits": 1,
+      "bleed_chance": 0.5,
+      "fracture_chance": 0.3,
+      "head_injury_chance": 0.7,
+      "helmet_head_damage_multiplier": 1,
+      "helmet_head_injury_multiplier": 1,
+      "seatbelt_damage_multiplier": 0.35,
+      "seatbelt_head_injury_multiplier": 0.2
+    },
+    {
+      "id": "enclosed_80",
+      "exposure": "enclosed",
+      "min_speed_kmh": 80,
+      "head_damage": 60,
+      "torso_damage": 45,
+      "limb_damage": 30,
+      "limb_hits": 2,
+      "bleed_chance": 0.8,
+      "fracture_chance": 0.6,
+      "head_injury_chance": 1,
+      "helmet_head_damage_multiplier": 1,
+      "helmet_head_injury_multiplier": 1,
+      "seatbelt_damage_multiplier": 0.35,
+      "seatbelt_head_injury_multiplier": 0.25
+    },
+    {
+      "id": "enclosed_110",
+      "exposure": "enclosed",
+      "min_speed_kmh": 110,
+      "head_damage": 100,
+      "torso_damage": 70,
+      "limb_damage": 40,
+      "limb_hits": 3,
+      "bleed_chance": 1,
+      "fracture_chance": 0.85,
+      "head_injury_chance": 1,
+      "helmet_head_damage_multiplier": 1,
+      "helmet_head_injury_multiplier": 1,
+      "seatbelt_damage_multiplier": 0.45,
+      "seatbelt_head_injury_multiplier": 0.4
+    }
+  ],
+  "settings": [
+    {
+      "id": "max_health",
+      "value": 100,
+      "note": "Must equal weapons.json health_max (D-027)."
+    },
+    {
+      "id": "severe_bleed_damage",
+      "value": 25,
+      "note": "A bleeding hit at or above this damage bleeds severely."
+    },
+    {
+      "id": "head_injury_damage",
+      "value": 15,
+      "note": "A head hit at or above this damage causes a head injury."
+    },
+    {
+      "id": "blood_loss_per_health",
+      "value": 1,
+      "note": "Blood volume percent lost per health point lost to bleeding."
+    },
+    {
+      "id": "downed_health",
+      "value": 0,
+      "note": "Collapse at this health or below ('critical health')."
+    },
+    {
+      "id": "collapse_blood_volume",
+      "value": 40,
+      "note": "Collapse at this blood volume percent or below."
+    },
+    {
+      "id": "surgery_blood_volume",
+      "value": 55,
+      "note": "Below this blood volume the hospital operates."
+    },
+    {
+      "id": "armour_fracture_multiplier",
+      "value": 0,
+      "note": "Armour-stopped rounds do not break bones."
+    },
+    {
+      "id": "revive_health",
+      "value": 25,
+      "note": "Health after a medic or ambulance crew revives a collapsed player."
+    },
+    {
+      "id": "hospital_health",
+      "value": 100,
+      "note": "Health after hospital treatment."
+    },
+    {
+      "id": "ambulance_eta_seconds",
+      "value": 75,
+      "note": "NPC ambulance arrival time after a call (D-021: NPC-driven in v1)."
+    },
+    {
+      "id": "giveup_after_seconds",
+      "value": 60,
+      "note": "A collapsed player may choose the hospital after this long (D-305)."
+    },
+    {
+      "id": "first_aid_seconds",
+      "value": 6,
+      "note": "Time to apply a first-aid kit; moving cancels it."
+    },
+    {
+      "id": "memory_loss_minutes",
+      "value": 15,
+      "note": "Roleplay rule: after waking in hospital the character remembers nothing of the last N minutes."
+    },
+    {
+      "id": "first_aid_item",
+      "text": "med_first_aid_kit",
+      "note": "Consumed through srv_item_consume."
+    },
+    {
+      "id": "ambulance_item",
+      "text": "svc_ambulance",
+      "note": "Charged through srv_charge with the hospital bill."
+    },
+    {
+      "id": "surgery_item",
+      "text": "hosp_surgery",
+      "note": "Charged when surgery is needed."
+    },
+    {
+      "id": "hospital_pay_from",
+      "text": "bank",
+      "note": "Health mockup: hospital bills are paid from your bank in Cash; falls back to cash."
+    },
+    {
+      "id": "first_aid_reach_cm",
+      "value": 250,
+      "note": "How close (cm) the helper must stay while applying a first-aid kit."
+    },
+    {
+      "id": "hospital_blood_volume",
+      "value": 100,
+      "note": "Blood volume (percent) after hospital treatment."
+    }
+  ]
+}

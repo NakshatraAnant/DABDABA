@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "rules": [
+    "Graphics tiers from docs/02_Technical_design.md: Standard 720p (4-6 GB), High 900p (6-8 GB), Ultra 1080p+ (8 GB+).",
+    "RAM sets the ceiling, a known chipset can lower it, and the 15-second benchmark lowers it further (D-605).",
+    "chipset_hints are case-insensitive substrings of the Android SoC model; the highest tier that matches wins.",
+    "Caps must match the bharat.* CVars in Game/Config/DefaultDeviceProfiles.ini; the profile is applied, the table explains it."
+  ],
+  "tiers": [
+    {
+      "id": "standard", "name": "Standard", "tier_index": 0, "device_profile": "Android_Standard",
+      "min_ram_gb": 4, "benchmark_min_p10_fps": 0, "render_height": 720,
+      "max_npcs": 30, "max_cars": 25, "draw_distance_m": 400,
+      "draw_call_budget": 200, "triangle_budget": 400000, "memory_budget_mb": 1800,
+      "chipset_hints": ["sm4", "sm6", "sm7125", "sm7150", "sm7225", "sm7250", "mt67", "mt683", "mt685", "helio", "s5e8535", "s5e8825", "s5e3830", "exynos850", "ums", "unisoc", "t606", "t612", "t616"]
+    },
+    {
+      "id": "high", "name": "High", "tier_index": 1, "device_profile": "Android_High",
+      "min_ram_gb": 6, "benchmark_min_p10_fps": 26, "render_height": 900,
+      "max_npcs": 50, "max_cars": 35, "draw_distance_m": 700,
+      "draw_call_budget": 400, "triangle_budget": 900000, "memory_budget_mb": 3000,
+      "chipset_hints": ["sm7325", "sm7350", "sm7435", "sm7450", "sm7475", "sm7550", "sm7635", "sm7675", "sm8250", "sm8350", "sm8450", "sm8475", "mt6877", "mt6878", "mt6886", "mt6891", "mt6893", "mt6895", "mt6896", "mt6897", "mt6983", "s5e8835", "s5e8845", "s5e9925", "gs101", "gs201"]
+    },
+    {
+      "id": "ultra", "name": "Ultra", "tier_index": 2, "device_profile": "Android_Ultra",
+      "min_ram_gb": 8, "benchmark_min_p10_fps": 27, "render_height": 1080,
+      "max_npcs": 70, "max_cars": 45, "draw_distance_m": 1000,
+      "draw_call_budget": 700, "triangle_budget": 1800000, "memory_budget_mb": 4500,
+      "chipset_hints": ["sm8550", "sm8635", "sm8650", "sm8735", "sm8750", "sm8850", "mt6985", "mt6989", "mt6991", "s5e9945", "s5e9955", "zuma", "tensor g4", "tensor g5"]
+    }
+  ]
+}

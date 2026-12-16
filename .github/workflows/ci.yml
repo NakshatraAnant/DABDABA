@@ -76,10 +76,10 @@ jobs:
       - name: Unit and PGlite integration tests
         run: npm test
       - name: Bundle the runtime module
-        run: npm run build
+        run: npm run build && npm run check-bundle
       - name: Start Nakama and Postgres
         run: |
-          cp .env.example .env
+          npm run dev-env
           docker compose up -d --wait
       - name: Live tests against Nakama
         env:

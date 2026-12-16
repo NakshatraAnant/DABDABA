@@ -118,6 +118,13 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `ads_claim_reward` | `{character_id, reward_id, ad_unit, ad_impression_id}` | `{reward}` |
 | `report_player` | `{target_user_id, reason, details, clip_id?, chat_excerpt}` | `{report_id}` |
 | `block_player` / `unblock_player` | `{target_user_id}` | `{}` |
+| `block_list` | `{}` | `{blocked:[user_id]}` |
+| `account_age_signal` | `{status, age_lower, age_upper}` | `{profile}`. Can only remove `verified_adult`, never grant it (D-223) |
+| `account_delete_cancel` | `{}` | `{profile}` |
+| `name_check` | `{name}` | Whether a character name is allowed and free |
+| `property_pay_rent` / `property_pay_tax` | `{character_id, idempotency_key}` plus the property | `{wallet, ...}` |
+| `faction_applications` / `faction_leave` / `faction_promote` / `faction_bank_deposit` / `faction_bank_withdraw` | see `Server/nakama/src/rpc/factions.ts` | Faction management; rank checks on the server |
+| `history_session_status` | `{session_id}` | `{session_id, status, host, port, ticket}`; poll while `starting` |
 | `history_progress` | `{}` | `{badges, completed_missions, guide_licences}` |
 | `mod_queue` / `mod_action` | moderators only | review queue / `{action}` |
 
@@ -141,6 +148,14 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `srv_playtime_heartbeat` | `{user_id, seconds}` | Daily time limits from the 2026 Rules |
 | `srv_report_clip` | `{report_id, clip_uri, chat_log}` | Attaches the 60 s clip to a report |
 | `srv_heat_event` | `{character_id, kind}` | Moderation flags (random killing) and street-rep penalties |
+| `srv_inventory_list` | `{character_id}` | Item quantities |
+| `srv_jail_release` / `srv_licence_grant` / `srv_faction_duty` / `srv_faction_set_rank` | see `src/rpc/law.ts`, `src/rpc/factions.ts` | Jail end, licence after the test (`{character_id, licence_class, kind}`), police duty, rank |
+| `srv_ad_rewards_pending` | `{character_id}` | Collects fuel and jail-minute ad rewards to apply in the world |
+| `srv_iap_refund` / `srv_pass_xp` | `{purchase_token}` / `{user_id, xp, source, idempotency_key?}` | Revokes a purchase; season pass XP |
+| `srv_set_verified_adult` | `{user_id, verified}` | Only after a check the backend can trust |
+| `srv_process_deletions` / `srv_moderation_poll` / `srv_mod_grant` | see `src/rpc/account.ts`, `src/rpc/social.ts` | Hourly deletions; kicks and mutes for game servers; moderator roles |
+
+Details: `srv_heat_event` kinds are `crime` (with `crime_id`), `random_killing` and `hit_validation`, with optional `ref` and `rp_context`. `arresting_officer` is a police character id or `npc_police`. `srv_history_complete` also takes `quiz_passed` and returns `guides:[{place_id, knowledge, licensed}]`.
 
 ## 5. Ledger
 
@@ -226,5 +241,6 @@ These names and signatures are fixed so workstreams can call each other before t
 | Item | Must provide |
 | --- | --- |
 | RPC `history_start_session` (client) | `{mission_id, party_user_ids[], return:{server_id, x, y, z, yaw}}` → `{session_id, host, port, ticket}`. Nakama deploys an Edgegap session server through the Edgegap API (`EDGEGAP_API_TOKEN` on the backend), or returns a fixed local server when `BHARAT_HISTORY_LOCAL_SERVER` is set. |
+| `history_start_session` limits | The reply also has `status` (`ready` or `starting`). One start a minute and five an hour per leader, otherwise `cooldown` (D-227). |
 | RPC `srv_history_session_ticket` (server) | `{ticket}` → `{user_id, mission_id, session_id, return}`; the session server checks each joining player. |
 | `UBharatHistorySubsystem` (`History/BharatHistorySubsystem.h`, world) | `bool CanStartMission(FName MissionId, FText& OutReason) const`, `void StartMission(FName MissionId)`, event `OnMissionCompleted`. |

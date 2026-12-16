@@ -1,0 +1,25 @@
+{
+  "name": "bharat-nakama",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nakama TypeScript runtime module: economy ledger, accounts, jobs, store, moderation and history backend.",
+  "type": "module",
+  "scripts": {
+    "data": "node ../../Tools/DataBuild/build.mjs",
+    "lint": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "typecheck": "npm run lint",
+    "dev-env": "node scripts/make-dev-env.mjs",
+    "build": "node scripts/build.mjs",
+    "check-bundle": "node scripts/check-bundle.mjs",
+    "test": "vitest run tests/unit tests/integration",
+    "test:live": "vitest run tests/live",
+    "verify": "npm run lint && npm run build && npm run check-bundle && npm test"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0",
+    "@types/node": "^22.10.0"
+  }
+}

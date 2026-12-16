@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "rules": [
+    "Times are IST wall-clock times. weekday: 0 = Monday ... 6 = Sunday; omitted means every day.",
+    "Every evening at 9 pm IST there is a server event; the variant rotates by IST day (Game design, Live ops).",
+    "Weekly rhythm: Monday store rotation, Wednesday roleplay night, Friday heist weekend, Saturday turf wars (two 2-hour windows), Sunday race finals.",
+    "Seasons run about 10 weeks; each festival update lands a week before its date. Season dates are planning dates and move with the launch date (D-606).",
+    "Festival content treats every faith with respect: decorations, music, food and fashion, never violence tied to a religious event."
+  ],
+  "events": [
+    { "id": "daily_evening_event", "name": "Evening server event", "kind": "daily", "start_hour_ist": 21, "start_minute": 0, "duration_minutes": 45, "variants": ["police_raid", "vip_convoy", "flash_market"], "notify_minutes_before": 10, "push": true },
+    { "id": "weekly_store_rotation", "name": "Store rotation", "kind": "store_rotation", "weekday": 0, "start_hour_ist": 10, "start_minute": 0, "duration_minutes": 0, "notify_minutes_before": 0, "push": false },
+    { "id": "weekly_roleplay_night", "name": "Community roleplay night", "kind": "weekly", "weekday": 2, "start_hour_ist": 19, "start_minute": 30, "duration_minutes": 90, "variants": ["wedding", "film_shoot", "election_debate"], "notify_minutes_before": 30, "push": true },
+    { "id": "weekly_heist_weekend", "name": "Heist weekend", "kind": "weekly", "weekday": 4, "start_hour_ist": 18, "start_minute": 0, "duration_minutes": 3240, "notify_minutes_before": 30, "push": true },
+    { "id": "weekly_turf_war_afternoon", "name": "Turf war window", "kind": "weekly", "weekday": 5, "start_hour_ist": 15, "start_minute": 0, "duration_minutes": 120, "notify_minutes_before": 15, "push": true },
+    { "id": "weekly_turf_war_night", "name": "Turf war window", "kind": "weekly", "weekday": 5, "start_hour_ist": 22, "start_minute": 0, "duration_minutes": 120, "notify_minutes_before": 15, "push": true },
+    { "id": "weekly_race_finals", "name": "Street race league finals", "kind": "weekly", "weekday": 6, "start_hour_ist": 19, "start_minute": 0, "duration_minutes": 90, "notify_minutes_before": 30, "push": true },
+    { "id": "season_1_arrival", "name": "Season 1: Arrival", "kind": "season", "start_date": "2027-10-25", "end_date": "2028-01-02", "theme": "Launch city opens", "collection": "outfits", "notify_minutes_before": 0, "push": true },
+    { "id": "season_2_patang", "name": "Season 2: Patang", "kind": "season", "start_date": "2028-01-03", "end_date": "2028-03-19", "theme": "Makar Sankranti kite battles on rooftops, then Holi colours", "collection": "sankranti", "notify_minutes_before": 0, "push": true },
+    { "id": "season_3_stadium", "name": "Season 3: Stadium", "kind": "season", "start_date": "2028-03-20", "end_date": "2028-05-28", "theme": "Cricket season: street cricket and watch parties", "collection": "stadium", "notify_minutes_before": 0, "push": true },
+    { "id": "season_4_monsoon", "name": "Season 4: Monsoon", "kind": "season", "start_date": "2028-05-29", "end_date": "2028-08-13", "theme": "Floods, landslides on the ghats, umbrella fashion", "collection": "monsoon", "notify_minutes_before": 0, "push": true },
+    { "id": "season_5_utsav", "name": "Season 5: Utsav", "kind": "season", "start_date": "2028-08-14", "end_date": "2028-10-29", "theme": "Ganesh pandals, Navratri garba nights, Diwali lights", "collection": "diwali", "notify_minutes_before": 0, "push": true },
+    { "id": "season_6_highway", "name": "Season 6: Highway", "kind": "season", "start_date": "2028-10-30", "end_date": "2029-01-07", "theme": "The first intercity highway and the second city", "collection": "vehicle_skins", "notify_minutes_before": 0, "push": true }
+  ]
+}

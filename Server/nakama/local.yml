@@ -1,0 +1,23 @@
+# Nakama settings that are not secret. Keys, passwords and runtime.env come from environment
+# variables through docker-entrypoint.sh, which passes them as flags (flags win over this file).
+logger:
+  level: "INFO"
+  format: "json"
+
+runtime:
+  path: "/nakama/data/modules"
+  js_entrypoint: "index.js"
+  # Replaced by NAKAMA_HTTP_KEY. The entry point refuses to start without it.
+  http_key: "replaced-by-environment"
+
+session:
+  token_expiry_sec: 3600          # 1 hour; the client refreshes silently
+  refresh_token_expiry_sec: 2592000  # 30 days without playing signs the device out
+  single_socket: true
+
+socket:
+  max_message_size_bytes: 4096
+  max_request_size_bytes: 262144
+
+console:
+  max_message_size_bytes: 4096
