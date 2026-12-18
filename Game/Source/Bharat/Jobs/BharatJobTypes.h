@@ -168,6 +168,8 @@ struct BHARAT_API FBharatJobPayment
 	UPROPERTY(BlueprintReadOnly, Category = "Jobs") int64 Pay = 0;
 	UPROPERTY(BlueprintReadOnly, Category = "Jobs") int64 Tip = 0;
 	UPROPERTY(BlueprintReadOnly, Category = "Jobs") int32 Xp = 0;
+	/** Extra level XP from VIP. Skills do not get it. */
+	UPROPERTY(BlueprintReadOnly, Category = "Jobs") int32 XpBonus = 0;
 	UPROPERTY(BlueprintReadOnly, Category = "Jobs") bool bCapped = false;
 };
 

@@ -93,6 +93,7 @@ function catalog(call: Call): { [k: string]: unknown } {
 			first_purchase_bonus: p.first_purchase_double && grantedCount(call.db, call.userId, p.sku) === 0 ? p.gold : 0,
 		})),
 		cosmetics: featuredFor(week).map((c) => ({ id: c.id, kind: c.kind, name: c.name, gold: c.gold, collection: c.collection || null, owned: mine.indexOf(c.id) >= 0 })),
+		owned: mine,
 		rotation: { started_ms: rotationWeekStart(call.now), ends_ms: rotationWeekStart(call.now) + WEEK_MS },
 		pass: { sku: C.store.season_pass.sku, price_inr: C.store.season_pass.price_inr, season: pass.season, ends_ms: pass.ends_ms, premium: pass.premium, tiers: C.store.season_pass.tiers },
 		vip: {

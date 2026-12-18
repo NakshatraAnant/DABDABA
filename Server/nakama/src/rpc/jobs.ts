@@ -92,6 +92,12 @@ function lastSalaryMs(call: Call, characterId: string): number {
 	return num(one(call.db, "SELECT max(created_ms) AS t FROM job_tasks WHERE character_id = $1 AND kind = 'salary'", [characterId]), 't');
 }
 
+function vipXpPercent(call: Call, userId: string): number {
+	const r = one(call.db, 'SELECT sku FROM vip_status WHERE user_id = $1 AND active_until_ms > $2', [userId, call.now]);
+	const tier = r ? C.store.vip.find((v) => v.sku === str(r, 'sku')) : undefined;
+	return tier ? tier.xp_bonus_percent : 0;
+}
+
 export function runTask(call: Call, c: Character, j: Job, o: TaskOutcome, key: string): { [k: string]: unknown } {
 	return runIdempotent(
 		call.db,
@@ -239,6 +245,8 @@ export function runTask(call: Call, c: Character, j: Job, o: TaskOutcome, key: s
 					requested: o.pay + o.tip,
 					capped,
 					xp: j.xp_per_task,
+					// VIP's bonus counts towards the level only, not towards skills or the season pass.
+					xp_bonus: Math.round((j.xp_per_task * vipXpPercent(call, c.user_id)) / 100),
 					facts: o.facts,
 					shift: { id: shift.id, started_ms: shift.started_ms, paid_total: shift.paid_total + mintedTotal },
 				},

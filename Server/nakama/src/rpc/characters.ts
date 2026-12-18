@@ -113,6 +113,7 @@ function remove(call: Call, req: Payload): { [k: string]: unknown } {
 	call.db.exec('UPDATE characters SET deleted_ms = $2, permanent_death = true WHERE id = $1 AND deleted_ms IS NULL', [c.id, call.now]);
 	call.db.exec('DELETE FROM property_ownership WHERE character_id = $1', [c.id]);
 	call.db.exec('DELETE FROM tenancies WHERE character_id = $1', [c.id]);
+	call.db.exec('DELETE FROM licence_passes WHERE character_id = $1', [c.id]);
 	call.db.exec('DELETE FROM faction_members WHERE character_id = $1', [c.id]);
 	call.db.exec("UPDATE faction_applications SET status = 'withdrawn' WHERE character_id = $1 AND status = 'pending'", [c.id]);
 	call.log.info('character_deleted', { character: c.id });

@@ -22,8 +22,11 @@ function readConsents(req: Payload, adult: boolean): { [k: string]: boolean } {
 	const raw = reqObject(req, 'consents');
 	const out: { [k: string]: boolean } = {};
 	for (const k of CONSENT_KEYS) out[k] = raw[k] === true;
-	// Personalised advertising is never used for players who may be minors (DPDP Act s.9).
-	if (!adult) out.personalised_ads = false;
+	// No tracking and no personalised advertising for players who may be minors (DPDP Act s.9).
+	if (!adult) {
+		out.analytics = false;
+		out.personalised_ads = false;
+	}
 	return out;
 }
 
@@ -156,9 +159,10 @@ export function collectExport(db: Db, userId: string): { [k: string]: unknown } 
 			[owners, userId],
 		),
 		inventory: q('SELECT character_id, item_id, quantity FROM inventory WHERE character_id IN (SELECT jsonb_array_elements_text($1::jsonb)) AND quantity > 0', [owners]),
-		vehicles: q('SELECT id, character_id, vehicle_row, plate, insurance_until_ms, puc_until_ms FROM owned_vehicles WHERE character_id IN (SELECT jsonb_array_elements_text($1::jsonb))', [owners]),
+		vehicles: q('SELECT id, character_id, vehicle_row, plate, insurance_until_ms, puc_until_ms, condition::text AS condition FROM owned_vehicles WHERE character_id IN (SELECT jsonb_array_elements_text($1::jsonb))', [owners]),
 		documents: q('SELECT character_id, doc, issued_ms, expires_ms FROM character_documents WHERE character_id IN (SELECT jsonb_array_elements_text($1::jsonb))', [owners]),
 		licences: q('SELECT character_id, licence_class, kind, issued_ms FROM licences WHERE character_id IN (SELECT jsonb_array_elements_text($1::jsonb))', [owners]),
+		licence_passes: q('SELECT character_id, licence_class, kind, passed_ms FROM licence_passes WHERE character_id IN (SELECT jsonb_array_elements_text($1::jsonb))', [owners]),
 		challans: q('SELECT id, character_id, offence_id, amount, issued_ms, paid_ms, location::text AS location FROM challans WHERE character_id IN (SELECT jsonb_array_elements_text($1::jsonb))', [owners]),
 		criminal_records: q('SELECT id, character_id, charges::text AS charges, fir_level, status, created_ms FROM criminal_records WHERE character_id IN (SELECT jsonb_array_elements_text($1::jsonb))', [owners]),
 		property: q('SELECT server_id, flat_id, character_id, price, bought_ms FROM property_ownership WHERE character_id IN (SELECT jsonb_array_elements_text($1::jsonb))', [owners]),
@@ -170,6 +174,7 @@ export function collectExport(db: Db, userId: string): { [k: string]: unknown } 
 		ad_claims: q('SELECT reward_id, ad_unit, impression_id, day, value::text AS value, created_ms FROM ad_claims WHERE user_id = $1', [userId]),
 		reports_filed: q('SELECT id, target_user_id, reason, details, status, created_ms FROM reports WHERE reporter_user_id = $1', [userId]),
 		moderation_actions: q('SELECT action, reason, duration_s, created_ms FROM moderation_actions WHERE target_user_id = $1', [userId]),
+		integrity: q('SELECT verdict, detail, checked_ms FROM integrity_checks WHERE user_id = $1', [userId]),
 		blocks: q('SELECT target_user_id, created_ms FROM blocks WHERE user_id = $1', [userId]),
 		history: q('SELECT mission_id, best_score, completed_ms FROM history_completions WHERE user_id = $1', [userId]),
 		data_requests: q('SELECT kind, status, requested_ms, scheduled_ms, completed_ms FROM data_requests WHERE user_id = $1', [userId]),
@@ -222,6 +227,7 @@ export function eraseUser(db: Db, nk: nkruntime.Nakama, userId: string, now: num
 			`UPDATE characters SET deleted_ms = $2, name = 'deleted', name_key = 'deleted-' || id, appearance = '{}'::jsonb, state = '{}'::jsonb WHERE id = $1`,
 			[c.id, now],
 		);
+		db.exec('DELETE FROM licence_passes WHERE character_id = $1', [c.id]);
 	}
 	db.exec('DELETE FROM consent_log WHERE user_id = $1', [userId]);
 	db.exec('DELETE FROM playtime_daily WHERE user_id = $1', [userId]);
@@ -231,6 +237,8 @@ export function eraseUser(db: Db, nk: nkruntime.Nakama, userId: string, now: num
 	db.exec('DELETE FROM history_completions WHERE user_id = $1', [userId]);
 	db.exec('DELETE FROM cosmetics_owned WHERE user_id = $1', [userId]);
 	db.exec("UPDATE reports SET details = '', chat_excerpt = '', chat_log = NULL WHERE reporter_user_id = $1", [userId]);
+	db.exec('DELETE FROM integrity_checks WHERE user_id = $1', [userId]);
+	db.exec('DELETE FROM moderation_events WHERE user_id = $1', [userId]);
 	db.exec('DELETE FROM account_profiles WHERE user_id = $1', [userId]);
 	db.exec("UPDATE data_requests SET status = 'completed', completed_ms = $2 WHERE user_id = $1 AND kind = 'delete' AND status = 'scheduled'", [userId, now]);
 	try {
@@ -238,6 +246,26 @@ export function eraseUser(db: Db, nk: nkruntime.Nakama, userId: string, now: num
 	} catch (_e) {
 		// The Nakama account may already be gone (deleted from the console); the data above is what matters.
 	}
+}
+
+
+/** Deletes data that has reached the age promised in legal/DATA_INVENTORY.md. Open reports are kept until a moderator closes them. */
+export function purgeExpired(db: Db, now: number): { [k: string]: number } {
+	const before = (days: number) => now - days * DAY_MS;
+	const out: { [k: string]: number } = {};
+	// Nakama's own table; chat that matters to a report is copied into the report.
+	if (one(db, "SELECT 1 AS t WHERE to_regclass('message') IS NOT NULL", [])) {
+		out.chat = db.exec('DELETE FROM message WHERE create_time < to_timestamp($1::float8 / 1000)', [before(30)]);
+	}
+	out.playtime = db.exec('DELETE FROM playtime_daily WHERE day < $1', [istDay(before(90))]);
+	// The game servers delete the clip files themselves after the same 30 days.
+	out.clips = db.exec("UPDATE reports SET clip_id = NULL, clip_uri = NULL, chat_log = NULL WHERE created_ms < $1 AND status <> 'open' AND (clip_id IS NOT NULL OR clip_uri IS NOT NULL OR chat_log IS NOT NULL)", [before(30)]);
+	out.reports = db.exec("DELETE FROM reports WHERE created_ms < $1 AND status <> 'open'", [before(365)]);
+	out.moderation = db.exec('DELETE FROM moderation_actions a WHERE a.created_ms < $1 AND NOT EXISTS (SELECT 1 FROM account_profiles p WHERE p.user_id = a.target_user_id)', [before(365)]);
+	out.data_requests = db.exec("DELETE FROM data_requests WHERE completed_ms < $1 AND status <> 'scheduled'", [before(365)]);
+	out.integrity = db.exec('DELETE FROM integrity_checks WHERE greatest(nonce_ms, coalesce(checked_ms, 0)) < $1', [before(30)]);
+	out.moderation_events = db.exec('DELETE FROM moderation_events WHERE created_ms < $1', [before(30)]);
+	return out;
 }
 
 function processDeletions(call: Call, req: Payload): { [k: string]: unknown } {
@@ -253,7 +281,9 @@ function processDeletions(call: Call, req: Payload): { [k: string]: unknown } {
 		done.push(uid);
 	}
 	call.log.info('deletions_processed', { count: done.length });
-	return { erased: done.length };
+	const purged = purgeExpired(call.db, call.now);
+	call.log.info('expired_data_purged', purged);
+	return { erased: done.length, purged };
 }
 
 function heartbeat(call: Call, req: Payload): { [k: string]: unknown } {

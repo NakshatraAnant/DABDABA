@@ -28,6 +28,7 @@ run data-current node Tools/DataBuild/build.mjs --check
 run data-tests in_dir Tools/DataBuild npm test
 run backend in_dir Server/nakama npm run verify
 run rules node Tools/TestRunners/run_rules_tests.mjs
+run unreal-static node Tools/TestRunners/check_unreal_includes.mjs
 run map-pipeline node Tools/TestRunners/run_python_tests.mjs Tools/MapPipeline
 run history-tools node Tools/TestRunners/run_python_tests.mjs docs/history/tools
 run perf in_dir Tools/Perf node --test

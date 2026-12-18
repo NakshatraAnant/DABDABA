@@ -76,6 +76,7 @@ declare namespace nkruntime {
 			insecure?: boolean,
 		): HttpResponse;
 		uuidv4(): string;
+		jwtGenerate(algorithm: 'HS256' | 'RS256', signingKey: string, claims: { [key: string]: unknown }): string;
 		notificationSend(
 			userId: string,
 			subject: string,

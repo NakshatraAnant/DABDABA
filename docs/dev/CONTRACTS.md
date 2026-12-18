@@ -104,6 +104,7 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `bank_transfer` | `{character_id, to_character_id, amount, idempotency_key}` | `{wallet, fee}` |
 | `shop_buy` | `{character_id, shop_id, item_id, quantity, pay_from:"cash"\|"bank", expected_total, idempotency_key}` | `{wallet, items}` |
 | `inventory_list` | `{character_id}` | `{items, vehicles, documents}` |
+| `integrity_nonce` / `integrity_submit` | `{}` / `{token}` | Play Integrity after sign-in. The verdict goes to moderators only |
 | `property_list` | `{server_id}` | `{flats:[{id, owner?}], rooms:[...]}` |
 | `property_buy_flat` | `{character_id, flat_id, idempotency_key}` | `{wallet, property}` |
 | `property_rent_room` | `{character_id, room_id, idempotency_key}` | `{wallet, tenancy}` |
@@ -154,10 +155,11 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `srv_jail_release` / `srv_licence_grant` / `srv_faction_duty` / `srv_faction_set_rank` | see `src/rpc/law.ts`, `src/rpc/factions.ts` | Jail end, licence after the test (`{character_id, licence_class, kind}`), police duty, rank |
 | `srv_licence_collect` | `{character_id, idempotency_key}` | Issues the licence for a test passed earlier, once its fee receipt is held. `nothing_due` when no pass is waiting |
 | `srv_vehicle_save` | `{character_id, vehicle_id, condition}` | Keeps fuel and damage of an owned vehicle (4 KB at most). `srv_vehicle_documents` returns it as `condition` |
+| `srv_moderation_poll` | `{user_ids}` (1–200) | For each player on this server: `{user_id, muted, shadow_muted, banned, kick, reason}`. Each kick is reported once |
 | `srv_ad_rewards_pending` | `{character_id}` | Collects fuel and jail-minute ad rewards to apply in the world |
 | `srv_iap_refund` / `srv_pass_xp` | `{purchase_token}` / `{user_id, xp, source, idempotency_key?}` | Revokes a purchase; season pass XP |
 | `srv_set_verified_adult` | `{user_id, verified}` | Only after a check the backend can trust |
-| `srv_process_deletions` / `srv_moderation_poll` / `srv_mod_grant` | see `src/rpc/account.ts`, `src/rpc/social.ts` | Hourly deletions; kicks and mutes for game servers; moderator roles |
+| `srv_process_deletions` / `srv_mod_grant` | see `src/rpc/account.ts`, `src/rpc/social.ts` | Hourly deletions and data retention; moderator roles |
 
 Details: `srv_heat_event` kinds are `crime` (with `crime_id`), `random_killing` and `hit_validation`, with optional `ref` and `rp_context`. `arresting_officer` is a police character id or `npc_police`. `srv_history_complete` also takes `quiz_passed` and returns `guides:[{place_id, knowledge, licensed}]`.
 
@@ -194,6 +196,9 @@ The client opens `<host>:<port>?nk=<session token>?char=<character id>`, plus `?
 | `NAKAMA_*`, `POSTGRES_*` | docker compose (see `Server/nakama/.env.example`) |
 | `EDGEGAP_API_TOKEN`, `EDGEGAP_APP_NAME`, `EDGEGAP_APP_VERSION`, `EDGEGAP_REGISTRY` | deploy scripts |
 | `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | Nakama IAP validation |
+| `GOOGLE_IAP_CLIENT_EMAIL`, `GOOGLE_IAP_PRIVATE_KEY` | Nakama refunds and Play Integrity |
+| `BHARAT_FACTION_RADIO_KEY` | dedicated server (secret, 16+ characters); without it faction radio is off |
+| `BHARAT_REMOTE_CONFIG_FILE` | dedicated server; JSON file with the same keys as Firebase Remote Config |
 
 ## 9. Shared classes and cross-system APIs
 

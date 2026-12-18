@@ -4,7 +4,7 @@
 import { Call, clientRpc, serverRpc, isBanned } from '../handler';
 import { Db, json, num, nkDb, one, str } from '../db';
 import { fail } from '../errors';
-import { Payload, optId, optInt, optString, reqEnum, reqString, reqUuid } from '../validate';
+import { Payload, optId, optInt, optString, reqEnum, reqString, reqStringArray, reqUuid } from '../validate';
 import { getProfile } from '../repo';
 import { MOD_ACTIONS, ModAction, DEFAULT_MUTE_S, DEFAULT_TEMP_BAN_S, MAX_DURATION_S, addsStrike, strikePenalty } from '../domain/moderation';
 import { filterChat } from '../domain/textfilter';
@@ -75,9 +75,10 @@ function queue(call: Call, req: Payload): { [k: string]: unknown } {
 	const limit = optInt(req, 'limit', 1, 200) || 50;
 	const rows = call.db.query(
 		`SELECT r.id, r.reporter_user_id, r.target_user_id, r.reason, r.details, r.clip_id, r.clip_uri, r.chat_excerpt, r.chat_log::text AS chat_log,
-			r.status, r.created_ms, coalesce(p.strikes, 0) AS strikes,
+			r.status, r.created_ms, coalesce(p.strikes, 0) AS strikes, coalesce(i.verdict, '') AS integrity,
 			(SELECT count(*)::int FROM reports x WHERE x.target_user_id = r.target_user_id) AS reports_against
 		 FROM reports r LEFT JOIN account_profiles p ON p.user_id = r.target_user_id
+			LEFT JOIN integrity_checks i ON i.user_id = r.target_user_id
 		 WHERE r.status = $1 ORDER BY r.created_ms LIMIT $2`,
 		[status, limit],
 	);
@@ -95,6 +96,7 @@ function queue(call: Call, req: Payload): { [k: string]: unknown } {
 			status: str(r, 'status'),
 			created_ms: num(r, 'created_ms'),
 			target_strikes: num(r, 'strikes'),
+			target_app_suspicious: str(r, 'integrity') === 'suspicious',
 			reports_against_target: num(r, 'reports_against'),
 		})),
 	};
@@ -149,12 +151,10 @@ export function applyModeration(
 		case 'mute':
 			until = now + (duration || DEFAULT_MUTE_S) * 1000;
 			db.exec('UPDATE account_profiles SET chat_muted_until_ms = $2 WHERE user_id = $1', [target, until]);
-			queueEvent(db, target, 'mute', { until_ms: until, reason }, now);
 			notify(nk, target, NOTIFY.MUTE, 'You are muted', { until_ms: until, reason });
 			break;
 		case 'unmute':
 			db.exec('UPDATE account_profiles SET chat_muted_until_ms = 0 WHERE user_id = $1', [target]);
-			queueEvent(db, target, 'unmute', {}, now);
 			break;
 		case 'kick':
 			queueEvent(db, target, 'kick', { reason }, now);
@@ -180,7 +180,6 @@ export function applyModeration(
 		case 'shadow_mute':
 		case 'unshadow_mute':
 			db.exec('UPDATE account_profiles SET shadow_muted = $2 WHERE user_id = $1', [target, effective === 'shadow_mute']);
-			queueEvent(db, target, effective, {}, now);
 			break;
 		case 'dismiss':
 			break;
@@ -231,17 +230,30 @@ function reportClip(call: Call, req: Payload): { [k: string]: unknown } {
 	return { attached: true };
 }
 
+const KICK_VALID_MS = 2 * 60 * 1000;
+
+/** Every city server asks about the players it has, so an order always reaches the right server. */
 function moderationPoll(call: Call, req: Payload): { [k: string]: unknown } {
-	const limit = optInt(req, 'limit', 1, 500) || 100;
-	const rows = call.db.query(
-		`UPDATE moderation_events SET delivered_ms = $1 WHERE id IN (SELECT id FROM moderation_events WHERE delivered_ms IS NULL ORDER BY id LIMIT $2)
-		 RETURNING id, user_id, kind, payload::text AS payload, created_ms`,
-		[call.now, limit],
+	const users = JSON.stringify(reqStringArray(req, 'user_ids', 1, 200, 64));
+	// An older kick was meant for a visit that is over.
+	const events = call.db.query(
+		`UPDATE moderation_events SET delivered_ms = $2 WHERE delivered_ms IS NULL AND kind = 'kick' AND created_ms > $3
+			AND user_id IN (SELECT jsonb_array_elements_text($1::jsonb)) RETURNING user_id, payload::text AS payload`,
+		[users, call.now, call.now - KICK_VALID_MS],
+	);
+	const states = call.db.query(
+		`SELECT p.user_id, p.chat_muted_until_ms > $2 AS muted, p.shadow_muted, b.user_id IS NOT NULL AS banned, coalesce(b.reason, '') AS ban_reason
+			FROM account_profiles p LEFT JOIN bans b ON b.user_id = p.user_id AND (b.until_ms IS NULL OR b.until_ms > $2)
+			WHERE p.user_id IN (SELECT jsonb_array_elements_text($1::jsonb))`,
+		[users, call.now],
 	);
 	return {
-		events: rows
-			.map((r) => ({ id: num(r, 'id'), user_id: str(r, 'user_id'), kind: str(r, 'kind'), payload: json(r, 'payload', {}), created_ms: num(r, 'created_ms') }))
-			.sort((a, b) => a.id - b.id),
+		players: states.map((r) => {
+			const kick = events.find((e) => str(e, 'user_id') === str(r, 'user_id'));
+			const banned = r['banned'] === true;
+			const reason = banned ? str(r, 'ban_reason') : kick ? String((json(kick, 'payload', {}) as { reason?: string }).reason || '') : '';
+			return { user_id: str(r, 'user_id'), muted: r['muted'] === true, shadow_muted: r['shadow_muted'] === true, banned, kick: banned || !!kick, reason };
+		}),
 	};
 }
 

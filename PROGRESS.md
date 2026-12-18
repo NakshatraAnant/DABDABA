@@ -24,16 +24,19 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 - WS-D online core, character, needs, injuries, progression, appearance, Edgegap files. Not compiled in Unreal, no image built, nothing deployed. See `docs/manual/WS-D.md`. The sign-in screens for M1.3 come with WS-G.
 - WS-F jobs, economy client, crime, police and combat. Not compiled in Unreal. See `docs/manual/WS-F.md`.
 - WS-E vehicles, garages, traffic, traffic law, RTO tests, time and weather. Rules and backend tests pass. Not compiled in Unreal. See `docs/manual/WS-E.md`.
+- WS-G phone, interface, social, store, platform, live ops. Not compiled in Unreal. Voice is written but off. See `docs/manual/WS-G.md`.
+- Kicks, mutes, Play Integrity, VIP bonus and data retention connected from end to end.
 - `Scripts/test_all.sh` runs every offline suite at once in about 30 s.
 
 ## In progress
 
-- Workstreams E and G are running; their files are on disk, uncommitted and unreviewed. Resume each when a slot is free.
-- Merge routine per workstream: review, apply its shared-file requests, add its decisions, rebuild data, run tests, commit only its files.
+Nothing. All planned code is written.
 
 ## Next
 
-- Merge E and G. Check that every damage path goes through `CanPlayerHarm` (history request). Then the final `MANUAL_STEPS.md` and `HANDOVER.md`.
+1. Install Unreal and compile (`MANUAL_STEPS.md`, parts 1 and 2), then fix what the compiler finds.
+2. Run the live Nakama tests (part 3).
+3. Work through the rest of `MANUAL_STEPS.md`. Known gaps are in `HANDOVER.md`.
 
 ## Test status
 
@@ -41,8 +44,8 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 | --- | --- | --- |
 | Data validation + generation | `npm test` in `Tools/DataBuild` | 6/6 pass |
 | Map pipeline (Python) | `node Tools/TestRunners/run_python_tests.mjs Tools/MapPipeline` | 88/88 pass |
-| Nakama backend | `npm run verify` in `Server/nakama` | 101/101 pass; live tests not run |
+| Nakama backend | `npm run verify` in `Server/nakama` | 109/109 pass; live tests not run |
 | History rules and tools | `node Tools/TestRunners/run_rules_tests.mjs --only History` and `run_python_tests.mjs docs/history/tools` | 44/44 and 9/9 pass |
-| All C++ rules | `node Tools/TestRunners/run_rules_tests.mjs` | 192/192 pass (includes unmerged E and G rules) |
+| All C++ rules | `node Tools/TestRunners/run_rules_tests.mjs` | 188/188 pass |
 | Everything above | `bash Scripts/test_all.sh` | pass |
 | Unreal compile + automation | `Scripts\build_editor_win64.bat`, `Scripts\run_automation_tests.bat` | not run: Unreal Engine not installed |

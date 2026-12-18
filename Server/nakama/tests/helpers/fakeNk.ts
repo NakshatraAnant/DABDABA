@@ -42,6 +42,7 @@ export function fakeNk(pg: SyncPg): FakeNk {
 			return nk.httpHandler(url, method, body);
 		},
 		uuidv4: () => randomUUID(),
+		jwtGenerate: (algorithm, _key, claims) => `${algorithm}.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.signed`,
 		notificationSend(userId, subject, content, code) {
 			nk.notifications.push({ userId, subject, content, code });
 		},

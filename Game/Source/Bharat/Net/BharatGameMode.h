@@ -85,6 +85,8 @@ private:
 	void Kick(AController* Controller, const FText& Reason) const;
 	void SaveAll();
 	void SendHeartbeats();
+	/** Asks Nakama for kicks, bans and mutes of the players on this server. */
+	void PollModeration();
 
 	/** Accepted connections waiting for InitNewPlayer, by join key. */
 	TMap<FString, FPendingJoin> Accepted;
@@ -97,4 +99,5 @@ private:
 
 	FTimerHandle SaveTimer;
 	FTimerHandle HeartbeatTimer;
+	FTimerHandle ModerationTimer;
 };

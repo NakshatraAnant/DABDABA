@@ -19,6 +19,7 @@
 #include "History/BharatHistoryRulesBridge.h"
 #include "Net/BharatServerTravelSubsystem.h"
 #include "TimerManager.h"
+#include "UI/BharatText.h"
 
 #define LOCTEXT_NAMESPACE "BharatHistory"
 
@@ -296,7 +297,7 @@ void UBharatHistorySubsystem::HandleSessionGrant(const FBharatRpcResult& Result,
 	if (!Result.bOk || !FBharatHistorySessionGrant::FromJson(Result.Payload, Grant))
 	{
 		UE_LOG(LogBharatHistory, Warning, TEXT("History session request failed: %s"), *Result.Reason);
-		FailStart(LOCTEXT("StartFailed", "The flashback could not start. Try again in a moment."));
+		FailStart(Result.bOk ? LOCTEXT("StartFailed", "The flashback could not start. Try again in a moment.") : BharatText::Reason(Result.Reason));
 		return;
 	}
 	UWorld* World = GetWorld();

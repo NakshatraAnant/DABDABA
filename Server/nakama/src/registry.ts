@@ -6,6 +6,7 @@ import { rpcFactionApply, rpcFactionApplications, rpcFactionReview, rpcFactionLe
 import { rpcHistoryStartSession, rpcHistorySessionStatus, rpcHistoryProgress, rpcSrvHistorySessionTicket, rpcSrvHistoryComplete } from './rpc/history';
 import { rpcJobList, rpcSrvJobTask, rpcSrvPoliceBonus } from './rpc/jobs';
 import { rpcSrvChallanIssue, rpcChallanList, rpcChallanPay, rpcSrvLicenceGrant, rpcSrvLicenceCollect, rpcSrvVehicleSave, rpcSrvArrestRecord, rpcSrvBailPay, rpcSrvJailRelease, rpcSrvVehicleDocuments, rpcSrvRobberyPayout, rpcSrvHeatEvent } from './rpc/law';
+import { rpcIntegrityNonce, rpcIntegritySubmit } from './rpc/integrity';
 import { rpcPropertyList, rpcPropertyBuyFlat, rpcPropertyRentRoom, rpcPropertyPayRent, rpcPropertyPayTax } from './rpc/property';
 import { rpcShopBuy, rpcInventoryList, rpcSrvInventoryList } from './rpc/shop';
 import { rpcReportPlayer, rpcBlockPlayer, rpcUnblockPlayer, rpcBlockList, rpcModQueue, rpcModAction, rpcSrvReportClip, rpcSrvModerationPoll, rpcSrvModGrant } from './rpc/social';
@@ -66,6 +67,8 @@ export const RPC_TABLE: { [id: string]: nkruntime.RpcFunction } = {
 	inventory_list: rpcInventoryList,
 	srv_inventory_list: rpcSrvInventoryList,
 	account_age_signal: rpcAccountAgeSignal,
+	integrity_nonce: rpcIntegrityNonce,
+	integrity_submit: rpcIntegritySubmit,
 	report_player: rpcReportPlayer,
 	block_player: rpcBlockPlayer,
 	unblock_player: rpcUnblockPlayer,

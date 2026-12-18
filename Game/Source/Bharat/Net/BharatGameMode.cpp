@@ -2,6 +2,7 @@
 
 #include "Net/BharatGameMode.h"
 
+#include "Backend/BharatBackendJson.h"
 #include "Backend/BharatServerBackendSubsystem.h"
 #include "Character/BharatAppearance.h"
 #include "Character/BharatCharacter.h"
@@ -32,6 +33,9 @@ namespace
 {
 	/** How long an accepted player may take from validation to joining (slow phones load the map in between). */
 	constexpr double AcceptedJoinLifetime = 180.0;
+
+	/** A moderator's kick or mute takes effect within this time. */
+	constexpr float ModerationPollSeconds = 10.f;
 
 	UBharatServerBackendSubsystem* GetServerBackend(const UWorld* World)
 	{
@@ -67,6 +71,7 @@ void ABharatGameMode::BeginPlay()
 	const UBharatNetSettings* Settings = GetDefault<UBharatNetSettings>();
 	GetWorldTimerManager().SetTimer(SaveTimer, this, &ABharatGameMode::SaveAll, Settings->SaveIntervalSeconds, true);
 	GetWorldTimerManager().SetTimer(HeartbeatTimer, this, &ABharatGameMode::SendHeartbeats, Settings->HeartbeatIntervalSeconds, true);
+	GetWorldTimerManager().SetTimer(ModerationTimer, this, &ABharatGameMode::PollModeration, ModerationPollSeconds, true);
 }
 
 void ABharatGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -601,6 +606,72 @@ void ABharatGameMode::SendHeartbeats()
 			}
 		}));
 	}
+}
+
+void ABharatGameMode::PollModeration()
+{
+	UBharatServerBackendSubsystem* Backend = GetServerBackend(GetWorld());
+	TArray<TSharedPtr<FJsonValue>> UserIds;
+	for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
+	{
+		const ABharatPlayerState* PlayerState = It->IsValid() ? (*It)->GetPlayerState<ABharatPlayerState>() : nullptr;
+		if (PlayerState && !PlayerState->GetNakamaUserId().IsEmpty())
+		{
+			UserIds.Add(MakeShared<FJsonValueString>(PlayerState->GetNakamaUserId()));
+		}
+	}
+	if (!Backend || !Backend->IsConfigured() || UserIds.Num() == 0)
+	{
+		return;
+	}
+	const TSharedRef<FJsonObject> Payload = MakeShared<FJsonObject>();
+	Payload->SetArrayField(TEXT("user_ids"), UserIds);
+	Backend->CallServerRpc(TEXT("srv_moderation_poll"), Payload, FBharatRpcComplete::CreateWeakLambda(this, [this](const FBharatRpcResult& Result)
+	{
+		const TArray<TSharedPtr<FJsonValue>>* Players = nullptr;
+		if (!Result.bOk || !Result.Payload.IsValid() || !Result.Payload->TryGetArrayField(TEXT("players"), Players))
+		{
+			return;
+		}
+		TMap<FString, ABharatPlayerState*> Online;
+		for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
+		{
+			if (ABharatPlayerState* PlayerState = It->IsValid() ? (*It)->GetPlayerState<ABharatPlayerState>() : nullptr)
+			{
+				Online.Add(PlayerState->GetNakamaUserId(), PlayerState);
+			}
+		}
+		for (const TSharedPtr<FJsonValue>& Value : *Players)
+		{
+			const TSharedPtr<FJsonObject>* Row = nullptr;
+			if (!Value.IsValid() || !Value->TryGetObject(Row))
+			{
+				continue;
+			}
+			ABharatPlayerState* State = Online.FindRef(BharatBackendJson::GetString(**Row, TEXT("user_id")));
+			if (!State)
+			{
+				continue;
+			}
+			if (BharatBackendJson::GetBool(**Row, TEXT("kick")))
+			{
+				const FText Reason = FText::FromString(BharatBackendJson::GetString(**Row, TEXT("reason")));
+				Kick(State->GetOwningController(), BharatBackendJson::GetBool(**Row, TEXT("banned"))
+					? FText::Format(LOCTEXT("Banned", "Your account is banned. Reason: {0}"), Reason)
+					: FText::Format(LOCTEXT("Kicked", "A moderator removed you from the server. Reason: {0}"), Reason));
+				continue;
+			}
+			FBharatPlayerProfile Profile = State->GetProfile();
+			const bool bMuted = BharatBackendJson::GetBool(**Row, TEXT("muted"));
+			const bool bShadowMuted = BharatBackendJson::GetBool(**Row, TEXT("shadow_muted"));
+			if (Profile.bTextMuted != bMuted || Profile.bVoiceShadowMuted != bShadowMuted)
+			{
+				Profile.bTextMuted = bMuted;
+				Profile.bVoiceShadowMuted = bShadowMuted;
+				State->SetProfile(Profile);
+			}
+		}
+	}));
 }
 
 #undef LOCTEXT_NAMESPACE

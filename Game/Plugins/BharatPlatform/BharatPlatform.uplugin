@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Bharat Platform",
+	"Description": "Android platform services for [Working title]: Firebase Analytics, Crashlytics, Remote Config and Messaging, Play Integrity, Play Age Signals and Google Mobile Ads rewarded ads through Gradle (UPL) and a JNI bridge. Desktop and editor builds use a logging implementation (DECISIONS.md D-041).",
+	"Category": "Platform",
+	"CreatedBy": "[Working title]",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "BharatPlatform",
+			"Type": "Runtime",
+			"LoadingPhase": "PreDefault",
+			"TargetDenyList": [
+				"Server"
+			]
+		}
+	]
+}

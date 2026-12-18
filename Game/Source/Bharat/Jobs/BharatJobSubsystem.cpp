@@ -165,6 +165,7 @@ void UBharatJobSubsystem::ReportTask(ABharatCharacter* Character, FName JobId, c
 			if (Result.Payload->TryGetNumberField(TEXT("tip"), Number)) Payment.Tip = FMath::RoundToInt64(Number);
 			if (Result.Payload->TryGetNumberField(TEXT("player_tip"), Number)) Payment.Tip += FMath::RoundToInt64(Number);
 			if (Result.Payload->TryGetNumberField(TEXT("xp"), Number)) Payment.Xp = FMath::RoundToInt32(Number);
+			if (Result.Payload->TryGetNumberField(TEXT("xp_bonus"), Number)) Payment.XpBonus = FMath::RoundToInt32(Number);
 			Result.Payload->TryGetBoolField(TEXT("capped"), Payment.bCapped);
 		}
 		else
@@ -176,7 +177,7 @@ void UBharatJobSubsystem::ReportTask(ABharatCharacter* Character, FName JobId, c
 			UBharatProgressionComponent* Progression = BharatGameplay::GetProgression(Worker);
 			if (Progression && Payment.bOk && Payment.Xp > 0)
 			{
-				Progression->AddXp(Payment.Xp);
+				Progression->AddXp(Payment.Xp + Payment.XpBonus);
 				const FBharatJobRow* Row = BharatJobs::FindJob(Worker, JobId);
 				const int64 Skill = Row ? StaticEnum<EBharatSkill>()->GetValueByNameString(Row->Skill) : INDEX_NONE;
 				if (Skill != INDEX_NONE)

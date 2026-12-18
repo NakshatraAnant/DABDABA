@@ -313,3 +313,47 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-417 Garage slots.** Two basic slots (`base_garage_slots`, a starting value for the founder to confirm), plus the flat's and VIP's. Buying beyond them is refused; losing VIP never removes a vehicle.
 
 **D-418 Test passes.** Nakama keeps a passed RTO test until its licence is issued.
+
+**D-419 Minors are not tracked.** Analytics and personalised ads are always off for players who may be under 18, whatever the client sends (DPDP Act section 9). The same section asks for verifiable parental consent under 18, which needs a lawyer's advice before launch because the game admits 16 and 17 year olds.
+
+**D-420 Static Unreal check.** `Tools/TestRunners/check_unreal_includes.mjs` checks project includes, `.generated.h` order and RPC implementations without Unreal. It does not replace a compile.
+
+**D-421 Retention is enforced.** The hourly `srv_process_deletions` call also deletes data past the age stated in `legal/DATA_INVENTORY.md`. Open reports wait for a moderator. Consent records go with the account, so counsel must say whether proof of consent has to be kept longer. The 8-year purchase limit needs no code before 2034.
+
+**D-422 Play Integrity.** After sign-in the phone proves its app to Google and Nakama records "genuine" or "suspicious". Only moderators see it, beside reports. It never blocks anyone, because honest phones can fail.
+
+**D-423 Moderation reaches the right server.** Each city server asks every 10 seconds about its own players. Kicks older than 2 minutes are ignored.
+
+**D-424 VIP bonus.** It adds XP towards the level only, on job tasks. Skills, pay and the season pass do not get it. The store text says so.
+
+## Phone, interface, social, store and platform (WS-G)
+
+**D-601 Chat filter.** Text is normalised before filtering.
+
+**D-602 Channel names.** They are fixed. Faction radio rooms are hashed with a server key.
+
+**D-603 Report clips.** A clip is 60 seconds of recorded state without voice, deleted after 30 days. This narrows D-044.
+
+**D-604 Text.** One CSV per language through our own loader, falling back to English.
+
+**D-605 Graphics tier.** It comes from memory, chipset and a short benchmark, with a manual override.
+
+**D-606 Season dates.** The dates in `events.json` are planning dates.
+
+**D-607 Emote ownership.** It is cosmetic and checked on the phone.
+
+**D-608 Remote config.** It is needed for the game to work, so it does not depend on consent.
+
+**D-609 Sizes.** Screens are designed at 844×390.
+
+**D-610 Colour-blind palettes.** Based on Okabe-Ito. Shapes always back colour.
+
+**D-611 Taxi and food.** Taxi uses `ServerRequestRide`; food buys through `shop_buy`.
+
+**D-612 Screens.** They refresh four times a second.
+
+**D-613 Ads.** Rated Teen at most, and non-personalised unless a verified adult consents.
+
+**D-614 Talking.** It counts as an interaction only when both phones report it within 10 seconds and 30 m.
+
+**D-615 Consent.** Kept per account. Later changes are sent again through `account_bootstrap`.

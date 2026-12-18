@@ -27,6 +27,19 @@ const fare = (charId: string, over: Record<string, unknown> = {}, k = key()) => 
 });
 
 describe('jobs', () => {
+	it('adds the VIP bonus to XP and never to pay', () => {
+		const vip = C.store.vip.find((v) => v.sku === 'vip_plus_monthly')!;
+		const work = (active: boolean) => {
+			const p = h.player({ level: 5 });
+			h.grantLicence(p.charId, 'auto');
+			if (active) h.pg.query('INSERT INTO vip_status (user_id, sku, active_until_ms) VALUES ($1, $2, $3)', [p.userId, vip.sku, h.now + 86400_000]);
+			return h.srv('srv_job_task', fare(p.charId));
+		};
+		const [plain, paid] = [work(false), work(true)];
+		expect(paid.xp_bonus).toBe(Math.round((plain.xp * vip.xp_bonus_percent) / 100));
+		expect(paid.xp_bonus).toBeGreaterThan(0);
+		expect([paid.xp, paid.pay]).toEqual([plain.xp, plain.pay]);
+	});
 	it('pays from the tables, never above the per-minute cap, and replays safely', () => {
 		const p = h.player({ level: 5 });
 		expect(h.fail('srv_job_task', null, fare(p.charId))).toBe('job_locked');
@@ -39,6 +52,7 @@ describe('jobs', () => {
 		expect(paid).toBeGreaterThan(0);
 		expect(paid).toBeLessThanOrEqual(auto.max_pay_per_minute * 5);
 		expect(h.srv('srv_job_task', fare(p.charId, {}, k))).toEqual(a);
+		expect(a.xp_bonus).toBe(0);
 		expect(h.wallet(p.userId, p.charId).cash - before).toBe(paid);
 	});
 

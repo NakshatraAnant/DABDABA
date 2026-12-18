@@ -6,10 +6,10 @@ Storage location: all servers in India (Mumbai region): Nakama + PostgreSQL, Edg
 
 | # | Data | Example | Collected by | Purpose | Legal basis (DPDP) | Retention | Shared with |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Account identifier | Nakama user id, Google Play Games player id, device id for guests | Nakama | Sign-in, saving progress | Necessary to provide the game | Until account deletion + 30 days | No one |
+| 1 | Account identifier | Nakama user id, Google Play Games player id, device id for guests | Nakama | Sign-in, saving progress | Necessary to provide the game | Until account deletion (7-day grace period) | No one |
 | 2 | Age declaration | Birth year | Nakama (`account_bootstrap`) | 16+ rating, 18+ voice rule, 2026 Rules time limits | Necessary / legal obligation | Until account deletion | No one |
 | 3 | Verified-adult signal | `verified_adult` true/false from Play age signals | Nakama | Unlock proximity voice (D-035) | Consent | Until account deletion | No one |
-| 4 | Consent record | Consent version, analytics/crash/ads choices, timestamp | Nakama | Prove and honour consent | Legal obligation | Until account deletion + 1 year | No one |
+| 4 | Consent record | Consent version, analytics/crash/ads choices, timestamp | Nakama | Prove and honour consent | Legal obligation | Until account deletion | No one |
 | 5 | Character data | Names, appearance, level, skills, reputation, needs, injuries, position | Nakama, game server | Gameplay | Necessary | Until character/account deletion | No one |
 | 6 | Economy records | Cash, Gold, bank ledger, items, property, challans, fines, bail | Nakama (append-only ledger) | Server authority, anti-cheat, refunds | Necessary | Ledger kept for account life; anonymised after deletion for audit | No one |
 | 7 | Purchase records | Product id, order id, purchase token, price, refund state | Nakama, Google Play | Deliver purchases, handle refunds | Contract | 8 years (tax and accounting) | Google Play (processor) |
@@ -17,10 +17,10 @@ Storage location: all servers in India (Mumbai region): Nakama + PostgreSQL, Edg
 | 9 | Proximity voice | Live audio | Voice provider (EOS) in real time | Voice chat (verified 18+ only) | Consent | Not recorded | Voice provider (processor), not stored |
 | 10 | Player reports | Reporter, target, reason, 60-second replay clip (no voice), chat excerpt | Game server, Nakama | Safety and moderation | Legitimate use / legal obligation | Clip 30 days; report record 1 year | Moderators only |
 | 11 | Moderation history | Warnings, mutes, bans, strikes | Nakama | Enforce rules, appeals | Legitimate use | Account life + 1 year | No one |
-| 12 | Gameplay telemetry | Session start/end, level ups, purchases, funnel events | Firebase Analytics | Improve the game | Consent (off until accepted) | 14 months (Firebase setting) | Google (processor) |
+| 12 | Gameplay telemetry | Session start/end, level ups, purchases, funnel events | Firebase Analytics | Improve the game | Consent (off until accepted; always off for players under 18) | 14 months (Firebase setting) | Google (processor) |
 | 13 | Crash reports | Stack traces, device model, OS, memory | Firebase Crashlytics | Fix crashes | Consent (off until accepted) | 90 days | Google (processor) |
 | 14 | Device and performance data | Chipset, RAM, GPU, benchmark score, fps, temperature | Game client, Firebase | Pick graphics tier, performance budgets | Necessary (tier) / consent (analytics) | On device; analytics as row 12 | Google (processor) when consented |
-| 15 | App integrity verdict | Play Integrity token result | Nakama | Detect modified apps | Legitimate use | 30 days | Google (processor) |
+| 15 | App integrity verdict | Play Integrity token result ("genuine" or "suspicious") | Nakama | Detect modified apps; shown to moderators beside reports | Legitimate use | 30 days | Google (processor) |
 | 16 | Advertising identifier | Android advertising id (only if rewarded ads are used) | Google Mobile Ads SDK | Show rewarded ads | Consent; non-personalised ads for players under 18 and for anyone who declines | Per Google's terms | Google (ad network) |
 | 17 | Playtime | Daily seconds played | Nakama | 2026 Rules time limits and parental controls | Legal obligation | 90 days | No one |
 | 18 | Support and data requests | Export and delete requests | Nakama | DPDP rights | Legal obligation | 1 year after completion | No one |

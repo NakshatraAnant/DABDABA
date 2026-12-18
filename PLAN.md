@@ -33,7 +33,7 @@ Work is split into workstreams that write to disjoint folders so they can run in
 
 - [x] M1.1 Net: `Net/BharatNetSettings`, Iris replication setup, `Net/BharatRelevancy` (250 m players and vehicles, 80 m small objects), `Net/BharatServerTravel` (city ↔ session server hand-over with return location), net debug commands.
 - [x] M1.2 Backend client: `Backend/BharatNakamaClient` (HTTP auth device/Google, session refresh, RPC, realtime socket), `Backend/BharatBackendSubsystem` (client), `Backend/BharatServerBackendSubsystem` (server `srv_*` with http key), typed request/response structs, retry with idempotency keys.
-- [ ] M1.3 Login flow: device-ID guest and Google Play Games sign-in through `OnlineSubsystemGooglePlay` → Nakama `authenticate/google`; age gate and DPDP consent screens (UI by WS-G), `account_bootstrap`.
+- [x] M1.3 Login flow: device-ID guest and Google Play Games sign-in through `OnlineSubsystemGooglePlay` → Nakama `authenticate/google`; age gate and DPDP consent screens (UI by WS-G), `account_bootstrap`.
 - [x] M1.4 Join and validation: `ABharatGameMode::PreLogin` → `srv_session_validate`, `ABharatPlayerState` profile.
 - [x] M1.5 Movement: `Character/BharatCharacter`, `Character/BharatCharacterMovementComponent` (realistic acceleration, walk/jog/sprint, stamina, limp from injuries, server checks for impossible moves).
 - [x] M1.6 Docker: `Server/nakama/docker-compose.yml`, `.env.example`, Nakama config (WS-C).
@@ -46,7 +46,7 @@ Work is split into workstreams that write to disjoint folders so they can run in
 - [x] M2.2 History importer: `history_import.py` reads `data/india_history_places.json`, validates rules (playability, sensitivity), converts lat/lon to world coordinates with the same projection and scale, emits plaques, memorials and mission triggers per tile; refuses gameplay triggers for High-sensitivity rows beyond the data row.
 - [x] M2.3 Editor import: `Game/Content/Python/bharat_map_import.py` (World Partition actors per tile: landscape/heightmap, road splines, water bodies, building instances, PCG volumes, data layers), `bharat_history_place.py`, PCG rule assets description `Tools/MapPipeline/pcg_rules/*.json`; `BharatEditor` commandlet `BharatImportMap`.
 - [x] M2.4 Mumbai slice config: 0.75 km² game area, zones, turf blocks, safe zones, landmarks (3 hand-polished), `data/tables/zones.json`.
-- [ ] M2.5 OSM attribution string in map UI and credits (`Credits.md`, string table) and ODbL data-request process doc.
+- [x] M2.5 OSM attribution string in map UI and credits (`Credits.md`, string table) and ODbL data-request process doc.
 - [x] M2.6 Tests: pytest for every stage with fixture OSM/DEM data (no network), boundary guard tests, history importer tests.
 
 ## M3 Body and life (WS-D)
@@ -92,21 +92,21 @@ Work is split into workstreams that write to disjoint folders so they can run in
 
 ## M7 Phone, social and safety (WS-G, backend WS-C)
 
-- [ ] M7.1 Phone framework and apps: Map, Jobs, Bank, Messages, Contacts, Chirp, Camera, Store, Faction, Kaagaz, Health, Settings, Taxi and food-delivery request apps.
-- [ ] M7.2 Text chat (Nakama channels: proximity-free global, local, crew, faction radio), quick phrases, Hindi/English/Hinglish filter (server hook + client pre-check).
-- [ ] M7.3 Proximity voice: `Social/IBharatVoiceProvider`, EOS implementation, null implementation, whisper/talk/shout 3/12/30 m, push-to-talk default, 18+ verified only, ducking.
-- [ ] M7.4 Emotes: 40 emote rows, emote wheel.
-- [ ] M7.5 Report (60 s replay clip + chat log), mute, block, moderation panel (warn, mute, kick, temp ban, perm ban, queue), strikes and shadow-mute.
-- [ ] M7.6 Tests.
+- [x] M7.1 Phone framework and apps: Map, Jobs, Bank, Messages, Contacts, Chirp, Camera, Store, Faction, Kaagaz, Health, Settings, Taxi and food-delivery request apps.
+- [x] M7.2 Text chat (Nakama channels: proximity-free global, local, crew, faction radio), quick phrases, Hindi/English/Hinglish filter (server hook + client pre-check).
+- [x] M7.3 Proximity voice: `Social/IBharatVoiceProvider`, EOS implementation, null implementation, whisper/talk/shout 3/12/30 m, push-to-talk default, 18+ verified only, ducking. Written but switched off for everyone: see HANDOVER.md.
+- [x] M7.4 Emotes: 40 emote rows, emote wheel.
+- [x] M7.5 Report (60 s replay clip + chat log), mute, block, moderation panel (warn, mute, kick, temp ban, perm ban, queue), strikes and shadow-mute.
+- [x] M7.6 Tests.
 
 ## M8 UI, store and live ops (WS-G, backend WS-C)
 
-- [ ] M8.1 Style: palette (Ink, Paper, Saffron, Teal, Siren red, Police blue, Gold), Teko/Mukta fonts, text scale 100/125/150%, colour-blind modes, minimum sizes.
-- [ ] M8.2 Screens from mockups: Title and server select, Character creator, HUD (on foot and riding), Phone home, Map (with OSM attribution), Store, Health, Kaagaz; plus age gate, consent, settings, accessibility, loading with roleplay code.
-- [ ] M8.3 Store: Gold packs, cosmetics, season pass (50 tiers), VIP, starter pack (after first hour), rewarded ads (5/day); Google Play Billing via `OnlineSubsystemGooglePlay` with `iap_validate` receipts; refunds revoke.
-- [ ] M8.4 Platform: Firebase Analytics, Crashlytics, Remote Config (UPL plugin), Play Integrity at login, automatic graphics tier (chipset, RAM, 15 s benchmark) with manual override.
-- [ ] M8.5 Live ops: event scheduler (9 pm IST daily, weekly rhythm), store rotation (Monday), season calendar, push opt-in.
-- [ ] M8.6 Tests.
+- [x] M8.1 Style: palette (Ink, Paper, Saffron, Teal, Siren red, Police blue, Gold), Teko/Mukta fonts, text scale 100/125/150%, colour-blind modes, minimum sizes.
+- [x] M8.2 Screens from mockups: Title and server select, Character creator, HUD (on foot and riding), Phone home, Map (with OSM attribution), Store, Health, Kaagaz; plus age gate, consent, settings, accessibility, loading with roleplay code.
+- [x] M8.3 Store: Gold packs, cosmetics, season pass (50 tiers), VIP, starter pack (after first hour), rewarded ads (5/day); Google Play Billing via `OnlineSubsystemGooglePlay` with `iap_validate` receipts; refunds revoke.
+- [x] M8.4 Platform: Firebase Analytics, Crashlytics, Remote Config (UPL plugin), Play Integrity at login, automatic graphics tier (chipset, RAM, 15 s benchmark) with manual override.
+- [x] M8.5 Live ops: event scheduler (9 pm IST daily, weekly rhythm), store rotation (Monday), season calendar, push opt-in.
+- [x] M8.6 Tests.
 
 ## M9 History missions (WS-H)
 
@@ -121,4 +121,4 @@ Work is split into workstreams that write to disjoint folders so they can run in
 - [x] M10.1 Performance budgets per tier as automated checks (`Tools/Perf/budgets.json`, automation test reading stat captures, CSV profiler gate script).
 - [x] M10.2 Server cost estimate script (`Tools/Perf/server_cost.py` / `.mjs`).
 - [x] M10.3 `COMPLIANCE.md`, `legal/PRIVACY_POLICY.md`, `legal/PLAY_DATA_SAFETY.md`, `legal/IARC_ANSWERS.md`, `legal/STORE_LISTING.md`, `legal/DATA_INVENTORY.md`, `CLOSED_TEST_CHECKLIST.md`.
-- [ ] M10.4 `HANDOVER.md`, `MANUAL_STEPS.md`.
+- [x] M10.4 `HANDOVER.md`, `MANUAL_STEPS.md`.

@@ -187,6 +187,7 @@ describe('garage and licence passes', () => {
 		const me = { character_id: p.charId };
 		expect(h.fail('srv_licence_collect', null, me)).toBe('nothing_due');
 		expect(h.fail('srv_licence_grant', null, { ...me, licence_class: 'auto', kind: 'learner' })).toBe('insufficient_items');
+		expect(h.call('account_export_data', p.userId, {}).export.licence_passes).toMatchObject([{ licence_class: 'auto', kind: 'learner' }]);
 		h.fund(p.charId, 100000);
 		const shop = C.shops.shops.find((s) => s.items.indexOf('doc_learner_licence') >= 0)!;
 		const fee = C.prices.items.find((i) => i.id === 'doc_learner_licence')!.price!;
@@ -231,10 +232,21 @@ describe('safety', () => {
 		const report = h.pg.query('SELECT id FROM reports WHERE target_user_id = $1', [b.userId]).rows[0] as { id: string };
 		expect(h.srv('srv_report_clip', { report_id: report.id, clip_uri: 'clips/one.replay', chat_log: [{ text: 'hello' }] }).attached).toBe(true);
 
-		h.pg.query("INSERT INTO moderation_events (user_id, kind, payload, created_ms) VALUES ($1, 'kick', '{}'::jsonb, 1)", [b.userId]);
-		const mine = () => h.srv('srv_moderation_poll').events.filter((e: { user_id: string }) => e.user_id === b.userId);
-		expect(mine()).toHaveLength(1);
-		expect(mine()).toHaveLength(0);
+		const kick = (at: number) => h.pg.query("INSERT INTO moderation_events (user_id, kind, payload, created_ms) VALUES ($1, 'kick', '{\"reason\":\"spam\"}'::jsonb, $2)", [b.userId, at]);
+		const poll = (userId: string) => h.srv('srv_moderation_poll', { user_ids: [userId] }).players[0];
+		kick(h.now - 3600_000);
+		expect(poll(b.userId).kick).toBe(false);
+		kick(h.now);
+		// A server without the player takes nothing away from the server that has them.
+		expect(poll(a.userId).kick).toBe(false);
+		expect(poll(b.userId)).toMatchObject({ kick: true, reason: 'spam', banned: false });
+		expect(poll(b.userId).kick).toBe(false);
+		h.pg.query('UPDATE account_profiles SET chat_muted_until_ms = $2, shadow_muted = true WHERE user_id = $1', [b.userId, h.now + 1000]);
+		expect(poll(b.userId)).toMatchObject({ muted: true, shadow_muted: true });
+		h.pg.query("INSERT INTO bans (user_id, until_ms, reason, created_ms) VALUES ($1, $2, 'cheating', $2)", [b.userId, h.now + 1000]);
+		expect(poll(b.userId)).toMatchObject({ kick: true, banned: true, reason: 'cheating' });
+		h.advance(2000);
+		expect(poll(b.userId)).toMatchObject({ muted: false, banned: false, kick: false });
 	});
 });
 
@@ -252,5 +264,81 @@ describe('store and history reads', () => {
 		const s = h.call('history_start_session', p.userId, { mission_id: 'quit_india_radio_1942', party_user_ids: [], return: { server_id: 'mumbai-1', x: 0, y: 0, z: 0, yaw: 0 } });
 		expect(h.call('history_session_status', p.userId, { session_id: s.session_id })).toMatchObject({ status: 'ready', ticket: s.ticket });
 		expect(h.fail('history_session_status', h.player().userId, { session_id: s.session_id })).toBe('not_in_session');
+	});
+});
+
+describe('consent of minors', () => {
+	const storedConsents = (birthYear: number) => {
+		const userId = key();
+		h.call('account_bootstrap', userId, { birth_year: birthYear, consent_version: 'v1', consents: { analytics: true, crash_reports: true, personalised_ads: true } });
+		return JSON.parse(h.pg.query('SELECT consents::text AS c FROM account_profiles WHERE user_id = $1', [userId]).rows[0].c as string);
+	};
+
+	it('never allows tracking or personalised ads under 18, whatever the client sends', () => {
+		const year = new Date(h.now).getUTCFullYear();
+		expect(storedConsents(year - 17)).toEqual({ analytics: false, crash_reports: true, personalised_ads: false });
+		expect(storedConsents(year - 30)).toEqual({ analytics: true, crash_reports: true, personalised_ads: true });
+	});
+});
+
+describe('data retention', () => {
+	it('deletes old chat, play time and closed reports, and keeps recent data and open reports', () => {
+		const p = h.player();
+		const day = 24 * 3600 * 1000;
+		h.pg.query('CREATE TABLE IF NOT EXISTS message (id text PRIMARY KEY, create_time timestamptz NOT NULL)', []);
+		h.pg.query("INSERT INTO message VALUES ('old', to_timestamp($1::float8 / 1000)), ('new', to_timestamp($2::float8 / 1000))", [h.now - 31 * day, h.now - day]);
+		h.pg.query("INSERT INTO playtime_daily (user_id, day, seconds) VALUES ($1, '2020-01-01', 60)", [p.userId]);
+		const report = (id: string, status: string, ageDays: number) =>
+			h.pg.query("INSERT INTO reports (id, reporter_user_id, target_user_id, reason, clip_uri, status, created_ms) VALUES ($1, 'a', 'b', 'other', 'clips/x.json', $2, $3)", [id, status, h.now - ageDays * day]);
+		report('ret_open', 'open', 400);
+		report('ret_closed', 'dismissed', 400);
+		report('ret_clip', 'actioned', 31);
+		h.srv('srv_process_deletions');
+		expect(h.pg.query('SELECT id FROM message', []).rows).toEqual([{ id: 'new' }]);
+		expect(h.pg.query("SELECT day FROM playtime_daily WHERE user_id = $1 AND day = '2020-01-01'", [p.userId]).rows).toEqual([]);
+		expect(h.pg.query("SELECT id, clip_uri FROM reports WHERE id LIKE 'ret_%' ORDER BY id", []).rows).toEqual([{ id: 'ret_clip', clip_uri: null }, { id: 'ret_open', clip_uri: 'clips/x.json' }]);
+	});
+});
+
+describe('Play Integrity', () => {
+	const good = (nonce: string) => ({
+		requestDetails: { nonce, requestPackageName: PACKAGE },
+		appIntegrity: { appRecognitionVerdict: 'PLAY_RECOGNIZED' },
+		deviceIntegrity: { deviceRecognitionVerdict: ['MEETS_DEVICE_INTEGRITY'] },
+	});
+	const PACKAGE = 'in.example.bharat.test';
+	const verdict = (userId: string) => h.pg.query('SELECT verdict, detail FROM integrity_checks WHERE user_id = $1', [userId]).rows[0];
+	const answer = (payload: unknown, code = 200) => {
+		h.nk.httpHandler = (url) => (url.includes('oauth2') ? { code: 200, headers: {}, body: '{"access_token":"t"}' } : { code, headers: {}, body: JSON.stringify({ tokenPayloadExternal: payload }) });
+	};
+	const before = { env: {} as Record<string, string>, handler: (() => ({ code: 500, headers: {}, body: '{}' })) as typeof h.nk.httpHandler };
+	beforeAll(() => {
+		before.env = h.env;
+		before.handler = h.nk.httpHandler;
+		h.env = { ...h.env, GOOGLE_PLAY_PACKAGE_NAME: PACKAGE, GOOGLE_IAP_CLIENT_EMAIL: 'robot@example.test', GOOGLE_IAP_PRIVATE_KEY: 'test-key' };
+	});
+	afterAll(() => {
+		h.env = before.env;
+		h.nk.httpHandler = before.handler;
+	});
+
+	it('records a genuine app, flags a copied token, and accepts each nonce once', () => {
+		const p = h.player();
+		const nonce = h.call('integrity_nonce', p.userId).nonce;
+		answer(good(nonce));
+		expect(h.call('integrity_submit', p.userId, { token: 'x' }).checked).toBe(true);
+		expect(verdict(p.userId)).toMatchObject({ verdict: 'genuine' });
+		expect(h.fail('integrity_submit', p.userId, { token: 'x' })).toBe('nonce_expired');
+		h.call('integrity_nonce', p.userId);
+		expect(h.call('integrity_submit', p.userId, { token: 'x' }).checked).toBe(true);
+		expect(verdict(p.userId)).toMatchObject({ verdict: 'suspicious', detail: 'nonce' });
+	});
+
+	it('blames nobody when Google cannot be reached', () => {
+		const p = h.player();
+		h.call('integrity_nonce', p.userId);
+		answer({}, 503);
+		expect(h.call('integrity_submit', p.userId, { token: 'x' }).checked).toBe(false);
+		expect(verdict(p.userId)?.verdict ?? null).toBeNull();
 	});
 });

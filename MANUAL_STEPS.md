@@ -1,0 +1,117 @@
+# Manual steps
+
+Everything that needs you, the Unreal Editor, a phone, an online account or a person's judgement. Work from top to bottom: later parts depend on earlier ones. Each part links to a detailed guide in `docs/manual/`.
+
+**Nothing has been compiled in Unreal or run on a real server yet.** The build machine had no Unreal Engine, C++ compiler or working Docker. Expect compile errors in part 2. Claude Code can fix them once Unreal is installed.
+
+Items marked **(cost)** or **(public)** spend money or publish something. Decide those yourself.
+
+## Part 1. Set up the PC
+
+1. Install Python 3.11 or later.
+2. Install WSL: open PowerShell as administrator, run the line below, and restart. Then start Docker Desktop.
+
+   ```powershell
+   wsl --install
+   ```
+
+3. Install Visual Studio 2022 with **Desktop development with C++** and **Game development with C++**.
+4. Install Unreal Engine 5.7 from the Epic Games Launcher, with **Android** under Options. If it is not in `C:\Program Files\Epic Games\UE_5.7`, set the `UE_ROOT` environment variable to its folder.
+5. Install Android Studio, then run `Engine\Extras\Android\SetupAndroid.bat` in the engine folder.
+6. The dedicated server needs an engine **built from source**; the launcher version cannot build server targets. Link your GitHub account to Epic, get the 5.7 source, build it, and install Epic's Linux cross-compile toolchain for 5.7. You can leave this until part 6.
+
+Check: this runs every test that needs no Unreal, and each line should say PASS.
+
+```powershell
+bash Scripts/test_all.sh
+```
+
+## Part 2. First compile
+
+1. Build the editor. Fix errors until it succeeds, or ask Claude Code to.
+
+   ```powershell
+   .\Scripts\build_editor_win64.bat
+   ```
+
+2. Run the Unreal tests.
+
+   ```powershell
+   .\Scripts\run_automation_tests.bat
+   ```
+
+Do not start on art or maps until both succeed.
+
+## Part 3. Backend on your PC
+
+Guide: [WS-C](docs/manual/WS-C.md), steps 1 and 2.
+
+1. Start Nakama and PostgreSQL with Docker. Check that the Nakama version in `.env` is a current 3.x release: 3.26.0 was written from memory.
+2. Run the live tests and expect 4 passed. They are the only check of parallel payments on the real server, so do not launch without them.
+
+## Part 4. Maps
+
+Guide: [WS-B](docs/manual/WS-B.md).
+
+1. Download and build the Mumbai slice (public OpenStreetMap and elevation data, no account).
+2. Import it with **Tools > Bharat**, then go through the checks in step 3 of the guide. No national or state boundary may appear anywhere.
+3. Build the 1942 map: [WS-H](docs/manual/WS-H.md), steps 2 and 3.
+
+## Part 5. Editor setup and art
+
+Do these in order. Designs must be fictional: no real brands, car designs, police insignia or State Emblem.
+
+1. **Character, input, MetaHuman, clothes:** [WS-D](docs/manual/WS-D.md), steps 2 to 4.
+2. **Vehicles, traffic, weather, signals, garages, RTO course:** [WS-E](docs/manual/WS-E.md), steps 2 to 7.
+3. **Combat input, shops, safe zones, police, jobs, heist:** [WS-F](docs/manual/WS-F.md), steps 3 to 8. Put a safe zone on **every place of worship of every faith**.
+4. **Fonts, interface art, sounds, upscaler:** [WS-G](docs/manual/WS-G.md).
+5. **1942 characters, props and dialogue:** [WS-H](docs/manual/WS-H.md), steps 4 and 5.
+
+## Part 6. Play it locally
+
+1. Build the server with the source engine (`Scripts\build_server_linux.bat`), or run one from the editor.
+2. Two players on one PC: [WS-D](docs/manual/WS-D.md), step 5. Then the 150 ms lag test, step 6.
+3. Traffic, police and fines: [WS-E](docs/manual/WS-E.md), step 9, and [WS-F](docs/manual/WS-F.md), step 9.
+4. The Quit India mission: [WS-H](docs/manual/WS-H.md), step 7.
+
+## Part 7. On phones
+
+You need at least one phone per graphics tier: 4–6 GB, 6–8 GB and 8 GB or more of memory.
+
+1. Build the Android package with `Scripts\build_android.bat`. Keep the signing key outside the repository, with a backup.
+2. Play for 20 minutes in the evening rush with rain on each phone. Record it with `Scripts\perf_capture.bat`. The target is a steady 30 fps.
+3. If the 4–6 GB phone is slower, lower `cars_per_tile` and `pedestrians_per_tile` in `data/tables/traffic.json`.
+
+## Part 8. Reviews by people
+
+Start these early, because they take weeks.
+
+1. **Lawyer:**
+   - The privacy policy, the data list and its retention periods (`legal/`).
+   - **Parental consent for players aged 16 and 17.** The DPDP Act treats them as children. The game switches off tracking and personalised ads for them, but does not collect parental consent.
+   - Online Gaming Act status, GST, and sections 196 and 299 of the BNS for the history missions.
+2. **Two historians** for the Quit India script: [WS-H](docs/manual/WS-H.md), step 6.
+3. **Native speakers** for Hindi text, dialogue, and the blocked-word lists in `Server/nakama/src/domain/wordlists.ts`.
+4. **An RTO expert** for the 34 questions in `data/tables/rto_questions.json`.
+5. **A trademark search** for every fictional brand and the game's name.
+
+## Part 9. Online accounts
+
+1. **Firebase:** create the project, choose an Indian location where offered, and follow [WS-G](docs/manual/WS-G.md).
+2. **Google Play Console (cost):** create the app, Play Games sign-in ([WS-D](docs/manual/WS-D.md), step 8), products and refunds ([WS-C](docs/manual/WS-C.md), step 4).
+3. **Privacy policy (public):** host the approved text and put its address in the project settings. The current address is a dummy.
+4. **Play forms:** data safety answers are in `legal/PLAY_DATA_SAFETY.md`, the listing in `legal/STORE_LISTING.md`.
+5. **Voice:** leave it off. It stays locked until the backend can check an adult's age itself (decision D-223).
+
+## Part 10. Hosting in Mumbai
+
+1. **Nakama and PostgreSQL (cost):** [WS-C](docs/manual/WS-C.md), step 5.
+2. **Schedule `srv_process_deletions` every hour.** It deletes accounts on request and removes old chat, reports and play time. The privacy policy is untrue without it.
+3. **Edgegap (cost):** `Server/edgegap/README.md`, then [WS-C](docs/manual/WS-C.md), step 3. `deploy.sh` only builds and prints unless you add `--yes`.
+
+## Part 11. Release (public)
+
+1. Upload to the Play **internal test** track first. Buy and refund one Gold pack with a tester account.
+2. Run a closed test with real players and moderators on duty. Reports, mutes, bans and the block list must all work.
+3. Check that the map credit appears on the map screen and in the credits.
+4. Widen the release in steps, watching crashes and the nightly `ledger_verify()` result.

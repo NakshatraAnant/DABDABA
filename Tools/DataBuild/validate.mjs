@@ -2,6 +2,7 @@
 
 import { validateZones } from './validate_zones.mjs';
 import { validateTraffic } from './validate_traffic.mjs';
+import { validateLiveOps } from './validate_liveops.mjs';
 
 const ZONES = ['terminus_square', 'bazaar_lanes', 'chawl_blocks', 'sea_face', 'harbour_docks', 'business_strip'];
 const VEHICLE_CLASSES = ['two_wheeler', 'three_wheeler', 'car', 'service'];
@@ -237,5 +238,6 @@ export function validate(sources) {
 
   errors.push(...validateZones(sources));
   errors.push(...validateTraffic(sources));
+  errors.push(...validateLiveOps(sources));
   return errors;
 }

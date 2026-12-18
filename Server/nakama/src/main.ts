@@ -7,6 +7,7 @@ import { rpcFactionApply, rpcFactionApplications, rpcFactionReview, rpcFactionLe
 import { rpcHistoryStartSession, rpcHistorySessionStatus, rpcHistoryProgress, rpcSrvHistorySessionTicket, rpcSrvHistoryComplete } from './rpc/history';
 import { rpcJobList, rpcSrvJobTask, rpcSrvPoliceBonus } from './rpc/jobs';
 import { rpcSrvChallanIssue, rpcChallanList, rpcChallanPay, rpcSrvLicenceGrant, rpcSrvLicenceCollect, rpcSrvVehicleSave, rpcSrvArrestRecord, rpcSrvBailPay, rpcSrvJailRelease, rpcSrvVehicleDocuments, rpcSrvRobberyPayout, rpcSrvHeatEvent } from './rpc/law';
+import { rpcIntegrityNonce, rpcIntegritySubmit } from './rpc/integrity';
 import { rpcPropertyList, rpcPropertyBuyFlat, rpcPropertyRentRoom, rpcPropertyPayRent, rpcPropertyPayTax } from './rpc/property';
 import { rpcShopBuy, rpcInventoryList, rpcSrvInventoryList } from './rpc/shop';
 import { rpcReportPlayer, rpcBlockPlayer, rpcUnblockPlayer, rpcBlockList, rpcModQueue, rpcModAction, rpcSrvReportClip, rpcSrvModerationPoll, rpcSrvModGrant, beforeChannelMessageSend } from './rpc/social';
@@ -76,6 +77,8 @@ function InitModule(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkrunt
 	initializer.registerRpc('inventory_list', rpcInventoryList);
 	initializer.registerRpc('srv_inventory_list', rpcSrvInventoryList);
 	initializer.registerRpc('account_age_signal', rpcAccountAgeSignal);
+	initializer.registerRpc('integrity_nonce', rpcIntegrityNonce);
+	initializer.registerRpc('integrity_submit', rpcIntegritySubmit);
 	initializer.registerRpc('report_player', rpcReportPlayer);
 	initializer.registerRpc('block_player', rpcBlockPlayer);
 	initializer.registerRpc('unblock_player', rpcUnblockPlayer);
@@ -105,7 +108,7 @@ function InitModule(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkrunt
 
 	initializer.registerRtBefore('ChannelMessageSend', beforeChannelMessageSend);
 	initializer.registerPurchaseNotificationGoogle(purchaseNotificationGoogle);
-	logger.info('%s', JSON.stringify({ event: 'module_ready', rpcs: 79 }));
+	logger.info('%s', JSON.stringify({ event: 'module_ready', rpcs: 81 }));
 }
 
 // Keeps InitModule in the bundle: nothing in the module calls it, Nakama does.
