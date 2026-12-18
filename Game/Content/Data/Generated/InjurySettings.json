@@ -1,0 +1,122 @@
+[
+  {
+    "Name": "max_health",
+    "Id": "max_health",
+    "Value": 100,
+    "Note": "Must equal weapons.json health_max (D-027)."
+  },
+  {
+    "Name": "severe_bleed_damage",
+    "Id": "severe_bleed_damage",
+    "Value": 25,
+    "Note": "A bleeding hit at or above this damage bleeds severely."
+  },
+  {
+    "Name": "head_injury_damage",
+    "Id": "head_injury_damage",
+    "Value": 15,
+    "Note": "A head hit at or above this damage causes a head injury."
+  },
+  {
+    "Name": "blood_loss_per_health",
+    "Id": "blood_loss_per_health",
+    "Value": 1,
+    "Note": "Blood volume percent lost per health point lost to bleeding."
+  },
+  {
+    "Name": "downed_health",
+    "Id": "downed_health",
+    "Value": 0,
+    "Note": "Collapse at this health or below ('critical health')."
+  },
+  {
+    "Name": "collapse_blood_volume",
+    "Id": "collapse_blood_volume",
+    "Value": 40,
+    "Note": "Collapse at this blood volume percent or below."
+  },
+  {
+    "Name": "surgery_blood_volume",
+    "Id": "surgery_blood_volume",
+    "Value": 55,
+    "Note": "Below this blood volume the hospital operates."
+  },
+  {
+    "Name": "armour_fracture_multiplier",
+    "Id": "armour_fracture_multiplier",
+    "Value": 0,
+    "Note": "Armour-stopped rounds do not break bones."
+  },
+  {
+    "Name": "revive_health",
+    "Id": "revive_health",
+    "Value": 25,
+    "Note": "Health after a medic or ambulance crew revives a collapsed player."
+  },
+  {
+    "Name": "hospital_health",
+    "Id": "hospital_health",
+    "Value": 100,
+    "Note": "Health after hospital treatment."
+  },
+  {
+    "Name": "ambulance_eta_seconds",
+    "Id": "ambulance_eta_seconds",
+    "Value": 75,
+    "Note": "NPC ambulance arrival time after a call (D-021: NPC-driven in v1)."
+  },
+  {
+    "Name": "giveup_after_seconds",
+    "Id": "giveup_after_seconds",
+    "Value": 60,
+    "Note": "A collapsed player may choose the hospital after this long (D-305)."
+  },
+  {
+    "Name": "first_aid_seconds",
+    "Id": "first_aid_seconds",
+    "Value": 6,
+    "Note": "Time to apply a first-aid kit; moving cancels it."
+  },
+  {
+    "Name": "memory_loss_minutes",
+    "Id": "memory_loss_minutes",
+    "Value": 15,
+    "Note": "Roleplay rule: after waking in hospital the character remembers nothing of the last N minutes."
+  },
+  {
+    "Name": "first_aid_item",
+    "Id": "first_aid_item",
+    "Text": "med_first_aid_kit",
+    "Note": "Consumed through srv_item_consume."
+  },
+  {
+    "Name": "ambulance_item",
+    "Id": "ambulance_item",
+    "Text": "svc_ambulance",
+    "Note": "Charged through srv_charge with the hospital bill."
+  },
+  {
+    "Name": "surgery_item",
+    "Id": "surgery_item",
+    "Text": "hosp_surgery",
+    "Note": "Charged when surgery is needed."
+  },
+  {
+    "Name": "hospital_pay_from",
+    "Id": "hospital_pay_from",
+    "Text": "bank",
+    "Note": "Health mockup: hospital bills are paid from your bank in Cash; falls back to cash."
+  },
+  {
+    "Name": "first_aid_reach_cm",
+    "Id": "first_aid_reach_cm",
+    "Value": 250,
+    "Note": "How close (cm) the helper must stay while applying a first-aid kit."
+  },
+  {
+    "Name": "hospital_blood_volume",
+    "Id": "hospital_blood_volume",
+    "Value": 100,
+    "Note": "Blood volume (percent) after hospital treatment."
+  }
+]

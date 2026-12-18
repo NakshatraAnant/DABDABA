@@ -20,6 +20,11 @@ export const TABLES = [
   { id: 'VipTiers', file: 'store.json', path: 'vip', key: 'sku' },
   { id: 'Needs', file: 'needs.json', path: 'needs', key: 'id' },
   { id: 'Injuries', file: 'injuries.json', path: 'injuries', key: 'id' },
+  { id: 'CrashBands', file: 'injuries.json', path: 'crash_bands', key: 'id' },
+  { id: 'InjurySettings', file: 'injuries.json', path: 'settings', key: 'id' },
+  { id: 'Appearance', file: 'appearance.json', path: 'options', key: 'id' },
+  // The whole file as one row named 'default'.
+  { id: 'EconomyRules', file: 'economy.json', path: '', single: true },
   { id: 'Emotes', file: 'emotes.json', path: 'emotes', key: 'id' },
   { id: 'Events', file: 'events.json', path: 'events', key: 'id' },
   { id: 'DeviceTiers', file: 'device_tiers.json', path: 'tiers', key: 'id' },

@@ -174,6 +174,34 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 **D-227 History session limits.** A leader can start one session a minute and five an hour, because each one is a paid server. Players who blocked each other cannot be put in one party, and the caller only sees `user_not_found`.
 
+## Online core and character (WS-D)
+
+**D-301 Session check.** The city server checks every join in `PreLoginAsync`, without blocking. No answer within 15 s means refused. Guests can join only in non-Shipping builds with no Nakama key set, in the editor or with `-BharatAllowGuests`.
+
+**D-302 Where a player appears.** New character: station. Collapsed at the last save: hospital. Back from a flashback: last position. Otherwise home, then last position, then station.
+
+**D-303 Stamina and gait.** The gait travels in the movement flags, and client and server run the same stamina step. After a correction the client takes the server's stamina.
+
+**D-304 Impossible movement.** Each violation adds to a score that fades by 0.5 a second; at 20 the player is disconnected. Claims within 50 cm of the server's own result are always accepted.
+
+**D-305 Giving up while downed.** The window is 5 minutes. After 60 s the player may choose the hospital, with memory loss. The NPC ambulance takes 75 s and causes none.
+
+**D-306 Hospital bill.** One `srv_charge` per treatment line, bank first, then cash. What the player cannot pay is waived; treatment is never refused.
+
+**D-307 Guest identity.** A random install id made by the game, never a device or advertising id.
+
+**D-308 Clothing.** The server allows only owned items and the free starter items marked in `appearance.json`. If an item is not on its list it asks Nakama again, at most once in 5 s, so new purchases work without rejoining.
+
+**D-309 Protected characters.** A character whose `CanBeDamaged()` is false takes no damage or injury from any source.
+
+**D-310 Reconnect.** A second connection for the same character replaces the first and continues from its state.
+
+**D-311 Relevancy.** Players and vehicles 250 m; actors tagged `BharatSmallObject` 80 m.
+
+**D-312 Edgegap versions.** A history version stops after at most 90 minutes. A city uses a separate version with no limit.
+
+**D-313 Outfit slot.** Store outfits and period clothes sit in the outerwear slot, over the normal clothes. The floral umbrella uses the bag slot.
+
 ## History missions (WS-H)
 
 **D-701 High-sensitivity rows get no mission.** Seven High rows name a mission type and stay data only until the founder decides: H026, H045, H059, H080, H095, H104, H114. No flagship place is High.

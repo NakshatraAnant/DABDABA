@@ -36,6 +36,7 @@
     "xp_curve": "xp_to_next = 250 + 50 * (level - 1) ^ 1.35, rounded down",
     "skills": ["Driving", "Shooting", "Fitness", "Mechanics", "Charisma", "Business"],
     "skill_max": 100,
+    "skill_gain_per_xp": 0.02,
     "skill_perk_cap_percent": 10,
     "reputation_axes": ["Civic", "Street"],
     "reputation_min": -100,

@@ -36,6 +36,11 @@ export function generate(sources) {
   for (const t of TABLES) {
     const src = sources[t.file];
     const rows = src ? pick(src, t.path) : undefined;
+    if (t.single && rows) {
+      const { version, ...rules } = rows;
+      ue[`${t.id}.json`] = JSON.stringify([flattenRow({ row_key: 'default', ...rules }, 'row_key')].map(({ RowKey, ...r }) => r), null, 2) + '\n';
+      continue;
+    }
     if (!Array.isArray(rows)) {
       skipped.push(t.id);
       continue;
@@ -59,7 +64,7 @@ export function generate(sources) {
 
 function dataHash(sources) {
   // Stable FNV-1a over the canonical JSON: lets the game and the backend log which data version they run.
-  const text = JSON.stringify(sources, Object.keys(sources).sort());
+  const text = JSON.stringify(Object.keys(sources).sort().map((name) => [name, sources[name]]));
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) {
     h ^= text.charCodeAt(i);

@@ -33,6 +33,25 @@ test('generation covers every present table', () => {
   assert.ok(ts.includes('export const DATA'));
 });
 
+test('economy rules become one row, and the data version follows the numbers', () => {
+  const sources = loadSources();
+  const before = generate(sources);
+  const rows = JSON.parse(before.ue['EconomyRules.json']);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].Name, 'default');
+  assert.equal(rows[0].NewPlayerProtectionPlaytimeMinutes, 180);
+  const version = (g) => /DATA_VERSION = "(\w+)"/.exec(g.ts)[1];
+  const changed = structuredClone(sources);
+  changed['prices.json'].items[0].price += 1;
+  assert.notEqual(version(generate(changed)), version(before));
+});
+
+test('an outfit nobody can wear cannot be sold', () => {
+  const sources = structuredClone(loadSources());
+  sources['appearance.json'].options = sources['appearance.json'].options.filter((o) => o.id !== 'outfit_diya_gold_kurta');
+  assert.ok(validate(sources).some((e) => e.includes('outfit_diya_gold_kurta')));
+});
+
 test('validation catches broken design rules', () => {
   const sources = loadSources();
   const broken = structuredClone(sources);

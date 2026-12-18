@@ -18,6 +18,7 @@ import {
 	requireCharacter,
 	requireOwnCharacter,
 	requireProfile,
+	wardrobeOf,
 } from '../repo';
 import { C } from '../domain/content';
 import { checkName, cleanName, nameKey } from '../domain/textfilter';
@@ -176,7 +177,7 @@ function sessionValidate(call: Call, req: Payload): { [k: string]: unknown } {
 	return {
 		user_id: userId,
 		username: v.claims.usn,
-		character: characterView(c),
+		character: { ...characterView(c), state: c.state, wardrobe: wardrobeOf(call.db, c) },
 		flags: {
 			new_player: isNewPlayer(p),
 			new_player_tag: isNewPlayer(p) ? C.economy.new_player_protection.tag : null,

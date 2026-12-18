@@ -190,6 +190,16 @@ describe('store', () => {
 		expect(h.fail('iap_validate', p.userId, { sku: 'cash_pack_1', purchase_token: 'x' })).toBe('sku_unknown');
 	});
 
+	it('what a player buys or loses shows up in the wardrobe the game server reads', () => {
+		const p = h.player();
+		const wardrobe = () => h.srv('srv_inventory_list', { character_id: p.charId }).wardrobe;
+		expect(wardrobe()).toEqual([]);
+		h.pg.query("INSERT INTO cosmetics_owned (user_id, cosmetic_id, source, created_ms) VALUES ($1, 'outfit_diya_gold_kurta', 'store', 1)", [p.userId]);
+		expect(wardrobe()).toEqual(['outfit_diya_gold_kurta']);
+		h.pg.query('UPDATE cosmetics_owned SET revoked = true WHERE user_id = $1', [p.userId]);
+		expect(wardrobe()).toEqual([]);
+	});
+
 	it('one Google purchase is granted once, however the receipt text is written', () => {
 		const p = h.player();
 		const token = `tok-${key()}`;
@@ -322,6 +332,11 @@ describe('accounts and moderation', () => {
 		const token = signSessionToken({ uid: p.userId, exp: Math.floor(h.now / 1000) + 600 } as any, SESSION_KEY);
 		const req = { token, character_id: p.charId, server_id: 'mumbai-1' };
 		expect(h.srv('srv_session_validate', req).user_id).toBe(p.userId);
+		// A first join has no saved state; after a save the next join gets it back, or the game would overwrite it.
+		expect(h.srv('srv_session_validate', req).character.state).toEqual({});
+		const state = { version: 1, needs: { hunger: 40 }, position: { x: 1, y: 2, z: 3, yaw: 90 } };
+		h.srv('srv_character_save', { character_id: p.charId, state });
+		expect(h.srv('srv_session_validate', req).character.state).toEqual(state);
 		expect(h.fail('srv_session_validate', null, { ...req, token: token.slice(0, -3) + 'abc' })).toBe('invalid_token');
 		h.call('account_set_limits', p.userId, { daily_limit_minutes: 30, new_parental_pin: '4821' });
 		for (let i = 0; i < 6; i++) h.srv('srv_playtime_heartbeat', { user_id: p.userId, seconds: 300 });

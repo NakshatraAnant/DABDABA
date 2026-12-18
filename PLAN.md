@@ -17,28 +17,28 @@ Work is split into workstreams that write to disjoint folders so they can run in
 
 ## M0 Project skeleton (WS-A)
 
-- [ ] M0.1 Repository hygiene: `.gitignore`, `.gitattributes` (Git LFS for uasset/umap/fbx/png/wav...), `.editorconfig`, `README.md` section for developers.
-- [ ] M0.2 Unreal project: `Game/Bharat.uproject` (plugins: ChaosVehicles, GameplayAbilities, StateTree, GameplayStateTree, Iris, PCG, EnhancedInput, CommonUI, OnlineSubsystemGooglePlay, EOSVoiceChat, WebSockets, PythonScriptPlugin, EditorScriptingUtilities, BharatPlatform).
-- [ ] M0.3 Targets: `Bharat.Target.cs`, `BharatClient.Target.cs`, `BharatServer.Target.cs`, `BharatEditor.Target.cs`.
-- [ ] M0.4 Modules: `Bharat` (runtime), `BharatRules` (engine-free rules), `BharatEditor` (editor). Module classes, log categories, `Core/BharatTypes.h` shared enums.
-- [ ] M0.5 Config: `DefaultEngine.ini` (Vulkan mobile renderer, mobile deferred on High+/forward on Standard, World Partition, LWC, Iris, net tick 30 Hz, relevancy), `DefaultGame.ini`, `DefaultInput.ini`, `DefaultScalability.ini`, `DefaultDeviceProfiles.ini` (Android_Standard/High/Ultra + matching rules), `Android/AndroidEngine.ini`, `DefaultGameplayTags.ini`, `DefaultEditor.ini`.
-- [ ] M0.6 Content subsystem: `Core/BharatContentSubsystem.{h,cpp}` (registers tables, loads generated JSON into `UDataTable`, remote-config overrides), `Core/BharatGameInstance`, `Core/BharatGameMode`, `Core/BharatGameState`, `Core/BharatPlayerController`, `Core/BharatSettings` (developer settings), `Core/BharatTimeSubsystem` (IST game clock, D-020).
-- [ ] M0.7 Data build: `Tools/DataBuild` (Node, no dependencies) validating `data/tables` + history dataset, writing `Game/Content/Data/Generated/*.json` and `Server/nakama/src/generated/data.ts`; schemas in `data/schemas/`; tests.
-- [ ] M0.8 Rules harness: `Game/Source/BharatRules` module skeleton, `Tests/TestMain.cpp` + `BharatTest.h` mini framework, `Scripts/test_rules.sh` (g++ native or Docker gcc).
+- [x] M0.1 Repository hygiene: `.gitignore`, `.gitattributes` (Git LFS for uasset/umap/fbx/png/wav...), `.editorconfig`, `README.md` section for developers.
+- [x] M0.2 Unreal project: `Game/Bharat.uproject` (plugins: ChaosVehicles, GameplayAbilities, StateTree, GameplayStateTree, Iris, PCG, EnhancedInput, CommonUI, OnlineSubsystemGooglePlay, EOSVoiceChat, WebSockets, PythonScriptPlugin, EditorScriptingUtilities, BharatPlatform).
+- [x] M0.3 Targets: `Bharat.Target.cs`, `BharatClient.Target.cs`, `BharatServer.Target.cs`, `BharatEditor.Target.cs`.
+- [x] M0.4 Modules: `Bharat` (runtime), `BharatRules` (engine-free rules), `BharatEditor` (editor). Module classes, log categories, `Core/BharatTypes.h` shared enums.
+- [x] M0.5 Config: `DefaultEngine.ini` (Vulkan mobile renderer, mobile deferred on High+/forward on Standard, World Partition, LWC, Iris, net tick 30 Hz, relevancy), `DefaultGame.ini`, `DefaultInput.ini`, `DefaultScalability.ini`, `DefaultDeviceProfiles.ini` (Android_Standard/High/Ultra + matching rules), `Android/AndroidEngine.ini`, `DefaultGameplayTags.ini`, `DefaultEditor.ini`.
+- [x] M0.6 Content subsystem: `Core/BharatContentSubsystem.{h,cpp}` (registers tables, loads generated JSON into `UDataTable`, remote-config overrides), `Core/BharatGameInstance`, `Core/BharatGameMode`, `Core/BharatGameState`, `Core/BharatPlayerController`, `Core/BharatSettings` (developer settings), `Core/BharatTimeSubsystem` (IST game clock, D-020).
+- [x] M0.7 Data build: `Tools/DataBuild` (Node, no dependencies) validating `data/tables` + history dataset, writing `Game/Content/Data/Generated/*.json` and `Server/nakama/src/generated/data.ts`; schemas in `data/schemas/`; tests.
+- [x] M0.8 Rules harness: `Game/Source/BharatRules` module skeleton, `Tests/TestMain.cpp` + `BharatTest.h` mini framework, `Scripts/test_rules.sh` (g++ native or Docker gcc).
 - [ ] M0.9 Build scripts: `Scripts/build_editor_win64.bat`, `Scripts/build_server_linux.sh|.bat`, `Scripts/build_android.bat`, `Scripts/run_automation_tests.bat`, `Scripts/test_all.sh`, `Scripts/build_data.sh`.
-- [ ] M0.10 CI: `.github/workflows/ci.yml` (data build, rules tests, Python tests, Nakama tests with service containers, lint) and `.github/workflows/unreal.yml` (self-hosted runner with UE: compile + automation tests).
-- [ ] M0.11 World Partition map: `Content/Python/bharat_create_maps.py` creates `/Game/Maps/Mumbai/Mumbai_WP` (World Partition, data layers per zone), `/Game/Maps/Test/LagTest`, `/Game/Maps/Frontend`.
+- [x] M0.10 CI: `.github/workflows/ci.yml` (data build, rules tests, Python tests, Nakama tests with service containers, lint) and `.github/workflows/unreal.yml` (self-hosted runner with UE: compile + automation tests).
+- [x] M0.11 World Partition map: `Content/Python/bharat_create_maps.py` creates `/Game/Maps/Mumbai/Mumbai_WP` (World Partition, data layers per zone), `/Game/Maps/Test/LagTest`, `/Game/Maps/Frontend`.
 
 ## M1 Online core (WS-D, backend parts WS-C)
 
-- [ ] M1.1 Net: `Net/BharatNetSettings`, Iris replication setup, `Net/BharatRelevancy` (250 m players and vehicles, 80 m small objects), `Net/BharatServerTravel` (city ↔ session server hand-over with return location), net debug commands.
-- [ ] M1.2 Backend client: `Backend/BharatNakamaClient` (HTTP auth device/Google, session refresh, RPC, realtime socket), `Backend/BharatBackendSubsystem` (client), `Backend/BharatServerBackendSubsystem` (server `srv_*` with http key), typed request/response structs, retry with idempotency keys.
+- [x] M1.1 Net: `Net/BharatNetSettings`, Iris replication setup, `Net/BharatRelevancy` (250 m players and vehicles, 80 m small objects), `Net/BharatServerTravel` (city ↔ session server hand-over with return location), net debug commands.
+- [x] M1.2 Backend client: `Backend/BharatNakamaClient` (HTTP auth device/Google, session refresh, RPC, realtime socket), `Backend/BharatBackendSubsystem` (client), `Backend/BharatServerBackendSubsystem` (server `srv_*` with http key), typed request/response structs, retry with idempotency keys.
 - [ ] M1.3 Login flow: device-ID guest and Google Play Games sign-in through `OnlineSubsystemGooglePlay` → Nakama `authenticate/google`; age gate and DPDP consent screens (UI by WS-G), `account_bootstrap`.
-- [ ] M1.4 Join and validation: `ABharatGameMode::PreLogin` → `srv_session_validate`, `ABharatPlayerState` profile.
-- [ ] M1.5 Movement: `Character/BharatCharacter`, `Character/BharatCharacterMovementComponent` (realistic acceleration, walk/jog/sprint, stamina, limp from injuries, server checks for impossible moves).
-- [ ] M1.6 Docker: `Server/nakama/docker-compose.yml`, `.env.example`, Nakama config (WS-C).
-- [ ] M1.7 Edgegap: `Server/edgegap/Dockerfile`, `deploy.sh`, `edgegap_app.json`, server start script.
-- [ ] M1.8 Lag test: packet simulation profile, `LagTest` map script, automation test that runs movement under 150 ms.
+- [x] M1.4 Join and validation: `ABharatGameMode::PreLogin` → `srv_session_validate`, `ABharatPlayerState` profile.
+- [x] M1.5 Movement: `Character/BharatCharacter`, `Character/BharatCharacterMovementComponent` (realistic acceleration, walk/jog/sprint, stamina, limp from injuries, server checks for impossible moves).
+- [x] M1.6 Docker: `Server/nakama/docker-compose.yml`, `.env.example`, Nakama config (WS-C).
+- [x] M1.7 Edgegap: `Server/edgegap/Dockerfile`, `deploy.sh`, `edgegap_app.json`, server start script.
+- [x] M1.8 Lag test: packet simulation profile, `LagTest` map script, automation test that runs movement under 150 ms.
 
 ## M2 Map pipeline and Mumbai slice (WS-B)
 
@@ -51,12 +51,12 @@ Work is split into workstreams that write to disjoint folders so they can run in
 
 ## M3 Body and life (WS-D)
 
-- [ ] M3.1 Character creator data: 24 face presets, 12 skin tones, 4 body types, height/weight, hair, facial hair, tattoos, age lines, clothing slots; `Character/BharatAppearance` (MetaHuman-ready parameter set), `character_create` flow with name filter (backend).
-- [ ] M3.2 Needs: rules `Needs` (drain per real time per design table, heat multiplier for thirst), `Character/BharatNeedsComponent` (server-authoritative, replicated, effects: stamina, blur, NPC reactions, job refusal).
-- [ ] M3.3 Injuries with GAS: `Character/BharatAbilitySystemComponent`, `Character/BharatHealthAttributeSet` (Health, Armour, Blood), `Character/BharatInjuryComponent` (per body part: bleeding, fracture, head injury), gameplay effects in C++, crash injuries from speed/helmet/seatbelt (rules `Injury`).
-- [ ] M3.4 First aid, ambulance call, downed state (5 min), hospital respawn with bill (`srv_charge`) and memory-loss rule, permanent death only by player choice.
-- [ ] M3.5 Progression: level 1–100 XP curve, six skills with capped perks, Civic/Street reputation (rules `Progression`).
-- [ ] M3.6 Tests: rules tests + automation tests for needs, injuries, downed/respawn, progression.
+- [x] M3.1 Character creator data: 24 face presets, 12 skin tones, 4 body types, height/weight, hair, facial hair, tattoos, age lines, clothing slots; `Character/BharatAppearance` (MetaHuman-ready parameter set), `character_create` flow with name filter (backend).
+- [x] M3.2 Needs: rules `Needs` (drain per real time per design table, heat multiplier for thirst), `Character/BharatNeedsComponent` (server-authoritative, replicated, effects: stamina, blur, NPC reactions, job refusal).
+- [x] M3.3 Injuries with GAS: `Character/BharatAbilitySystemComponent`, `Character/BharatHealthAttributeSet` (Health, Armour, Blood), `Character/BharatInjuryComponent` (per body part: bleeding, fracture, head injury), gameplay effects in C++, crash injuries from speed/helmet/seatbelt (rules `Injury`).
+- [x] M3.4 First aid, ambulance call, downed state (5 min), hospital respawn with bill (`srv_charge`) and memory-loss rule, permanent death only by player choice.
+- [x] M3.5 Progression: level 1–100 XP curve, six skills with capped perks, Civic/Street reputation (rules `Progression`).
+- [x] M3.6 Tests: rules tests + automation tests for needs, injuries, downed/respawn, progression.
 
 ## M4 Vehicles and traffic law (WS-E)
 
@@ -71,9 +71,9 @@ Work is split into workstreams that write to disjoint folders so they can run in
 
 ## M5 Economy and jobs (WS-C backend, WS-F game side)
 
-- [ ] M5.1 SQL migrations: ledger, wallet cache, characters, inventory + item ledger, owned vehicles + documents, properties/tenancies, challans, licences, jobs/shifts, factions, criminal records, purchases, pass, VIP, ads, reports, moderation, bans, strikes, history progress, playtime, consents.
-- [ ] M5.2 Ledger functions and audit; wallet, bank, transfers (5% fee, level 10+, daily cap), shops, rent, flats (12, one per server), property tax, real-pegged prices from generated data.
-- [ ] M5.3 Job payouts: `srv_job_task` validation for all six jobs (rate caps, plausible speed, cooldowns, min distance), police salary and bonuses, vendor sales, mechanic repairs, courier packages.
+- [x] M5.1 SQL migrations: ledger, wallet cache, characters, inventory + item ledger, owned vehicles + documents, properties/tenancies, challans, licences, jobs/shifts, factions, criminal records, purchases, pass, VIP, ads, reports, moderation, bans, strikes, history progress, playtime, consents.
+- [x] M5.2 Ledger functions and audit; wallet, bank, transfers (5% fee, level 10+, daily cap), shops, rent, flats (12, one per server), property tax, real-pegged prices from generated data.
+- [x] M5.3 Job payouts: `srv_job_task` validation for all six jobs (rate caps, plausible speed, cooldowns, min distance), police salary and bonuses, vendor sales, mechanic repairs, courier packages.
 - [ ] M5.4 Game side: `Jobs/BharatJobSubsystem`, `Jobs/BharatJobComponent`, one class per job (`AutoDriver`, `Delivery`, `Vendor`, `Mechanic`, `Police`, `Courier`) that measures task facts and reports them; Blueprint folder structure `Content/Blueprints/Jobs/<Job>/`.
 - [ ] M5.5 Economy client: `Economy/BharatEconomySubsystem` (wallet cache, shop purchase flow), `Economy/BharatShopActor`.
 - [ ] M5.6 Tests: TypeScript unit tests for every rule; integration tests against Nakama + Postgres.
@@ -110,15 +110,15 @@ Work is split into workstreams that write to disjoint folders so they can run in
 
 ## M9 History missions (WS-H)
 
-- [ ] M9.1 Flashback flow: heritage site trigger → session server allocation (Edgegap session) → travel → play → return to the same spot; rewards via `srv_history_complete` (badges, guide knowledge, period cosmetics only).
-- [ ] M9.2 Mission framework: `History/BharatHistoryMissionDefinition` (data asset), objectives, checkpoints, era rules, sensitivity rules enforced in code (no civilian targets, worship sites indestructible, sacred figures not playable, outcome matches history), "What really happened" screen, ending at the real site today.
-- [ ] M9.3 Quit India secret radio (Mumbai 1942): full mission script, objectives, stealth and broadcast mechanics, police detection vans, non-violent rule, ending at the maidan today.
-- [ ] M9.4 Data rows for all 12 flagship missions and a reusable template; tourist guide job hooks.
-- [ ] M9.5 Tests: playability rules for every dataset row, mission data validation.
+- [x] M9.1 Flashback flow: heritage site trigger → session server allocation (Edgegap session) → travel → play → return to the same spot; rewards via `srv_history_complete` (badges, guide knowledge, period cosmetics only).
+- [x] M9.2 Mission framework: `History/BharatHistoryMissionDefinition` (data asset), objectives, checkpoints, era rules, sensitivity rules enforced in code (no civilian targets, worship sites indestructible, sacred figures not playable, outcome matches history), "What really happened" screen, ending at the real site today.
+- [x] M9.3 Quit India secret radio (Mumbai 1942): full mission script, objectives, stealth and broadcast mechanics, police detection vans, non-violent rule, ending at the maidan today.
+- [x] M9.4 Data rows for all 12 flagship missions and a reusable template; tourist guide job hooks.
+- [x] M9.5 Tests: playability rules for every dataset row, mission data validation.
 
 ## M10 Ship readiness (WS-A)
 
-- [ ] M10.1 Performance budgets per tier as automated checks (`Tools/Perf/budgets.json`, automation test reading stat captures, CSV profiler gate script).
-- [ ] M10.2 Server cost estimate script (`Tools/Perf/server_cost.py` / `.mjs`).
-- [ ] M10.3 `COMPLIANCE.md`, `legal/PRIVACY_POLICY.md`, `legal/PLAY_DATA_SAFETY.md`, `legal/IARC_ANSWERS.md`, `legal/STORE_LISTING.md`, `legal/DATA_INVENTORY.md`, `CLOSED_TEST_CHECKLIST.md`.
+- [x] M10.1 Performance budgets per tier as automated checks (`Tools/Perf/budgets.json`, automation test reading stat captures, CSV profiler gate script).
+- [x] M10.2 Server cost estimate script (`Tools/Perf/server_cost.py` / `.mjs`).
+- [x] M10.3 `COMPLIANCE.md`, `legal/PRIVACY_POLICY.md`, `legal/PLAY_DATA_SAFETY.md`, `legal/IARC_ANSWERS.md`, `legal/STORE_LISTING.md`, `legal/DATA_INVENTORY.md`, `CLOSED_TEST_CHECKLIST.md`.
 - [ ] M10.4 `HANDOVER.md`, `MANUAL_STEPS.md`.

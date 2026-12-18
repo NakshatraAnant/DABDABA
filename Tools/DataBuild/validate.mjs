@@ -214,6 +214,26 @@ export function validate(sources) {
     }
   }
 
+  const looks = sources['appearance.json']?.options;
+  if (looks) {
+    uniqueIds(looks, 'id', 'appearance.json');
+    // Counts from docs/01_Game_design.md, character creator.
+    for (const [kind, count] of Object.entries({ face_preset: 24, skin_tone: 12, body_type: 4, clothing_slot: 8 })) {
+      const found = looks.filter((o) => o.kind === kind).length;
+      if (found !== count) fail('appearance.json', `the creator has ${count} ${kind}, found ${found}`);
+    }
+    // Nobody may pay for, or earn, something their character cannot put on.
+    const wearable = new Set(looks.filter((o) => o.kind === 'clothing').map((o) => o.id));
+    const sold = [
+      ...(sources['store.json']?.cosmetics ?? []).filter((c) => c.kind === 'outfit' || c.kind === 'accessory'),
+      ...(sources['prices.json']?.items ?? []).filter((i) => i.category === 'clothing'),
+      ...(sources['history_missions.json']?.period_cosmetics ?? []),
+    ];
+    for (const c of sold) if (!wearable.has(c.id)) fail('appearance.json', `'${c.id}' is sold or rewarded but cannot be worn`);
+  }
+  const maxHealth = sources['injuries.json']?.settings.find((s) => s.id === 'max_health')?.value;
+  if (maxHealth !== undefined && sources['weapons.json'] && maxHealth !== sources['weapons.json'].health_max) fail('injuries.json max_health', 'must equal weapons.json health_max');
+
   errors.push(...validateZones(sources));
   return errors;
 }

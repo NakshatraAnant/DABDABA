@@ -6,7 +6,7 @@ import { num, numOrNull, one, str } from '../db';
 import { fail } from '../errors';
 import { Payload, optId, reqEnum, reqId, reqIdempotencyKey, reqInt } from '../validate';
 import { Action, ItemEntry, runIdempotent, scopedKey, sinkCash } from '../ledger';
-import { Character, documentValid, licenceState, requireLevel, requireCharacter, requireOwnCharacter } from '../repo';
+import { Character, documentValid, licenceState, requireLevel, requireCharacter, requireOwnCharacter, wardrobeOf } from '../repo';
 import { C, firearm, price, shop, vehicle } from '../domain/content';
 import { Quote, quoteAtShop } from '../domain/money';
 import { gameDaysToMs } from '../domain/time';
@@ -226,7 +226,8 @@ function inventoryList(call: Call, req: Payload): { [k: string]: unknown } {
 
 /** The game server reads what a character owns, for example which weapons it may draw. */
 function srvInventoryList(call: Call, req: Payload): { [k: string]: unknown } {
-	return inventoryOf(call, requireCharacter(call.db, reqId(req, 'character_id')));
+	const c = requireCharacter(call.db, reqId(req, 'character_id'));
+	return { ...inventoryOf(call, c), wardrobe: wardrobeOf(call.db, c) };
 }
 
 function inventoryOf(call: Call, c: Character): { [k: string]: unknown } {

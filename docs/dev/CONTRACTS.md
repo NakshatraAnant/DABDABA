@@ -29,6 +29,8 @@ Every C++ file lives in the folder of the system it belongs to. Tests live next 
 
 ## 2. Content is data
 
+`economy.json` becomes one row named `default` in `EconomyRules.json`. Anything sold or rewarded as clothing needs a `clothing` row in `appearance.json`; the data build fails without it.
+
 `data/tables/*.json` is the only place a price, fine, pay band, vehicle stat, weapon stat or FIR rule is written. `Tools/DataBuild` (run by `Scripts/build_data.*` and CI):
 
 1. Validates every table (required fields, types, ranges, unique ids) and cross-references ids (a shop item must exist, a job vehicle must exist, a fine's vehicle class must exist, ...). The checks live in `Tools/DataBuild/validate.mjs`.
@@ -132,8 +134,8 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 
 | RPC | Request | Purpose |
 | --- | --- | --- |
-| `srv_session_validate` | `{token, character_id, server_id}` | Check a joining player's session; returns character, flags (new player, adult, voice eligible, banned, muted), faction and licences |
-| `srv_character_save` | `{character_id, state}` | Non-economic state: position, needs, injuries, skills, reputation, XP |
+| `srv_session_validate` | `{token, character_id, server_id}` | Check a joining player's session; returns `{user_id, username, character, flags, faction, licences, weapon_licence, home, jail, playtime, wallet}`. `character` also has `state` (the last save, `{}` if never saved) and `wardrobe` (ids the character may wear). Clients never see `state` |
+| `srv_character_save` | `{character_id, state}` | Non-economic state: `{version, level, xp, reputation:{civic,street}, skills, needs, injuries:{parts,health,blood,collapsed,memory_loss_until}, position:{x,y,z,yaw}, appearance}`. Replaces the whole state. Money and item keys are dropped |
 | `srv_job_task` | `{character_id, job_id, task:{...measured facts...}, idempotency_key}` | Nakama computes and caps pay from jobs.json and credits it |
 | `srv_charge` | `{character_id, item_id, quantity, pay_from, reason, idempotency_key}` | Fuel, hospital, ambulance, repair, towing, bail: priced by Nakama |
 | `srv_item_consume` | `{character_id, item_id, quantity}` | Eating, bandages, ammo |
@@ -148,7 +150,7 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `srv_playtime_heartbeat` | `{user_id, seconds}` | Daily time limits from the 2026 Rules |
 | `srv_report_clip` | `{report_id, clip_uri, chat_log}` | Attaches the 60 s clip to a report |
 | `srv_heat_event` | `{character_id, kind}` | Moderation flags (random killing) and street-rep penalties |
-| `srv_inventory_list` | `{character_id}` | Item quantities |
+| `srv_inventory_list` | `{character_id}` | Item quantities, documents, and `wardrobe` (bought clothes and gear plus cosmetics not revoked) |
 | `srv_jail_release` / `srv_licence_grant` / `srv_faction_duty` / `srv_faction_set_rank` | see `src/rpc/law.ts`, `src/rpc/factions.ts` | Jail end, licence after the test (`{character_id, licence_class, kind}`), police duty, rank |
 | `srv_ad_rewards_pending` | `{character_id}` | Collects fuel and jail-minute ad rewards to apply in the world |
 | `srv_iap_refund` / `srv_pass_xp` | `{purchase_token}` / `{user_id, xp, source, idempotency_key?}` | Revokes a purchase; season pass XP |
@@ -176,7 +178,7 @@ Details: `srv_heat_event` kinds are `crime` (with `crime_id`), `random_killing` 
 
 ## 7. Dedicated server ↔ client join
 
-The client opens `<host>:<port>?nk=<session token>?char=<character id>`. `ABharatGameMode::PreLogin` calls `srv_session_validate`; banned or invalid sessions are rejected with a readable reason. The server keeps the validated profile in `ABharatPlayerState`.
+The client opens `<host>:<port>?nk=<session token>?char=<character id>`, plus `?returning=1` after a history mission. `ABharatGameMode::PreLoginAsync` calls `srv_session_validate`; banned or invalid sessions are rejected with a readable reason. The server keeps the validated profile in `ABharatPlayerState`.
 
 ## 8. Environment variables
 
@@ -199,11 +201,11 @@ These names and signatures are fixed so workstreams can call each other before t
 
 | Class (header) | Must provide |
 | --- | --- |
-| `ABharatGameMode : AGameModeBase` (`Net/BharatGameMode.h`) | `PreLogin` validation through `srv_session_validate`; spawn at the station for new characters, hospital after collapse, home if owned. `RespawnAtHospital(AController*)`. |
+| `ABharatGameMode : AGameModeBase` (`Net/BharatGameMode.h`) | `PreLoginAsync` validation through `srv_session_validate`; spawn at the station for new characters, hospital after collapse, home if owned. `RespawnAtHospital(AController*)`. Event `OnPlayerReady(ABharatCharacter*, Payload)` passes the validate reply, including `jail`. |
 | `ABharatGameState : AGameStateBase` (`Net/BharatGameState.h`) | Replicated `int64 ServerUnixSeconds` (1 Hz) that sets `UBharatTimeSubsystem::SetServerClockOffsetSeconds` on clients. |
-| `ABharatPlayerState : APlayerState` (`Net/BharatPlayerState.h`) | `const FBharatPlayerProfile& GetProfile() const` (owner-only replication), `const FString& GetCharacterId() const`, `bool IsNewPlayerProtected() const`, `FText GetPublicName() const`, `EBharatFaction GetPublicFaction() const` (replicated to all). Server-only `void SetProfile(const FBharatPlayerProfile&)`. |
-| `ABharatPlayerController : APlayerController` (`Net/BharatPlayerController.h`) | Modular receiver (`AddGameFrameworkComponentReceiver`). |
-| `ABharatCharacter : ACharacter, IAbilitySystemInterface` (`Character/BharatCharacter.h`) | Modular receiver. `UBharatAbilitySystemComponent* GetBharatAbilitySystem() const`, `UBharatInjuryComponent* GetInjuries() const`, `UBharatNeedsComponent* GetNeeds() const`, `ABharatPlayerState* GetBharatPlayerState() const`, `bool IsDowned() const`, `AActor* GetCurrentVehicle() const`, server `void SetCurrentVehicle(AActor*)`, `bool IsWearingHelmet() const`, `bool IsWearingSeatbelt() const`, server `void ApplyBodyDamage(const FBharatDamageEvent&)`, event `OnDowned`, `OnRevived`. |
+| `ABharatPlayerState : APlayerState` (`Net/BharatPlayerState.h`) | `const FBharatPlayerProfile& GetProfile() const` (owner-only replication), `const FString& GetCharacterId() const`, `bool IsNewPlayerProtected() const`, `FText GetPublicName() const`, `EBharatFaction GetPublicFaction() const` (replicated to all). Server-only `void SetProfile(const FBharatPlayerProfile&)`. `UBharatProgressionComponent* GetProgression() const`. |
+| `ABharatPlayerController : APlayerController` (`Net/BharatPlayerController.h`) | Modular receiver (`AddGameFrameworkComponentReceiver`). `ABharatCharacter* GetBharatCharacter() const` (also while driving). |
+| `ABharatCharacter : ACharacter, IAbilitySystemInterface` (`Character/BharatCharacter.h`) | Modular receiver. `UBharatAbilitySystemComponent* GetBharatAbilitySystem() const`, `UBharatInjuryComponent* GetInjuries() const`, `UBharatNeedsComponent* GetNeeds() const`, `ABharatPlayerState* GetBharatPlayerState() const`, `bool IsDowned() const`, `AActor* GetCurrentVehicle() const`, server `void SetCurrentVehicle(AActor*)`, `bool IsWearingHelmet() const`, `bool IsWearingSeatbelt() const`, server `void ApplyBodyDamage(const FBharatDamageEvent&)`, event `OnDowned`, `OnRevived`, `OnVehicleChanged`. `UBharatAppearanceComponent* GetAppearance() const`, `AController* GetOwningController() const` (also while driving). |
 | `UBharatBackendSubsystem` (`Backend/BharatBackendSubsystem.h`, game instance, clients) | `void CallRpc(const FString& RpcId, const TSharedRef<FJsonObject>& Payload, FBharatRpcComplete OnComplete)`; session state; `OnSessionChanged`. |
 | `UBharatServerBackendSubsystem` (`Backend/BharatServerBackendSubsystem.h`, game instance, dedicated server) | `void CallServerRpc(const FString& RpcId, const TSharedRef<FJsonObject>& Payload, FBharatRpcComplete OnComplete)`; retries with the same idempotency key. |
 | `FBharatRpcResult`, `FBharatRpcComplete` (`Backend/BharatBackendTypes.h`) | `struct FBharatRpcResult { bool bOk; int32 HttpStatus; FString Reason; TSharedPtr<FJsonObject> Payload; }`, `DECLARE_DELEGATE_OneParam(FBharatRpcComplete, const FBharatRpcResult&)`, `FString BharatNewIdempotencyKey()`. |

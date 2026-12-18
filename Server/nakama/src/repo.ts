@@ -17,10 +17,12 @@ export interface Character {
 	street_rep: number;
 	civic_rep: number;
 	appearance: { [key: string]: unknown };
+	/** What the city server saved last; empty for a character that has never been in the city. */
+	state: { [key: string]: unknown };
 	created_ms: number;
 }
 
-const CHAR_COLS = 'id, user_id, slot, server_id, name, level, xp, street_rep, civic_rep, appearance::text AS appearance, created_ms';
+const CHAR_COLS = 'id, user_id, slot, server_id, name, level, xp, street_rep, civic_rep, appearance::text AS appearance, state::text AS state, created_ms';
 
 export function toCharacter(r: Row): Character {
 	return {
@@ -34,6 +36,7 @@ export function toCharacter(r: Row): Character {
 		street_rep: num(r, 'street_rep'),
 		civic_rep: num(r, 'civic_rep'),
 		appearance: json(r, 'appearance', {}),
+		state: json(r, 'state', {}),
 		created_ms: num(r, 'created_ms'),
 	};
 }
@@ -41,6 +44,19 @@ export function toCharacter(r: Row): Character {
 export function getCharacter(db: Db, id: string): Character | null {
 	const r = one(db, `SELECT ${CHAR_COLS} FROM characters WHERE id = $1 AND deleted_ms IS NULL`, [id]);
 	return r ? toCharacter(r) : null;
+}
+
+/** Ids of everything a character may wear: clothes and gear bought in shops, and the account's cosmetics. */
+export function wardrobeOf(db: Db, c: Character): string[] {
+	const wearable = C.prices.items.filter((p) => p.category === 'clothing' || p.category === 'gear').map((p) => p.id as string);
+	const bought = db
+		.query('SELECT item_id FROM inventory WHERE character_id = $1 AND quantity > 0 ORDER BY item_id', [c.id])
+		.map((r) => str(r, 'item_id'))
+		.filter((id) => wearable.indexOf(id) >= 0);
+	const cosmetics = db
+		.query('SELECT cosmetic_id FROM cosmetics_owned WHERE user_id = $1 AND NOT revoked ORDER BY cosmetic_id', [c.user_id])
+		.map((r) => str(r, 'cosmetic_id'));
+	return bought.concat(cosmetics);
 }
 
 export function requireCharacter(db: Db, id: string): Character {

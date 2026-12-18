@@ -1,0 +1,39 @@
+{
+	"application": {
+		"name": "${EDGEGAP_APP_NAME}",
+		"is_active": true,
+		"is_telemetry_agent_active": false,
+		"image": ""
+	},
+	"version": {
+		"name": "${EDGEGAP_APP_VERSION}",
+		"is_active": true,
+		"docker_repository": "${EDGEGAP_REGISTRY}",
+		"docker_image": "${EDGEGAP_IMAGE}",
+		"docker_tag": "${EDGEGAP_APP_VERSION}",
+		"private_username": "${EDGEGAP_REGISTRY_USERNAME}",
+		"private_token": "${EDGEGAP_REGISTRY_TOKEN}",
+		"req_cpu": 1024,
+		"req_memory": 3072,
+		"max_duration": "${EDGEGAP_MAX_DURATION:int}",
+		"force_cache": false,
+		"time_to_deploy": 120,
+		"termination_grace_period_seconds": 60,
+		"verify_image": true,
+		"ports": [
+			{
+				"name": "gameport",
+				"port": 7777,
+				"protocol": "UDP",
+				"to_check": true,
+				"tls_upgrade": false
+			}
+		],
+		"envs": [
+			{ "key": "BHARAT_NAKAMA_URL", "value": "${BHARAT_NAKAMA_URL}", "is_secret": false },
+			{ "key": "BHARAT_NAKAMA_HTTP_KEY", "value": "${BHARAT_NAKAMA_HTTP_KEY}", "is_secret": true },
+			{ "key": "BHARAT_SERVER_ID", "value": "${BHARAT_SERVER_ID}", "is_secret": false },
+			{ "key": "BHARAT_MAX_PLAYERS", "value": "${BHARAT_MAX_PLAYERS}", "is_secret": false }
+		]
+	}
+}

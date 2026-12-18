@@ -1,0 +1,1519 @@
+[
+  {
+    "Name": "face_01",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.0",
+      "face_cheekbone_height=0.5",
+      "face_nose_bridge=1.0",
+      "face_nose_width=0.4",
+      "face_eye_depth=0.9",
+      "face_lip_fullness=0.3",
+      "face_brow_height=0.8",
+      "face_chin_length=0.2"
+    ],
+    "Id": "face_01",
+    "Kind": "face_preset",
+    "Index": 0,
+    "DisplayName": "Face 1"
+  },
+  {
+    "Name": "face_02",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.7",
+      "face_cheekbone_height=0.1",
+      "face_nose_bridge=0.6",
+      "face_nose_width=0.0",
+      "face_eye_depth=0.5",
+      "face_lip_fullness=1.0",
+      "face_brow_height=0.4",
+      "face_chin_length=0.9"
+    ],
+    "Id": "face_02",
+    "Kind": "face_preset",
+    "Index": 1,
+    "DisplayName": "Face 2"
+  },
+  {
+    "Name": "face_03",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.3",
+      "face_cheekbone_height=0.8",
+      "face_nose_bridge=0.2",
+      "face_nose_width=0.7",
+      "face_eye_depth=0.1",
+      "face_lip_fullness=0.6",
+      "face_brow_height=0.0",
+      "face_chin_length=0.5"
+    ],
+    "Id": "face_03",
+    "Kind": "face_preset",
+    "Index": 2,
+    "DisplayName": "Face 3"
+  },
+  {
+    "Name": "face_04",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=1.0",
+      "face_cheekbone_height=0.4",
+      "face_nose_bridge=0.9",
+      "face_nose_width=0.3",
+      "face_eye_depth=0.8",
+      "face_lip_fullness=0.2",
+      "face_brow_height=0.7",
+      "face_chin_length=0.1"
+    ],
+    "Id": "face_04",
+    "Kind": "face_preset",
+    "Index": 3,
+    "DisplayName": "Face 4"
+  },
+  {
+    "Name": "face_05",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.6",
+      "face_cheekbone_height=0.0",
+      "face_nose_bridge=0.5",
+      "face_nose_width=1.0",
+      "face_eye_depth=0.4",
+      "face_lip_fullness=0.9",
+      "face_brow_height=0.3",
+      "face_chin_length=0.8"
+    ],
+    "Id": "face_05",
+    "Kind": "face_preset",
+    "Index": 4,
+    "DisplayName": "Face 5"
+  },
+  {
+    "Name": "face_06",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.2",
+      "face_cheekbone_height=0.7",
+      "face_nose_bridge=0.1",
+      "face_nose_width=0.6",
+      "face_eye_depth=0.0",
+      "face_lip_fullness=0.5",
+      "face_brow_height=1.0",
+      "face_chin_length=0.4"
+    ],
+    "Id": "face_06",
+    "Kind": "face_preset",
+    "Index": 5,
+    "DisplayName": "Face 6"
+  },
+  {
+    "Name": "face_07",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.9",
+      "face_cheekbone_height=0.3",
+      "face_nose_bridge=0.8",
+      "face_nose_width=0.2",
+      "face_eye_depth=0.7",
+      "face_lip_fullness=0.1",
+      "face_brow_height=0.6",
+      "face_chin_length=0.0"
+    ],
+    "Id": "face_07",
+    "Kind": "face_preset",
+    "Index": 6,
+    "DisplayName": "Face 7"
+  },
+  {
+    "Name": "face_08",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.5",
+      "face_cheekbone_height=1.0",
+      "face_nose_bridge=0.4",
+      "face_nose_width=0.9",
+      "face_eye_depth=0.3",
+      "face_lip_fullness=0.8",
+      "face_brow_height=0.2",
+      "face_chin_length=0.7"
+    ],
+    "Id": "face_08",
+    "Kind": "face_preset",
+    "Index": 7,
+    "DisplayName": "Face 8"
+  },
+  {
+    "Name": "face_09",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.1",
+      "face_cheekbone_height=0.6",
+      "face_nose_bridge=0.0",
+      "face_nose_width=0.5",
+      "face_eye_depth=1.0",
+      "face_lip_fullness=0.4",
+      "face_brow_height=0.9",
+      "face_chin_length=0.3"
+    ],
+    "Id": "face_09",
+    "Kind": "face_preset",
+    "Index": 8,
+    "DisplayName": "Face 9"
+  },
+  {
+    "Name": "face_10",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.8",
+      "face_cheekbone_height=0.2",
+      "face_nose_bridge=0.7",
+      "face_nose_width=0.1",
+      "face_eye_depth=0.6",
+      "face_lip_fullness=0.0",
+      "face_brow_height=0.5",
+      "face_chin_length=1.0"
+    ],
+    "Id": "face_10",
+    "Kind": "face_preset",
+    "Index": 9,
+    "DisplayName": "Face 10"
+  },
+  {
+    "Name": "face_11",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.4",
+      "face_cheekbone_height=0.9",
+      "face_nose_bridge=0.3",
+      "face_nose_width=0.8",
+      "face_eye_depth=0.2",
+      "face_lip_fullness=0.7",
+      "face_brow_height=0.1",
+      "face_chin_length=0.6"
+    ],
+    "Id": "face_11",
+    "Kind": "face_preset",
+    "Index": 10,
+    "DisplayName": "Face 11"
+  },
+  {
+    "Name": "face_12",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.0",
+      "face_cheekbone_height=0.5",
+      "face_nose_bridge=1.0",
+      "face_nose_width=0.4",
+      "face_eye_depth=0.9",
+      "face_lip_fullness=0.3",
+      "face_brow_height=0.8",
+      "face_chin_length=0.2"
+    ],
+    "Id": "face_12",
+    "Kind": "face_preset",
+    "Index": 11,
+    "DisplayName": "Face 12"
+  },
+  {
+    "Name": "face_13",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.7",
+      "face_cheekbone_height=0.1",
+      "face_nose_bridge=0.6",
+      "face_nose_width=0.0",
+      "face_eye_depth=0.5",
+      "face_lip_fullness=1.0",
+      "face_brow_height=0.4",
+      "face_chin_length=0.9"
+    ],
+    "Id": "face_13",
+    "Kind": "face_preset",
+    "Index": 12,
+    "DisplayName": "Face 13"
+  },
+  {
+    "Name": "face_14",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.3",
+      "face_cheekbone_height=0.8",
+      "face_nose_bridge=0.2",
+      "face_nose_width=0.7",
+      "face_eye_depth=0.1",
+      "face_lip_fullness=0.6",
+      "face_brow_height=0.0",
+      "face_chin_length=0.5"
+    ],
+    "Id": "face_14",
+    "Kind": "face_preset",
+    "Index": 13,
+    "DisplayName": "Face 14"
+  },
+  {
+    "Name": "face_15",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=1.0",
+      "face_cheekbone_height=0.4",
+      "face_nose_bridge=0.9",
+      "face_nose_width=0.3",
+      "face_eye_depth=0.8",
+      "face_lip_fullness=0.2",
+      "face_brow_height=0.7",
+      "face_chin_length=0.1"
+    ],
+    "Id": "face_15",
+    "Kind": "face_preset",
+    "Index": 14,
+    "DisplayName": "Face 15"
+  },
+  {
+    "Name": "face_16",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.6",
+      "face_cheekbone_height=0.0",
+      "face_nose_bridge=0.5",
+      "face_nose_width=1.0",
+      "face_eye_depth=0.4",
+      "face_lip_fullness=0.9",
+      "face_brow_height=0.3",
+      "face_chin_length=0.8"
+    ],
+    "Id": "face_16",
+    "Kind": "face_preset",
+    "Index": 15,
+    "DisplayName": "Face 16"
+  },
+  {
+    "Name": "face_17",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.2",
+      "face_cheekbone_height=0.7",
+      "face_nose_bridge=0.1",
+      "face_nose_width=0.6",
+      "face_eye_depth=0.0",
+      "face_lip_fullness=0.5",
+      "face_brow_height=1.0",
+      "face_chin_length=0.4"
+    ],
+    "Id": "face_17",
+    "Kind": "face_preset",
+    "Index": 16,
+    "DisplayName": "Face 17"
+  },
+  {
+    "Name": "face_18",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.9",
+      "face_cheekbone_height=0.3",
+      "face_nose_bridge=0.8",
+      "face_nose_width=0.2",
+      "face_eye_depth=0.7",
+      "face_lip_fullness=0.1",
+      "face_brow_height=0.6",
+      "face_chin_length=0.0"
+    ],
+    "Id": "face_18",
+    "Kind": "face_preset",
+    "Index": 17,
+    "DisplayName": "Face 18"
+  },
+  {
+    "Name": "face_19",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.5",
+      "face_cheekbone_height=1.0",
+      "face_nose_bridge=0.4",
+      "face_nose_width=0.9",
+      "face_eye_depth=0.3",
+      "face_lip_fullness=0.8",
+      "face_brow_height=0.2",
+      "face_chin_length=0.7"
+    ],
+    "Id": "face_19",
+    "Kind": "face_preset",
+    "Index": 18,
+    "DisplayName": "Face 19"
+  },
+  {
+    "Name": "face_20",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.1",
+      "face_cheekbone_height=0.6",
+      "face_nose_bridge=0.0",
+      "face_nose_width=0.5",
+      "face_eye_depth=1.0",
+      "face_lip_fullness=0.4",
+      "face_brow_height=0.9",
+      "face_chin_length=0.3"
+    ],
+    "Id": "face_20",
+    "Kind": "face_preset",
+    "Index": 19,
+    "DisplayName": "Face 20"
+  },
+  {
+    "Name": "face_21",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.8",
+      "face_cheekbone_height=0.2",
+      "face_nose_bridge=0.7",
+      "face_nose_width=0.1",
+      "face_eye_depth=0.6",
+      "face_lip_fullness=0.0",
+      "face_brow_height=0.5",
+      "face_chin_length=1.0"
+    ],
+    "Id": "face_21",
+    "Kind": "face_preset",
+    "Index": 20,
+    "DisplayName": "Face 21"
+  },
+  {
+    "Name": "face_22",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.4",
+      "face_cheekbone_height=0.9",
+      "face_nose_bridge=0.3",
+      "face_nose_width=0.8",
+      "face_eye_depth=0.2",
+      "face_lip_fullness=0.7",
+      "face_brow_height=0.1",
+      "face_chin_length=0.6"
+    ],
+    "Id": "face_22",
+    "Kind": "face_preset",
+    "Index": 21,
+    "DisplayName": "Face 22"
+  },
+  {
+    "Name": "face_23",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.0",
+      "face_cheekbone_height=0.5",
+      "face_nose_bridge=1.0",
+      "face_nose_width=0.4",
+      "face_eye_depth=0.9",
+      "face_lip_fullness=0.3",
+      "face_brow_height=0.8",
+      "face_chin_length=0.2"
+    ],
+    "Id": "face_23",
+    "Kind": "face_preset",
+    "Index": 22,
+    "DisplayName": "Face 23"
+  },
+  {
+    "Name": "face_24",
+    "Asset": "",
+    "Morphs": [
+      "face_jaw_width=0.7",
+      "face_cheekbone_height=0.1",
+      "face_nose_bridge=0.6",
+      "face_nose_width=0.0",
+      "face_eye_depth=0.5",
+      "face_lip_fullness=1.0",
+      "face_brow_height=0.4",
+      "face_chin_length=0.9"
+    ],
+    "Id": "face_24",
+    "Kind": "face_preset",
+    "Index": 23,
+    "DisplayName": "Face 24"
+  },
+  {
+    "Name": "skin_01",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "skin_01",
+    "Kind": "skin_tone",
+    "Index": 0,
+    "DisplayName": "Skin tone 1",
+    "Hex": "#F3D9C4",
+    "MaterialParam": "SkinTone"
+  },
+  {
+    "Name": "skin_02",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "skin_02",
+    "Kind": "skin_tone",
+    "Index": 1,
+    "DisplayName": "Skin tone 2",
+    "Hex": "#EBC7A8",
+    "MaterialParam": "SkinTone"
+  },
+  {
+    "Name": "skin_03",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "skin_03",
+    "Kind": "skin_tone",
+    "Index": 2,
+    "DisplayName": "Skin tone 3",
+    "Hex": "#E0B48F",
+    "MaterialParam": "SkinTone"
+  },
+  {
+    "Name": "skin_04",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "skin_04",
+    "Kind": "skin_tone",
+    "Index": 3,
+    "DisplayName": "Skin tone 4",
+    "Hex": "#D4A27A",
+    "MaterialParam": "SkinTone"
+  },
+  {
+    "Name": "skin_05",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "skin_05",
+    "Kind": "skin_tone",
+    "Index": 4,
+    "DisplayName": "Skin tone 5",
+    "Hex": "#C68E63",
+    "MaterialParam": "SkinTone"
+  },
+  {
+    "Name": "skin_06",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "skin_06",
+    "Kind": "skin_tone",
+    "Index": 5,
+    "DisplayName": "Skin tone 6",
+    "Hex": "#B77B52",
+    "MaterialParam": "SkinTone"
+  },
+  {
+    "Name": "skin_07",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "skin_07",
+    "Kind": "skin_tone",
+    "Index": 6,
+    "DisplayName": "Skin tone 7",
+    "Hex": "#A66A45",
+    "MaterialParam": "SkinTone"
+  },
+  {
+    "Name": "skin_08",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "skin_08",
+    "Kind": "skin_tone",
+    "Index": 7,
+    "DisplayName": "Skin tone 8",
+    "Hex": "#94593A",
+    "MaterialParam": "SkinTone"
+  },
+  {
+    "Name": "skin_09",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "skin_09",
+    "Kind": "skin_tone",
+    "Index": 8,
+    "DisplayName": "Skin tone 9",
+    "Hex": "#80492F",
+    "MaterialParam": "SkinTone"
+  },
+  {
+    "Name": "skin_10",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "skin_10",
+    "Kind": "skin_tone",
+    "Index": 9,
+    "DisplayName": "Skin tone 10",
+    "Hex": "#6C3B26",
+    "MaterialParam": "SkinTone"
+  },
+  {
+    "Name": "skin_11",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "skin_11",
+    "Kind": "skin_tone",
+    "Index": 10,
+    "DisplayName": "Skin tone 11",
+    "Hex": "#58301F",
+    "MaterialParam": "SkinTone"
+  },
+  {
+    "Name": "skin_12",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "skin_12",
+    "Kind": "skin_tone",
+    "Index": 11,
+    "DisplayName": "Skin tone 12",
+    "Hex": "#45261A",
+    "MaterialParam": "SkinTone"
+  },
+  {
+    "Name": "body_a",
+    "Asset": "",
+    "Morphs": [
+      "body_slim=1.0"
+    ],
+    "Id": "body_a",
+    "Kind": "body_type",
+    "Index": 0,
+    "DisplayName": "Body A (slim)"
+  },
+  {
+    "Name": "body_b",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "body_b",
+    "Kind": "body_type",
+    "Index": 1,
+    "DisplayName": "Body B (average)"
+  },
+  {
+    "Name": "body_c",
+    "Asset": "",
+    "Morphs": [
+      "body_muscular=0.8"
+    ],
+    "Id": "body_c",
+    "Kind": "body_type",
+    "Index": 2,
+    "DisplayName": "Body C (athletic)"
+  },
+  {
+    "Name": "body_d",
+    "Asset": "",
+    "Morphs": [
+      "body_heavy=1.0"
+    ],
+    "Id": "body_d",
+    "Kind": "body_type",
+    "Index": 3,
+    "DisplayName": "Body D (heavy)"
+  },
+  {
+    "Name": "hair_short_side_part",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "hair_short_side_part",
+    "Kind": "hair",
+    "Index": 0,
+    "DisplayName": "Short side part"
+  },
+  {
+    "Name": "hair_crew_cut",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "hair_crew_cut",
+    "Kind": "hair",
+    "Index": 1,
+    "DisplayName": "Crew cut"
+  },
+  {
+    "Name": "hair_curly_medium",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "hair_curly_medium",
+    "Kind": "hair",
+    "Index": 2,
+    "DisplayName": "Medium curls"
+  },
+  {
+    "Name": "hair_slick_back",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "hair_slick_back",
+    "Kind": "hair",
+    "Index": 3,
+    "DisplayName": "Slicked back"
+  },
+  {
+    "Name": "hair_long_braid",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "hair_long_braid",
+    "Kind": "hair",
+    "Index": 4,
+    "DisplayName": "Long braid"
+  },
+  {
+    "Name": "hair_low_bun",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "hair_low_bun",
+    "Kind": "hair",
+    "Index": 5,
+    "DisplayName": "Low bun"
+  },
+  {
+    "Name": "hair_bob",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "hair_bob",
+    "Kind": "hair",
+    "Index": 6,
+    "DisplayName": "Bob cut"
+  },
+  {
+    "Name": "hair_shoulder_open",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "hair_shoulder_open",
+    "Kind": "hair",
+    "Index": 7,
+    "DisplayName": "Open, shoulder length"
+  },
+  {
+    "Name": "hair_shaved",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "hair_shaved",
+    "Kind": "hair",
+    "Index": 8,
+    "DisplayName": "Shaved"
+  },
+  {
+    "Name": "hair_receding",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "hair_receding",
+    "Kind": "hair",
+    "Index": 9,
+    "DisplayName": "Receding"
+  },
+  {
+    "Name": "haircol_black",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "haircol_black",
+    "Kind": "hair_colour",
+    "Index": 0,
+    "DisplayName": "Black",
+    "Hex": "#1A1614",
+    "MaterialParam": "HairColour"
+  },
+  {
+    "Name": "haircol_dark_brown",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "haircol_dark_brown",
+    "Kind": "hair_colour",
+    "Index": 1,
+    "DisplayName": "Dark brown",
+    "Hex": "#3B2A20",
+    "MaterialParam": "HairColour"
+  },
+  {
+    "Name": "haircol_henna",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "haircol_henna",
+    "Kind": "hair_colour",
+    "Index": 2,
+    "DisplayName": "Henna red",
+    "Hex": "#7A3320",
+    "MaterialParam": "HairColour"
+  },
+  {
+    "Name": "haircol_grey",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "haircol_grey",
+    "Kind": "hair_colour",
+    "Index": 3,
+    "DisplayName": "Grey",
+    "Hex": "#8E8A86",
+    "MaterialParam": "HairColour"
+  },
+  {
+    "Name": "haircol_white",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "haircol_white",
+    "Kind": "hair_colour",
+    "Index": 4,
+    "DisplayName": "White",
+    "Hex": "#D8D4CE",
+    "MaterialParam": "HairColour"
+  },
+  {
+    "Name": "stubble",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "stubble",
+    "Kind": "facial_hair",
+    "Index": 0,
+    "DisplayName": "Stubble"
+  },
+  {
+    "Name": "moustache_classic",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "moustache_classic",
+    "Kind": "facial_hair",
+    "Index": 1,
+    "DisplayName": "Classic moustache"
+  },
+  {
+    "Name": "moustache_handlebar",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "moustache_handlebar",
+    "Kind": "facial_hair",
+    "Index": 2,
+    "DisplayName": "Handlebar moustache"
+  },
+  {
+    "Name": "beard_short",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "beard_short",
+    "Kind": "facial_hair",
+    "Index": 3,
+    "DisplayName": "Short beard"
+  },
+  {
+    "Name": "beard_full",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "beard_full",
+    "Kind": "facial_hair",
+    "Index": 4,
+    "DisplayName": "Full beard"
+  },
+  {
+    "Name": "goatee",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "goatee",
+    "Kind": "facial_hair",
+    "Index": 5,
+    "DisplayName": "Goatee"
+  },
+  {
+    "Name": "tattoo_om_wrist",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "tattoo_om_wrist",
+    "Kind": "tattoo",
+    "Index": 0,
+    "DisplayName": "Om, wrist"
+  },
+  {
+    "Name": "tattoo_anchor_forearm",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "tattoo_anchor_forearm",
+    "Kind": "tattoo",
+    "Index": 1,
+    "DisplayName": "Anchor, forearm"
+  },
+  {
+    "Name": "tattoo_rose_shoulder",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "tattoo_rose_shoulder",
+    "Kind": "tattoo",
+    "Index": 2,
+    "DisplayName": "Rose, shoulder"
+  },
+  {
+    "Name": "tattoo_name_script_forearm",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "tattoo_name_script_forearm",
+    "Kind": "tattoo",
+    "Index": 3,
+    "DisplayName": "Name in script, forearm"
+  },
+  {
+    "Name": "tattoo_tribal_arm",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "tattoo_tribal_arm",
+    "Kind": "tattoo",
+    "Index": 4,
+    "DisplayName": "Tribal band, upper arm"
+  },
+  {
+    "Name": "tattoo_peacock_back",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "tattoo_peacock_back",
+    "Kind": "tattoo",
+    "Index": 5,
+    "DisplayName": "Peacock, back"
+  },
+  {
+    "Name": "tattoo_mandala_hand",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "tattoo_mandala_hand",
+    "Kind": "tattoo",
+    "Index": 6,
+    "DisplayName": "Mandala, hand"
+  },
+  {
+    "Name": "tattoo_bike_calf",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "tattoo_bike_calf",
+    "Kind": "tattoo",
+    "Index": 7,
+    "DisplayName": "Motorcycle, calf"
+  },
+  {
+    "Name": "slot_top",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "slot_top",
+    "Kind": "clothing_slot",
+    "Index": 0,
+    "DisplayName": "Top",
+    "Slot": "top"
+  },
+  {
+    "Name": "slot_bottom",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "slot_bottom",
+    "Kind": "clothing_slot",
+    "Index": 1,
+    "DisplayName": "Bottom",
+    "Slot": "bottom"
+  },
+  {
+    "Name": "slot_footwear",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "slot_footwear",
+    "Kind": "clothing_slot",
+    "Index": 2,
+    "DisplayName": "Footwear",
+    "Slot": "footwear"
+  },
+  {
+    "Name": "slot_outerwear",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "slot_outerwear",
+    "Kind": "clothing_slot",
+    "Index": 3,
+    "DisplayName": "Outerwear",
+    "Slot": "outerwear"
+  },
+  {
+    "Name": "slot_head",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "slot_head",
+    "Kind": "clothing_slot",
+    "Index": 4,
+    "DisplayName": "Head",
+    "Slot": "head"
+  },
+  {
+    "Name": "slot_face",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "slot_face",
+    "Kind": "clothing_slot",
+    "Index": 5,
+    "DisplayName": "Face",
+    "Slot": "face"
+  },
+  {
+    "Name": "slot_wrist",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "slot_wrist",
+    "Kind": "clothing_slot",
+    "Index": 6,
+    "DisplayName": "Wrist",
+    "Slot": "wrist"
+  },
+  {
+    "Name": "slot_bag",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "slot_bag",
+    "Kind": "clothing_slot",
+    "Index": 7,
+    "DisplayName": "Bag",
+    "Slot": "bag"
+  },
+  {
+    "Name": "cloth_tshirt",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cloth_tshirt",
+    "Kind": "clothing",
+    "Index": 0,
+    "DisplayName": "T-shirt",
+    "Slot": "top",
+    "bIsHelmet": false,
+    "bStarter": true
+  },
+  {
+    "Name": "cloth_kurta",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cloth_kurta",
+    "Kind": "clothing",
+    "Index": 1,
+    "DisplayName": "Cotton kurta",
+    "Slot": "top",
+    "bIsHelmet": false,
+    "bStarter": true
+  },
+  {
+    "Name": "cloth_office_shirt",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cloth_office_shirt",
+    "Kind": "clothing",
+    "Index": 2,
+    "DisplayName": "Office shirt",
+    "Slot": "top",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cloth_saree_cotton",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cloth_saree_cotton",
+    "Kind": "clothing",
+    "Index": 3,
+    "DisplayName": "Cotton saree",
+    "Slot": "top",
+    "bIsHelmet": false,
+    "bStarter": true
+  },
+  {
+    "Name": "cloth_salwar_set",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cloth_salwar_set",
+    "Kind": "clothing",
+    "Index": 4,
+    "DisplayName": "Salwar kameez set",
+    "Slot": "top",
+    "bIsHelmet": false,
+    "bStarter": true
+  },
+  {
+    "Name": "cloth_jeans",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cloth_jeans",
+    "Kind": "clothing",
+    "Index": 5,
+    "DisplayName": "Jeans",
+    "Slot": "bottom",
+    "bIsHelmet": false,
+    "bStarter": true
+  },
+  {
+    "Name": "cloth_pyjama",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cloth_pyjama",
+    "Kind": "clothing",
+    "Index": 6,
+    "DisplayName": "Pyjama",
+    "Slot": "bottom",
+    "bIsHelmet": false,
+    "bStarter": true
+  },
+  {
+    "Name": "cloth_chappals",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cloth_chappals",
+    "Kind": "clothing",
+    "Index": 7,
+    "DisplayName": "Chappals",
+    "Slot": "footwear",
+    "bIsHelmet": false,
+    "bStarter": true
+  },
+  {
+    "Name": "cloth_sneakers",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cloth_sneakers",
+    "Kind": "clothing",
+    "Index": 8,
+    "DisplayName": "Sneakers",
+    "Slot": "footwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cloth_cap",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cloth_cap",
+    "Kind": "clothing",
+    "Index": 9,
+    "DisplayName": "Cap",
+    "Slot": "head",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "gear_helmet",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "gear_helmet",
+    "Kind": "clothing",
+    "Index": 10,
+    "DisplayName": "Helmet",
+    "Slot": "head",
+    "bIsHelmet": true,
+    "bStarter": false
+  },
+  {
+    "Name": "gear_umbrella",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "gear_umbrella",
+    "Kind": "clothing",
+    "Index": 11,
+    "DisplayName": "Umbrella",
+    "Slot": "bag",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_starter_mumbai",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_starter_mumbai",
+    "Kind": "clothing",
+    "Index": 12,
+    "DisplayName": "Mumbai monsoon starter outfit",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_raincoat_yellow",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_raincoat_yellow",
+    "Kind": "clothing",
+    "Index": 13,
+    "DisplayName": "Yellow raincoat",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_street_hoodie",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_street_hoodie",
+    "Kind": "clothing",
+    "Index": 14,
+    "DisplayName": "Gully hoodie set",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_diya_gold_kurta",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_diya_gold_kurta",
+    "Kind": "clothing",
+    "Index": 15,
+    "DisplayName": "Diya Gold kurta set",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_rangoli_saree",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_rangoli_saree",
+    "Kind": "clothing",
+    "Index": 16,
+    "DisplayName": "Rangoli silk saree",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_holi_white",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_holi_white",
+    "Kind": "clothing",
+    "Index": 17,
+    "DisplayName": "Holi whites",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_kite_runner",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_kite_runner",
+    "Kind": "clothing",
+    "Index": 18,
+    "DisplayName": "Rooftop kite flyer",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_cricket_whites",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_cricket_whites",
+    "Kind": "clothing",
+    "Index": 19,
+    "DisplayName": "Gully cricket whites",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "item_umbrella_floral",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "item_umbrella_floral",
+    "Kind": "clothing",
+    "Index": 20,
+    "DisplayName": "Floral umbrella",
+    "Slot": "bag",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_garba_chaniya",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_garba_chaniya",
+    "Kind": "clothing",
+    "Index": 21,
+    "DisplayName": "Garba chaniya choli",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_garba_kediyu",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_garba_kediyu",
+    "Kind": "clothing",
+    "Index": 22,
+    "DisplayName": "Garba kediyu",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_office_sharp",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_office_sharp",
+    "Kind": "clothing",
+    "Index": 23,
+    "DisplayName": "Sharp office suit",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_wedding_sherwani",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_wedding_sherwani",
+    "Kind": "clothing",
+    "Index": 24,
+    "DisplayName": "Wedding sherwani",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "outfit_wedding_lehenga",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "outfit_wedding_lehenga",
+    "Kind": "clothing",
+    "Index": 25,
+    "DisplayName": "Wedding lehenga",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_1942_khadi_kurta",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_1942_khadi_kurta",
+    "Kind": "clothing",
+    "Index": 26,
+    "DisplayName": "Khadi kurta, dhoti and cap (Bombay, 1942)",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_1942_khadi_saree",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_1942_khadi_saree",
+    "Kind": "clothing",
+    "Index": 27,
+    "DisplayName": "Hand-spun khadi saree (Bombay, 1942)",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_maurya_dhoti",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_maurya_dhoti",
+    "Kind": "clothing",
+    "Index": 28,
+    "DisplayName": "Mauryan-era cotton antariya and uttariya",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_chola_mariner",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_chola_mariner",
+    "Kind": "clothing",
+    "Index": 29,
+    "DisplayName": "Chola mariner's veshti and turban",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_chahamana_angarkha",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_chahamana_angarkha",
+    "Kind": "clothing",
+    "Index": 30,
+    "DisplayName": "Twelfth-century riding angarkha",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_1526_jama",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_1526_jama",
+    "Kind": "clothing",
+    "Index": 31,
+    "DisplayName": "Sixteenth-century jama and sash",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_mewar_pagri",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_mewar_pagri",
+    "Kind": "clothing",
+    "Index": 32,
+    "DisplayName": "Mewar pagri and angarkha (1576)",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_ahom_cheleng",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_ahom_cheleng",
+    "Kind": "clothing",
+    "Index": 33,
+    "DisplayName": "Ahom cheleng chador and paguri",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_maratha_mawla",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_maratha_mawla",
+    "Kind": "clothing",
+    "Index": 34,
+    "DisplayName": "Maratha mawla's dhoti, bandi and pheta",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_1757_bengal_jama",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_1757_bengal_jama",
+    "Kind": "clothing",
+    "Index": 35,
+    "DisplayName": "Bengal court jama (1757)",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_mysore_tiger_stripe",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_mysore_tiger_stripe",
+    "Kind": "clothing",
+    "Index": 36,
+    "DisplayName": "Mysore tiger-stripe tunic (1799)",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_1858_jhansi_angarkha",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_1858_jhansi_angarkha",
+    "Kind": "clothing",
+    "Index": 37,
+    "DisplayName": "Bundelkhand angarkha and safa (1858)",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_1930_satyagrahi",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_1930_satyagrahi",
+    "Kind": "clothing",
+    "Index": 38,
+    "DisplayName": "Satyagrahi's khadi and walking staff (1930)",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "cos_period_1944_jungle_green",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "cos_period_1944_jungle_green",
+    "Kind": "clothing",
+    "Index": 39,
+    "DisplayName": "1944 jungle-green field shirt (no insignia)",
+    "Slot": "outerwear",
+    "bIsHelmet": false,
+    "bStarter": false
+  },
+  {
+    "Name": "param_height_cm",
+    "Asset": "",
+    "Morphs": [
+      "body_height_short=low",
+      "body_height_tall=high"
+    ],
+    "Id": "param_height_cm",
+    "Kind": "parameter",
+    "Index": 0,
+    "DisplayName": "Height (cm)",
+    "Min": 145,
+    "Max": 200,
+    "DefaultValue": 170
+  },
+  {
+    "Name": "param_weight_kg",
+    "Asset": "",
+    "Morphs": [
+      "body_weight_light=low",
+      "body_weight_heavy=high"
+    ],
+    "Id": "param_weight_kg",
+    "Kind": "parameter",
+    "Index": 1,
+    "DisplayName": "Weight (kg)",
+    "Min": 40,
+    "Max": 130,
+    "DefaultValue": 65
+  },
+  {
+    "Name": "param_age_lines",
+    "Asset": "",
+    "Morphs": [
+      "face_age_lines=high"
+    ],
+    "Id": "param_age_lines",
+    "Kind": "parameter",
+    "Index": 2,
+    "DisplayName": "Age lines",
+    "Min": 0,
+    "Max": 1,
+    "DefaultValue": 0
+  },
+  {
+    "Name": "param_face_slider",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "param_face_slider",
+    "Kind": "parameter",
+    "Index": 3,
+    "DisplayName": "Face slider offset",
+    "Min": -1,
+    "Max": 1,
+    "DefaultValue": 0
+  },
+  {
+    "Name": "param_bmi",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "param_bmi",
+    "Kind": "parameter",
+    "Index": 4,
+    "DisplayName": "Body-mass index",
+    "Min": 15,
+    "Max": 40,
+    "DefaultValue": 22
+  },
+  {
+    "Name": "param_tattoos",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "param_tattoos",
+    "Kind": "parameter",
+    "Index": 5,
+    "DisplayName": "Tattoos",
+    "Min": 0,
+    "Max": 6,
+    "DefaultValue": 0
+  }
+]
