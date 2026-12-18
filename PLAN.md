@@ -60,14 +60,14 @@ Work is split into workstreams that write to disjoint folders so they can run in
 
 ## M4 Vehicles and traffic law (WS-E)
 
-- [ ] M4.1 Vehicle framework: `Vehicles/BharatVehiclePawn` (Chaos wheeled vehicle), `Vehicles/BharatTwoWheelerMovement` (lean/counter-steer/pillion balance on Chaos), setups for all 10 vehicle rows from data, assists (traction, steering, brake: Full→Off).
-- [ ] M4.2 Fuel in litres (consumption by engine load and mass), damage (panels, detachables, engine, radiator), breakdowns (puncture, overheating, battery, wear), servicing, tip-over for overloaded autos.
-- [ ] M4.3 Documents: registration, insurance, PUC, licence classes and learner rules; `Vehicles/BharatVehicleDocuments`.
-- [ ] M4.4 NPC traffic: `World/BharatTrafficSubsystem` (client-local, seeded per tile + server clock), lanes, signals with phases, rush hours, horn reactions; `World/BharatCrowdSubsystem` pedestrians with daily routines (State Trees); promotion to networked actor on interaction.
-- [ ] M4.5 Traffic law: `Law/BharatTrafficLawSubsystem` (server): red signal, over-speed, helmet, seatbelt, phone, wrong way, no-parking detection; junction cameras; NPC traffic police; e-challan via `srv_challan_issue`; licence suspension after 3 serious offences.
-- [ ] M4.6 RTO licence tests: learner quiz, driving test courses per class, `Vehicles/BharatRtoTest`.
-- [ ] M4.7 Time and weather: `World/BharatTimeOfDay` (Mumbai latitude sun), `World/BharatWeatherSubsystem` (season from IST date; monsoon flooding of low streets).
-- [ ] M4.8 Tests.
+- [x] M4.1 Vehicle framework: `Vehicles/BharatVehiclePawn` (Chaos wheeled vehicle), `Vehicles/BharatTwoWheelerMovement` (lean/counter-steer/pillion balance on Chaos), setups for all 10 vehicle rows from data, assists (traction, steering, brake: Full→Off).
+- [x] M4.2 Fuel in litres (consumption by engine load and mass), damage (panels, detachables, engine, radiator), breakdowns (puncture, overheating, battery, wear), servicing, tip-over for overloaded autos.
+- [x] M4.3 Documents: registration, insurance, PUC, licence classes and learner rules; `Vehicles/BharatVehicleDocuments`.
+- [x] M4.4 NPC traffic: `World/BharatTrafficSubsystem` (client-local, seeded per tile + server clock), lanes, signals with phases, rush hours, horn reactions; `World/BharatCrowdSubsystem` pedestrians with daily routines (State Trees); promotion to networked actor on interaction.
+- [x] M4.5 Traffic law: `Law/BharatTrafficLawSubsystem` (server): red signal, over-speed, helmet, seatbelt, phone, wrong way, no-parking detection; junction cameras; NPC traffic police; e-challan via `srv_challan_issue`; licence suspension after 3 serious offences.
+- [x] M4.6 RTO licence tests: learner quiz, driving test courses per class, `Vehicles/BharatRtoTest`.
+- [x] M4.7 Time and weather: `World/BharatTimeOfDay` (Mumbai latitude sun), `World/BharatWeatherSubsystem` (season from IST date; monsoon flooding of low streets).
+- [x] M4.8 Tests.
 
 ## M5 Economy and jobs (WS-C backend, WS-F game side)
 

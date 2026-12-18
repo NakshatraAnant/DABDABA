@@ -1,0 +1,170 @@
+[
+  {
+    "Name": "h00",
+    "Id": "h00",
+    "Hour": 0,
+    "Cars": 0.25,
+    "Pedestrians": 0.15
+  },
+  {
+    "Name": "h01",
+    "Id": "h01",
+    "Hour": 1,
+    "Cars": 0.15,
+    "Pedestrians": 0.08
+  },
+  {
+    "Name": "h02",
+    "Id": "h02",
+    "Hour": 2,
+    "Cars": 0.1,
+    "Pedestrians": 0.05
+  },
+  {
+    "Name": "h03",
+    "Id": "h03",
+    "Hour": 3,
+    "Cars": 0.1,
+    "Pedestrians": 0.05
+  },
+  {
+    "Name": "h04",
+    "Id": "h04",
+    "Hour": 4,
+    "Cars": 0.15,
+    "Pedestrians": 0.1
+  },
+  {
+    "Name": "h05",
+    "Id": "h05",
+    "Hour": 5,
+    "Cars": 0.3,
+    "Pedestrians": 0.3
+  },
+  {
+    "Name": "h06",
+    "Id": "h06",
+    "Hour": 6,
+    "Cars": 0.55,
+    "Pedestrians": 0.6
+  },
+  {
+    "Name": "h07",
+    "Id": "h07",
+    "Hour": 7,
+    "Cars": 0.8,
+    "Pedestrians": 0.85
+  },
+  {
+    "Name": "h08",
+    "Id": "h08",
+    "Hour": 8,
+    "Cars": 1.4,
+    "Pedestrians": 1.3
+  },
+  {
+    "Name": "h09",
+    "Id": "h09",
+    "Hour": 9,
+    "Cars": 1.6,
+    "Pedestrians": 1.5
+  },
+  {
+    "Name": "h10",
+    "Id": "h10",
+    "Hour": 10,
+    "Cars": 1.4,
+    "Pedestrians": 1.3
+  },
+  {
+    "Name": "h11",
+    "Id": "h11",
+    "Hour": 11,
+    "Cars": 1,
+    "Pedestrians": 1.1
+  },
+  {
+    "Name": "h12",
+    "Id": "h12",
+    "Hour": 12,
+    "Cars": 0.95,
+    "Pedestrians": 1.1
+  },
+  {
+    "Name": "h13",
+    "Id": "h13",
+    "Hour": 13,
+    "Cars": 0.9,
+    "Pedestrians": 1
+  },
+  {
+    "Name": "h14",
+    "Id": "h14",
+    "Hour": 14,
+    "Cars": 0.85,
+    "Pedestrians": 0.9
+  },
+  {
+    "Name": "h15",
+    "Id": "h15",
+    "Hour": 15,
+    "Cars": 0.9,
+    "Pedestrians": 0.95
+  },
+  {
+    "Name": "h16",
+    "Id": "h16",
+    "Hour": 16,
+    "Cars": 1,
+    "Pedestrians": 1.05
+  },
+  {
+    "Name": "h17",
+    "Id": "h17",
+    "Hour": 17,
+    "Cars": 1.4,
+    "Pedestrians": 1.3
+  },
+  {
+    "Name": "h18",
+    "Id": "h18",
+    "Hour": 18,
+    "Cars": 1.6,
+    "Pedestrians": 1.5
+  },
+  {
+    "Name": "h19",
+    "Id": "h19",
+    "Hour": 19,
+    "Cars": 1.6,
+    "Pedestrians": 1.6
+  },
+  {
+    "Name": "h20",
+    "Id": "h20",
+    "Hour": 20,
+    "Cars": 1.3,
+    "Pedestrians": 1.4
+  },
+  {
+    "Name": "h21",
+    "Id": "h21",
+    "Hour": 21,
+    "Cars": 0.9,
+    "Pedestrians": 1
+  },
+  {
+    "Name": "h22",
+    "Id": "h22",
+    "Hour": 22,
+    "Cars": 0.6,
+    "Pedestrians": 0.6
+  },
+  {
+    "Name": "h23",
+    "Id": "h23",
+    "Hour": 23,
+    "Cars": 0.4,
+    "Pedestrians": 0.3
+  }
+]

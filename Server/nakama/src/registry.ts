@@ -5,7 +5,7 @@ import { rpcCharacterList, rpcCharacterCreate, rpcCharacterDelete, rpcNameCheck,
 import { rpcFactionApply, rpcFactionApplications, rpcFactionReview, rpcFactionLeave, rpcFactionPromote, rpcFactionBankDeposit, rpcFactionBankWithdraw, rpcSrvFactionDuty, rpcSrvFactionSetRank } from './rpc/factions';
 import { rpcHistoryStartSession, rpcHistorySessionStatus, rpcHistoryProgress, rpcSrvHistorySessionTicket, rpcSrvHistoryComplete } from './rpc/history';
 import { rpcJobList, rpcSrvJobTask, rpcSrvPoliceBonus } from './rpc/jobs';
-import { rpcSrvChallanIssue, rpcChallanList, rpcChallanPay, rpcSrvLicenceGrant, rpcSrvArrestRecord, rpcSrvBailPay, rpcSrvJailRelease, rpcSrvVehicleDocuments, rpcSrvRobberyPayout, rpcSrvHeatEvent } from './rpc/law';
+import { rpcSrvChallanIssue, rpcChallanList, rpcChallanPay, rpcSrvLicenceGrant, rpcSrvLicenceCollect, rpcSrvVehicleSave, rpcSrvArrestRecord, rpcSrvBailPay, rpcSrvJailRelease, rpcSrvVehicleDocuments, rpcSrvRobberyPayout, rpcSrvHeatEvent } from './rpc/law';
 import { rpcPropertyList, rpcPropertyBuyFlat, rpcPropertyRentRoom, rpcPropertyPayRent, rpcPropertyPayTax } from './rpc/property';
 import { rpcShopBuy, rpcInventoryList, rpcSrvInventoryList } from './rpc/shop';
 import { rpcReportPlayer, rpcBlockPlayer, rpcUnblockPlayer, rpcBlockList, rpcModQueue, rpcModAction, rpcSrvReportClip, rpcSrvModerationPoll, rpcSrvModGrant } from './rpc/social';
@@ -49,6 +49,8 @@ export const RPC_TABLE: { [id: string]: nkruntime.RpcFunction } = {
 	challan_list: rpcChallanList,
 	challan_pay: rpcChallanPay,
 	srv_licence_grant: rpcSrvLicenceGrant,
+	srv_licence_collect: rpcSrvLicenceCollect,
+	srv_vehicle_save: rpcSrvVehicleSave,
 	srv_arrest_record: rpcSrvArrestRecord,
 	srv_bail_pay: rpcSrvBailPay,
 	srv_jail_release: rpcSrvJailRelease,

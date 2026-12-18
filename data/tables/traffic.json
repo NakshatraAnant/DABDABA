@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "note": "Ambient traffic, signals, road physics and climate for WS-E (Vehicles/, World/, Law/BharatTrafficLaw*). Speed limits in zone_traffic must equal fines.json speed_limits_kmh (DECISIONS D-404). Climate is Mumbai (Colaba) monthly normals, rounded.",
+  "settings": [
+    {
+      "id": "default",
+      "tile_size_m": 256, "epoch_seconds": 600, "world_seed": 20261215, "active_radius_tiles": 2,
+      "cars_per_tile": 10, "pedestrians_per_tile": 14,
+      "rush_morning_start": 8, "rush_morning_end": 11, "rush_evening_start": 17, "rush_evening_end": 21,
+      "default_city_speed_kmh": 50, "highway_speed_kmh": 80, "speed_tolerance_kmh": 5, "overspeed_min_seconds": 2.0,
+      "amber_comfort_decel_ms2": 2.5, "challan_cooldown_s": 600, "camera_range_m": 60, "camera_fov_deg": 70,
+      "police_witness_range_m": 40, "no_parking_min_s": 60, "wrong_way_min_distance_m": 15,
+      "promotion_radius_m": 15, "promotion_per_minute": 3, "max_agents_per_tile": 64, "promoted_lifetime_s": 180,
+      "horn_radius_m": 25, "document_cache_s": 300, "ad_fuel_topup_units": 2, "law_tick_hz": 5,
+      "weather_cell_seconds": 600, "weather_spell_cells": 3, "weather_drainage_m": 0.15,
+      "npc_desired_speed_factor": 0.85, "pedestrian_walk_speed_ms": 1.3
+    }
+  ],
+  "signal_plans": [
+    { "id": "two_phase", "green_s": [30, 25], "amber_s": 3, "all_red_s": 2, "pedestrian_s": 10 },
+    { "id": "two_phase_rush", "green_s": [45, 35], "amber_s": 3, "all_red_s": 2, "pedestrian_s": 12 },
+    { "id": "three_phase", "green_s": [25, 20, 20], "amber_s": 3, "all_red_s": 2, "pedestrian_s": 10 },
+    { "id": "three_phase_rush", "green_s": [35, 30, 25], "amber_s": 3, "all_red_s": 2, "pedestrian_s": 12 },
+    { "id": "four_phase", "green_s": [20, 20, 20, 20], "amber_s": 3, "all_red_s": 2, "pedestrian_s": 12 },
+    { "id": "four_phase_rush", "green_s": [30, 25, 30, 25], "amber_s": 3, "all_red_s": 2, "pedestrian_s": 15 },
+    { "id": "pedestrian_crossing", "green_s": [40], "amber_s": 3, "all_red_s": 2, "pedestrian_s": 15 }
+  ],
+  "hourly_density": [
+    { "id": "h00", "hour": 0, "cars": 0.25, "pedestrians": 0.15 },
+    { "id": "h01", "hour": 1, "cars": 0.15, "pedestrians": 0.08 },
+    { "id": "h02", "hour": 2, "cars": 0.1, "pedestrians": 0.05 },
+    { "id": "h03", "hour": 3, "cars": 0.1, "pedestrians": 0.05 },
+    { "id": "h04", "hour": 4, "cars": 0.15, "pedestrians": 0.1 },
+    { "id": "h05", "hour": 5, "cars": 0.3, "pedestrians": 0.3 },
+    { "id": "h06", "hour": 6, "cars": 0.55, "pedestrians": 0.6 },
+    { "id": "h07", "hour": 7, "cars": 0.8, "pedestrians": 0.85 },
+    { "id": "h08", "hour": 8, "cars": 1.4, "pedestrians": 1.3 },
+    { "id": "h09", "hour": 9, "cars": 1.6, "pedestrians": 1.5 },
+    { "id": "h10", "hour": 10, "cars": 1.4, "pedestrians": 1.3 },
+    { "id": "h11", "hour": 11, "cars": 1.0, "pedestrians": 1.1 },
+    { "id": "h12", "hour": 12, "cars": 0.95, "pedestrians": 1.1 },
+    { "id": "h13", "hour": 13, "cars": 0.9, "pedestrians": 1.0 },
+    { "id": "h14", "hour": 14, "cars": 0.85, "pedestrians": 0.9 },
+    { "id": "h15", "hour": 15, "cars": 0.9, "pedestrians": 0.95 },
+    { "id": "h16", "hour": 16, "cars": 1.0, "pedestrians": 1.05 },
+    { "id": "h17", "hour": 17, "cars": 1.4, "pedestrians": 1.3 },
+    { "id": "h18", "hour": 18, "cars": 1.6, "pedestrians": 1.5 },
+    { "id": "h19", "hour": 19, "cars": 1.6, "pedestrians": 1.6 },
+    { "id": "h20", "hour": 20, "cars": 1.3, "pedestrians": 1.4 },
+    { "id": "h21", "hour": 21, "cars": 0.9, "pedestrians": 1.0 },
+    { "id": "h22", "hour": 22, "cars": 0.6, "pedestrians": 0.6 },
+    { "id": "h23", "hour": 23, "cars": 0.4, "pedestrians": 0.3 }
+  ],
+  "zone_traffic": [
+    { "id": "terminus_square", "speed_limit_kmh": 50, "car_factor": 1.2, "pedestrian_factor": 1.6, "low_lying": false, "flood_datum_m": 0.0, "surface": "tar" },
+    { "id": "bazaar_lanes", "speed_limit_kmh": 20, "car_factor": 0.4, "pedestrian_factor": 1.8, "low_lying": true, "flood_datum_m": 3.0, "surface": "potholed" },
+    { "id": "chawl_blocks", "speed_limit_kmh": 50, "car_factor": 0.6, "pedestrian_factor": 1.2, "low_lying": true, "flood_datum_m": 3.5, "surface": "concrete" },
+    { "id": "sea_face", "speed_limit_kmh": 50, "car_factor": 1.0, "pedestrian_factor": 1.0, "low_lying": false, "flood_datum_m": 0.0, "surface": "tar" },
+    { "id": "harbour_docks", "speed_limit_kmh": 50, "car_factor": 0.7, "pedestrian_factor": 0.5, "low_lying": true, "flood_datum_m": 2.5, "surface": "concrete" },
+    { "id": "business_strip", "speed_limit_kmh": 50, "car_factor": 1.3, "pedestrian_factor": 0.9, "low_lying": false, "flood_datum_m": 0.0, "surface": "tar" }
+  ],
+  "npc_vehicle_mix": [
+    { "id": "bike_commuter_100", "weight": 22, "two_wheeler": true },
+    { "id": "scooter_110", "weight": 20, "two_wheeler": true },
+    { "id": "cruiser_350", "weight": 4, "two_wheeler": true },
+    { "id": "sports_200", "weight": 3, "two_wheeler": true },
+    { "id": "auto_cng", "weight": 20, "two_wheeler": false },
+    { "id": "car_hatch", "weight": 15, "two_wheeler": false },
+    { "id": "car_sedan", "weight": 9, "two_wheeler": false },
+    { "id": "car_suv", "weight": 6, "two_wheeler": false },
+    { "id": "ambulance", "weight": 1, "two_wheeler": false }
+  ],
+  "surfaces": [
+    { "id": "tar", "dry_mu": 0.85, "wet_mu": 0.55, "puncture_risk": 1.0 },
+    { "id": "concrete", "dry_mu": 0.8, "wet_mu": 0.6, "puncture_risk": 1.0 },
+    { "id": "paver", "dry_mu": 0.75, "wet_mu": 0.5, "puncture_risk": 1.2 },
+    { "id": "cobbles", "dry_mu": 0.7, "wet_mu": 0.4, "puncture_risk": 1.5 },
+    { "id": "potholed", "dry_mu": 0.7, "wet_mu": 0.45, "puncture_risk": 4.0 },
+    { "id": "dirt", "dry_mu": 0.55, "wet_mu": 0.35, "puncture_risk": 2.5 }
+  ],
+  "vehicle_physics": [
+    { "id": "bike_commuter_100", "wheel_radius_m": 0.3, "max_rpm": 8500, "idle_rpm": 1400, "cog_height_m": 0.55, "drag_coefficient": 0.9, "frontal_area_m2": 0.6, "rolling_resistance": 0.015, "brake_torque_nm": 450, "handbrake_torque_nm": 0, "max_steer_deg": 35, "wading_depth_m": 0.25, "idle_fuel_per_hour": 0.12, "air_cooled": true, "drive": "rear", "panel_robustness_kmh": 45, "upright_strength": 1.0 },
+    { "id": "scooter_110", "wheel_radius_m": 0.25, "max_rpm": 7500, "idle_rpm": 1500, "cog_height_m": 0.5, "drag_coefficient": 0.9, "frontal_area_m2": 0.65, "rolling_resistance": 0.016, "brake_torque_nm": 400, "handbrake_torque_nm": 0, "max_steer_deg": 38, "wading_depth_m": 0.22, "idle_fuel_per_hour": 0.12, "air_cooled": true, "drive": "rear", "panel_robustness_kmh": 40, "upright_strength": 1.0 },
+    { "id": "cruiser_350", "wheel_radius_m": 0.33, "max_rpm": 6100, "idle_rpm": 1000, "cog_height_m": 0.6, "drag_coefficient": 0.85, "frontal_area_m2": 0.7, "rolling_resistance": 0.015, "brake_torque_nm": 900, "handbrake_torque_nm": 0, "max_steer_deg": 32, "wading_depth_m": 0.3, "idle_fuel_per_hour": 0.25, "air_cooled": true, "drive": "rear", "panel_robustness_kmh": 50, "upright_strength": 1.4 },
+    { "id": "sports_200", "wheel_radius_m": 0.31, "max_rpm": 10500, "idle_rpm": 1500, "cog_height_m": 0.55, "drag_coefficient": 0.7, "frontal_area_m2": 0.55, "rolling_resistance": 0.014, "brake_torque_nm": 850, "handbrake_torque_nm": 0, "max_steer_deg": 30, "wading_depth_m": 0.28, "idle_fuel_per_hour": 0.22, "air_cooled": false, "drive": "rear", "panel_robustness_kmh": 40, "upright_strength": 1.2 },
+    { "id": "auto_cng", "wheel_radius_m": 0.22, "max_rpm": 5000, "idle_rpm": 1100, "cog_height_m": 0.75, "drag_coefficient": 0.8, "frontal_area_m2": 2.2, "rolling_resistance": 0.018, "brake_torque_nm": 700, "handbrake_torque_nm": 500, "max_steer_deg": 40, "wading_depth_m": 0.3, "idle_fuel_per_hour": 0.3, "air_cooled": false, "drive": "rear", "panel_robustness_kmh": 35, "upright_strength": 0.0 },
+    { "id": "car_hatch", "wheel_radius_m": 0.28, "max_rpm": 6200, "idle_rpm": 800, "cog_height_m": 0.52, "drag_coefficient": 0.33, "frontal_area_m2": 2.0, "rolling_resistance": 0.012, "brake_torque_nm": 1500, "handbrake_torque_nm": 2500, "max_steer_deg": 38, "wading_depth_m": 0.35, "idle_fuel_per_hour": 0.7, "air_cooled": false, "drive": "front", "panel_robustness_kmh": 55, "upright_strength": 0.0 },
+    { "id": "car_sedan", "wheel_radius_m": 0.31, "max_rpm": 6300, "idle_rpm": 750, "cog_height_m": 0.54, "drag_coefficient": 0.3, "frontal_area_m2": 2.15, "rolling_resistance": 0.011, "brake_torque_nm": 1800, "handbrake_torque_nm": 3000, "max_steer_deg": 36, "wading_depth_m": 0.38, "idle_fuel_per_hour": 0.8, "air_cooled": false, "drive": "front", "panel_robustness_kmh": 60, "upright_strength": 0.0 },
+    { "id": "car_suv", "wheel_radius_m": 0.36, "max_rpm": 4200, "idle_rpm": 750, "cog_height_m": 0.78, "drag_coefficient": 0.42, "frontal_area_m2": 2.8, "rolling_resistance": 0.013, "brake_torque_nm": 2600, "handbrake_torque_nm": 4000, "max_steer_deg": 34, "wading_depth_m": 0.5, "idle_fuel_per_hour": 1.0, "air_cooled": false, "drive": "rear", "panel_robustness_kmh": 70, "upright_strength": 0.0 },
+    { "id": "police_jeep", "wheel_radius_m": 0.36, "max_rpm": 4200, "idle_rpm": 750, "cog_height_m": 0.8, "drag_coefficient": 0.45, "frontal_area_m2": 2.8, "rolling_resistance": 0.013, "brake_torque_nm": 2500, "handbrake_torque_nm": 4000, "max_steer_deg": 34, "wading_depth_m": 0.55, "idle_fuel_per_hour": 1.0, "air_cooled": false, "drive": "all", "panel_robustness_kmh": 70, "upright_strength": 0.0 },
+    { "id": "ambulance", "wheel_radius_m": 0.35, "max_rpm": 4000, "idle_rpm": 750, "cog_height_m": 0.95, "drag_coefficient": 0.5, "frontal_area_m2": 3.6, "rolling_resistance": 0.014, "brake_torque_nm": 3000, "handbrake_torque_nm": 4500, "max_steer_deg": 34, "wading_depth_m": 0.5, "idle_fuel_per_hour": 1.1, "air_cooled": false, "drive": "rear", "panel_robustness_kmh": 65, "upright_strength": 0.0 }
+  ],
+  "breakdowns": [
+    { "id": "two_wheeler", "punctures_per_1000km": 1.0, "battery_fail_per_start": 0.0004, "engine_failures_per_1000km": 0.03, "heat_per_second_full_load": 1.4, "cooling_per_degree": 0.035, "thermostat_c": 90, "overheat_c": 120, "tyre_wear_per_1000km": 0.08, "battery_wear_per_1000km": 0.03 },
+    { "id": "three_wheeler", "punctures_per_1000km": 1.2, "battery_fail_per_start": 0.0006, "engine_failures_per_1000km": 0.04, "heat_per_second_full_load": 1.8, "cooling_per_degree": 0.03, "thermostat_c": 90, "overheat_c": 118, "tyre_wear_per_1000km": 0.07, "battery_wear_per_1000km": 0.03 },
+    { "id": "car", "punctures_per_1000km": 0.6, "battery_fail_per_start": 0.0003, "engine_failures_per_1000km": 0.015, "heat_per_second_full_load": 1.6, "cooling_per_degree": 0.035, "thermostat_c": 90, "overheat_c": 118, "tyre_wear_per_1000km": 0.04, "battery_wear_per_1000km": 0.02 },
+    { "id": "service", "punctures_per_1000km": 0.6, "battery_fail_per_start": 0.0003, "engine_failures_per_1000km": 0.015, "heat_per_second_full_load": 1.6, "cooling_per_degree": 0.035, "thermostat_c": 90, "overheat_c": 118, "tyre_wear_per_1000km": 0.04, "battery_wear_per_1000km": 0.02 }
+  ],
+  "climate": [
+    { "id": "jan", "month": 1, "rain_chance": 0.0, "rain_intensity_mean": 0.2, "temp_min_c": 19, "temp_max_c": 31, "humidity": 0.6, "haze": 0.55, "thunder_chance": 0.0 },
+    { "id": "feb", "month": 2, "rain_chance": 0.01, "rain_intensity_mean": 0.2, "temp_min_c": 20, "temp_max_c": 32, "humidity": 0.6, "haze": 0.5, "thunder_chance": 0.0 },
+    { "id": "mar", "month": 3, "rain_chance": 0.01, "rain_intensity_mean": 0.2, "temp_min_c": 23, "temp_max_c": 33, "humidity": 0.65, "haze": 0.35, "thunder_chance": 0.0 },
+    { "id": "apr", "month": 4, "rain_chance": 0.02, "rain_intensity_mean": 0.25, "temp_min_c": 25, "temp_max_c": 33, "humidity": 0.7, "haze": 0.3, "thunder_chance": 0.05 },
+    { "id": "may", "month": 5, "rain_chance": 0.06, "rain_intensity_mean": 0.35, "temp_min_c": 27, "temp_max_c": 34, "humidity": 0.72, "haze": 0.35, "thunder_chance": 0.2 },
+    { "id": "jun", "month": 6, "rain_chance": 0.55, "rain_intensity_mean": 0.6, "temp_min_c": 26, "temp_max_c": 32, "humidity": 0.82, "haze": 0.15, "thunder_chance": 0.25 },
+    { "id": "jul", "month": 7, "rain_chance": 0.75, "rain_intensity_mean": 0.7, "temp_min_c": 25, "temp_max_c": 30, "humidity": 0.86, "haze": 0.1, "thunder_chance": 0.15 },
+    { "id": "aug", "month": 8, "rain_chance": 0.7, "rain_intensity_mean": 0.6, "temp_min_c": 25, "temp_max_c": 30, "humidity": 0.85, "haze": 0.1, "thunder_chance": 0.1 },
+    { "id": "sep", "month": 9, "rain_chance": 0.5, "rain_intensity_mean": 0.5, "temp_min_c": 25, "temp_max_c": 31, "humidity": 0.82, "haze": 0.15, "thunder_chance": 0.2 },
+    { "id": "oct", "month": 10, "rain_chance": 0.15, "rain_intensity_mean": 0.4, "temp_min_c": 24, "temp_max_c": 33, "humidity": 0.75, "haze": 0.25, "thunder_chance": 0.2 },
+    { "id": "nov", "month": 11, "rain_chance": 0.04, "rain_intensity_mean": 0.3, "temp_min_c": 22, "temp_max_c": 34, "humidity": 0.65, "haze": 0.45, "thunder_chance": 0.05 },
+    { "id": "dec", "month": 12, "rain_chance": 0.01, "rain_intensity_mean": 0.2, "temp_min_c": 20, "temp_max_c": 32, "humidity": 0.6, "haze": 0.55, "thunder_chance": 0.0 }
+  ]
+}

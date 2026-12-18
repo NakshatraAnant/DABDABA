@@ -1,0 +1,84 @@
+[
+  {
+    "Name": "two_phase",
+    "Id": "two_phase",
+    "GreenS": [
+      30,
+      25
+    ],
+    "AmberS": 3,
+    "AllRedS": 2,
+    "PedestrianS": 10
+  },
+  {
+    "Name": "two_phase_rush",
+    "Id": "two_phase_rush",
+    "GreenS": [
+      45,
+      35
+    ],
+    "AmberS": 3,
+    "AllRedS": 2,
+    "PedestrianS": 12
+  },
+  {
+    "Name": "three_phase",
+    "Id": "three_phase",
+    "GreenS": [
+      25,
+      20,
+      20
+    ],
+    "AmberS": 3,
+    "AllRedS": 2,
+    "PedestrianS": 10
+  },
+  {
+    "Name": "three_phase_rush",
+    "Id": "three_phase_rush",
+    "GreenS": [
+      35,
+      30,
+      25
+    ],
+    "AmberS": 3,
+    "AllRedS": 2,
+    "PedestrianS": 12
+  },
+  {
+    "Name": "four_phase",
+    "Id": "four_phase",
+    "GreenS": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "AmberS": 3,
+    "AllRedS": 2,
+    "PedestrianS": 12
+  },
+  {
+    "Name": "four_phase_rush",
+    "Id": "four_phase_rush",
+    "GreenS": [
+      30,
+      25,
+      30,
+      25
+    ],
+    "AmberS": 3,
+    "AllRedS": 2,
+    "PedestrianS": 15
+  },
+  {
+    "Name": "pedestrian_crossing",
+    "Id": "pedestrian_crossing",
+    "GreenS": [
+      40
+    ],
+    "AmberS": 3,
+    "AllRedS": 2,
+    "PedestrianS": 15
+  }
+]

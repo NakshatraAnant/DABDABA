@@ -46,6 +46,7 @@
     "CharactersNameMinLength": 3,
     "CharactersNameMaxLength": 24,
     "PropertySafeZoneRadiusM": 50,
+    "PropertyBaseGarageSlots": 2,
     "PropertyRoomRentPeriodGameDays": 7,
     "PropertyPropertyTaxPercentPerGameWeek": 0.1,
     "DeathDownedWindowSeconds": 300,

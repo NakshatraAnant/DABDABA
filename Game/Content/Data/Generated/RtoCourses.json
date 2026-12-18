@@ -1,0 +1,46 @@
+[
+  {
+    "Name": "course_mcwog",
+    "Id": "course_mcwog",
+    "Licence": "mcwog",
+    "MaxMinorFaults": 3,
+    "TimeLimitS": 240,
+    "SpeedLimitKmh": 25,
+    "bStallIsCritical": false,
+    "FeeItem": "doc_driving_test",
+    "IssueItem": "doc_licence_issue"
+  },
+  {
+    "Name": "course_mcwg",
+    "Id": "course_mcwg",
+    "Licence": "mcwg",
+    "MaxMinorFaults": 3,
+    "TimeLimitS": 240,
+    "SpeedLimitKmh": 25,
+    "bStallIsCritical": false,
+    "FeeItem": "doc_driving_test",
+    "IssueItem": "doc_licence_issue"
+  },
+  {
+    "Name": "course_auto",
+    "Id": "course_auto",
+    "Licence": "auto",
+    "MaxMinorFaults": 3,
+    "TimeLimitS": 300,
+    "SpeedLimitKmh": 20,
+    "bStallIsCritical": true,
+    "FeeItem": "doc_driving_test",
+    "IssueItem": "doc_licence_issue"
+  },
+  {
+    "Name": "course_lmv",
+    "Id": "course_lmv",
+    "Licence": "lmv",
+    "MaxMinorFaults": 3,
+    "TimeLimitS": 300,
+    "SpeedLimitKmh": 25,
+    "bStallIsCritical": true,
+    "FeeItem": "doc_driving_test",
+    "IssueItem": "doc_licence_issue"
+  }
+]

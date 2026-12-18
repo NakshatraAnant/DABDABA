@@ -55,6 +55,7 @@ export const Reasons = {
 	// money
 	insufficient_funds: Code.FAILED_PRECONDITION,
 	insufficient_items: Code.FAILED_PRECONDITION,
+	garage_full: Code.FAILED_PRECONDITION,
 	bad_amount: Code.INVALID_ARGUMENT,
 	price_changed: Code.ABORTED,
 	level_too_low: Code.FAILED_PRECONDITION,

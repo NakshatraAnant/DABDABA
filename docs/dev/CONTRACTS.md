@@ -152,6 +152,8 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `srv_heat_event` | `{character_id, kind}` | Moderation flags (random killing) and street-rep penalties |
 | `srv_inventory_list` | `{character_id}` | Item quantities, documents, and `wardrobe` (bought clothes and gear plus cosmetics not revoked) |
 | `srv_jail_release` / `srv_licence_grant` / `srv_faction_duty` / `srv_faction_set_rank` | see `src/rpc/law.ts`, `src/rpc/factions.ts` | Jail end, licence after the test (`{character_id, licence_class, kind}`), police duty, rank |
+| `srv_licence_collect` | `{character_id, idempotency_key}` | Issues the licence for a test passed earlier, once its fee receipt is held. `nothing_due` when no pass is waiting |
+| `srv_vehicle_save` | `{character_id, vehicle_id, condition}` | Keeps fuel and damage of an owned vehicle (4 KB at most). `srv_vehicle_documents` returns it as `condition` |
 | `srv_ad_rewards_pending` | `{character_id}` | Collects fuel and jail-minute ad rewards to apply in the world |
 | `srv_iap_refund` / `srv_pass_xp` | `{purchase_token}` / `{user_id, xp, source, idempotency_key?}` | Revokes a purchase; season pass XP |
 | `srv_set_verified_adult` | `{user_id, verified}` | Only after a check the backend can trust |
@@ -219,6 +221,11 @@ These names and signatures are fixed so workstreams can call each other before t
 | `UBharatTrafficLawSubsystem` (`Law/BharatTrafficLawSubsystem.h`, world, server) | `void IssueChallan(ABharatCharacter* Offender, FName OffenceId, AActor* IssuedBy, FName EvidenceKind)` (calls `srv_challan_issue`, notifies the phone). |
 | `UBharatZoneSubsystem` (`World/BharatZoneSubsystem.h`, world) | `EBharatZone GetZoneAt(const FVector&) const`, `FText GetZoneDisplayName(EBharatZone) const`. |
 | `UBharatWeatherSubsystem` (`World/BharatWeatherSubsystem.h`, world) | `bool IsRaining() const`, `float GetRainIntensity() const`, `float GetTemperatureC() const`. |
+
+- `UBharatTrafficLawSubsystem`: `IssueChallan`, `CheckDocuments`, `FineSeenOffence`, `GetSeenOffences`, `ReportPhoneUse`, `OnChallanIssued`.
+- `UBharatVehicleInteractionComponent` (player controller): `ServerFineDriver`, `ServerSetPhoneInUse(bool)`, `ServerCollectFuelReward()`, `ServerTakeOutVehicle(Garage, VehicleId)`, `ServerStoreVehicle(Garage, Vehicle)`.
+- `UBharatRtoTestComponent` (player controller): quiz and driving-test RPCs and events, `ServerCollectLicence(Desk)`.
+- `ABharatVehiclePawn::FindOwned`, `SaveCondition`, `RestoreCondition`: owned vehicles enter the world only through a garage.
 
 ### Law, Combat, Jobs, Economy (WS-F)
 

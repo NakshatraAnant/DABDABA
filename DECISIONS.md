@@ -275,3 +275,41 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-715 Player component.** The history game mode adds its player component itself, because it exists only in history sessions. This departs from D-046.
 
 **D-716 Editor play.** Standalone editor play needs no ticket and records nothing. Networked servers always need one.
+
+## Vehicles, traffic and traffic law (WS-E)
+
+**D-401 Speed limits.** `fines.json` owns them; the validator checks `traffic.json` against it.
+
+**D-402 Signals and weather.** Both are computed from the server clock and fixed data, so nothing extra is replicated.
+
+**D-403 Seen offences.** An offence counts only if a camera or officer could see it. Cameras and NPC police fine at once; a player officer has 2 minutes.
+
+**D-404 Heat.** Only offences seen by police add `traffic_offence`. Cameras only fine. Ignoring an officer's wave counts as an offence.
+
+**D-405 Repeat fines.** The same offence is not fined again for 10 minutes per character.
+
+**D-406 City vehicles.** They have no papers; only the driver's licence is checked.
+
+**D-407 Learners.** Learner breaches are fined as `no_licence`, the wrong class as `licence_class`.
+
+**D-408 RTO quiz.** The server picks and marks the paper. The answers ship in client data, as for D-710. Receipts are consumed by the backend.
+
+**D-409 NPC promotion.** The server checks distance, tile, time and rate, with at most 60 promoted vehicles.
+
+**D-410 Crashes.** Occupants use `ApplyCrashInjuries`, pedestrians `DealDamage`. The vehicle closing faster is at fault.
+
+**D-411 Crimes with vehicles.** Hitting a person is `assault`; taking a vehicle without its owner aboard is `vehicle_theft`. Owners can lock.
+
+**D-412 Seats.** Open vehicles take one person over their rated seats.
+
+**D-413 Breakdowns.** A puncture limps at 35% power. A full service also restores the panels. Automatic scooters use six virtual gears.
+
+**D-414 Fuel reward.** It equals the litres in `store.json` and is only collected from Nakama while the player drives, so a disconnect does not lose it.
+
+**D-415 Garages.** An owned vehicle enters the world at a garage, one per player at a time. An empty one already out is towed there. It returns by itself 10 minutes after its owner leaves the city.
+
+**D-416 Saved state.** Fuel and damage are saved when the driver gets out, when fuel or a repair is paid for, and when the vehicle is put away. A server crash mid-drive loses the changes since the last save. Overheating is not saved.
+
+**D-417 Garage slots.** Two basic slots (`base_garage_slots`, a starting value for the founder to confirm), plus the flat's and VIP's. Buying beyond them is refused; losing VIP never removes a vehicle.
+
+**D-418 Test passes.** Nakama keeps a passed RTO test until its licence is issued.

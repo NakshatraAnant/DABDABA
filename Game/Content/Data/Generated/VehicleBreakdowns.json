@@ -1,0 +1,54 @@
+[
+  {
+    "Name": "two_wheeler",
+    "Id": "two_wheeler",
+    "PuncturesPer1000km": 1,
+    "BatteryFailPerStart": 0.0004,
+    "EngineFailuresPer1000km": 0.03,
+    "HeatPerSecondFullLoad": 1.4,
+    "CoolingPerDegree": 0.035,
+    "ThermostatC": 90,
+    "OverheatC": 120,
+    "TyreWearPer1000km": 0.08,
+    "BatteryWearPer1000km": 0.03
+  },
+  {
+    "Name": "three_wheeler",
+    "Id": "three_wheeler",
+    "PuncturesPer1000km": 1.2,
+    "BatteryFailPerStart": 0.0006,
+    "EngineFailuresPer1000km": 0.04,
+    "HeatPerSecondFullLoad": 1.8,
+    "CoolingPerDegree": 0.03,
+    "ThermostatC": 90,
+    "OverheatC": 118,
+    "TyreWearPer1000km": 0.07,
+    "BatteryWearPer1000km": 0.03
+  },
+  {
+    "Name": "car",
+    "Id": "car",
+    "PuncturesPer1000km": 0.6,
+    "BatteryFailPerStart": 0.0003,
+    "EngineFailuresPer1000km": 0.015,
+    "HeatPerSecondFullLoad": 1.6,
+    "CoolingPerDegree": 0.035,
+    "ThermostatC": 90,
+    "OverheatC": 118,
+    "TyreWearPer1000km": 0.04,
+    "BatteryWearPer1000km": 0.02
+  },
+  {
+    "Name": "service",
+    "Id": "service",
+    "PuncturesPer1000km": 0.6,
+    "BatteryFailPerStart": 0.0003,
+    "EngineFailuresPer1000km": 0.015,
+    "HeatPerSecondFullLoad": 1.6,
+    "CoolingPerDegree": 0.035,
+    "ThermostatC": 90,
+    "OverheatC": 118,
+    "TyreWearPer1000km": 0.04,
+    "BatteryWearPer1000km": 0.02
+  }
+]

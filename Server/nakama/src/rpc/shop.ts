@@ -120,10 +120,21 @@ function documentGrant(call: Call, c: Character, q: Quote, req: Payload): Grant 
 	return { items, actions, result };
 }
 
+/** How many vehicles a character may own: the basic slots, the flat's, and VIP's extra ones. A lapsed VIP keeps the vehicles. */
+export function garageSlots(call: Call, c: Character): number {
+	const home = one(call.db, 'SELECT flat_id FROM property_ownership WHERE character_id = $1', [c.id]);
+	const flat = home ? C.properties.flats.find((f) => f.id === str(home, 'flat_id')) : undefined;
+	const vip = one(call.db, 'SELECT sku FROM vip_status WHERE user_id = $1 AND active_until_ms > $2', [c.user_id, call.now]);
+	const tier = vip ? C.store.vip.find((v) => v.sku === str(vip, 'sku')) : undefined;
+	return C.economy.property.base_garage_slots + (flat ? flat.garage_slots : 0) + (tier ? tier.extra_garage_slots : 0);
+}
+
 function grantFor(call: Call, c: Character, q: Quote, req: Payload): Grant {
 	if (q.kind === 'vehicle') {
 		const v = vehicle(q.itemId)!;
 		if (!v.player_drivable || v.faction_only) fail('not_sold_here');
+		const owned = num(one(call.db, 'SELECT count(*)::int AS n FROM owned_vehicles WHERE character_id = $1', [c.id]), 'n');
+		if (owned >= garageSlots(call, c)) fail('garage_full');
 		const id = call.nk.uuidv4();
 		const plate = makePlate();
 		return {
@@ -240,7 +251,7 @@ function inventoryOf(call: Call, c: Character): { [k: string]: unknown } {
 			return { item_id: id, quantity: num(r, 'quantity'), name: p ? p.name : f ? f.name : id, category: p ? p.category : f ? 'firearm' : 'other' };
 		});
 	const docs = characterDocs(call, c.id);
-	return { items, vehicles: vehicleDocs(call, c.id), documents: docs['documents'], licence: docs['licence'] };
+	return { items, vehicles: vehicleDocs(call, c.id), garage_slots: garageSlots(call, c), documents: docs['documents'], licence: docs['licence'] };
 }
 
 export function rpcShopBuy(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {

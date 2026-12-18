@@ -1,0 +1,56 @@
+[
+  {
+    "Name": "bike_commuter_100",
+    "Id": "bike_commuter_100",
+    "Weight": 22,
+    "bTwoWheeler": true
+  },
+  {
+    "Name": "scooter_110",
+    "Id": "scooter_110",
+    "Weight": 20,
+    "bTwoWheeler": true
+  },
+  {
+    "Name": "cruiser_350",
+    "Id": "cruiser_350",
+    "Weight": 4,
+    "bTwoWheeler": true
+  },
+  {
+    "Name": "sports_200",
+    "Id": "sports_200",
+    "Weight": 3,
+    "bTwoWheeler": true
+  },
+  {
+    "Name": "auto_cng",
+    "Id": "auto_cng",
+    "Weight": 20,
+    "bTwoWheeler": false
+  },
+  {
+    "Name": "car_hatch",
+    "Id": "car_hatch",
+    "Weight": 15,
+    "bTwoWheeler": false
+  },
+  {
+    "Name": "car_sedan",
+    "Id": "car_sedan",
+    "Weight": 9,
+    "bTwoWheeler": false
+  },
+  {
+    "Name": "car_suv",
+    "Id": "car_suv",
+    "Weight": 6,
+    "bTwoWheeler": false
+  },
+  {
+    "Name": "ambulance",
+    "Id": "ambulance",
+    "Weight": 1,
+    "bTwoWheeler": false
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "learner",
+    "Id": "learner",
+    "QuestionsPerTest": 15,
+    "PassCorrect": 9,
+    "TimeLimitS": 600,
+    "RetryCooldownS": 600,
+    "FeeItem": "doc_learner_licence"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "Name": "terminus_square",
+    "Id": "terminus_square",
+    "SpeedLimitKmh": 50,
+    "CarFactor": 1.2,
+    "PedestrianFactor": 1.6,
+    "bLowLying": false,
+    "FloodDatumM": 0,
+    "Surface": "tar"
+  },
+  {
+    "Name": "bazaar_lanes",
+    "Id": "bazaar_lanes",
+    "SpeedLimitKmh": 20,
+    "CarFactor": 0.4,
+    "PedestrianFactor": 1.8,
+    "bLowLying": true,
+    "FloodDatumM": 3,
+    "Surface": "potholed"
+  },
+  {
+    "Name": "chawl_blocks",
+    "Id": "chawl_blocks",
+    "SpeedLimitKmh": 50,
+    "CarFactor": 0.6,
+    "PedestrianFactor": 1.2,
+    "bLowLying": true,
+    "FloodDatumM": 3.5,
+    "Surface": "concrete"
+  },
+  {
+    "Name": "sea_face",
+    "Id": "sea_face",
+    "SpeedLimitKmh": 50,
+    "CarFactor": 1,
+    "PedestrianFactor": 1,
+    "bLowLying": false,
+    "FloodDatumM": 0,
+    "Surface": "tar"
+  },
+  {
+    "Name": "harbour_docks",
+    "Id": "harbour_docks",
+    "SpeedLimitKmh": 50,
+    "CarFactor": 0.7,
+    "PedestrianFactor": 0.5,
+    "bLowLying": true,
+    "FloodDatumM": 2.5,
+    "Surface": "concrete"
+  },
+  {
+    "Name": "business_strip",
+    "Id": "business_strip",
+    "SpeedLimitKmh": 50,
+    "CarFactor": 1.3,
+    "PedestrianFactor": 0.9,
+    "bLowLying": false,
+    "FloodDatumM": 0,
+    "Surface": "tar"
+  }
+]

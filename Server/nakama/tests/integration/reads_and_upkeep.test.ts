@@ -3,6 +3,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Harness, key } from '../helpers/harness';
 import { C } from '../../src/domain/content';
+import { setRandom } from '../../src/clock';
+import { quoteAtShop } from '../../src/domain/money';
 
 let h: Harness;
 beforeAll(() => {
@@ -140,6 +142,57 @@ describe('law and documents', () => {
 		h.srv('srv_arrest_record', { character_id: p.charId, charges: [C.wanted.crimes[0].id], fir_level: 2, arresting_officer: 'npc_police', idempotency_key: key() });
 		expect(h.srv('srv_jail_release', { character_id: p.charId }).released).toBe(true);
 		expect(h.fail('srv_jail_release', null, { character_id: p.charId })).toBe('record_not_found');
+	});
+});
+
+describe('garage and licence passes', () => {
+	// Number plates are random and unique; the harness normally fixes the random numbers.
+	beforeAll(() => setRandom(Math.random));
+	afterAll(() => setRandom(() => 0.5));
+
+	const buyVehicle = (p: { userId: string; charId: string }) => {
+		const shop = C.shops.shops.find((s) => s.items.some((i) => C.vehicles.vehicles.some((v) => v.id === i)))!;
+		const v = C.vehicles.vehicles.find((x) => shop.items.indexOf(x.id) >= 0)!;
+		const total = quoteAtShop(shop, v.id, 1).total;
+		return { character_id: p.charId, shop_id: shop.id, item_id: v.id, quantity: 1, pay_from: 'bank', expected_total: total, idempotency_key: key() };
+	};
+
+	it('keeps fuel and damage for the owner only', () => {
+		const p = h.player({ level: 30 });
+		h.fund(p.charId, 50000000, 'bank');
+		h.call('shop_buy', p.userId, buyVehicle(p));
+		const id = h.call('inventory_list', p.userId, { character_id: p.charId }).vehicles[0].id;
+		const ask = { character_id: p.charId, vehicle_id: id };
+		expect(h.srv('srv_vehicle_documents', ask).condition).toEqual({});
+		h.srv('srv_vehicle_save', { ...ask, condition: { fuel: 3.5 } });
+		expect(h.srv('srv_vehicle_documents', ask).condition).toEqual({ fuel: 3.5 });
+		expect(h.fail('srv_vehicle_save', null, { ...ask, character_id: h.player().charId, condition: {} })).toBe('vehicle_not_found');
+	});
+
+	it('limits vehicles to the garage slots, and VIP adds its extra ones', () => {
+		const p = h.player({ level: 30 });
+		h.fund(p.charId, 500000000, 'bank');
+		for (let i = 0; i < C.economy.property.base_garage_slots; i++) h.call('shop_buy', p.userId, buyVehicle(p));
+		const before = h.wallet(p.userId, p.charId);
+		expect(h.fail('shop_buy', p.userId, buyVehicle(p))).toBe('garage_full');
+		expect(h.wallet(p.userId, p.charId)).toEqual(before);
+		const vip = C.store.vip[0];
+		h.pg.query('INSERT INTO vip_status (user_id, sku, active_until_ms) VALUES ($1, $2, $3)', [p.userId, vip.sku, h.now + 1000]);
+		expect(h.call('inventory_list', p.userId, { character_id: p.charId }).garage_slots).toBe(C.economy.property.base_garage_slots + vip.extra_garage_slots);
+		h.call('shop_buy', p.userId, buyVehicle(p));
+	});
+
+	it('remembers a passed test until the fee is paid, and issues the licence once', () => {
+		const p = h.player({ level: 5 });
+		const me = { character_id: p.charId };
+		expect(h.fail('srv_licence_collect', null, me)).toBe('nothing_due');
+		expect(h.fail('srv_licence_grant', null, { ...me, licence_class: 'auto', kind: 'learner' })).toBe('insufficient_items');
+		h.fund(p.charId, 100000);
+		const shop = C.shops.shops.find((s) => s.items.indexOf('doc_learner_licence') >= 0)!;
+		const fee = C.prices.items.find((i) => i.id === 'doc_learner_licence')!.price!;
+		h.call('shop_buy', p.userId, { ...me, shop_id: shop.id, item_id: 'doc_learner_licence', quantity: 1, pay_from: 'cash', expected_total: Math.round(fee * (1 + (shop.price_modifier_percent || 0) / 100)), idempotency_key: key() });
+		expect(h.srv('srv_licence_collect', me)).toMatchObject({ licence_class: 'auto', kind: 'learner' });
+		expect(h.fail('srv_licence_collect', null, me)).toBe('nothing_due');
 	});
 });
 

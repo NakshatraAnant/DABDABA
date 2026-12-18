@@ -1,0 +1,44 @@
+[
+  {
+    "Name": "tar",
+    "Id": "tar",
+    "DryMu": 0.85,
+    "WetMu": 0.55,
+    "PunctureRisk": 1
+  },
+  {
+    "Name": "concrete",
+    "Id": "concrete",
+    "DryMu": 0.8,
+    "WetMu": 0.6,
+    "PunctureRisk": 1
+  },
+  {
+    "Name": "paver",
+    "Id": "paver",
+    "DryMu": 0.75,
+    "WetMu": 0.5,
+    "PunctureRisk": 1.2
+  },
+  {
+    "Name": "cobbles",
+    "Id": "cobbles",
+    "DryMu": 0.7,
+    "WetMu": 0.4,
+    "PunctureRisk": 1.5
+  },
+  {
+    "Name": "potholed",
+    "Id": "potholed",
+    "DryMu": 0.7,
+    "WetMu": 0.45,
+    "PunctureRisk": 4
+  },
+  {
+    "Name": "dirt",
+    "Id": "dirt",
+    "DryMu": 0.55,
+    "WetMu": 0.35,
+    "PunctureRisk": 2.5
+  }
+]

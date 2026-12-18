@@ -2,7 +2,7 @@
 // block renewal), driving licences, criminal records, bail and jail, police stop document checks,
 // robbery and heist payouts with server-wide cooldowns, and heat events.
 import { Call, clientRpc, serverRpc } from '../handler';
-import { bool, num, numOrNull, one, str } from '../db';
+import { bool, json, num, numOrNull, one, str } from '../db';
 import { fail } from '../errors';
 import {
 	Payload,
@@ -196,13 +196,27 @@ function licenceGrant(call: Call, req: Payload): { [k: string]: unknown } {
 	const kind = reqEnum(req, 'kind', ['learner', 'full'] as const);
 	if (!C.vehicles.licence_classes.some((l) => l.id === cls)) fail('bad_payload', 'licence_class');
 	const state = licenceState(call.db, c.id, call.now);
-	if (state.status === 'suspended') fail('licence_suspended');
 	const held = state.classes.find((x) => x.licence_class === cls);
 	if (kind === 'learner' && held) fail('already_owned');
 	if (kind === 'full') {
 		if (!held) fail('licence_not_held', 'a learner licence comes first');
 		if (held.kind === 'full') fail('already_owned');
 	}
+	// The game server only asks after a passed test, so the pass is kept even when the licence cannot be issued yet.
+	call.db.exec('INSERT INTO licence_passes (character_id, licence_class, kind, passed_ms) VALUES ($1, $2, $3, $4) ON CONFLICT (character_id, licence_class, kind) DO NOTHING', [c.id, cls, kind, call.now]);
+	return issueLicence(call, c, cls, kind, req);
+}
+
+/** The RTO counter: issues the licence for the oldest test passed but not collected. */
+function licenceCollect(call: Call, req: Payload): { [k: string]: unknown } {
+	const c = requireCharacter(call.db, reqId(req, 'character_id'));
+	const pass = one(call.db, 'SELECT licence_class, kind FROM licence_passes WHERE character_id = $1 ORDER BY passed_ms, kind DESC LIMIT 1', [c.id]);
+	if (!pass) return fail('nothing_due');
+	return issueLicence(call, c, str(pass, 'licence_class'), str(pass, 'kind'), req);
+}
+
+function issueLicence(call: Call, c: Character, cls: string, kind: string, req: Payload): { [k: string]: unknown } {
+	if (licenceState(call.db, c.id, call.now).status === 'suspended') fail('licence_suspended');
 	const receipt = kind === 'learner' ? 'doc_learner_licence' : 'doc_licence_issue';
 	const given = req['idempotency_key'] === undefined ? null : reqIdempotencyKey(req);
 	const key = scopedKey('srv', 'srv_licence_grant', given || `${c.id}:${cls}:${kind}`);
@@ -220,11 +234,15 @@ function licenceGrant(call: Call, req: Payload): { [k: string]: unknown } {
 						ON CONFLICT (character_id, licence_class) DO UPDATE SET kind = EXCLUDED.kind, issued_ms = EXCLUDED.issued_ms`,
 					args: { character_id: c.id, cls, kind, now: call.now },
 				},
+				{
+					sql: `DELETE FROM licence_passes WHERE character_id = $1->>'character_id' AND licence_class = $1->>'cls' AND kind = $1->>'kind'`,
+					args: { character_id: c.id, cls, kind },
+				},
 			],
 		}),
 		() => ({}),
 	);
-	return { licence: licenceState(call.db, c.id, call.now) };
+	return { licence_class: cls, kind, licence: licenceState(call.db, c.id, call.now) };
 }
 
 function arrestRecord(call: Call, req: Payload): { [k: string]: unknown } {
@@ -324,10 +342,22 @@ function jailRelease(call: Call, req: Payload): { [k: string]: unknown } {
 	return { released: true };
 }
 
+const MAX_CONDITION_BYTES = 4 * 1024;
+
+/** Fuel and damage, saved when the vehicle is parked. Only the owner's vehicle can be written. */
+function vehicleSave(call: Call, req: Payload): { [k: string]: unknown } {
+	const c = requireCharacter(call.db, reqId(req, 'character_id'));
+	const text = JSON.stringify(reqObject(req, 'condition'));
+	if (text.length > MAX_CONDITION_BYTES) fail('bad_payload', 'condition too large');
+	const n = call.db.exec('UPDATE owned_vehicles SET condition = $3::jsonb WHERE id = $1 AND character_id = $2', [reqId(req, 'vehicle_id'), c.id, text]);
+	if (n === 0) fail('vehicle_not_found');
+	return { saved: true };
+}
+
 function vehicleDocuments(call: Call, req: Payload): { [k: string]: unknown } {
 	const c = requireCharacter(call.db, reqId(req, 'character_id'));
 	const vehicleId = reqId(req, 'vehicle_id');
-	const v = one(call.db, 'SELECT id, character_id, vehicle_row, plate, registered_ms, insurance_until_ms, puc_until_ms FROM owned_vehicles WHERE id = $1', [vehicleId]);
+	const v = one(call.db, 'SELECT id, character_id, vehicle_row, plate, registered_ms, insurance_until_ms, puc_until_ms, condition::text AS condition FROM owned_vehicles WHERE id = $1', [vehicleId]);
 	const lic = licenceState(call.db, c.id, call.now);
 	const unpaid = num(one(call.db, 'SELECT count(*)::int AS n FROM challans WHERE character_id = $1 AND paid_ms IS NULL', [c.id]), 'n');
 	if (!v) {
@@ -341,6 +371,7 @@ function vehicleDocuments(call: Call, req: Payload): { [k: string]: unknown } {
 		vehicle: { id: str(v, 'id'), vehicle_row: str(v, 'vehicle_row'), plate: str(v, 'plate'), class: row ? row.class : null },
 		registered: true,
 		driver_is_owner: str(v, 'character_id') === c.id,
+		condition: json(v, 'condition', {}),
 		registration: { valid: true, registered_ms: num(v, 'registered_ms') },
 		insurance: { required: !!(row && row.insurance_item), valid: ins > call.now, expires_ms: ins || null },
 		puc: { required: !!(row && row.puc_item), valid: puc > call.now, expires_ms: puc || null },
@@ -487,6 +518,12 @@ export function rpcChallanPay(ctx: nkruntime.Context, logger: nkruntime.Logger, 
 }
 export function rpcSrvLicenceGrant(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {
 	return serverRpc('srv_licence_grant', ctx, logger, nk, payload, licenceGrant);
+}
+export function rpcSrvLicenceCollect(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {
+	return serverRpc('srv_licence_collect', ctx, logger, nk, payload, licenceCollect);
+}
+export function rpcSrvVehicleSave(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {
+	return serverRpc('srv_vehicle_save', ctx, logger, nk, payload, vehicleSave);
 }
 export function rpcSrvArrestRecord(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {
 	return serverRpc('srv_arrest_record', ctx, logger, nk, payload, arrestRecord);

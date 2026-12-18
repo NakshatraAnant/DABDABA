@@ -303,7 +303,7 @@ interface Shape {
 		new_player_protection: { playtime_minutes: number; tag: string };
 		progression: { max_level: number; reputation_min: number; reputation_max: number };
 		characters: { max_per_account: number; name_min_length: number; name_max_length: number };
-		property: { room_rent_period_game_days: number; property_tax_percent_per_game_week: number };
+		property: { base_garage_slots: number; room_rent_period_game_days: number; property_tax_percent_per_game_week: number };
 		licence: { serious_offences_for_suspension: number; suspension_game_days: number };
 	};
 	history_missions: { period_cosmetics: { id: string; name: string; slot: string; era: string }[]; missions: HistoryMission[] };

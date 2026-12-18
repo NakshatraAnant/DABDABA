@@ -6,7 +6,7 @@ import { rpcCharacterList, rpcCharacterCreate, rpcCharacterDelete, rpcNameCheck,
 import { rpcFactionApply, rpcFactionApplications, rpcFactionReview, rpcFactionLeave, rpcFactionPromote, rpcFactionBankDeposit, rpcFactionBankWithdraw, rpcSrvFactionDuty, rpcSrvFactionSetRank } from './rpc/factions';
 import { rpcHistoryStartSession, rpcHistorySessionStatus, rpcHistoryProgress, rpcSrvHistorySessionTicket, rpcSrvHistoryComplete } from './rpc/history';
 import { rpcJobList, rpcSrvJobTask, rpcSrvPoliceBonus } from './rpc/jobs';
-import { rpcSrvChallanIssue, rpcChallanList, rpcChallanPay, rpcSrvLicenceGrant, rpcSrvArrestRecord, rpcSrvBailPay, rpcSrvJailRelease, rpcSrvVehicleDocuments, rpcSrvRobberyPayout, rpcSrvHeatEvent } from './rpc/law';
+import { rpcSrvChallanIssue, rpcChallanList, rpcChallanPay, rpcSrvLicenceGrant, rpcSrvLicenceCollect, rpcSrvVehicleSave, rpcSrvArrestRecord, rpcSrvBailPay, rpcSrvJailRelease, rpcSrvVehicleDocuments, rpcSrvRobberyPayout, rpcSrvHeatEvent } from './rpc/law';
 import { rpcPropertyList, rpcPropertyBuyFlat, rpcPropertyRentRoom, rpcPropertyPayRent, rpcPropertyPayTax } from './rpc/property';
 import { rpcShopBuy, rpcInventoryList, rpcSrvInventoryList } from './rpc/shop';
 import { rpcReportPlayer, rpcBlockPlayer, rpcUnblockPlayer, rpcBlockList, rpcModQueue, rpcModAction, rpcSrvReportClip, rpcSrvModerationPoll, rpcSrvModGrant, beforeChannelMessageSend } from './rpc/social';
@@ -59,6 +59,8 @@ function InitModule(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkrunt
 	initializer.registerRpc('challan_list', rpcChallanList);
 	initializer.registerRpc('challan_pay', rpcChallanPay);
 	initializer.registerRpc('srv_licence_grant', rpcSrvLicenceGrant);
+	initializer.registerRpc('srv_licence_collect', rpcSrvLicenceCollect);
+	initializer.registerRpc('srv_vehicle_save', rpcSrvVehicleSave);
 	initializer.registerRpc('srv_arrest_record', rpcSrvArrestRecord);
 	initializer.registerRpc('srv_bail_pay', rpcSrvBailPay);
 	initializer.registerRpc('srv_jail_release', rpcSrvJailRelease);
@@ -103,7 +105,7 @@ function InitModule(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkrunt
 
 	initializer.registerRtBefore('ChannelMessageSend', beforeChannelMessageSend);
 	initializer.registerPurchaseNotificationGoogle(purchaseNotificationGoogle);
-	logger.info('%s', JSON.stringify({ event: 'module_ready', rpcs: 77 }));
+	logger.info('%s', JSON.stringify({ event: 'module_ready', rpcs: 79 }));
 }
 
 // Keeps InitModule in the bundle: nothing in the module calls it, Nakama does.

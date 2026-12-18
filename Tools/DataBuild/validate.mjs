@@ -1,6 +1,7 @@
 // Content validation. Every rule here mirrors a rule in the design documents; the message says which.
 
 import { validateZones } from './validate_zones.mjs';
+import { validateTraffic } from './validate_traffic.mjs';
 
 const ZONES = ['terminus_square', 'bazaar_lanes', 'chawl_blocks', 'sea_face', 'harbour_docks', 'business_strip'];
 const VEHICLE_CLASSES = ['two_wheeler', 'three_wheeler', 'car', 'service'];
@@ -235,5 +236,6 @@ export function validate(sources) {
   if (maxHealth !== undefined && sources['weapons.json'] && maxHealth !== sources['weapons.json'].health_max) fail('injuries.json max_health', 'must equal weapons.json health_max');
 
   errors.push(...validateZones(sources));
+  errors.push(...validateTraffic(sources));
   return errors;
 }

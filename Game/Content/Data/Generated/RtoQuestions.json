@@ -1,0 +1,682 @@
+[
+  {
+    "Name": "q01",
+    "Id": "q01",
+    "Category": "signals",
+    "TextEn": "A flashing amber traffic light means:",
+    "OptionsEn": [
+      "Stop and wait",
+      "Slow down and proceed with caution",
+      "Speed up to cross",
+      "The signal is broken, ignore it"
+    ],
+    "TextHi": "चमकती पीली बत्ती का अर्थ है:",
+    "OptionsHi": [
+      "रुकें और प्रतीक्षा करें",
+      "धीमे होकर सावधानी से आगे बढ़ें",
+      "तेज़ी से पार करें",
+      "सिग्नल खराब है, अनदेखा करें"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q02",
+    "Id": "q02",
+    "Category": "signals",
+    "TextEn": "A steady red traffic light means:",
+    "OptionsEn": [
+      "Stop behind the stop line",
+      "Slow down",
+      "Turn left freely",
+      "Proceed if the road is clear"
+    ],
+    "TextHi": "लगातार लाल बत्ती का अर्थ है:",
+    "OptionsHi": [
+      "स्टॉप लाइन के पीछे रुकें",
+      "धीमे चलें",
+      "बाएँ मुड़ें",
+      "रास्ता साफ़ हो तो आगे बढ़ें"
+    ],
+    "Correct": 0
+  },
+  {
+    "Name": "q03",
+    "Id": "q03",
+    "Category": "signals",
+    "TextEn": "When the light turns amber as you approach the stop line and you can stop safely, you should:",
+    "OptionsEn": [
+      "Accelerate through",
+      "Stop before the line",
+      "Sound the horn and go",
+      "Change lanes"
+    ],
+    "TextHi": "स्टॉप लाइन के पास पहुँचते समय बत्ती पीली हो जाए और आप सुरक्षित रुक सकें, तो आपको:",
+    "OptionsHi": [
+      "तेज़ी से निकल जाना चाहिए",
+      "लाइन से पहले रुकना चाहिए",
+      "हॉर्न बजाकर निकलना चाहिए",
+      "लेन बदलनी चाहिए"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q04",
+    "Id": "q04",
+    "Category": "signs",
+    "TextEn": "A red circle with a horn crossed out means:",
+    "OptionsEn": [
+      "Horn compulsory",
+      "No horn (silence zone)",
+      "Hospital ahead",
+      "Horn repair shop"
+    ],
+    "TextHi": "लाल गोले में कटे हुए हॉर्न का चिह्न दर्शाता है:",
+    "OptionsHi": [
+      "हॉर्न बजाना अनिवार्य",
+      "हॉर्न बजाना मना (शांत क्षेत्र)",
+      "आगे अस्पताल",
+      "हॉर्न की दुकान"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q05",
+    "Id": "q05",
+    "Category": "signs",
+    "TextEn": "A red circle with a white horizontal bar means:",
+    "OptionsEn": [
+      "No entry",
+      "One way",
+      "No parking",
+      "Road closed for repairs ahead"
+    ],
+    "TextHi": "लाल गोले में सफ़ेद आड़ी पट्टी का अर्थ है:",
+    "OptionsHi": [
+      "प्रवेश निषेध",
+      "एकतरफ़ा मार्ग",
+      "पार्किंग निषेध",
+      "आगे मरम्मत"
+    ],
+    "Correct": 0
+  },
+  {
+    "Name": "q06",
+    "Id": "q06",
+    "Category": "signs",
+    "TextEn": "A blue circle with a red border and a red diagonal line means:",
+    "OptionsEn": [
+      "No stopping",
+      "No parking",
+      "Bus stop",
+      "Taxi stand"
+    ],
+    "TextHi": "लाल किनारी और एक लाल तिरछी रेखा वाले नीले गोले का अर्थ है:",
+    "OptionsHi": [
+      "रुकना मना",
+      "पार्किंग मना",
+      "बस स्टॉप",
+      "टैक्सी स्टैंड"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q07",
+    "Id": "q07",
+    "Category": "signs",
+    "TextEn": "A triangle with a red border warns of a hazard. A circle with a red border usually shows:",
+    "OptionsEn": [
+      "Information",
+      "A mandatory prohibition",
+      "A tourist spot",
+      "A petrol pump"
+    ],
+    "TextHi": "लाल किनारी वाला त्रिकोण खतरे की चेतावनी देता है। लाल किनारी वाला गोला आमतौर पर दर्शाता है:",
+    "OptionsHi": [
+      "जानकारी",
+      "अनिवार्य निषेध",
+      "पर्यटन स्थल",
+      "पेट्रोल पंप"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q08",
+    "Id": "q08",
+    "Category": "signs",
+    "TextEn": "An inverted red triangle at a junction means:",
+    "OptionsEn": [
+      "Give way",
+      "Stop compulsorily",
+      "School ahead",
+      "Speed breaker"
+    ],
+    "TextHi": "चौराहे पर उल्टे लाल त्रिकोण का अर्थ है:",
+    "OptionsHi": [
+      "रास्ता दें",
+      "अनिवार्य रूप से रुकें",
+      "आगे स्कूल",
+      "स्पीड ब्रेकर"
+    ],
+    "Correct": 0
+  },
+  {
+    "Name": "q09",
+    "Id": "q09",
+    "Category": "rules",
+    "TextEn": "On Indian roads you should normally drive:",
+    "OptionsEn": [
+      "On the right side",
+      "On the left side",
+      "In the middle",
+      "Wherever there is space"
+    ],
+    "TextHi": "भारतीय सड़कों पर आपको सामान्यतः वाहन चलाना चाहिए:",
+    "OptionsHi": [
+      "दाईं ओर",
+      "बाईं ओर",
+      "बीच में",
+      "जहाँ जगह हो"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q10",
+    "Id": "q10",
+    "Category": "rules",
+    "TextEn": "Overtaking is allowed:",
+    "OptionsEn": [
+      "From the left",
+      "From the right",
+      "From either side",
+      "On a bridge"
+    ],
+    "TextHi": "ओवरटेक करना अनुमत है:",
+    "OptionsHi": [
+      "बाईं ओर से",
+      "दाईं ओर से",
+      "किसी भी ओर से",
+      "पुल पर"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q11",
+    "Id": "q11",
+    "Category": "rules",
+    "TextEn": "At an unmarked junction you must give way to traffic coming from:",
+    "OptionsEn": [
+      "Your left",
+      "Your right",
+      "Behind you",
+      "Nobody"
+    ],
+    "TextHi": "बिना चिह्न वाले चौराहे पर आपको किस ओर से आने वाले यातायात को रास्ता देना चाहिए:",
+    "OptionsHi": [
+      "बाईं ओर",
+      "दाईं ओर",
+      "पीछे",
+      "किसी को नहीं"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q12",
+    "Id": "q12",
+    "Category": "rules",
+    "TextEn": "When an ambulance with a siren approaches, you should:",
+    "OptionsEn": [
+      "Race it",
+      "Pull to the side and let it pass",
+      "Stop in the middle of the road",
+      "Follow it closely"
+    ],
+    "TextHi": "सायरन बजाती एम्बुलेंस आए तो आपको:",
+    "OptionsHi": [
+      "उससे होड़ करनी चाहिए",
+      "किनारे होकर रास्ता देना चाहिए",
+      "सड़क के बीच रुकना चाहिए",
+      "उसके ठीक पीछे चलना चाहिए"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q13",
+    "Id": "q13",
+    "Category": "rules",
+    "TextEn": "A zebra crossing means:",
+    "OptionsEn": [
+      "Vehicles have priority",
+      "Pedestrians have priority to cross",
+      "No parking for buses",
+      "Animals may cross"
+    ],
+    "TextHi": "ज़ेबरा क्रॉसिंग का अर्थ है:",
+    "OptionsHi": [
+      "वाहनों को प्राथमिकता",
+      "पैदल यात्रियों को पार करने की प्राथमिकता",
+      "बसों के लिए पार्किंग मना",
+      "जानवर पार कर सकते हैं"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q14",
+    "Id": "q14",
+    "Category": "rules",
+    "TextEn": "On a one-way road you may:",
+    "OptionsEn": [
+      "Drive in either direction",
+      "Drive only in the marked direction",
+      "Reverse for any distance",
+      "Park in the middle"
+    ],
+    "TextHi": "एकतरफ़ा सड़क पर आप:",
+    "OptionsHi": [
+      "किसी भी दिशा में चला सकते हैं",
+      "केवल चिह्नित दिशा में चला सकते हैं",
+      "कितनी भी दूर पीछे चला सकते हैं",
+      "बीच में पार्क कर सकते हैं"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q15",
+    "Id": "q15",
+    "Category": "safety",
+    "TextEn": "A two-wheeler rider and pillion must wear:",
+    "OptionsEn": [
+      "A cap",
+      "A protective helmet",
+      "Sunglasses",
+      "Nothing in the city"
+    ],
+    "TextHi": "दोपहिया चालक और पीछे बैठने वाले को पहनना अनिवार्य है:",
+    "OptionsHi": [
+      "टोपी",
+      "सुरक्षा हेलमेट",
+      "धूप का चश्मा",
+      "शहर में कुछ नहीं"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q16",
+    "Id": "q16",
+    "Category": "safety",
+    "TextEn": "In a car, seatbelts must be worn by:",
+    "OptionsEn": [
+      "Only the driver",
+      "The driver and all passengers",
+      "Only on highways",
+      "Nobody in traffic"
+    ],
+    "TextHi": "कार में सीट बेल्ट किसे पहननी चाहिए:",
+    "OptionsHi": [
+      "केवल चालक",
+      "चालक और सभी यात्री",
+      "केवल हाईवे पर",
+      "ट्रैफ़िक में कोई नहीं"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q17",
+    "Id": "q17",
+    "Category": "safety",
+    "TextEn": "Using a hand-held mobile phone while driving is:",
+    "OptionsEn": [
+      "Allowed at signals",
+      "An offence",
+      "Allowed below 20 km/h",
+      "Allowed for short calls"
+    ],
+    "TextHi": "गाड़ी चलाते समय हाथ में मोबाइल फ़ोन इस्तेमाल करना:",
+    "OptionsHi": [
+      "सिग्नल पर अनुमत",
+      "अपराध है",
+      "20 किमी/घंटा से कम पर अनुमत",
+      "छोटी कॉल के लिए अनुमत"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q18",
+    "Id": "q18",
+    "Category": "safety",
+    "TextEn": "How many people may ride a two-wheeler?",
+    "OptionsEn": [
+      "Three if one is a child",
+      "Two: the rider and one pillion",
+      "As many as fit",
+      "Only the rider"
+    ],
+    "TextHi": "दोपहिया पर कितने लोग बैठ सकते हैं?",
+    "OptionsHi": [
+      "तीन, अगर एक बच्चा हो",
+      "दो: चालक और एक पीछे",
+      "जितने आ जाएँ",
+      "केवल चालक"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q19",
+    "Id": "q19",
+    "Category": "safety",
+    "TextEn": "On a wet road your stopping distance:",
+    "OptionsEn": [
+      "Stays the same",
+      "Becomes longer",
+      "Becomes shorter",
+      "Depends only on the horn"
+    ],
+    "TextHi": "गीली सड़क पर रुकने की दूरी:",
+    "OptionsHi": [
+      "वही रहती है",
+      "बढ़ जाती है",
+      "घट जाती है",
+      "केवल हॉर्न पर निर्भर"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q20",
+    "Id": "q20",
+    "Category": "safety",
+    "TextEn": "When driving through a flooded street you should:",
+    "OptionsEn": [
+      "Drive fast to get through",
+      "Avoid it, or go slowly in low gear if the water is shallow",
+      "Switch off the engine and coast",
+      "Follow a bus at speed"
+    ],
+    "TextHi": "पानी भरी सड़क से गुज़रते समय आपको:",
+    "OptionsHi": [
+      "तेज़ी से निकलना चाहिए",
+      "बचना चाहिए, या पानी कम हो तो कम गियर में धीरे चलना चाहिए",
+      "इंजन बंद करके चलना चाहिए",
+      "तेज़ी से बस के पीछे चलना चाहिए"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q21",
+    "Id": "q21",
+    "Category": "documents",
+    "TextEn": "While driving you must be able to show:",
+    "OptionsEn": [
+      "Licence, registration, insurance and pollution certificate",
+      "Only an identity card",
+      "Only the vehicle's bill",
+      "Nothing"
+    ],
+    "TextHi": "गाड़ी चलाते समय आपको दिखाने में सक्षम होना चाहिए:",
+    "OptionsHi": [
+      "लाइसेंस, पंजीकरण, बीमा और प्रदूषण प्रमाणपत्र",
+      "केवल पहचान पत्र",
+      "केवल गाड़ी का बिल",
+      "कुछ नहीं"
+    ],
+    "Correct": 0
+  },
+  {
+    "Name": "q22",
+    "Id": "q22",
+    "Category": "documents",
+    "TextEn": "Third-party insurance for a vehicle on a public road is:",
+    "OptionsEn": [
+      "Optional",
+      "Compulsory",
+      "Needed only for cars",
+      "Needed only on highways"
+    ],
+    "TextHi": "सार्वजनिक सड़क पर वाहन का थर्ड-पार्टी बीमा:",
+    "OptionsHi": [
+      "वैकल्पिक है",
+      "अनिवार्य है",
+      "केवल कारों के लिए",
+      "केवल हाईवे पर"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q23",
+    "Id": "q23",
+    "Category": "documents",
+    "TextEn": "A learner's licence holder riding a two-wheeler must:",
+    "OptionsEn": [
+      "Carry a pillion to guide them",
+      "Display an L-plate and ride without a pillion",
+      "Ride only at night",
+      "Ride on the footpath"
+    ],
+    "TextHi": "लर्नर लाइसेंस वाले दोपहिया चालक को:",
+    "OptionsHi": [
+      "मार्गदर्शन के लिए किसी को पीछे बिठाना चाहिए",
+      "L-प्लेट लगानी चाहिए और किसी को पीछे नहीं बिठाना चाहिए",
+      "केवल रात में चलाना चाहिए",
+      "फ़ुटपाथ पर चलाना चाहिए"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q24",
+    "Id": "q24",
+    "Category": "documents",
+    "TextEn": "A licence for a motorcycle with gear (MCWG) also lets you ride:",
+    "OptionsEn": [
+      "A car",
+      "A gearless scooter",
+      "An auto-rickshaw",
+      "A bus"
+    ],
+    "TextHi": "गियर वाली मोटरसाइकिल (MCWG) का लाइसेंस आपको यह भी चलाने देता है:",
+    "OptionsHi": [
+      "कार",
+      "बिना गियर का स्कूटर",
+      "ऑटो-रिक्शा",
+      "बस"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q25",
+    "Id": "q25",
+    "Category": "rules",
+    "TextEn": "Driving under the influence of alcohol:",
+    "OptionsEn": [
+      "Is allowed in small amounts at night",
+      "Is an offence that can suspend your licence",
+      "Is fine if you drive slowly",
+      "Is allowed for two-wheelers"
+    ],
+    "TextHi": "शराब पीकर गाड़ी चलाना:",
+    "OptionsHi": [
+      "रात में थोड़ा अनुमत है",
+      "अपराध है जिससे लाइसेंस निलंबित हो सकता है",
+      "धीरे चलाएँ तो ठीक है",
+      "दोपहिया के लिए अनुमत है"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q26",
+    "Id": "q26",
+    "Category": "rules",
+    "TextEn": "Near a school or hospital you should:",
+    "OptionsEn": [
+      "Sound the horn to warn people",
+      "Slow down and avoid the horn",
+      "Speed up to clear the area",
+      "Park on the zebra crossing"
+    ],
+    "TextHi": "स्कूल या अस्पताल के पास आपको:",
+    "OptionsHi": [
+      "लोगों को सावधान करने के लिए हॉर्न बजाना चाहिए",
+      "धीमे चलना और हॉर्न से बचना चाहिए",
+      "तेज़ी से निकल जाना चाहिए",
+      "ज़ेबरा क्रॉसिंग पर पार्क करना चाहिए"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q27",
+    "Id": "q27",
+    "Category": "rules",
+    "TextEn": "Before turning right you should:",
+    "OptionsEn": [
+      "Signal right and move to the right side of your lane",
+      "Signal left",
+      "Turn without a signal",
+      "Stop in the middle of the junction"
+    ],
+    "TextHi": "दाएँ मुड़ने से पहले आपको:",
+    "OptionsHi": [
+      "दाएँ का संकेत देकर अपनी लेन के दाएँ हिस्से में आना चाहिए",
+      "बाएँ का संकेत देना चाहिए",
+      "बिना संकेत मुड़ना चाहिए",
+      "चौराहे के बीच रुकना चाहिए"
+    ],
+    "Correct": 0
+  },
+  {
+    "Name": "q28",
+    "Id": "q28",
+    "Category": "rules",
+    "TextEn": "The safe following distance from the vehicle ahead in the city is at least:",
+    "OptionsEn": [
+      "Half a second",
+      "Two seconds",
+      "One metre",
+      "Touching bumpers in jams"
+    ],
+    "TextHi": "शहर में आगे वाले वाहन से सुरक्षित दूरी कम से कम होनी चाहिए:",
+    "OptionsHi": [
+      "आधा सेकंड",
+      "दो सेकंड",
+      "एक मीटर",
+      "जाम में बम्पर से बम्पर"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q29",
+    "Id": "q29",
+    "Category": "signs",
+    "TextEn": "A blue circular sign with a white arrow pointing left means:",
+    "OptionsEn": [
+      "Turning left prohibited",
+      "Compulsory turn left",
+      "Hospital to the left",
+      "Parking to the left"
+    ],
+    "TextHi": "सफ़ेद बाएँ तीर वाला नीला गोल चिह्न दर्शाता है:",
+    "OptionsHi": [
+      "बाएँ मुड़ना मना",
+      "अनिवार्य रूप से बाएँ मुड़ें",
+      "बाईं ओर अस्पताल",
+      "बाईं ओर पार्किंग"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q30",
+    "Id": "q30",
+    "Category": "signs",
+    "TextEn": "A red circle with the number 50 inside means:",
+    "OptionsEn": [
+      "Minimum speed 50 km/h",
+      "Maximum speed 50 km/h",
+      "50 m to the next junction",
+      "Toll of Rs 50"
+    ],
+    "TextHi": "लाल गोले में 50 लिखा हो तो इसका अर्थ है:",
+    "OptionsHi": [
+      "न्यूनतम गति 50 किमी/घंटा",
+      "अधिकतम गति 50 किमी/घंटा",
+      "अगला चौराहा 50 मी पर",
+      "₹50 टोल"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q31",
+    "Id": "q31",
+    "Category": "rules",
+    "TextEn": "Driving the wrong way down a one-way street is:",
+    "OptionsEn": [
+      "Fine at night",
+      "A serious offence",
+      "Allowed for autos",
+      "Allowed for short distances"
+    ],
+    "TextHi": "एकतरफ़ा सड़क पर उल्टी दिशा में चलाना:",
+    "OptionsHi": [
+      "रात में ठीक है",
+      "गंभीर अपराध है",
+      "ऑटो के लिए अनुमत",
+      "थोड़ी दूरी के लिए अनुमत"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q32",
+    "Id": "q32",
+    "Category": "documents",
+    "TextEn": "A pollution under control (PUC) certificate shows that:",
+    "OptionsEn": [
+      "The vehicle's emissions are within limits",
+      "The driver passed the test",
+      "The vehicle is insured",
+      "Road tax is paid"
+    ],
+    "TextHi": "प्रदूषण नियंत्रण (PUC) प्रमाणपत्र दर्शाता है कि:",
+    "OptionsHi": [
+      "वाहन का उत्सर्जन सीमा में है",
+      "चालक ने परीक्षा पास की",
+      "वाहन का बीमा है",
+      "रोड टैक्स भरा है"
+    ],
+    "Correct": 0
+  },
+  {
+    "Name": "q33",
+    "Id": "q33",
+    "Category": "safety",
+    "TextEn": "When parking on a road you must not park:",
+    "OptionsEn": [
+      "In a marked parking bay",
+      "On a footpath, near a junction or in front of a gate",
+      "On the left side where allowed",
+      "In a parking lot"
+    ],
+    "TextHi": "सड़क पर पार्क करते समय आपको पार्क नहीं करना चाहिए:",
+    "OptionsHi": [
+      "चिह्नित पार्किंग में",
+      "फ़ुटपाथ पर, चौराहे के पास या गेट के सामने",
+      "अनुमत बाईं ओर",
+      "पार्किंग स्थल में"
+    ],
+    "Correct": 1
+  },
+  {
+    "Name": "q34",
+    "Id": "q34",
+    "Category": "rules",
+    "TextEn": "Sounding the horn continuously in traffic is:",
+    "OptionsEn": [
+      "Required in jams",
+      "Not allowed; use the horn only when needed",
+      "Allowed for two-wheelers",
+      "Allowed at signals"
+    ],
+    "TextHi": "ट्रैफ़िक में लगातार हॉर्न बजाना:",
+    "OptionsHi": [
+      "जाम में ज़रूरी",
+      "मना है; ज़रूरत होने पर ही हॉर्न बजाएँ",
+      "दोपहिया के लिए अनुमत",
+      "सिग्नल पर अनुमत"
+    ],
+    "Correct": 1
+  }
+]

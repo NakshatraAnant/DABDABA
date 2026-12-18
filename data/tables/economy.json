@@ -53,6 +53,7 @@
   },
   "property": {
     "safe_zone_radius_m": 50,
+    "base_garage_slots": 2,
     "room_rent_period_game_days": 7,
     "property_tax_percent_per_game_week": 0.1
   },
