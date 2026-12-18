@@ -25,6 +25,9 @@ export const TABLES = [
   { id: 'Appearance', file: 'appearance.json', path: 'options', key: 'id' },
   // The whole file as one row named 'default'.
   { id: 'EconomyRules', file: 'economy.json', path: '', single: true },
+  { id: 'CombatRules', file: 'weapons.json', path: '', single: true },
+  { id: 'LawRules', file: 'wanted.json', path: '', single: true },
+  { id: 'JobsRules', file: 'jobs.json', path: '', single: true },
   { id: 'Emotes', file: 'emotes.json', path: 'emotes', key: 'id' },
   { id: 'Events', file: 'events.json', path: 'events', key: 'id' },
   { id: 'DeviceTiers', file: 'device_tiers.json', path: 'tiers', key: 'id' },

@@ -1,0 +1,32 @@
+[
+  {
+    "Name": "default",
+    "Note": "FIR levels from docs/01_Game_design.md. Version 1 enables levels 1-4; level 5 is implemented but disabled by remote config key 'law.max_fir_level' (default 4). Clear times are real seconds out of sight of police and cameras.",
+    "MaxFirLevelDefault": 4,
+    "LevelsJson": "[{\"level\":1,\"examples\":[\"traffic offence\",\"minor theft\"],\"response\":\"ticket_if_caught\",\"clear_out_of_sight_s\":180,\"npc_units\":0,\"notify_player_police\":false,\"roadblocks\":false,\"special_unit_min_rank\":null,\"server_wide_alert\":false,\"bail_item\":\"bail_level_1\",\"jail_minutes\":2},{\"level\":2,\"examples\":[\"vehicle theft\",\"assault\"],\"response\":\"player_police_plus_npc\",\"clear_out_of_sight_s\":300,\"npc_units\":1,\"notify_player_police\":true,\"roadblocks\":false,\"special_unit_min_rank\":null,\"server_wide_alert\":false,\"bail_item\":\"bail_level_2\",\"jail_minutes\":5},{\"level\":3,\"examples\":[\"armed robbery of a shop\"],\"response\":\"all_on_duty_police\",\"clear_out_of_sight_s\":600,\"npc_units\":3,\"notify_player_police\":true,\"roadblocks\":true,\"special_unit_min_rank\":null,\"server_wide_alert\":false,\"bail_item\":\"bail_level_3\",\"jail_minutes\":10},{\"level\":4,\"examples\":[\"shooting a police officer\",\"heist\"],\"response\":\"special_unit\",\"clear_out_of_sight_s\":900,\"npc_units\":5,\"notify_player_police\":true,\"roadblocks\":true,\"special_unit_min_rank\":6,\"server_wide_alert\":false,\"bail_item\":\"bail_level_4\",\"jail_minutes\":20},{\"level\":5,\"examples\":[\"repeated level 4\"],\"response\":\"server_wide_alert\",\"clear_out_of_sight_s\":null,\"npc_units\":8,\"notify_player_police\":true,\"roadblocks\":true,\"special_unit_min_rank\":6,\"server_wide_alert\":true,\"bail_item\":null,\"jail_minutes\":30}]",
+    "CrimesJson": "[{\"id\":\"traffic_offence\",\"fir_level\":1,\"street_rep\":0,\"civic_rep\":-1},{\"id\":\"minor_theft\",\"fir_level\":1,\"street_rep\":1,\"civic_rep\":-3},{\"id\":\"pickpocket\",\"fir_level\":1,\"street_rep\":1,\"civic_rep\":-3},{\"id\":\"vehicle_theft\",\"fir_level\":2,\"street_rep\":3,\"civic_rep\":-5},{\"id\":\"assault\",\"fir_level\":2,\"street_rep\":2,\"civic_rep\":-5},{\"id\":\"resisting_arrest\",\"fir_level\":2,\"street_rep\":2,\"civic_rep\":-5},{\"id\":\"unlicensed_weapon\",\"fir_level\":2,\"street_rep\":2,\"civic_rep\":-5},{\"id\":\"courier_caught\",\"fir_level\":2,\"street_rep\":0,\"civic_rep\":-5},{\"id\":\"armed_robbery_shop\",\"fir_level\":3,\"street_rep\":5,\"civic_rep\":-10},{\"id\":\"shooting_civilian\",\"fir_level\":3,\"street_rep\":-5,\"civic_rep\":-15},{\"id\":\"murder\",\"fir_level\":3,\"street_rep\":-10,\"civic_rep\":-20,\"flags_moderation_review_if_no_rp_context\":true},{\"id\":\"shooting_police\",\"fir_level\":4,\"street_rep\":3,\"civic_rep\":-25},{\"id\":\"heist\",\"fir_level\":4,\"street_rep\":10,\"civic_rep\":-20}]",
+    "EscalationRepeatLevel4CountForLevel5": 2,
+    "EscalationWindowGameDays": 1,
+    "EvidenceCctvClipSeconds": 20,
+    "EvidenceCctvRetentionGameDays": 3,
+    "EvidenceFingerprintRetentionGameDays": 2,
+    "EvidenceCasingRetentionGameDays": 2,
+    "EvidenceWitnessNpcReportChancePercent": 60,
+    "EvidenceWitnessNpcRadiusM": 25,
+    "EvidenceWarrantMinEvidencePoints": 3,
+    "EvidenceEvidencePointsCctvClip": 2,
+    "EvidenceEvidencePointsFingerprint": 2,
+    "EvidenceEvidencePointsCasingMatch": 1,
+    "EvidenceEvidencePointsNpcWitness": 1,
+    "EvidenceEvidencePointsPlayerReport": 1,
+    "SafeZones": [
+      "spawn_station",
+      "hospital",
+      "place_of_worship",
+      "job_centre",
+      "player_home_50m"
+    ],
+    "RandomKillingStreetRepPenalty": -15,
+    "bRandomKillingAutoFlagModeration": true
+  }
+]

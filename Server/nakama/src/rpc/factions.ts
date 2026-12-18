@@ -193,7 +193,7 @@ function duty(call: Call, req: Payload): { [k: string]: unknown } {
 	const c = requireCharacter(call.db, reqId(req, 'character_id'));
 	const on = reqBool(req, 'on_duty');
 	const n = call.db.exec(
-		'UPDATE faction_members SET on_duty = $2, duty_since_ms = CASE WHEN $2 THEN $3 ELSE 0 END WHERE character_id = $1',
+		'UPDATE faction_members SET on_duty = $2, duty_since_ms = CASE WHEN $2::boolean THEN $3::bigint ELSE 0 END WHERE character_id = $1',
 		[c.id, on, call.now],
 	);
 	if (n === 0) fail('not_member');

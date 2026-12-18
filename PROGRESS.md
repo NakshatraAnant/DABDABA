@@ -22,15 +22,17 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 - WS-C Nakama backend (`Server/nakama`): ledger, accounts, jobs, law, property, store, moderation, history sessions. Offline tests only; it has never run on a real Nakama server. Do steps 1 and 2 of `docs/manual/WS-C.md` before relying on it. Open gap: voice stays off until the backend can verify adults itself (D-223).
 - WS-H history missions: framework, rules (44 tests), Quit India mission in full, 12 flagship outlines. Not compiled in Unreal; `BharatHeritageSite.cpp` needs the Phone headers from WS-G. See `docs/manual/WS-H.md`.
 - WS-D online core, character, needs, injuries, progression, appearance, Edgegap files. Not compiled in Unreal, no image built, nothing deployed. See `docs/manual/WS-D.md`. The sign-in screens for M1.3 come with WS-G.
+- WS-F jobs, economy client, crime, police and combat. Not compiled in Unreal, and it cannot compile until WS-E's vehicle classes land. See `docs/manual/WS-F.md`.
+- `Scripts/test_all.sh` runs every offline suite at once in about 30 s.
 
 ## In progress
 
-- Workstreams E, F and G are running; their files are on disk, uncommitted and unreviewed. Resume each when a slot is free.
+- Workstreams E and G are running; their files are on disk, uncommitted and unreviewed. Resume each when a slot is free.
 - Merge routine per workstream: review, apply its shared-file requests, add its decisions, rebuild data, run tests, commit only its files.
 
 ## Next
 
-- Merge E, F and G. Check that every damage path goes through `CanPlayerHarm` (history request). Write `Scripts/test_all.sh`. Then the final `MANUAL_STEPS.md` and `HANDOVER.md`.
+- Merge E and G. Check that every damage path goes through `CanPlayerHarm` (history request). Then the final `MANUAL_STEPS.md` and `HANDOVER.md`.
 
 ## Test status
 
@@ -38,7 +40,8 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 | --- | --- | --- |
 | Data validation + generation | `npm test` in `Tools/DataBuild` | 6/6 pass |
 | Map pipeline (Python) | `node Tools/TestRunners/run_python_tests.mjs Tools/MapPipeline` | 88/88 pass |
-| Nakama backend | `npm run verify` in `Server/nakama` | 87/87 pass; live tests not run |
+| Nakama backend | `npm run verify` in `Server/nakama` | 101/101 pass; live tests not run |
 | History rules and tools | `node Tools/TestRunners/run_rules_tests.mjs --only History` and `run_python_tests.mjs docs/history/tools` | 44/44 and 9/9 pass |
-| C++ rules (native) | `bash Scripts/test_rules.sh` | 6/6 pass |
+| All C++ rules | `node Tools/TestRunners/run_rules_tests.mjs` | 192/192 pass (includes unmerged E and G rules) |
+| Everything above | `bash Scripts/test_all.sh` | pass |
 | Unreal compile + automation | `Scripts\build_editor_win64.bat`, `Scripts\run_automation_tests.bat` | not run: Unreal Engine not installed |

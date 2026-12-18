@@ -1,0 +1,34 @@
+[
+  {
+    "Name": "default",
+    "Note": "Fictional designs. Damage is per hit on an unarmoured torso before body-part multipliers. Time-to-kill rule: a handgun downs an unarmoured player in 2-3 torso hits or 1 head hit (docs/01_Game_design.md). Values are validated by tests in Source/BharatRules.",
+    "HealthMax": 100,
+    "BodyPartMultipliersHead": 3,
+    "BodyPartMultipliersTorso": 1,
+    "BodyPartMultipliersArm": 0.6,
+    "BodyPartMultipliersLeg": 0.7,
+    "ArmourItem": "gear_armour_vest",
+    "ArmourCovers": [
+      "torso"
+    ],
+    "ArmourStopsClasses": [
+      "handgun"
+    ],
+    "ArmourHandgunBluntDamagePercent": 15,
+    "ArmourRifleDamageReductionPercent": 50,
+    "ArmourDurability": 100,
+    "ArmourDurabilityLossPerHitHandgun": 12,
+    "ArmourDurabilityLossPerHitShotgun": 18,
+    "ArmourDurabilityLossPerHitSmg": 10,
+    "ArmourDurabilityLossPerHitRifle": 25,
+    "MeleeJson": "[{\"id\":\"fists\",\"name\":\"Fists\",\"damage\":6,\"range_cm\":120,\"cooldown_s\":0.6,\"stamina_cost\":6,\"fracture_chance_percent\":0,\"bleed_chance_percent\":0},{\"id\":\"lathi\",\"name\":\"Lathi\",\"damage\":14,\"range_cm\":180,\"cooldown_s\":0.9,\"stamina_cost\":10,\"fracture_chance_percent\":8,\"bleed_chance_percent\":5,\"police_issue\":true},{\"id\":\"bat\",\"name\":\"Cricket bat\",\"damage\":16,\"range_cm\":170,\"cooldown_s\":1,\"stamina_cost\":12,\"fracture_chance_percent\":10,\"bleed_chance_percent\":5}]",
+    "FirearmsJson": "[{\"id\":\"pistol_compact\",\"name\":\"Kestrel 9 compact pistol\",\"class\":\"handgun\",\"calibre\":\"9x19mm\",\"damage\":40,\"magazine\":15,\"reload_s\":2.1,\"rpm\":300,\"muzzle_velocity_mps\":360,\"bullet_mass_g\":8,\"effective_range_m\":50,\"max_range_m\":150,\"falloff_start_m\":25,\"falloff_min_percent\":60,\"recoil\":{\"vertical_deg\":1.6,\"horizontal_deg\":0.6,\"recovery_deg_per_s\":9},\"spread_hip_deg\":2.5,\"spread_ads_deg\":0.6,\"penetration_mm_steel\":3,\"civilian_licensable\":true,\"police_issue\":false,\"price\":65000,\"ammo_item\":\"ammo_9mm\",\"ammo_price_per_round\":60},{\"id\":\"pistol_service\",\"name\":\"Bastion .45 service pistol\",\"class\":\"handgun\",\"calibre\":\".45 ACP\",\"damage\":50,\"magazine\":8,\"reload_s\":2.3,\"rpm\":240,\"muzzle_velocity_mps\":255,\"bullet_mass_g\":14.9,\"effective_range_m\":45,\"max_range_m\":120,\"falloff_start_m\":20,\"falloff_min_percent\":60,\"recoil\":{\"vertical_deg\":2.4,\"horizontal_deg\":0.8,\"recovery_deg_per_s\":8},\"spread_hip_deg\":2.8,\"spread_ads_deg\":0.7,\"penetration_mm_steel\":2,\"civilian_licensable\":true,\"police_issue\":false,\"price\":85000,\"ammo_item\":\"ammo_45\",\"ammo_price_per_round\":90},{\"id\":\"revolver_32\",\"name\":\"Old Faithful .32 revolver\",\"class\":\"handgun\",\"calibre\":\".32 S&W Long\",\"damage\":45,\"magazine\":6,\"reload_s\":3.4,\"rpm\":150,\"muzzle_velocity_mps\":240,\"bullet_mass_g\":6.5,\"effective_range_m\":35,\"max_range_m\":100,\"falloff_start_m\":15,\"falloff_min_percent\":55,\"recoil\":{\"vertical_deg\":2.8,\"horizontal_deg\":0.9,\"recovery_deg_per_s\":7},\"spread_hip_deg\":3,\"spread_ads_deg\":0.8,\"penetration_mm_steel\":2,\"civilian_licensable\":true,\"police_issue\":false,\"price\":55000,\"ammo_item\":\"ammo_32\",\"ammo_price_per_round\":70},{\"id\":\"shotgun_12g\",\"name\":\"Haveli pump shotgun\",\"class\":\"shotgun\",\"calibre\":\"12 gauge\",\"damage\":11,\"pellets\":9,\"magazine\":5,\"reload_s\":0.55,\"reload_per_round\":true,\"rpm\":60,\"muzzle_velocity_mps\":400,\"bullet_mass_g\":3.5,\"effective_range_m\":20,\"max_range_m\":60,\"falloff_start_m\":8,\"falloff_min_percent\":20,\"recoil\":{\"vertical_deg\":6,\"horizontal_deg\":1.5,\"recovery_deg_per_s\":6},\"spread_hip_deg\":5,\"spread_ads_deg\":3.5,\"penetration_mm_steel\":1,\"civilian_licensable\":true,\"police_issue\":false,\"price\":70000,\"ammo_item\":\"ammo_12g\",\"ammo_price_per_round\":120},{\"id\":\"smg_9\",\"name\":\"Hornet 9 SMG\",\"class\":\"smg\",\"calibre\":\"9x19mm\",\"damage\":28,\"magazine\":30,\"reload_s\":2.6,\"rpm\":750,\"muzzle_velocity_mps\":390,\"bullet_mass_g\":8,\"effective_range_m\":70,\"max_range_m\":200,\"falloff_start_m\":30,\"falloff_min_percent\":55,\"recoil\":{\"vertical_deg\":1.1,\"horizontal_deg\":0.7,\"recovery_deg_per_s\":10},\"spread_hip_deg\":3.5,\"spread_ads_deg\":1,\"penetration_mm_steel\":3,\"civilian_licensable\":false,\"police_issue\":false,\"price\":0,\"ammo_item\":\"ammo_9mm\",\"ammo_price_per_round\":60},{\"id\":\"carbine_police\",\"name\":\"City Police service carbine\",\"class\":\"rifle\",\"calibre\":\"5.56x45mm\",\"damage\":38,\"magazine\":30,\"reload_s\":2.8,\"rpm\":650,\"muzzle_velocity_mps\":900,\"bullet_mass_g\":4,\"effective_range_m\":300,\"max_range_m\":600,\"falloff_start_m\":150,\"falloff_min_percent\":70,\"recoil\":{\"vertical_deg\":1.4,\"horizontal_deg\":0.5,\"recovery_deg_per_s\":11},\"spread_hip_deg\":3,\"spread_ads_deg\":0.3,\"penetration_mm_steel\":8,\"civilian_licensable\":false,\"police_issue\":true,\"min_police_rank\":3,\"price\":0,\"ammo_item\":\"ammo_556\",\"ammo_price_per_round\":0}]",
+    "MaterialsPenetrationMmSteelEquivalentCarDoor": 2,
+    "MaterialsPenetrationMmSteelEquivalentCarGlass": 1,
+    "MaterialsPenetrationMmSteelEquivalentCarEngineBlock": 60,
+    "MaterialsPenetrationMmSteelEquivalentWoodDoor": 1,
+    "MaterialsPenetrationMmSteelEquivalentBrickWall": 40,
+    "MaterialsPenetrationMmSteelEquivalentConcreteWall": 80,
+    "MaterialsPenetrationMmSteelEquivalentSteelShutter": 3
+  }
+]

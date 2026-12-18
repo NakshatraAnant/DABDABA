@@ -202,6 +202,46 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 **D-313 Outfit slot.** Store outfits and period clothes sit in the outerwear slot, over the normal clothes. The floral umbrella uses the bag slot.
 
+## Jobs, crime, police and combat (WS-F)
+
+**D-501 Damage falloff.** Linear from `falloff_start_m` to the minimum percent at maximum range.
+
+**D-502 Armour classes.** SMG rounds and shotgun pellets use the rifle value (50%).
+
+**D-503 Limb hits.** Fracture chance is damage / 50. A hit bleeds unless the vest stopped it. Bodies stop bullets.
+
+**D-504 Purchases.** The client sends the total it showed; a mismatch is refused.
+
+**D-505 One damage gate.** All damage goes through `UBharatLawSubsystem::DealDamage`. History policy comes first, then `CanBeDamaged`, safe zones and new-player protection.
+
+**D-506 Evidence.** Witness statements last as long as CCTV clips. Open cases live in server memory and are lost on a restart.
+
+**D-507 NPC police numbers.** Two on-duty players replace one NPC unit; a level that sends NPCs always sends at least one. The server cap is 16, and patrols use at most half.
+
+**D-508 FIR 5.** Reached by the second level-4 crime within one game day, when the cap allows it.
+
+**D-509 Police duty is a job shift.** Salary is paid once, at the end of a shift of at least 15 minutes. The backend counts the shift from the moment of clocking in, not from the first bonus. Armoury ammo is free (3 magazines) and kept apart from bought ammo.
+
+**D-510 NPC arrests.** An NPC stands by when a player officer is within 40 m. Otherwise it cuffs, waits 8 s for transport and books the suspect without a walk to the lock-up.
+
+**D-511 NPC force.** NPC police shoot only at a visible suspect who holds a gun or has FIR 4 or higher, never at one who is cuffed, downed or has their hands up.
+
+**D-512 Random killing.** The roleplay window is 120 s.
+
+**D-513 Vest.** Durability is not saved. The item is consumed when it reaches zero.
+
+**D-514 Jail after rejoining.** The sentence starts again in full, minus skipped minutes.
+
+**D-515 Robbery.** The FIR comes when the robbery starts. The robber must stay armed near the counter for 20 s.
+
+**D-516 Heist.** It fails when the crew drops below the minimum. Cuffed, jailed or downed members leave the crew. All members must reach the getaway within 15 minutes.
+
+**D-517 Jobs.** Player passengers' fares are paid by the job, not the passenger. A repair on a player's vehicle needs the driver's consent, and only the driver sets the tip. Vendor demand falls to zero at 150% of the street price.
+
+**D-518 Homes.** Player-home safe zones are always active.
+
+**D-519 Cuffed or downed.** Neither can draw, shoot or hit. Booking needs the officer close to the suspect. A shot whose muzzle is behind a wall from the shooter's eyes is refused.
+
 ## History missions (WS-H)
 
 **D-701 High-sensitivity rows get no mission.** Seven High rows name a mission type and stay data only until the founder decides: H026, H045, H059, H080, H095, H104, H114. No flagship place is High.

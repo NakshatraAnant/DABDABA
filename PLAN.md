@@ -25,7 +25,7 @@ Work is split into workstreams that write to disjoint folders so they can run in
 - [x] M0.6 Content subsystem: `Core/BharatContentSubsystem.{h,cpp}` (registers tables, loads generated JSON into `UDataTable`, remote-config overrides), `Core/BharatGameInstance`, `Core/BharatGameMode`, `Core/BharatGameState`, `Core/BharatPlayerController`, `Core/BharatSettings` (developer settings), `Core/BharatTimeSubsystem` (IST game clock, D-020).
 - [x] M0.7 Data build: `Tools/DataBuild` (Node, no dependencies) validating `data/tables` + history dataset, writing `Game/Content/Data/Generated/*.json` and `Server/nakama/src/generated/data.ts`; schemas in `data/schemas/`; tests.
 - [x] M0.8 Rules harness: `Game/Source/BharatRules` module skeleton, `Tests/TestMain.cpp` + `BharatTest.h` mini framework, `Scripts/test_rules.sh` (g++ native or Docker gcc).
-- [ ] M0.9 Build scripts: `Scripts/build_editor_win64.bat`, `Scripts/build_server_linux.sh|.bat`, `Scripts/build_android.bat`, `Scripts/run_automation_tests.bat`, `Scripts/test_all.sh`, `Scripts/build_data.sh`.
+- [x] M0.9 Build scripts: `Scripts/build_editor_win64.bat`, `Scripts/build_server_linux.sh|.bat`, `Scripts/build_android.bat`, `Scripts/run_automation_tests.bat`, `Scripts/test_all.sh`, `Scripts/build_data.sh`.
 - [x] M0.10 CI: `.github/workflows/ci.yml` (data build, rules tests, Python tests, Nakama tests with service containers, lint) and `.github/workflows/unreal.yml` (self-hosted runner with UE: compile + automation tests).
 - [x] M0.11 World Partition map: `Content/Python/bharat_create_maps.py` creates `/Game/Maps/Mumbai/Mumbai_WP` (World Partition, data layers per zone), `/Game/Maps/Test/LagTest`, `/Game/Maps/Frontend`.
 
@@ -74,21 +74,21 @@ Work is split into workstreams that write to disjoint folders so they can run in
 - [x] M5.1 SQL migrations: ledger, wallet cache, characters, inventory + item ledger, owned vehicles + documents, properties/tenancies, challans, licences, jobs/shifts, factions, criminal records, purchases, pass, VIP, ads, reports, moderation, bans, strikes, history progress, playtime, consents.
 - [x] M5.2 Ledger functions and audit; wallet, bank, transfers (5% fee, level 10+, daily cap), shops, rent, flats (12, one per server), property tax, real-pegged prices from generated data.
 - [x] M5.3 Job payouts: `srv_job_task` validation for all six jobs (rate caps, plausible speed, cooldowns, min distance), police salary and bonuses, vendor sales, mechanic repairs, courier packages.
-- [ ] M5.4 Game side: `Jobs/BharatJobSubsystem`, `Jobs/BharatJobComponent`, one class per job (`AutoDriver`, `Delivery`, `Vendor`, `Mechanic`, `Police`, `Courier`) that measures task facts and reports them; Blueprint folder structure `Content/Blueprints/Jobs/<Job>/`.
-- [ ] M5.5 Economy client: `Economy/BharatEconomySubsystem` (wallet cache, shop purchase flow), `Economy/BharatShopActor`.
-- [ ] M5.6 Tests: TypeScript unit tests for every rule; integration tests against Nakama + Postgres.
+- [x] M5.4 Game side: `Jobs/BharatJobSubsystem`, `Jobs/BharatJobComponent`, one class per job (`AutoDriver`, `Delivery`, `Vendor`, `Mechanic`, `Police`, `Courier`) that measures task facts and reports them; Blueprint folder structure `Content/Blueprints/Jobs/<Job>/`.
+- [x] M5.5 Economy client: `Economy/BharatEconomySubsystem` (wallet cache, shop purchase flow), `Economy/BharatShopActor`.
+- [x] M5.6 Tests: TypeScript unit tests for every rule; integration tests against Nakama + Postgres.
 
 ## M6 Crime, police and combat (WS-F)
 
-- [ ] M6.1 Factions: police (20 seats), Bichhoo Company and Laal Topi (15 each), ranks 1–10, duty, radio channel ids; `Law/BharatFactionComponent`.
-- [ ] M6.2 FIR levels 1–4 (5 behind config), crime registry, clearing out of sight, `Law/BharatWantedComponent`, `Law/BharatLawSubsystem`.
-- [ ] M6.3 Evidence: CCTV clips (camera actors), witnesses (NPC + player reports), casings, fingerprints; warrants; `Law/BharatEvidenceSubsystem`.
-- [ ] M6.4 Arrest, cuffing, lock-up, bail, jail timer and jail yard; `Law/BharatArrestComponent`, `Law/BharatJailSubsystem`.
-- [ ] M6.5 Safe zones (station, hospitals, places of worship, job centre, 50 m around homes); `Law/BharatSafeZoneVolume`.
-- [ ] M6.6 Police AI with State Trees: patrol, respond, pursue, roadblock, arrest; NPC backfill scaled by player police online.
-- [ ] M6.7 Combat: melee (fists, lathi, bat), six firearms, server-side ballistics (travel time, drop, penetration), hit validation (range, line of sight, fire rate, recoil), armour, licences, unlicensed weapon crime, aim assist settings.
-- [ ] M6.8 Shop robberies and the jeweller heist (stages, police alert, cooldown); new-player protection; random-killing penalty and moderation flag.
-- [ ] M6.9 Tests.
+- [x] M6.1 Factions: police (20 seats), Bichhoo Company and Laal Topi (15 each), ranks 1–10, duty, radio channel ids; `Law/BharatFactionComponent`.
+- [x] M6.2 FIR levels 1–4 (5 behind config), crime registry, clearing out of sight, `Law/BharatWantedComponent`, `Law/BharatLawSubsystem`.
+- [x] M6.3 Evidence: CCTV clips (camera actors), witnesses (NPC + player reports), casings, fingerprints; warrants; `Law/BharatEvidenceSubsystem`.
+- [x] M6.4 Arrest, cuffing, lock-up, bail, jail timer and jail yard; `Law/BharatArrestComponent`, `Law/BharatJailSubsystem`.
+- [x] M6.5 Safe zones (station, hospitals, places of worship, job centre, 50 m around homes); `Law/BharatSafeZoneVolume`.
+- [x] M6.6 Police AI with State Trees: patrol, respond, pursue, roadblock, arrest; NPC backfill scaled by player police online.
+- [x] M6.7 Combat: melee (fists, lathi, bat), six firearms, server-side ballistics (travel time, drop, penetration), hit validation (range, line of sight, fire rate, recoil), armour, licences, unlicensed weapon crime, aim assist settings.
+- [x] M6.8 Shop robberies and the jeweller heist (stages, police alert, cooldown); new-player protection; random-killing penalty and moderation flag.
+- [x] M6.9 Tests.
 
 ## M7 Phone, social and safety (WS-G, backend WS-C)
 

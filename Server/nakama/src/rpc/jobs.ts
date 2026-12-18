@@ -64,7 +64,14 @@ function activeShift(call: Call, c: Character, j: Job, taskStartMs: number): Shi
 		'SELECT id, job_id, started_ms, last_task_ms, paid_total, tips_total, bonus_total, salary_paid_ms FROM job_shifts WHERE character_id = $1 ORDER BY last_task_ms DESC LIMIT 1',
 		[c.id],
 	);
-	if (r && str(r, 'job_id') === j.id && call.now - num(r, 'last_task_ms') <= shiftIdleMs()) {
+	// Police duty is one shift from clocking in to the salary, however quiet it was in between. Counting from
+	// the first bonus instead would cap the pay of an officer whose first arrest comes late in the shift.
+	const onDuty = dutyTask(j) !== null;
+	const since = onDuty ? num(one(call.db, 'SELECT duty_since_ms FROM faction_members WHERE character_id = $1', [c.id]), 'duty_since_ms') : 0;
+	const startMs = onDuty ? Math.max(since > 0 ? Math.min(since, taskStartMs) : taskStartMs, lastSalaryMs(call, c.id)) : taskStartMs;
+	const salaryDone = r !== null && num(r, 'salary_paid_ms') > 0;
+	const sameShift = r !== null && (call.now - num(r, 'last_task_ms') <= shiftIdleMs() || (onDuty && num(r, 'last_task_ms') >= startMs));
+	if (r && str(r, 'job_id') === j.id && !salaryDone && sameShift) {
 		return {
 			id: str(r, 'id'),
 			job_id: j.id,
@@ -77,8 +84,8 @@ function activeShift(call: Call, c: Character, j: Job, taskStartMs: number): Shi
 			isNew: false,
 		};
 	}
-	// A shift starts when its first task started; switching jobs or a long break starts a new one.
-	return { id: call.nk.uuidv4(), job_id: j.id, started_ms: taskStartMs, last_task_ms: 0, paid_total: 0, tips_total: 0, bonus_total: 0, salary_paid_ms: 0, isNew: true };
+	// A shift starts when its first task started; switching jobs, a long break or a paid salary starts a new one.
+	return { id: call.nk.uuidv4(), job_id: j.id, started_ms: startMs, last_task_ms: 0, paid_total: 0, tips_total: 0, bonus_total: 0, salary_paid_ms: 0, isNew: true };
 }
 
 function lastSalaryMs(call: Call, characterId: string): number {
@@ -101,7 +108,6 @@ export function runTask(call: Call, c: Character, j: Job, o: TaskOutcome, key: s
 				if (timed && taskStart < shift.last_task_ms - OVERLAP_TOLERANCE_MS) fail('overlapping_task');
 			}
 			if (o.salary) {
-				if (shift.salary_paid_ms > 0) fail('salary_too_soon', 'salary already paid this shift');
 				const last = lastSalaryMs(call, c.id);
 				if (last > 0 && call.now - last < o.duration_s * 1000 - OVERLAP_TOLERANCE_MS) fail('salary_too_soon', 'on-duty time overlaps the last salary');
 			}

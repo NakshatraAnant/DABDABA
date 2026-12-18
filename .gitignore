@@ -38,3 +38,4 @@ service-account*.json
 # OS
 .DS_Store
 Thumbs.db
+Tools/TestRunners/.cache/
