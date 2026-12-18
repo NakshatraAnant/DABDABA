@@ -1,10 +1,10 @@
 # Play Store listing text (draft)
 
-Replace "[Working title]" with the final name. Keep claims true to the build: do not promise cities, features or graphics the build does not have.
+Keep claims true to the build: do not promise cities, features or graphics the build does not have.
 
 ## App name (30 characters max)
 
-[Working title]: City Life RP
+DABDABA: City Life RP
 
 ## Short description (80 characters max)
 
@@ -14,7 +14,7 @@ Live a second life in Mumbai. Work, drive, own a home and build your name.
 
 Step off the train at Terminus Square with ₹500, a basic phone and one outfit. What happens next is up to you.
 
-[Working title] is an online roleplay game set in a living Mumbai district, built with real streets, real traffic and real monsoon rain. Up to 100 players share each city server. There is no mission list to finish: the stories are the ones you and other players create.
+DABDABA is an online roleplay game set in a living Mumbai district, built with real streets, real traffic and real monsoon rain. Up to 100 players share each city server. There is no mission list to finish: the stories are the ones you and other players create.
 
 **Work your way up**
 Drive an auto-rickshaw through rush-hour traffic, race deliveries through flooded lanes, run a chai and vada pav cart, fix cars in a garage, join the City Police, or take risky courier jobs for the street gangs. Every rupee is earned in the game.

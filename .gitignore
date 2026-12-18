@@ -39,3 +39,6 @@ service-account*.json
 .DS_Store
 Thumbs.db
 Tools/TestRunners/.cache/
+# Dev Portal pages and last test run
+Tools/DevPortal/out/
+Tools/DevPortal/.results/

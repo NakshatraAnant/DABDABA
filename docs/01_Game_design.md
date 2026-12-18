@@ -1,10 +1,10 @@
-# &#91;Working title\]: game design bible
+# DABDABA: game design bible
 
 Dec 15, 2026 · @Anant
 
 ## Overview
 
-&#91;Working title\] is a free-to-play, mature-rated (16+) online roleplay game for Android phones. Players live a second life in India, starting with nothing and building a career, a reputation and a crew. This bible is the single source of truth for building it, and it is split into four tabs:
+DABDABA is a free-to-play, mature-rated (16+) online roleplay game for Android phones. Players live a second life in India, starting with nothing and building a career, a reputation and a crew. This bible is the single source of truth for building it, and it is split into four tabs:
 
 | Tab | What it decides |
 | --- | --- |

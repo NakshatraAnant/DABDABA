@@ -22,7 +22,7 @@ None of this code has been compiled yet, because this machine has no Unreal Engi
 2. Repeat with text size **Largest** and with each colour-blind mode. No text may be cut off.
 3. Switch to Hindi and Hinglish. Ask a native reader to check `Game/Content/Localization/StringTables/hi/BharatUI.csv` and `hi-Latn/BharatUI.csv`.
 4. The OpenStreetMap credit must be visible on the mini-map, on the Map app at every zoom, and in **Settings > Credits**. If the map is ever built with the Copernicus elevation data instead of SRTM, change `Credits.ElevationBody` in all three files.
-5. The game's name is a placeholder, "Project Bharat" (`Title.Name`).
+5. The game is named DABDABA, but the title screen still says "Project Bharat" (`Title.Name`). It changes with the pending rename (D-701).
 
 ## 4. Founder settings
 

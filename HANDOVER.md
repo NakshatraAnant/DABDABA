@@ -67,4 +67,4 @@ Reasons for every choice are in [DECISIONS.md](DECISIONS.md).
 4. **Starting values I chose:** two garage slots per player, speed limits, flat prices, season dates (first season 25 October 2027).
 5. **Seven history places** marked High sensitivity name a mission type (H026, H045, H059, H080, H095, H104, H114). They stay as data only until you approve each one.
 6. **Costs.** Nakama hosting, Edgegap and Google Play all need your approval. Nothing has been bought, published or uploaded.
-7. **The name.** "Project Bharat" is a placeholder.
+7. **The name.** Settled: DABDABA. The code, settings and in-game text keep the old names until the rename in D-701.

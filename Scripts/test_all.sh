@@ -32,15 +32,26 @@ run unreal-static node Tools/TestRunners/check_unreal_includes.mjs
 run map-pipeline node Tools/TestRunners/run_python_tests.mjs Tools/MapPipeline
 run history-tools node Tools/TestRunners/run_python_tests.mjs docs/history/tools
 run perf in_dir Tools/Perf node --test
+run dev-portal in_dir Tools/DevPortal npm test
 
 FAILED=0
+SUITES=()
 for I in "${!PIDS[@]}"; do
 	if wait "${PIDS[$I]}"; then
+		PASSED=true
 		echo "PASS  ${NAMES[$I]} ($(cat "$LOGS/${NAMES[$I]}.time") s)"
 	else
+		PASSED=false
 		echo "FAIL  ${NAMES[$I]}"
 		tail -n 40 "$LOGS/${NAMES[$I]}.log"
 		FAILED=1
 	fi
+	SUITES+=("{\"name\":\"${NAMES[$I]}\",\"passed\":$PASSED,\"seconds\":$(cat "$LOGS/${NAMES[$I]}.time")}")
 done
+
+# The Dev Portal shows the last run (Tools/DevPortal).
+RESULTS=Tools/DevPortal/.results
+mkdir -p "$RESULTS"
+cp "$LOGS"/*.log "$RESULTS/"
+(IFS=,; echo "{\"finished\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\",\"suites\":[${SUITES[*]}]}") >"$RESULTS/results.json"
 exit "$FAILED"

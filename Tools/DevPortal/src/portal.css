@@ -1,0 +1,52 @@
+/* Colours from docs/04_Art_and_UI.md: Ink, Paper, Saffron, Teal, Siren red. */
+:root { --ink: #14161c; --panel: #1e2129; --line: #3a3e48; --paper: #f4efe6; --dim: #b9b4aa; --saffron: #f2a33a; --teal: #2bb5a8; --red: #ff7b7f; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 16px/1.6 'Mukta', 'Segoe UI', system-ui, sans-serif; }
+a { color: var(--saffron); }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+header { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+header .name { font-weight: 700; font-size: 22px; letter-spacing: .04em; color: var(--paper); text-decoration: none; }
+header nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+header nav a { color: var(--dim); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+header nav a:hover { color: var(--paper); }
+header nav a[aria-current] { color: var(--paper); border-color: var(--saffron); }
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+.split { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; }
+.side { font-size: 14px; position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; }
+.side h2 { font-size: 13px; color: var(--dim); margin: 18px 0 4px; }
+.side a { display: block; padding: 3px 8px; color: var(--paper); text-decoration: none; overflow-wrap: anywhere; }
+.side a:hover, .side a[aria-current] { background: var(--panel); border-radius: 4px; }
+.side a[aria-current] { color: var(--saffron); }
+article { max-width: 900px; overflow-wrap: break-word; }
+h1 { font-size: 32px; line-height: 1.2; margin: 0 0 16px; }
+h2 { font-size: 22px; margin: 32px 0 10px; }
+h3 { font-size: 18px; margin: 24px 0 8px; }
+blockquote { margin: 16px 0; padding: 4px 16px; border: 1px solid var(--line); background: var(--panel); }
+code { background: var(--panel); padding: 1px 5px; border-radius: 3px; font: 0.88em Consolas, monospace; overflow-wrap: anywhere; }
+pre { background: var(--panel); padding: 14px; overflow: auto; border-radius: 6px; }
+pre code { padding: 0; overflow-wrap: normal; }
+li.task { list-style: none; margin-left: -20px; }
+.scroll { overflow: auto; margin: 12px 0 24px; max-height: 80vh; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+td { max-width: 420px; }
+td:first-child code { white-space: nowrap; }
+thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
+th button { all: unset; cursor: pointer; white-space: nowrap; font-weight: 700; }
+th button:focus-visible { outline: 3px solid var(--teal); }
+th button::after { content: ' ↕'; color: var(--dim); }
+th[aria-sort=ascending] button::after { content: ' ↑'; color: var(--saffron); }
+th[aria-sort=descending] button::after { content: ' ↓'; color: var(--saffron); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.good { color: var(--teal); font-weight: 600; }
+.bad { color: var(--red); font-weight: 600; }
+.dim { color: var(--dim); }
+.filter { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; }
+input { font: inherit; color: var(--paper); background: var(--panel); border: 1px solid var(--dim); border-radius: 4px; padding: 6px 10px; width: min(360px, 100%); }
+figure { margin: 0 0 36px; }
+figcaption { margin-bottom: 8px; font-weight: 600; }
+.mock { overflow-x: auto; }
+.mock iframe { box-sizing: content-box; width: 844px; height: 390px; border: 1px solid var(--line); border-radius: 8px; display: block; }
+.map { display: block; width: 100%; height: calc(100vh - 170px); min-height: 480px; border: 1px solid var(--line); }
+@media (max-width: 800px) { .split { grid-template-columns: minmax(0, 1fr); } .side { position: static; max-height: 220px; border-bottom: 1px solid var(--line); } main { padding: 16px; } }

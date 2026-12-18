@@ -1,6 +1,6 @@
 # CLAUDE.md: permanent rules for this repository
 
-This is a realistic, online, open-world roleplay game set in India, for Android first, rated 16+. The design is fixed in `docs/`. Read the relevant document before working on any system, and follow it.
+This is DABDABA, a realistic, online, open-world roleplay game set in India, for Android first, rated 16+. The design is fixed in `docs/`. Read the relevant document before working on any system, and follow it.
 
 ## Fixed technical choices
 

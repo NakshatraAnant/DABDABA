@@ -357,3 +357,14 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-614 Talking.** It counts as an interaction only when both phones report it within 10 seconds and 30 m.
 
 **D-615 Consent.** Kept per account. Later changes are sent again through `account_bootstrap`.
+
+## Name and Dev Portal
+
+**D-701 The game is named DABDABA (rename pending).** The README, `CLAUDE.md` and the documents use the name now. Still to do, as one task:
+
+- [ ] C++ modules, folders, classes and the project file (`Bharat`, `BharatRules`, `BharatEditor`, `Game/Bharat.uproject`), with redirects in `[CoreRedirects]`.
+- [ ] `Title.Name` in the three `BharatUI.csv` files.
+- [ ] `[Working title]` in `Game/Config`, `Game/Bharat.uproject` and `design/mockups/Title.dc.html`.
+- [ ] The Android package name, before the first Play upload. It can never change after that.
+
+**D-702 Dev Portal.** `Tools/DevPortal` builds static pages with no dependencies and serves them to this PC only. The RPC page is read from the backend code, so it cannot go out of date. The portal supplies the `support.js` that the mockups ask for and that the design pack left out.

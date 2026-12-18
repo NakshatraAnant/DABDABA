@@ -1,8 +1,14 @@
-# Game design pack
+# DABDABA
+
+Online open-world roleplay set in India, for Android first. Rated 16+.
+
+To see everything on your PC, run `Scripts\dev_up.ps1` (or `bash Scripts/dev_up.sh`). It runs the tests and opens the Dev Portal at http://localhost:4000.
+
+## Design pack
 
 Everything a coding agent needs to start building the game, plus the master prompt that drives it.
 
-## Start here
+### Start here
 
 1. Install Git, Git LFS, Python 3.11+, Node.js 20+ and Docker. Install Unreal Engine 5 with Android support if you can: then Claude Code can compile and test the game itself.
 2. Unzip this pack into an empty folder and run `claude` in that folder.

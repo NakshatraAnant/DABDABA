@@ -2,7 +2,7 @@
 
 > **Draft for legal review.** Placeholders in square brackets must be filled before publishing. This draft follows `legal/DATA_INVENTORY.md`; if they disagree, the inventory is right and this text must be updated.
 
-**[Working title]** ("the game", "we", "us") is an online roleplay game published by **[Legal entity name]**, **[registered address]**, India. This policy explains what we collect when you play, why, where we keep it and the choices you have. It applies to the Android app and our game servers.
+**DABDABA** ("the game", "we", "us") is an online roleplay game published by **[Legal entity name]**, **[registered address]**, India. This policy explains what we collect when you play, why, where we keep it and the choices you have. It applies to the Android app and our game servers.
 
 Last updated: [date]. Contact for privacy questions and grievances: **[Grievance Officer name]**, [email], [postal address]. We reply within [period required by law].
 

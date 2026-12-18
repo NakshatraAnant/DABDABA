@@ -8,6 +8,22 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 - Docker Desktop is installed but cannot start: WSL is not installed (needs admin + reboot). See D-047.
 - Verification therefore runs on Node: `Tools/TestRunners` (wasm clang for C++ rules, Pyodide for Python), PGlite for SQL.
 
+## Milestones
+
+| Milestone | Tasks written | Checked so far |
+| --- | --- | --- |
+| M0 Project skeleton | 11 of 11 | Data, rules and scripts tested. Unreal project never compiled |
+| M1 Online core | 8 of 8 | Rules and backend tested. Unreal code never compiled |
+| M2 Map pipeline and Mumbai slice | 6 of 6 | Map tools tested. Nothing imported into Unreal yet |
+| M3 Body and life | 6 of 6 | Rules and backend tested. Unreal code never compiled |
+| M4 Vehicles and traffic law | 8 of 8 | Rules and backend tested. Unreal code never compiled |
+| M5 Economy and jobs | 6 of 6 | Rules and backend tested. Unreal code never compiled |
+| M6 Crime, police and combat | 9 of 9 | Rules and backend tested. Unreal code never compiled |
+| M7 Phone, social and safety | 6 of 6 | Rules and backend tested. Unreal code never compiled |
+| M8 UI, store and live ops | 6 of 6 | Rules and backend tested. Unreal code never compiled |
+| M9 History missions | 5 of 5 | Rules and backend tested. Unreal code never compiled |
+| M10 Ship readiness | 4 of 4 | Test gates run. No build, store page or server exists yet |
+
 ## Done
 
 - M0.1 repo hygiene (`.gitignore`, `.gitattributes` with LFS, `.editorconfig`).
@@ -26,7 +42,8 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 - WS-E vehicles, garages, traffic, traffic law, RTO tests, time and weather. Rules and backend tests pass. Not compiled in Unreal. See `docs/manual/WS-E.md`.
 - WS-G phone, interface, social, store, platform, live ops. Not compiled in Unreal. Voice is written but off. See `docs/manual/WS-G.md`.
 - Kicks, mutes, Play Integrity, VIP bonus and data retention connected from end to end.
-- `Scripts/test_all.sh` runs every offline suite at once in about 30 s.
+- `Scripts/test_all.sh` runs every offline suite at once in about a minute.
+- Dev Portal (`Tools/DevPortal`, started by `Scripts/dev_up`). The game is named DABDABA; the code rename is pending (D-701).
 
 ## In progress
 
@@ -47,5 +64,6 @@ Nothing. All planned code is written.
 | Nakama backend | `npm run verify` in `Server/nakama` | 109/109 pass; live tests not run |
 | History rules and tools | `node Tools/TestRunners/run_rules_tests.mjs --only History` and `run_python_tests.mjs docs/history/tools` | 44/44 and 9/9 pass |
 | All C++ rules | `node Tools/TestRunners/run_rules_tests.mjs` | 188/188 pass |
+| Dev Portal | `npm test` in `Tools/DevPortal` | 7/7 pass |
 | Everything above | `bash Scripts/test_all.sh` | pass |
 | Unreal compile + automation | `Scripts\build_editor_win64.bat`, `Scripts\run_automation_tests.bat` | not run: Unreal Engine not installed |

@@ -1,0 +1,12 @@
+{
+  "name": "dabdaba-dev-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local portal for DABDABA: status, docs, mockups, history map, content tables and backend RPCs.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}
