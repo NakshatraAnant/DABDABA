@@ -24,7 +24,10 @@
 #include "Net/DabdabaGameState.h"
 #include "Net/DabdabaNetSettings.h"
 #include "Net/DabdabaPlayerController.h"
+#include "Law/DabdabaGameplayHelpers.h"
+#include "Law/DabdabaFactionComponent.h"
 #include "Net/DabdabaPlayerState.h"
+#include "Social/DabdabaVoiceStateComponent.h"
 #include "TimerManager.h"
 
 #define LOCTEXT_NAMESPACE "DabdabaGameMode"
@@ -198,6 +201,10 @@ FText ADabdabaGameMode::DescribeRefusal(const FString& Reason)
 	if (Reason == TEXT("banned"))
 	{
 		return LOCTEXT("Banned", "This account is banned. You can appeal from the help page.");
+	}
+	if (Reason == TEXT("below_minimum_age"))
+	{
+		return LOCTEXT("TooYoung", "DABDABA is only for players aged 18 and over.");
 	}
 	if (Reason == TEXT("playtime_limit_reached"))
 	{
@@ -612,12 +619,17 @@ void ADabdabaGameMode::PollModeration()
 {
 	UDabdabaServerBackendSubsystem* Backend = GetServerBackend(GetWorld());
 	TArray<TSharedPtr<FJsonValue>> UserIds;
+	TArray<TSharedPtr<FJsonValue>> CharacterIds;
 	for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
 	{
 		const ADabdabaPlayerState* PlayerState = It->IsValid() ? (*It)->GetPlayerState<ADabdabaPlayerState>() : nullptr;
 		if (PlayerState && !PlayerState->GetNakamaUserId().IsEmpty())
 		{
 			UserIds.Add(MakeShared<FJsonValueString>(PlayerState->GetNakamaUserId()));
+			if (!PlayerState->GetCharacterId().IsEmpty())
+			{
+				CharacterIds.Add(MakeShared<FJsonValueString>(PlayerState->GetCharacterId()));
+			}
 		}
 	}
 	if (!Backend || !Backend->IsConfigured() || UserIds.Num() == 0)
@@ -626,6 +638,7 @@ void ADabdabaGameMode::PollModeration()
 	}
 	const TSharedRef<FJsonObject> Payload = MakeShared<FJsonObject>();
 	Payload->SetArrayField(TEXT("user_ids"), UserIds);
+	Payload->SetArrayField(TEXT("character_ids"), CharacterIds);
 	Backend->CallServerRpc(TEXT("srv_moderation_poll"), Payload, FDabdabaRpcComplete::CreateWeakLambda(this, [this](const FDabdabaRpcResult& Result)
 	{
 		const TArray<TSharedPtr<FJsonValue>>* Players = nullptr;
@@ -634,11 +647,13 @@ void ADabdabaGameMode::PollModeration()
 			return;
 		}
 		TMap<FString, ADabdabaPlayerState*> Online;
+		TMap<FString, ADabdabaPlayerState*> ByCharacter;
 		for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
 		{
 			if (ADabdabaPlayerState* PlayerState = It->IsValid() ? (*It)->GetPlayerState<ADabdabaPlayerState>() : nullptr)
 			{
 				Online.Add(PlayerState->GetNakamaUserId(), PlayerState);
+				ByCharacter.Add(PlayerState->GetCharacterId(), PlayerState);
 			}
 		}
 		for (const TSharedPtr<FJsonValue>& Value : *Players)
@@ -655,7 +670,13 @@ void ADabdabaGameMode::PollModeration()
 			}
 			if (DabdabaBackendJson::GetBool(**Row, TEXT("kick")))
 			{
-				const FText Reason = FText::FromString(DabdabaBackendJson::GetString(**Row, TEXT("reason")));
+				const FString Code = DabdabaBackendJson::GetString(**Row, TEXT("reason"));
+				if (Code == TEXT("below_minimum_age"))
+				{
+					Kick(State->GetOwningController(), DescribeRefusal(Code));
+					continue;
+				}
+				const FText Reason = FText::FromString(Code);
 				Kick(State->GetOwningController(), DabdabaBackendJson::GetBool(**Row, TEXT("banned"))
 					? FText::Format(LOCTEXT("Banned", "Your account is banned. Reason: {0}"), Reason)
 					: FText::Format(LOCTEXT("Kicked", "A moderator removed you from the server. Reason: {0}"), Reason));
@@ -664,12 +685,50 @@ void ADabdabaGameMode::PollModeration()
 			FDabdabaPlayerProfile Profile = State->GetProfile();
 			const bool bMuted = DabdabaBackendJson::GetBool(**Row, TEXT("muted"));
 			const bool bShadowMuted = DabdabaBackendJson::GetBool(**Row, TEXT("shadow_muted"));
-			if (Profile.bTextMuted != bMuted || Profile.bVoiceShadowMuted != bShadowMuted)
+			const bool bVoice = DabdabaBackendJson::GetBool(**Row, TEXT("voice_eligible"));
+			if (Profile.bTextMuted != bMuted || Profile.bVoiceShadowMuted != bShadowMuted || Profile.bVoiceEligible != bVoice)
 			{
+				Profile.bVoiceEligible = bVoice;
 				Profile.bTextMuted = bMuted;
 				Profile.bVoiceShadowMuted = bShadowMuted;
 				State->SetProfile(Profile);
+				if (UDabdabaVoiceStateComponent* Voice = UDabdabaVoiceStateComponent::Get(State))
+				{
+					Voice->SyncWithProfile();
+				}
 			}
+		}
+		// Leaders promote, demote and remove members from their phones, straight in Nakama.
+		const TArray<TSharedPtr<FJsonValue>>* Factions = nullptr;
+		if (!Result.Payload->TryGetArrayField(TEXT("factions"), Factions))
+		{
+			return;
+		}
+		for (const TSharedPtr<FJsonValue>& Value : *Factions)
+		{
+			const TSharedPtr<FJsonObject>* Row = nullptr;
+			ADabdabaPlayerState* State = Value.IsValid() && Value->TryGetObject(Row) ? ByCharacter.FindRef(DabdabaBackendJson::GetString(**Row, TEXT("character_id"))) : nullptr;
+			if (!State)
+			{
+				continue;
+			}
+			FDabdabaPlayerProfile Profile = State->GetProfile();
+			const EDabdabaFaction Faction = DabdabaBackendJson::ParseFaction(DabdabaBackendJson::GetString(**Row, TEXT("faction_id")));
+			const int32 Rank = static_cast<int32>(FMath::Clamp<int64>(DabdabaBackendJson::GetInt64(**Row, TEXT("rank")), 0, 10));
+			if (Profile.Faction == Faction && Profile.FactionRank == Rank)
+			{
+				continue;
+			}
+			Profile.Faction = Faction;
+			Profile.FactionRank = Rank;
+			State->SetProfile(Profile);
+			if (UDabdabaFactionComponent* Component = UDabdabaFactionComponent::Get(State))
+			{
+				Component->RefreshFromProfile();
+			}
+			DabdabaGameplay::Notify(State->GetPawn(), TEXT("Faction"), LOCTEXT("FactionTitle", "Faction"), Faction == EDabdabaFaction::None
+				? LOCTEXT("FactionRemoved", "You are no longer a member of your faction.")
+				: FText::Format(LOCTEXT("FactionRank", "Your faction rank is now {0}."), Rank));
 		}
 	}));
 }

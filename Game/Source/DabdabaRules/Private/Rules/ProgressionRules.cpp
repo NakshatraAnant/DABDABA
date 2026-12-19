@@ -116,23 +116,13 @@ namespace dabdaba::rules
 		return State;
 	}
 
-	std::int64_t XpBonus(std::int64_t Amount, double BonusPercent, double MaxBonusPercent)
-	{
-		if (Amount <= 0 || BonusPercent <= 0.0)
-		{
-			return 0;
-		}
-		const double Percent = BonusPercent < MaxBonusPercent ? BonusPercent : MaxBonusPercent;
-		return static_cast<std::int64_t>(std::floor(static_cast<double>(Amount) * Percent / 100.0 + 1e-9));
-	}
-
-	int AddXp(FLevelState& State, std::int64_t Amount, double BonusPercent, double MaxBonusPercent, const FXpCurve& Curve)
+	int AddXp(FLevelState& State, std::int64_t Amount, const FXpCurve& Curve)
 	{
 		if (Amount <= 0 || State.Level >= Curve.MaxLevel)
 		{
 			return 0;
 		}
-		std::int64_t Pool = State.XpIntoLevel + Amount + XpBonus(Amount, BonusPercent, MaxBonusPercent);
+		std::int64_t Pool = State.XpIntoLevel + Amount;
 		int Gained = 0;
 		while (State.Level < Curve.MaxLevel)
 		{

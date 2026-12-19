@@ -58,7 +58,7 @@ test('the RPC list matches the registry and names the right callers', () => {
   assert.equal(rpcs.size, registered);
   for (const r of rpcs.values()) assert.equal(r.who === 'Game server only', r.id.startsWith('srv_'), r.id);
   for (const id of ['mod_queue', 'mod_action']) assert.equal(rpcs.get(id).who, 'Moderator');
-  for (const id of ['faction_review', 'faction_promote']) assert.equal(rpcs.get(id).who, 'Faction officer');
+  for (const id of ['faction_review', 'faction_promote', 'faction_remove', 'faction_log']) assert.equal(rpcs.get(id).who, 'Faction officer');
   assert.equal(rpcs.get('account_export_data').banned, true);
   assert.equal(rpcs.get('wallet_get').banned, false);
 });

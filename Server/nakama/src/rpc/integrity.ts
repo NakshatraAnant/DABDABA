@@ -4,8 +4,9 @@
 import { Call, clientRpc } from '../handler';
 import { one, str, num } from '../db';
 import { fail } from '../errors';
-import { Payload, reqString } from '../validate';
+import { Payload, reqEnum, reqString } from '../validate';
 import { requireProfile } from '../repo';
+import { closeForAge } from './account';
 
 const NONCE_VALID_MS = 10 * 60 * 1000;
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
@@ -53,6 +54,12 @@ function decodeToken(call: Call, token: string, packageName: string): { [k: stri
 	return JSON.parse(res.body).tokenPayloadExternal || {};
 }
 
+/**
+ * The phone adds one of these to the nonce before it asks Play for the token, so Google signs the age answer
+ * together with the proof that the app and phone are genuine. Changing the answer afterwards breaks the nonce (D-808).
+ */
+export const AGE_CODES = { unknown: '_unk', adult: '_a18', under_18: '_u18' } as const;
+
 export function judge(p: { [k: string]: any }, expectedNonce: string, packageName: string): string[] {
 	const problems: string[] = [];
 	const request = p.requestDetails || {};
@@ -66,6 +73,10 @@ export function judge(p: { [k: string]: any }, expectedNonce: string, packageNam
 
 function submit(call: Call, req: Payload): { [k: string]: unknown } {
 	const token = reqString(req, 'token', 16 * 1024);
+	const age = reqEnum(req, 'age_status', ['unknown', 'adult', 'under_18'] as const);
+	requireProfile(call.db, call.userId);
+	// Closing needs no proof: lying about it only harms the liar.
+	if (age === 'under_18') closeForAge(call.db, call.userId, call.now);
 	const packageName = call.env['GOOGLE_PLAY_PACKAGE_NAME'] || '';
 	const row = one(call.db, "SELECT nonce, nonce_ms FROM integrity_checks WHERE user_id = $1 AND nonce <> ''", [call.userId]);
 	if (!row || num(row, 'nonce_ms') + NONCE_VALID_MS < call.now) return fail('nonce_expired');
@@ -79,9 +90,13 @@ function submit(call: Call, req: Payload): { [k: string]: unknown } {
 		call.log.warn('integrity_unavailable', { detail: e instanceof Error ? e.message : String(e) });
 	}
 	if (!decoded) return { checked: false };
-	const problems = judge(decoded, str(row, 'nonce'), packageName);
+	const problems = judge(decoded, str(row, 'nonce') + AGE_CODES[age], packageName);
 	call.db.exec('UPDATE integrity_checks SET verdict = $2, detail = $3, checked_ms = $4 WHERE user_id = $1', [call.userId, problems.length ? 'suspicious' : 'genuine', problems.join(','), call.now]);
 	if (problems.length) call.log.warn('integrity_suspicious', { problems: problems.join(',') });
+	if (!problems.length && age === 'adult') {
+		const n = call.db.exec('UPDATE account_profiles SET verified_adult = true, updated_ms = $2 WHERE user_id = $1 AND NOT verified_adult AND NOT age_blocked', [call.userId, call.now]);
+		if (n > 0) call.log.info('adult_verified', { by: 'play' });
+	}
 	// The phone is not told the verdict, so a modified app learns nothing from it.
 	return { checked: true };
 }

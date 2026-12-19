@@ -38,6 +38,7 @@ namespace DabdabaJobs
 		Out.Permit = TCHAR_TO_UTF8(*Row.RequiresPermit);
 		Out.bApplication = Row.bRequiresApplication;
 		Out.Faction = TCHAR_TO_UTF8(*Row.RequiresFaction);
+		Out.bGuideLicence = Row.bRequiresGuideLicence;
 		Out.bHasStreetRepMin = Row.RequiresStreetRepMin != MIN_int32;
 		Out.StreetRepMin = Out.bHasStreetRepMin ? Row.RequiresStreetRepMin : 0;
 		Out.bHasCivicRepMin = Row.RequiresCivicRepMin != MIN_int32;
@@ -87,6 +88,7 @@ namespace DabdabaJobs
 		case EJobGate::StreetRepTooLow: return FText::Format(LOCTEXT("GateStreet", "You need Street reputation {0}."), Row.RequiresStreetRepMin);
 		case EJobGate::CivicRepTooLow: return FText::Format(LOCTEXT("GateCivic", "You need Civic reputation {0}."), Row.RequiresCivicRepMin);
 		case EJobGate::NeedsApplication: return LOCTEXT("GateFaction", "You must apply and be accepted first.");
+		case EJobGate::NeedsGuideLicence: return LOCTEXT("GateGuide", "Finish a heritage site's flashback and pass its quiz first.");
 		default: return FText::GetEmpty();
 		}
 	}

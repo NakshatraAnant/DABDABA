@@ -26,8 +26,8 @@ public:
 
 /**
  * Proximity voice on the client: whisper 3 m, talk 12 m, shout 30 m, push-to-talk by default (docs/01 "Voice").
- * Voice works only for accounts the backend marked voice_eligible. No trusted proof of age exists yet (D-223), so
- * today the status is NeedsAgeCheck for everyone and the microphone is never opened.
+ * Voice works only for accounts the backend has verified as 18+ (D-807, D-808). For everyone else the status is
+ * NeedsAgeCheck, the microphone is never opened and no voice account is made.
  */
 UCLASS()
 class DABDABA_API UDabdabaVoiceSubsystem : public UGameInstanceSubsystem
@@ -69,6 +69,8 @@ public:
 private:
 	bool Tick(float DeltaSeconds);
 	bool HasMicrophonePermission() const;
+	/** For a verified adult with voice on: asks for the microphone, signs in to the voice service, then asks the city for a room. */
+	void SeekRoom(float DeltaSeconds);
 	void ApplyDuck(float DeltaSeconds);
 	void Persist() const;
 
@@ -78,6 +80,9 @@ private:
 	EDabdabaVoiceMode LocalMode = EDabdabaVoiceMode::Talk;
 	TArray<FString> AudibleSpeakers;
 	bool bTalkHeld = false;
+	bool bMicrophoneAsked = false;
+	bool bSigningIn = false;
+	float SecondsToNextTry = 0.f;
 	bool bShowTalking = false;
 	bool bEnabled = true;
 	bool bPushToTalk = true;

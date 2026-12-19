@@ -48,6 +48,13 @@ DABDABA_TEST(JobsRules, Gates)
 	Applicant.Faction = "police";
 	DABDABA_CHECK(CheckJobGates(Police, Applicant) == EJobGate::Ok);
 
+	FJobRequirements Guide;
+	Guide.bGuideLicence = true;
+	FJobCandidate Visitor;
+	DABDABA_CHECK(CheckJobGates(Guide, Visitor) == EJobGate::NeedsGuideLicence);
+	Visitor.bGuideLicence = true;
+	DABDABA_CHECK(CheckJobGates(Guide, Visitor) == EJobGate::Ok);
+
 	FJobRequirements Courier;
 	Courier.UnlockLevel = 5;
 	Courier.bHasStreetRepMin = true;

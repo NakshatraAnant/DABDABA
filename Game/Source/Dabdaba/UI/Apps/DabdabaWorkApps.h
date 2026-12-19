@@ -80,9 +80,23 @@ private:
 		int64 Street = 0;
 	};
 
+	struct FMember
+	{
+		FString Id;
+		FString Name;
+		int32 Level = 0;
+		int32 Rank = 0;
+		bool bOnDuty = false;
+	};
+
 	UWidget* BuildJoin(const FDabdabaUI& UI);
 	UWidget* BuildMember(const FDabdabaUI& UI);
 	UWidget* BuildPolice(const FDabdabaUI& UI);
+	/** The roster, with promote, demote and remove for leaders, and the log of who did what. */
+	void BuildMembers(const FDabdabaUI& UI, TArray<FDabdabaItem>& Rows);
+	void SetRank(const FMember& Member, int32 Rank);
+	void LoadMembers();
+	void LoadLog();
 	void LoadApplicants();
 	void MoveMoney(const TCHAR* RpcId);
 
@@ -90,6 +104,10 @@ private:
 	UFUNCTION() void HandleDuty(bool bOnDuty);
 
 	TArray<FApplicant> Applicants;
+	TArray<FMember> Members;
+	TArray<FText> Log;
+	int32 MyRank = 0;
+	bool bCanManage = false;
 	TArray<FDabdabaCaseSummary> Cases;
 	int64 Amount = 0;
 	int64 FactionBank = -1;

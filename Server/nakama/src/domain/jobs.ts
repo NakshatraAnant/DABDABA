@@ -2,7 +2,7 @@
 // server reports measured facts; these pure functions check that the facts are plausible and turn
 // them into pay. Rate caps and cooldowns that need history are applied by the srv_job_task RPC.
 import { fail } from '../errors';
-import { Payload, optBool, optInt, optNumber, reqEnum, reqId, reqInt, reqNumber } from '../validate';
+import { Payload, optBool, optInt, optNumber, reqEnum, reqId, reqInt, reqNumber, reqStringArray } from '../validate';
 import {
 	C,
 	DeliveryTask,
@@ -12,6 +12,7 @@ import {
 	PackageTask,
 	RepairTask,
 	SaleTask,
+	TourTask,
 	price,
 } from './content';
 import { roundHalfUp } from './money';
@@ -36,6 +37,8 @@ export interface TaskOutcome {
 	/** Police bonus key (kind, ref) when this is a bonus. */
 	bonus?: { kind: string; ref: string };
 	salary?: boolean;
+	/** A guided tour: who came along. Pay for player visitors is added once it is known who counts today. */
+	tour?: { place_id: string; visitor_character_ids: string[]; per_visitor: number };
 }
 
 export interface TaskContext {
@@ -218,6 +221,30 @@ function courier(job: Job, t: PackageTask, task: Payload): TaskOutcome {
 	};
 }
 
+/** A guided tour of one heritage site (docs/05). The city server counts the stops and who stood there. */
+function tour(job: Job, t: TourTask, task: Payload): TaskOutcome {
+	const placeId = reqId(task, 'place_id');
+	const stops = reqInt(task, 'stops', 1, t.max_stops);
+	const duration = reqNumber(task, 'duration_s', 1, MAX_TASK_SECONDS);
+	const npcs = reqInt(task, 'npc_visitors', 0, t.max_visitors);
+	const players = reqStringArray(task, 'visitor_character_ids', 0, t.max_visitors, 64);
+	if (stops < t.min_stops) fail('too_short', `${stops} stops < ${t.min_stops}`);
+	if (duration < stops * t.min_stop_seconds) fail('implausible_speed', `${duration} s for ${stops} stops`);
+	if (npcs + players.length === 0) fail('no_visitors');
+	if (npcs + players.length > t.max_visitors) fail('bad_task', 'group too large');
+	return {
+		kind: 'tour',
+		pay: t.base_pay + t.per_stop * stops + t.per_npc_visitor * npcs,
+		tip: 0,
+		player_tip: 0,
+		units: 0,
+		duration_s: duration,
+		facts: { place_id: placeId, stops, duration_s: duration, npc_visitors: npcs, player_visitors: players.length },
+		counterparty_character_id: null,
+		tour: { place_id: placeId, visitor_character_ids: players, per_visitor: t.per_player_visitor },
+	};
+}
+
 /** Checks a reported task and prices it. Throws DabdabaError for implausible or malformed facts. */
 export function evaluateTask(job: Job, task: Payload, ctx: TaskContext): TaskOutcome {
 	const t = job.task;
@@ -234,6 +261,8 @@ export function evaluateTask(job: Job, task: Payload, ctx: TaskContext): TaskOut
 			return duty(job, t as unknown as DutyTask, task);
 		case 'package':
 			return courier(job, t as unknown as PackageTask, task);
+		case 'tour':
+			return tour(job, t as unknown as TourTask, task);
 		default:
 			return fail('bad_task', `unknown task type ${t.type}`);
 	}

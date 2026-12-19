@@ -179,7 +179,6 @@ namespace DabdabaBackendJson
 		Profile.CharacterId = GetString(*Character, TEXT("id"), GetString(*Character, TEXT("character_id")));
 		Profile.CharacterName = GetString(*Character, TEXT("name"));
 		Profile.Level = static_cast<int32>(FMath::Clamp<int64>(GetInt64(*Character, TEXT("level"), 1), 1, 100));
-		Profile.bIsAdult = FlagOf(Payload, Flags, TEXT("adult"));
 		Profile.bVoiceEligible = FlagOf(Payload, Flags, TEXT("voice_eligible"));
 		Out.bNewPlayer = FlagOf(Payload, Flags, TEXT("new_player"));
 		Profile.bTextMuted = FlagOf(Payload, Flags, TEXT("muted"));
@@ -191,6 +190,18 @@ namespace DabdabaBackendJson
 		{
 			Profile.Faction = ParseFaction(GetString(*Faction, TEXT("faction_id")));
 			Profile.FactionRank = static_cast<int32>(FMath::Clamp<int64>(GetInt64(*Faction, TEXT("rank")), 0, 10));
+		}
+		const TArray<TSharedPtr<FJsonValue>>* GuidePlaces = nullptr;
+		if (Payload.TryGetArrayField(TEXT("guide_places"), GuidePlaces) && GuidePlaces)
+		{
+			for (const TSharedPtr<FJsonValue>& Value : *GuidePlaces)
+			{
+				FString Id;
+				if (Value.IsValid() && Value->TryGetString(Id) && !Id.IsEmpty())
+				{
+					Profile.GuidePlaces.AddUnique(FName(*Id));
+				}
+			}
 		}
 		// Nakama sends {status, suspended_until, classes:[{licence_class, kind}]}. A learner's licence counts as held
 		// here; whether a job accepts a learner is decided by Nakama.
@@ -265,7 +276,6 @@ namespace DabdabaBackendJson
 		FDabdabaAccountProfile Parsed;
 		Parsed.UserId = GetString(Profile, TEXT("user_id"));
 		Parsed.BirthYear = static_cast<int32>(GetInt64(Profile, TEXT("birth_year")));
-		Parsed.bIsAdult = GetBool(Profile, TEXT("is_adult"));
 		Parsed.bVoiceEligible = GetBool(Profile, TEXT("voice_eligible"));
 		Parsed.NewPlayerUntilUnix = GetInt64(Profile, TEXT("new_player_until")) / 1000; // Nakama sends milliseconds
 		Parsed.PlaytimeTodaySeconds = static_cast<int32>(GetInt64(Profile, TEXT("playtime_today_s")));

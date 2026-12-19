@@ -4,7 +4,7 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 ## Project and tooling
 
-**D-001 Project and module name: `Dabdaba` (first `Bharat`, renamed under D-701).** The Technical design names `Game/Source/Dabdaba/` with "name to change with the game". The project file is `Game/Dabdaba.uproject`; the player-facing title stays "DABDABA" in a localised string (`Title.GameName`) so renaming the game is a one-line change. Renaming the C++ module later uses Core Redirects. **Confirm** the working title when you have one.
+**D-001 Project and module name: `Dabdaba` (first `Bharat`, renamed under D-801).** The Technical design names `Game/Source/Dabdaba/` with "name to change with the game". The project file is `Game/Dabdaba.uproject`; the player-facing title stays "DABDABA" in a localised string (`Title.GameName`) so renaming the game is a one-line change. Renaming the C++ module later uses Core Redirects. **Confirm** the working title when you have one.
 
 **D-002 Engine version 5.7.** `EngineAssociation` is `5.7`, the latest stable line we can target from December 2026 documentation. The project uses no 5.7-only API in a way that blocks 5.6; switching is a one-line change in `Dabdaba.uproject`. **Confirm** the version you install.
 
@@ -244,7 +244,7 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 ## History missions (WS-H)
 
-**D-701 The game is named DABDABA.** Player-facing text says DABDABA. Code, folders and files use `Dabdaba` because C++ and Unreal names read better that way. The old name was Bharat; redirects in `DefaultEngine.ini` keep anything saved under it loading. The Android package name is `com.dabdaba.game`: it can still change, but never after the first Play upload.
+**D-701 High-sensitivity rows get no mission.** Seven High rows name a mission type and stay data only until the founder decides: H026, H045, H059, H080, H095, H104, H114. No flagship place is High.
 
 **D-702 Review flags.** Flagships at Medium places (H012, H040, H041, H052, H061, H072, H085, H090, H125) carry the legal and community review flags.
 
@@ -360,23 +360,30 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 ## Name and Dev Portal
 
-**D-701 The game is named DABDABA (rename pending).** The README, `CLAUDE.md` and the documents use the name now. Still to do, as one task:
+**D-801 The game is named DABDABA.** Player-facing text says DABDABA. Code, folders and files use `Dabdaba` because C++ and Unreal names read better that way. The old name was Bharat; redirects in `DefaultEngine.ini` keep anything saved under it loading. The Android package name is `com.dabdaba.game`: it can still change, but never after the first Play upload.
 
-- [ ] C++ modules, folders, classes and the project file (`Dabdaba`, `DabdabaRules`, `DabdabaEditor`, `Game/Dabdaba.uproject`), with redirects in `[CoreRedirects]`.
-- [ ] `Title.Name` in the three `DabdabaUI.csv` files.
-- [ ] `DABDABA` in `Game/Config`, `Game/Dabdaba.uproject` and `design/mockups/Title.dc.html`.
-- [ ] The Android package name, before the first Play upload. It can never change after that.
-
-**D-702 Dev Portal.** `Tools/DevPortal` builds static pages with no dependencies and serves them to this PC only. The RPC page is read from the backend code, so it cannot go out of date. The portal supplies the `support.js` that the mockups ask for and that the design pack left out.
+**D-802 Dev Portal.** `Tools/DevPortal` builds static pages with no dependencies and serves them to this PC only. The RPC page is read from the backend code, so it cannot go out of date. The portal supplies the `support.js` that the mockups ask for and that the design pack left out.
 
 ## Founder decisions for M11 to M15 (19 December 2026)
 
-**D-703 Accounts are 18+.** The content rating stays 16+. Sign-up needs 18+, and code that only served players under 18 goes.
+**D-803 Accounts are 18+.** The content rating stays 16+. Sign-up needs 18+, and code that only served players under 18 goes.
 
-**D-704 No VIP XP bonus.** VIP is cosmetic and convenience only. This replaces D-424.
+**D-804 No VIP XP bonus.** VIP is cosmetic and convenience only. This replaces D-424.
 
-**D-705 No rewarded ads at launch.** The code stays behind a remote-config flag that is off, and the launch build has no advertising ID permission.
+**D-805 No rewarded ads at launch.** The code stays behind a remote-config flag that is off, and the launch build has no advertising ID permission.
 
-**D-706 Starting values confirmed.** 50 km/h in the city, 20 km/h in Bazaar Lanes, two vehicles per player.
+**D-806 Starting values confirmed.** 50 km/h in the city, 20 km/h in Bazaar Lanes, two vehicles per player.
 
-**D-707 Voice opens for players whose age the server has verified.**
+**D-807 Voice opens for players whose age the server has verified.**
+
+**D-808 How the server learns that a player is an adult.** The phone asks Google Play for its age signal and puts the answer inside the request that Play Integrity signs. Nakama believes the answer only when that signature, the app and the request all check out. An unsigned report can only take adult status away. An under-18 answer closes the account. Play may answer nothing in India, so support can also verify a player with `srv_set_verified_adult`. This replaces D-223 and completes D-035.
+
+**D-809 Voice provider.** Epic Online Services, behind `IDabdabaVoiceProvider` (D-040). Epic gets a random account id, never a name, and Nakama does not send it the player's IP address. The phone makes the voice account, and only for a verified adult who has voice on. Nakama makes the room pass. The city server asks for it and removes the player on a mute, a ban or a lost age check.
+
+**D-810 Sign-up uses the birth year only.** Someone who turns 18 this year waits until 1 January. This collects less than a full date of birth.
+
+**D-811 Faction management.** Rank 8 and above can manage members below their own rank, and only up to one rank below themselves. The change and its log line are written together. The log is kept for a year. City servers pick changes up within their half-minute moderation check.
+
+**D-812 Tourist guide.** A seventh job. The licence is per site and comes from that site's mission and quiz. Pay is ₹120, ₹45 a stop, ₹20 a city visitor and ₹80 a player, at most 8 visitors and ₹110 a minute. A player counts as a visitor if they stood within 10 m for 60% of the talk, and the same visitor pays a guide once a day at each site. A few city visitors always join, because the crowd on the pavement exists only on phones.
+
+**D-813 XP has no bonus of any kind.** The bonus parameters are gone from the rules, so a later change cannot sell XP by accident.

@@ -28,6 +28,11 @@ public:
 	virtual ~IDabdabaVoiceProvider() = default;
 
 	virtual FString GetName() const = 0;
+	/**
+	 * Signs this device in to the voice service, creating the player's account there the first time. The token is the
+	 * game session token; the service asks our backend who it belongs to. OnDone(false) when there is no service.
+	 */
+	virtual void SignIn(const FString& SessionToken, TFunction<void(bool)> OnDone) = 0;
 	virtual void Join(const FDabdabaVoiceRoomAccess& Access) = 0;
 	virtual void Leave() = 0;
 	virtual bool IsConnected() const = 0;
@@ -44,6 +49,7 @@ class DABDABA_API FDabdabaNullVoiceProvider : public IDabdabaVoiceProvider
 {
 public:
 	virtual FString GetName() const override { return TEXT("none"); }
+	virtual void SignIn(const FString&, TFunction<void(bool)> OnDone) override { OnDone(false); }
 	virtual void Join(const FDabdabaVoiceRoomAccess& Access) override;
 	virtual void Leave() override { bTransmitting = false; }
 	virtual bool IsConnected() const override { return false; }
@@ -66,6 +72,7 @@ public:
 	virtual ~FDabdabaEosVoiceProvider() override;
 
 	virtual FString GetName() const override { return TEXT("eos"); }
+	virtual void SignIn(const FString& SessionToken, TFunction<void(bool)> OnDone) override;
 	virtual void Join(const FDabdabaVoiceRoomAccess& Access) override;
 	virtual void Leave() override;
 	virtual bool IsConnected() const override { return bJoined; }
@@ -79,6 +86,7 @@ private:
 	void HandleConnected(const FVoiceChatResult& Result);
 	void HandleLoggedIn(const FString& PlayerName, const FVoiceChatResult& Result);
 	void HandleJoined(const FString& ChannelName, const FVoiceChatResult& Result);
+	void ConnectAccount(const FString& SessionToken, TFunction<void(bool)> OnDone);
 	void Connect();
 	void Login();
 	void JoinRoom();

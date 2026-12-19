@@ -1,9 +1,9 @@
 // Factions: City Police (20 seats) and two gangs (15 each) per city server, ranks 1-10,
 // applications reviewed by rank 8+, duty status, and a shared faction bank in the ledger.
 import { Call, clientRpc, serverRpc } from '../handler';
-import { num, one, str } from '../db';
+import { num, numOrNull, one, str } from '../db';
 import { fail } from '../errors';
-import { Payload, reqBool, reqId, reqIdempotencyKey, reqInt } from '../validate';
+import { Payload, optInt, reqBool, reqId, reqIdempotencyKey, reqInt } from '../validate';
 import { Entry, runIdempotent, scopedKey, charEntry } from '../ledger';
 import { Character, membership, requireCharacter, requireOwnCharacter } from '../repo';
 import { C } from '../domain/content';
@@ -127,6 +127,11 @@ function review(call: Call, req: Payload): { [k: string]: unknown } {
 					conflict: 'already_in_faction',
 				},
 				{
+					sql: `INSERT INTO faction_log (server_id, faction_id, actor_id, target_id, action, new_rank, created_ms)
+						VALUES ($1->>'server_id', $1->>'faction_id', $1->>'by', $1->>'target', 'join', 1, ($1->>'now')::bigint)`,
+					args: { server_id: r.c.server_id, faction_id: f.id, by: r.c.id, target: applicant, now: call.now },
+				},
+				{
 					sql: `UPDATE faction_applications SET status = 'approved', reviewed_by = $1->>'by', reviewed_ms = ($1->>'now')::bigint WHERE id = $1->>'id' AND status = 'pending'`,
 					args: { id: appId, by: r.c.id, now: call.now },
 					min_rows: 1,
@@ -141,21 +146,100 @@ function review(call: Call, req: Payload): { [k: string]: unknown } {
 
 function leave(call: Call, req: Payload): { [k: string]: unknown } {
 	const c = requireOwnCharacter(call.db, call.userId, reqId(req, 'character_id'));
-	const n = call.db.exec('DELETE FROM faction_members WHERE character_id = $1', [c.id]);
+	const n = call.db.exec(
+		`WITH gone AS (DELETE FROM faction_members WHERE character_id = $1 RETURNING server_id, faction_id, rank)
+		 INSERT INTO faction_log (server_id, faction_id, actor_id, target_id, action, old_rank, created_ms) SELECT server_id, faction_id, $1, $1, 'leave', rank, $2 FROM gone`,
+		[c.id, call.now],
+	);
 	if (n === 0) fail('not_member');
 	return {};
 }
 
-function promote(call: Call, req: Payload): { [k: string]: unknown } {
+/** A member of the caller's own faction and server whose rank is below the caller's. Nobody manages an equal. */
+function subordinate(call: Call, req: Payload): { r: { c: Character; factionId: string; rank: number }; target: string; rank: number } {
 	const r = reviewer(call, reqId(req, 'character_id'));
 	const target = reqId(req, 'target_character_id');
-	const rank = reqInt(req, 'rank', 1, MAX_RANK);
 	const m = membership(call.db, target);
 	if (!m || m.faction_id !== r.factionId || m.server_id !== r.c.server_id) return fail('not_member');
-	// Leaders manage ranks below their own only.
-	if (rank >= r.rank || m.rank >= r.rank) fail('rank_too_low');
-	call.db.exec('UPDATE faction_members SET rank = $2 WHERE character_id = $1', [target, rank]);
-	return { member: memberView(call, target) };
+	if (m.rank >= r.rank) fail('rank_too_low');
+	return { r, target, rank: m.rank };
+}
+
+/** Promotes or demotes. The change and its log line are one statement, so neither can exist without the other. */
+function promote(call: Call, req: Payload): { [k: string]: unknown } {
+	const rank = reqInt(req, 'rank', 1, MAX_RANK);
+	const s = subordinate(call, req);
+	// Leaders hand out ranks below their own only.
+	if (rank >= s.r.rank) fail('rank_too_low');
+	if (rank === s.rank) return { member: memberView(call, s.target) };
+	const n = call.db.exec(
+		`WITH changed AS (UPDATE faction_members SET rank = $2 WHERE character_id = $1 AND faction_id = $3 AND rank = $4 RETURNING server_id, faction_id)
+		 INSERT INTO faction_log (server_id, faction_id, actor_id, target_id, action, old_rank, new_rank, created_ms)
+		 SELECT server_id, faction_id, $5, $1, $6, $4, $2, $7 FROM changed`,
+		[s.target, rank, s.r.factionId, s.rank, s.r.c.id, rank > s.rank ? 'promote' : 'demote', call.now],
+	);
+	// Someone else changed this member between the check and the write.
+	if (n === 0) fail('conflict');
+	return { member: memberView(call, s.target) };
+}
+
+function removeMember(call: Call, req: Payload): { [k: string]: unknown } {
+	const s = subordinate(call, req);
+	const n = call.db.exec(
+		`WITH gone AS (DELETE FROM faction_members WHERE character_id = $1 AND faction_id = $2 AND rank = $3 RETURNING server_id, faction_id)
+		 INSERT INTO faction_log (server_id, faction_id, actor_id, target_id, action, old_rank, created_ms) SELECT server_id, faction_id, $4, $1, 'remove', $3, $5 FROM gone`,
+		[s.target, s.r.factionId, s.rank, s.r.c.id, call.now],
+	);
+	if (n === 0) fail('conflict');
+	return { removed: s.target };
+}
+
+/** Every member may see who is in the faction. */
+function members(call: Call, req: Payload): { [k: string]: unknown } {
+	const c = requireOwnCharacter(call.db, call.userId, reqId(req, 'character_id'));
+	const m = membership(call.db, c.id);
+	if (!m) return fail('not_member');
+	const rows = call.db.query(
+		`SELECT m.character_id, c.name, c.level, m.rank, m.on_duty, m.joined_ms FROM faction_members m JOIN characters c ON c.id = m.character_id
+		 WHERE m.server_id = $1 AND m.faction_id = $2 ORDER BY m.rank DESC, c.name`,
+		[m.server_id, m.faction_id],
+	);
+	return {
+		members: rows.map((x) => ({
+			character_id: str(x, 'character_id'),
+			name: str(x, 'name'),
+			level: num(x, 'level'),
+			rank: num(x, 'rank'),
+			on_duty: x['on_duty'] === true,
+			joined_ms: num(x, 'joined_ms'),
+		})),
+		seats: faction(call, m.faction_id).seats,
+		my_rank: m.rank,
+		can_manage: m.rank >= REVIEW_RANK,
+	};
+}
+
+/** The audit log, newest first, for the ranks that can act. Names come from the characters as they are now. */
+function logList(call: Call, req: Payload): { [k: string]: unknown } {
+	const r = reviewer(call, reqId(req, 'character_id'));
+	const before = optInt(req, 'before_id', 1, Number.MAX_SAFE_INTEGER);
+	const rows = call.db.query(
+		`SELECT l.id, l.action, l.old_rank, l.new_rank, l.created_ms, coalesce(a.name, '') AS actor, coalesce(t.name, '') AS target FROM faction_log l
+		 LEFT JOIN characters a ON a.id = l.actor_id LEFT JOIN characters t ON t.id = l.target_id
+		 WHERE l.server_id = $1 AND l.faction_id = $2 AND ($3::bigint IS NULL OR l.id < $3::bigint) ORDER BY l.id DESC LIMIT 50`,
+		[r.c.server_id, r.factionId, before],
+	);
+	return {
+		log: rows.map((x) => ({
+			id: num(x, 'id'),
+			action: str(x, 'action'),
+			actor: str(x, 'actor'),
+			target: str(x, 'target'),
+			old_rank: numOrNull(x, 'old_rank'),
+			new_rank: numOrNull(x, 'new_rank'),
+			created_ms: num(x, 'created_ms'),
+		})),
+	};
 }
 
 export function factionOwnerId(serverId: string, factionId: string): string {
@@ -214,6 +298,10 @@ function setRank(call: Call, req: Payload): { [k: string]: unknown } {
 		 ON CONFLICT (character_id) DO UPDATE SET rank = EXCLUDED.rank`,
 		[c.id, f.id, c.server_id, rank, call.now],
 	);
+	call.db.exec(
+		"INSERT INTO faction_log (server_id, faction_id, target_id, action, old_rank, new_rank, created_ms) VALUES ($1, $2, $3, 'set_rank', $4, $5, $6)",
+		[c.server_id, f.id, c.id, existing ? existing.rank : null, rank, call.now],
+	);
 	return { member: memberView(call, c.id) };
 }
 
@@ -231,6 +319,15 @@ export function rpcFactionLeave(ctx: nkruntime.Context, logger: nkruntime.Logger
 }
 export function rpcFactionPromote(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {
 	return clientRpc('faction_promote', ctx, logger, nk, payload, promote);
+}
+export function rpcFactionRemove(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {
+	return clientRpc('faction_remove', ctx, logger, nk, payload, removeMember);
+}
+export function rpcFactionMembers(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {
+	return clientRpc('faction_members', ctx, logger, nk, payload, members);
+}
+export function rpcFactionLog(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {
+	return clientRpc('faction_log', ctx, logger, nk, payload, logList);
 }
 export function rpcFactionBankDeposit(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {
 	return clientRpc('faction_bank_deposit', ctx, logger, nk, payload, (call, req) => bankMove(call, req, 'deposit'));

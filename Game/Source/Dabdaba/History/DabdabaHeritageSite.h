@@ -51,6 +51,13 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dabdaba|History", meta = (ClampMin = "100"))
 	float TriggerRadius = 1500.f;
 
+	/** Stops of a guided tour, relative to the site. With fewer than three, four stops on a ring are used. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Dabdaba|History", meta = (MakeEditWidget))
+	TArray<FVector> TourStops;
+
+	/** Tour stops in world space, in walking order. */
+	TArray<FVector> GetTourStops() const;
+
 	/** City server id this site lives on (from DABDABA_SERVER_ID on the dedicated server); used for the return spot. */
 	UPROPERTY(Replicated, BlueprintReadOnly, Category = "Dabdaba|History")
 	FString CityServerId;

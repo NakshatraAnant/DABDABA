@@ -28,11 +28,10 @@ public:
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 	/**
-	 * Server: adds XP. BonusPercent is the sum of VIP, pass and event bonuses; the total bonus is capped at the perk cap
-	 * (10%), so nothing sold can matter more than that.
+	 * Server: adds XP. No bonus exists: nothing sold makes a player level faster (D-804).
 	 */
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Dabdaba|Progression")
-	void AddXp(int64 Amount, float BonusPercent = 0.f);
+	void AddXp(int64 Amount);
 
 	/** Server: practice of one skill; gains shrink as the skill grows. */
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Dabdaba|Progression")

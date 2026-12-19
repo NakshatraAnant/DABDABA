@@ -21,10 +21,6 @@ namespace dabdaba::rules
 	/** Gold granted for a pack: doubled on the first purchase of that pack when the pack allows it (D-032). */
 	Gold GoldForPackPurchase(Gold BaseGold, bool bFirstPurchaseDouble, int PreviousPurchasesOfThisPack);
 
-	/** VIP perks can never exceed +10% XP or Cash (Game design, "VIP"). */
-	constexpr int VipBonusCeilingPercent = 10;
-	int ClampVipBonusPercent(int Percent);
-
 	/** One daily Gold claim per IST day while VIP is active. */
 	bool CanClaimVipDaily(std::int64_t NowUnix, std::int64_t VipActiveUntilUnix, std::int64_t LastClaimUnix);
 

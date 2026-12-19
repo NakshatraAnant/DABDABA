@@ -25,12 +25,8 @@ DABDABA_TEST(StoreRules, FirstPurchaseDoubled)
 	DABDABA_CHECK_EQ(GoldForPackPurchase(0, true, 0), static_cast<Gold>(0));
 }
 
-DABDABA_TEST(StoreRules, VipCapsAndDailyClaim)
+DABDABA_TEST(StoreRules, VipDailyClaim)
 {
-	DABDABA_CHECK_EQ(ClampVipBonusPercent(25), 10);
-	DABDABA_CHECK_EQ(ClampVipBonusPercent(5), 5);
-	DABDABA_CHECK_EQ(ClampVipBonusPercent(-3), 0);
-
 	const std::int64_t Until = Ist(2026, 12, 31, 0);
 	DABDABA_CHECK(CanClaimVipDaily(Ist(2026, 12, 15, 9), Until, 0));
 	DABDABA_CHECK(!CanClaimVipDaily(Ist(2026, 12, 15, 23, 59), Until, Ist(2026, 12, 15, 9)));

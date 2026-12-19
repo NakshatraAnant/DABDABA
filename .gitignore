@@ -30,6 +30,7 @@ Tools/MapPipeline/out/
 # Native rule tests
 Game/Source/DabdabaRules/Tests/bin/
 # Secrets and local env
+Game/Platforms/Android/Config/AndroidEngine.ini
 .env
 *.env.local
 *.keystore

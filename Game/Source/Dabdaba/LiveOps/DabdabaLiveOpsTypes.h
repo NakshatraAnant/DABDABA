@@ -50,8 +50,6 @@ struct DABDABA_API FDabdabaVipTierRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VIP") int32 QueuePriority = 0;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VIP") int32 ExtraGarageSlots = 0;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VIP") FString Badge;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VIP") int32 XpBonusPercent = 0;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VIP") int32 CashBonusPercent = 0;
 };
 
 /** A scheduled event or season (data/tables/events.json). Weekday 0 = Monday; times are IST. */

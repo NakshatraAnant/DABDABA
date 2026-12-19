@@ -22,7 +22,7 @@ Status: **Built** = implemented in this repository; **Founder** = an action only
 | No real-money games, no cash-out, no betting | Built | Gold never converts to Cash or money; no withdrawal path exists (`Server/nakama` ledger, `data/tables/store.json` rules, DataBuild validation) |
 | No paid loot boxes or random paid rewards | Built | Store sells fixed items only; validation rejects random paid rewards |
 | Real-money trading banned and detected | Built | Trade caps, level gates, ledger logging, bans (`Server/nakama`) |
-| Time limits and parental controls | Built | `account_set_limits`, daily playtime heartbeat, parental PIN (UI settings) |
+| Time limits | Built | `account_set_limits`, daily playtime heartbeat. Accounts are 18+, so there is no parental PIN (D-803) |
 | Tournaments with prizes count as esports and need registration | Founder | None in v1; do not add prize events without registration |
 | Registration optional for social games | Lawyer | Confirm the game qualifies as a social game |
 | India-hosted data and log retention | Built + Founder | Nakama, Postgres, game servers and clip storage in Mumbai region (deploy configs); confirm hosting contracts |
@@ -55,7 +55,7 @@ Status: **Built** = implemented in this repository; **Founder** = an action only
 | List of everything collected | Built | `legal/DATA_INVENTORY.md` |
 | In-game data download and delete | Built | `account_export_data`, `account_delete_request` (Settings > Privacy) |
 | Voice not recorded; report clips deleted after 30 days | Built | D-044; clip storage cleanup job |
-| Children's data (under 18) | Lawyer | DPDP verifiable parental consent rules for under-18 users need review: the game is 16+, so 16–17-year-olds are children under DPDP |
+| Children's data (under 18) | Built + Lawyer | Accounts are 18+ (D-803): too young at sign-up saves nothing, and an under-18 signal from Play closes the account. Ask the lawyer whether a typed birth year is enough |
 
 ## Music, voices and assets
 

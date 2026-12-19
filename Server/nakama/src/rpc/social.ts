@@ -241,18 +241,25 @@ function moderationPoll(call: Call, req: Payload): { [k: string]: unknown } {
 			AND user_id IN (SELECT jsonb_array_elements_text($1::jsonb)) RETURNING user_id, payload::text AS payload`,
 		[users, call.now, call.now - KICK_VALID_MS],
 	);
+	// Leaders change ranks from their phones, straight in this database; this is how the city server hears of it.
+	const characters = req['character_ids'] === undefined ? [] : reqStringArray(req, 'character_ids', 0, 200, 64);
+	const factions = characters.length
+		? call.db.query('SELECT c.id, m.faction_id, m.rank FROM characters c LEFT JOIN faction_members m ON m.character_id = c.id WHERE c.id IN (SELECT jsonb_array_elements_text($1::jsonb))', [JSON.stringify(characters)])
+		: [];
 	const states = call.db.query(
-		`SELECT p.user_id, p.chat_muted_until_ms > $2 AS muted, p.shadow_muted, b.user_id IS NOT NULL AS banned, coalesce(b.reason, '') AS ban_reason
+		`SELECT p.user_id, p.verified_adult AND NOT p.age_blocked AS voice, p.age_blocked, p.chat_muted_until_ms > $2 AS muted, p.shadow_muted, b.user_id IS NOT NULL AS banned, coalesce(b.reason, '') AS ban_reason
 			FROM account_profiles p LEFT JOIN bans b ON b.user_id = p.user_id AND (b.until_ms IS NULL OR b.until_ms > $2)
 			WHERE p.user_id IN (SELECT jsonb_array_elements_text($1::jsonb))`,
 		[users, call.now],
 	);
 	return {
+		factions: factions.map((r) => ({ character_id: str(r, 'id'), faction_id: r['faction_id'] ? str(r, 'faction_id') : null, rank: r['rank'] ? num(r, 'rank') : 0 })),
 		players: states.map((r) => {
 			const kick = events.find((e) => str(e, 'user_id') === str(r, 'user_id'));
 			const banned = r['banned'] === true;
-			const reason = banned ? str(r, 'ban_reason') : kick ? String((json(kick, 'payload', {}) as { reason?: string }).reason || '') : '';
-			return { user_id: str(r, 'user_id'), muted: r['muted'] === true, shadow_muted: r['shadow_muted'] === true, banned, kick: banned || !!kick, reason };
+			const closed = r['age_blocked'] === true;
+			const reason = closed ? 'below_minimum_age' : banned ? str(r, 'ban_reason') : kick ? String((json(kick, 'payload', {}) as { reason?: string }).reason || '') : '';
+			return { user_id: str(r, 'user_id'), muted: r['muted'] === true, shadow_muted: r['shadow_muted'] === true, voice_eligible: r['voice'] === true, banned, kick: banned || closed || !!kick, reason };
 		}),
 	};
 }

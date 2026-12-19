@@ -40,7 +40,7 @@ Three graphics levels from 4 GB phones to flagships, chosen automatically, at a 
 **History you can visit**
 Find real heritage sites and step into the past in Itihaas flashback missions, starting with the 1942 secret radio of the Quit India movement in Mumbai.
 
-Rated 16+. Online play only. Voice chat is available to verified adults (18+). Map data © OpenStreetMap contributors (ODbL).
+Rated 16+. Accounts are for players aged 18 and over. Online play only. Voice chat is available to verified adults (18+). Map data © OpenStreetMap contributors (ODbL).
 
 ## Content descriptors block (IS 19690:2026 format, to confirm with legal)
 

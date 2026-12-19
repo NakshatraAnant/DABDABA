@@ -43,7 +43,7 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 - WS-G phone, interface, social, store, platform, live ops. Not compiled in Unreal. Voice is written but off. See `docs/manual/WS-G.md`.
 - Kicks, mutes, Play Integrity, VIP bonus and data retention connected from end to end.
 - `Scripts/test_all.sh` runs every offline suite at once in about a minute.
-- Dev Portal (`Tools/DevPortal`, started by `Scripts/dev_up`). The game is named DABDABA; the code rename is pending (D-701).
+- Dev Portal (`Tools/DevPortal`, started by `Scripts/dev_up`). The game is named DABDABA; the code rename is pending (D-801).
 
 ## In progress
 

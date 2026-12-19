@@ -27,7 +27,6 @@ void UDabdabaIntegritySubsystem::HandleLogin(EDabdabaLoginState NewState, const 
 	else if (NewState == EDabdabaLoginState::Ready)
 	{
 		RefreshAgeSignals();
-		CheckApp();
 	}
 }
 
@@ -46,16 +45,24 @@ void UDabdabaIntegritySubsystem::CheckApp()
 		{
 			return;
 		}
-		RequestIntegrityToken(Nonce, FDabdabaIntegrityTokenReady::CreateWeakLambda(this, [this](bool bOk, const FString& Token)
+		const EDabdabaAgeVerification Age = AgeVerification;
+		RequestIntegrityToken(Nonce + NonceCode(Age), FDabdabaIntegrityTokenReady::CreateWeakLambda(this, [this, Age](bool bOk, const FString& Token)
 		{
 			UDabdabaBackendSubsystem* Owner = GetGameInstance()->GetSubsystem<UDabdabaBackendSubsystem>();
 			if (bOk && Owner)
 			{
 				const TSharedRef<FJsonObject> Payload = MakeShared<FJsonObject>();
 				Payload->SetStringField(TEXT("token"), Token);
-				Owner->CallRpc(TEXT("integrity_submit"), Payload, FDabdabaRpcComplete::CreateLambda([](const FDabdabaRpcResult& Answer)
+				Payload->SetStringField(TEXT("age_status"), StatusName(Age));
+				Owner->CallRpc(TEXT("integrity_submit"), Payload, FDabdabaRpcComplete::CreateWeakLambda(this, [this, Age](const FDabdabaRpcResult& Answer)
 				{
 					UE_CLOG(!Answer.bOk, LogDabdabaPlatform, Warning, TEXT("integrity_submit failed: %s"), *Answer.Reason);
+					UDabdabaBackendSubsystem* Backend = GetGameInstance()->GetSubsystem<UDabdabaBackendSubsystem>();
+					if (Answer.bOk && Backend && Age == EDabdabaAgeVerification::VerifiedAdult)
+					{
+						// The check may just have opened voice for this account.
+						Backend->RefreshProfile();
+					}
 				}));
 			}
 		}));
@@ -99,20 +106,37 @@ void UDabdabaIntegritySubsystem::RequestIntegrityTokenBP(const FString& Nonce, F
 
 EDabdabaAgeVerification UDabdabaIntegritySubsystem::Classify(bool bVerified, bool bSupervised, int32 AgeLower, int32 AgeUpper)
 {
-	if (bSupervised)
-	{
-		return EDabdabaAgeVerification::Supervised;
-	}
-	if (!bVerified)
+	if (!bVerified && !bSupervised)
 	{
 		return EDabdabaAgeVerification::Unknown;
 	}
 	if (AgeLower >= 18)
 	{
-		return EDabdabaAgeVerification::VerifiedAdult;
+		// A parent's word about a supervised account is not the proof that voice needs.
+		return bVerified ? EDabdabaAgeVerification::VerifiedAdult : EDabdabaAgeVerification::Unknown;
 	}
-	// A verified range that reaches below 18 (for example 16-17) is a minor; an empty range is not enough evidence.
-	return (AgeUpper > 0 && AgeUpper < 18) || (AgeLower > 0 && AgeLower < 18) ? EDabdabaAgeVerification::VerifiedMinor : EDabdabaAgeVerification::Unknown;
+	// A range wholly below 18, or a child account without a range. A range that only touches 18 proves nothing.
+	return (AgeUpper > 0 && AgeUpper < 18) || (bSupervised && AgeUpper <= 0) ? EDabdabaAgeVerification::Under18 : EDabdabaAgeVerification::Unknown;
+}
+
+const TCHAR* UDabdabaIntegritySubsystem::StatusName(EDabdabaAgeVerification Verification)
+{
+	switch (Verification)
+	{
+	case EDabdabaAgeVerification::VerifiedAdult: return TEXT("adult");
+	case EDabdabaAgeVerification::Under18: return TEXT("under_18");
+	default: return TEXT("unknown");
+	}
+}
+
+const TCHAR* UDabdabaIntegritySubsystem::NonceCode(EDabdabaAgeVerification Verification)
+{
+	switch (Verification)
+	{
+	case EDabdabaAgeVerification::VerifiedAdult: return TEXT("_a18");
+	case EDabdabaAgeVerification::Under18: return TEXT("_u18");
+	default: return TEXT("_unk");
+	}
 }
 
 void UDabdabaIntegritySubsystem::RefreshAgeSignals()
@@ -128,13 +152,18 @@ void UDabdabaIntegritySubsystem::RefreshAgeSignals()
 				AgeVerification = Result;
 				OnAgeVerificationChanged.Broadcast(Result);
 			}
-			ReportAgeSignal(Result, Lower, Upper);
+			if (Result == EDabdabaAgeVerification::Under18)
+			{
+				// Reported on its own as well, so it counts even on a phone without Play Integrity.
+				ReportAgeSignal(Result);
+			}
+			CheckApp();
 		}));
 	}
 #endif
 }
 
-void UDabdabaIntegritySubsystem::ReportAgeSignal(EDabdabaAgeVerification Verification, int32 AgeLower, int32 AgeUpper)
+void UDabdabaIntegritySubsystem::ReportAgeSignal(EDabdabaAgeVerification Verification)
 {
 	UDabdabaBackendSubsystem* Backend = GetGameInstance()->GetSubsystem<UDabdabaBackendSubsystem>();
 	if (!Backend)
@@ -142,11 +171,8 @@ void UDabdabaIntegritySubsystem::ReportAgeSignal(EDabdabaAgeVerification Verific
 		return;
 	}
 	const TSharedRef<FJsonObject> Payload = MakeShared<FJsonObject>();
-	static const TCHAR* Names[] = {TEXT("unknown"), TEXT("verified_adult"), TEXT("verified_minor"), TEXT("supervised")};
-	Payload->SetStringField(TEXT("status"), Names[static_cast<int32>(Verification)]);
-	Payload->SetNumberField(TEXT("age_lower"), AgeLower);
-	Payload->SetNumberField(TEXT("age_upper"), AgeUpper);
-	// The backend sets verified_adult (and so voice_eligible) only from this report; the client never decides it.
+	Payload->SetStringField(TEXT("status"), StatusName(Verification));
+	// This unsigned report can close an account, never open voice. The age range itself stays on the phone.
 	Backend->CallRpc(TEXT("account_age_signal"), Payload, FDabdabaRpcComplete::CreateWeakLambda(this, [](const FDabdabaRpcResult& Result)
 	{
 		if (!Result.bOk)

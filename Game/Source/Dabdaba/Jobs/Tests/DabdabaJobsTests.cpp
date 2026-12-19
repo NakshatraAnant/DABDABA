@@ -5,6 +5,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 #include "Character/DabdabaProgressionComponent.h"
+#include "Jobs/DabdabaGuideJob.h"
 #include "Jobs/DabdabaJobBase.h"
 #include "Jobs/DabdabaJobComponent.h"
 #include "Jobs/DabdabaJobSubsystem.h"
@@ -58,7 +59,8 @@ bool FDabdabaJobGatingTest::RunTest(const FString&)
 	TestFalse(TEXT("The player is told why"), Reason.IsEmpty());
 	TestFalse(TEXT("Guide work needs the site's licence"), Jobs->CanWorkAsGuide(TEXT("H999"), Reason));
 	TestTrue(TEXT("Every version-1 job has a class"), UDabdabaJobSubsystem::GetJobClass(DabdabaJobIds::AutoDriver) != nullptr
-		&& UDabdabaJobSubsystem::GetJobClass(DabdabaJobIds::StreetCourier) != nullptr);
+		&& UDabdabaJobSubsystem::GetJobClass(DabdabaJobIds::Courier) != nullptr
+		&& UDabdabaJobSubsystem::GetJobClass(DabdabaJobIds::Guide) != nullptr);
 	return true;
 }
 
@@ -77,6 +79,23 @@ bool FDabdabaMinigameTest::RunTest(const FString&)
 	Row.TaskMaxMarkupPercent = 50.f;
 	TestEqual(TEXT("A price never rounds below the legal floor"), DabdabaJobs::UnitPrice(15.0, 60.0, Row), 9);
 	TestEqual(TEXT("Nor above the ceiling"), DabdabaJobs::UnitPrice(15.0, 150.0, Row), 22);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FDabdabaGuideTest, "Dabdaba.Jobs.TourGuide", DabdabaLawTest::Flags)
+bool FDabdabaGuideTest::RunTest(const FString&)
+{
+	const TMap<FString, float> Heard = {{TEXT("stayed"), 60.f}, {TEXT("most"), 40.f}, {TEXT("passed_by"), 5.f}};
+	const TArray<FString> Counted = UDabdabaGuideJob::PickAttendees(Heard, 60.f, 0.6f, 8);
+	TestTrue(TEXT("Only those who listened count, longest first"), Counted.Num() == 2 && Counted[0] == TEXT("stayed") && Counted[1] == TEXT("most"));
+	TestEqual(TEXT("The group has a limit"), UDabdabaGuideJob::PickAttendees(Heard, 60.f, 0.6f, 1).Num(), 1);
+	TestEqual(TEXT("No talking, no visitors"), UDabdabaGuideJob::PickAttendees(Heard, 0.f, 0.6f, 8).Num(), 0);
+
+	const FString Text = TEXT("One. Two. Three. Four.");
+	TestEqual(TEXT("First stop"), UDabdabaGuideJob::PartForStop(Text, 0, 4), FString(TEXT("One.")));
+	TestEqual(TEXT("Last stop"), UDabdabaGuideJob::PartForStop(Text, 3, 4), FString(TEXT("Four.")));
+	TestEqual(TEXT("A short text repeats its last part"), UDabdabaGuideJob::PartForStop(TEXT("Only this."), 3, 4), FString(TEXT("Only this.")));
+	TestTrue(TEXT("No text is no crash"), UDabdabaGuideJob::PartForStop(FString(), 0, 4).IsEmpty());
 	return true;
 }
 

@@ -57,7 +57,7 @@ test('validation catches broken design rules', () => {
   const broken = structuredClone(sources);
   broken['fines.json'].offences.find((f) => f.id === 'no_helmet').fine = 300;
   broken['weapons.json'].firearms[0].damage = 20;
-  broken['store.json'].vip[0].xp_bonus_percent = 25;
+  broken['store.json'].vip[0].xp_bonus_percent = 1;
   broken['properties.json'].flats.pop();
   const errors = validate(broken);
   assert.ok(errors.some((e) => e.includes('no_helmet')));

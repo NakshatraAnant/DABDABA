@@ -107,10 +107,15 @@ void UDabdabaFactionComponent::RefreshFromProfile()
 
 void UDabdabaFactionComponent::SetMembership(EDabdabaFaction InFaction, int32 InRank)
 {
+	if (InFaction != Faction && bOnDuty)
+	{
+		// Duty ends while the old faction still counts, so a police shift closes the normal way and the weapons go back.
+		ServerSetOnDuty_Implementation(false);
+	}
 	Faction = InFaction;
 	Rank = InFaction == EDabdabaFaction::None ? 0 : FMath::Clamp(InRank, 1, 10);
 	RadioChannelId = InFaction == EDabdabaFaction::None ? FString() : FString::Printf(TEXT("faction_%s"), *FactionId(InFaction));
-	if (Faction == EDabdabaFaction::None && bOnDuty)
+	if (Faction == EDabdabaFaction::None)
 	{
 		SetOnDutyAuthority(false);
 	}

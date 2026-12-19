@@ -141,10 +141,7 @@ struct DABDABA_API FDabdabaPlayerProfile
 	UPROPERTY(BlueprintReadOnly, Category = "Profile")
 	int32 Level = 1;
 
-	UPROPERTY(BlueprintReadOnly, Category = "Profile")
-	bool bIsAdult = false;
-
-	/** Verified 18+ through platform age signals (DECISIONS.md D-035). Gates proximity voice. */
+	/** The backend has verified this player as 18+ (DECISIONS.md D-807). Gates proximity voice. */
 	UPROPERTY(BlueprintReadOnly, Category = "Profile")
 	bool bVoiceEligible = false;
 
@@ -175,6 +172,10 @@ struct DABDABA_API FDabdabaPlayerProfile
 
 	UPROPERTY(BlueprintReadOnly, Category = "Profile")
 	bool bLicenceSuspended = false;
+
+	/** Heritage sites where this player passed the mission and quiz, so may guide others. */
+	UPROPERTY(BlueprintReadOnly, Category = "Profile")
+	TArray<FName> GuidePlaces;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Profile")
 	int32 CivicReputation = 0;

@@ -38,7 +38,7 @@ UENUM(BlueprintType)
 enum class EDabdabaVoiceStatus : uint8
 {
 	Available,
-	/** No trusted proof of age yet (D-035, D-223). Everyone is here until a trusted check exists. */
+	/** The backend has no proof yet that this player is 18 or over (D-807). */
 	NeedsAgeCheck,
 	TurnedOff,
 	NoMicrophone,

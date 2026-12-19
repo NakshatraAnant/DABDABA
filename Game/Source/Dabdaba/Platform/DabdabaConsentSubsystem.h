@@ -27,9 +27,8 @@ public:
  * personalisation stay off until the player decides, and a new consent version asks again. During login the decision
  * is passed to UDabdabaBackendSubsystem::SubmitConsent so account_bootstrap records it with the account.
  *
- * DPDP section 9 forbids tracking anyone under 18. Analytics and ad personalisation are therefore on only while the
- * signed-in account's own profile says it is an adult, whatever was chosen; signed out or age unknown means off. The birth
- * year from the age gate goes straight to the backend and is never stored on the device.
+ * Accounts are 18+ only (D-803), so nobody is asked on a child's behalf (DPDP section 9). Nothing optional is collected
+ * while signed out. The birth year from the age gate goes straight to the backend and is never stored on the device.
  */
 UCLASS()
 class DABDABA_API UDabdabaConsentSubsystem : public UGameInstanceSubsystem
@@ -42,18 +41,8 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dabdaba|Privacy")
 	const FDabdabaConsentState& GetConsent() const { return Effective; }
 
-	/** May this player be asked about analytics and ads at all? False for minors and while the age is unknown. */
-	UFUNCTION(BlueprintPure, Category = "Dabdaba|Privacy")
-	bool CanOfferTracking() const;
-
-	/** The birth year typed at the age gate, kept in memory only until the account's profile arrives. */
-	void NoteDeclaredBirthYear(int32 BirthYear) { DeclaredBirthYear = BirthYear; }
-
-	/** The same rule as the server: adult for certain, even if the birthday is still to come this year. */
-	static bool IsAdultBirthYear(int32 BirthYear, int32 CurrentYear) { return BirthYear > 0 && CurrentYear - BirthYear - 1 >= 18; }
-
 	/** What may really be collected, given the choice and the account. */
-	static FDabdabaConsentState ComputeEffective(const FDabdabaConsentState& Wanted, bool bSignedIn, bool bIsAdult);
+	static FDabdabaConsentState ComputeEffective(const FDabdabaConsentState& Wanted, bool bSignedIn);
 
 	/** True when the player has decided on the current consent version. */
 	UFUNCTION(BlueprintPure, Category = "Dabdaba|Privacy")
@@ -84,5 +73,4 @@ private:
 	/** The signed-in account's own choice. */
 	FDabdabaConsentState Chosen;
 	FDabdabaConsentState Effective;
-	int32 DeclaredBirthYear = 0;
 };

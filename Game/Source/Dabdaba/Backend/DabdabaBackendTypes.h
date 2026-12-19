@@ -114,7 +114,6 @@ struct DABDABA_API FDabdabaAccountProfile
 
 	UPROPERTY(BlueprintReadOnly, Category = "Backend") FString UserId;
 	UPROPERTY(BlueprintReadOnly, Category = "Backend") int32 BirthYear = 0;
-	UPROPERTY(BlueprintReadOnly, Category = "Backend") bool bIsAdult = false;
 	UPROPERTY(BlueprintReadOnly, Category = "Backend") bool bVoiceEligible = false;
 	UPROPERTY(BlueprintReadOnly, Category = "Backend") int64 NewPlayerUntilUnix = 0;
 	UPROPERTY(BlueprintReadOnly, Category = "Backend") bool bConsentAnalytics = false;

@@ -56,6 +56,7 @@ function run(
 		if (kind === 'server' && userId) throw new DabdabaError('server_only');
 		const db = nkDb(nk);
 		if (kind === 'client' && !options.allowBanned && isBanned(db, userId, started)) throw new DabdabaError('banned');
+		if (kind === 'client' && !options.allowBanned && isClosedForAge(db, userId)) throw new DabdabaError('below_minimum_age');
 		const req = parsePayload(payload);
 		const call: Call = { ctx, nk, db, log, now: started, env: ctx.env || {}, userId, rpc };
 		const res = handler(call, req);
@@ -69,6 +70,11 @@ function run(
 export function isBanned(db: Db, userId: string, now: number): boolean {
 	const row = one(db, 'SELECT 1 AS b FROM bans WHERE user_id = $1 AND (until_ms IS NULL OR until_ms > $2)', [userId, now]);
 	return row !== null;
+}
+
+/** Accounts are 18+: an account Google Play reports as under 18 is closed, but its owner can still export or delete it. */
+export function isClosedForAge(db: Db, userId: string): boolean {
+	return one(db, 'SELECT 1 AS b FROM account_profiles WHERE user_id = $1 AND age_blocked', [userId]) !== null;
 }
 
 export function clientRpc(

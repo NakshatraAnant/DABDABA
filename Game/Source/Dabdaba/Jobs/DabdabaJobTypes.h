@@ -18,7 +18,7 @@ namespace DabdabaJobTables
 	inline const FName RowDefault(TEXT("default"));
 }
 
-/** Row names of the six version-1 jobs. */
+/** Row names of the version-1 jobs. */
 namespace DabdabaJobIds
 {
 	inline const FName AutoDriver(TEXT("auto_driver"));
@@ -27,6 +27,7 @@ namespace DabdabaJobIds
 	inline const FName Mechanic(TEXT("mechanic"));
 	inline const FName Police(TEXT("police_constable"));
 	inline const FName Courier(TEXT("street_courier"));
+	inline const FName Guide(TEXT("tour_guide"));
 }
 
 /** jobs.json "jobs". Pay columns are for the UI; Nakama computes every payment from the same source. */
@@ -42,6 +43,7 @@ struct DABDABA_API FDabdabaJobRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Jobs") bool bRequiresApplication = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Jobs") FString RequiresPermit;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Jobs") FString RequiresFaction;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Jobs") bool bRequiresGuideLicence = false;
 	/** The columns are missing when the source is null; this value means "no minimum". */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Jobs") int32 RequiresCivicRepMin = MIN_int32;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Jobs") int32 RequiresStreetRepMin = MIN_int32;
@@ -103,6 +105,15 @@ struct DABDABA_API FDabdabaJobRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Courier") float TaskHeatBonusPercentPerFirLevel = 0.f;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Courier") int32 TaskFirOnCaught = 0;
 
+	// Tour guide
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tour") int32 TaskPerStop = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tour") int32 TaskPerNpcVisitor = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tour") int32 TaskPerPlayerVisitor = 0;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tour") int32 TaskMaxVisitors = 8;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tour") int32 TaskMinStops = 3;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tour") int32 TaskMaxStops = 8;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tour") float TaskMinStopSeconds = 15.f;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Jobs") int32 XpPerTask = 0;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Jobs") FString Skill;
 	/** Vehicles row the job is done with; empty when any (or none) will do. */
@@ -134,7 +145,9 @@ enum class EDabdabaJobStage : uint8
 	/** Mechanic: waiting for the player customer to agree. */
 	AwaitingApproval,
 	Minigame,
-	OnDuty
+	OnDuty,
+	/** Guide: walking a group from stop to stop. */
+	Touring
 };
 
 /** Replicated to the worker only. */
@@ -168,8 +181,6 @@ struct DABDABA_API FDabdabaJobPayment
 	UPROPERTY(BlueprintReadOnly, Category = "Jobs") int64 Pay = 0;
 	UPROPERTY(BlueprintReadOnly, Category = "Jobs") int64 Tip = 0;
 	UPROPERTY(BlueprintReadOnly, Category = "Jobs") int32 Xp = 0;
-	/** Extra level XP from VIP. Skills do not get it. */
-	UPROPERTY(BlueprintReadOnly, Category = "Jobs") int32 XpBonus = 0;
 	UPROPERTY(BlueprintReadOnly, Category = "Jobs") bool bCapped = false;
 };
 

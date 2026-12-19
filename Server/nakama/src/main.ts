@@ -3,7 +3,7 @@
 // registered functions by reading InitModule's source (D-049). scripts/check-bundle.mjs verifies it.
 import { rpcAccountBootstrap, rpcAccountGetProfile, rpcAccountSetLimits, rpcAccountExportData, rpcAccountDeleteRequest, rpcAccountDeleteCancel, rpcAccountAgeSignal, rpcSrvPlaytimeHeartbeat, rpcSrvSetVerifiedAdult, rpcSrvProcessDeletions } from './rpc/account';
 import { rpcCharacterList, rpcCharacterCreate, rpcCharacterDelete, rpcNameCheck, rpcSrvCharacterSave, rpcSrvSessionValidate } from './rpc/characters';
-import { rpcFactionApply, rpcFactionApplications, rpcFactionReview, rpcFactionLeave, rpcFactionPromote, rpcFactionBankDeposit, rpcFactionBankWithdraw, rpcSrvFactionDuty, rpcSrvFactionSetRank } from './rpc/factions';
+import { rpcFactionApply, rpcFactionApplications, rpcFactionReview, rpcFactionLeave, rpcFactionPromote, rpcFactionRemove, rpcFactionMembers, rpcFactionLog, rpcFactionBankDeposit, rpcFactionBankWithdraw, rpcSrvFactionDuty, rpcSrvFactionSetRank } from './rpc/factions';
 import { rpcHistoryStartSession, rpcHistorySessionStatus, rpcHistoryProgress, rpcSrvHistorySessionTicket, rpcSrvHistoryComplete } from './rpc/history';
 import { rpcJobList, rpcSrvJobTask, rpcSrvPoliceBonus } from './rpc/jobs';
 import { rpcSrvChallanIssue, rpcChallanList, rpcChallanPay, rpcSrvLicenceGrant, rpcSrvLicenceCollect, rpcSrvVehicleSave, rpcSrvArrestRecord, rpcSrvBailPay, rpcSrvJailRelease, rpcSrvVehicleDocuments, rpcSrvRobberyPayout, rpcSrvHeatEvent } from './rpc/law';
@@ -13,6 +13,7 @@ import { rpcShopBuy, rpcInventoryList, rpcSrvInventoryList } from './rpc/shop';
 import { rpcReportPlayer, rpcBlockPlayer, rpcUnblockPlayer, rpcBlockList, rpcModQueue, rpcModAction, rpcSrvReportClip, rpcSrvModerationPoll, rpcSrvModGrant, beforeChannelMessageSend } from './rpc/social';
 import { rpcStoreCatalog, rpcStoreBuyCosmetic, rpcIapValidate, rpcPassStatus, rpcPassClaim, rpcVipClaimDaily, rpcAdsClaimReward, rpcSrvAdRewardsPending, rpcSrvIapRefund, rpcSrvPassXp, purchaseNotificationGoogle } from './rpc/store';
 import { rpcWalletGet, rpcBankDeposit, rpcBankWithdraw, rpcBankTransfer, rpcSrvCashTransfer, rpcSrvCharge, rpcSrvItemConsume } from './rpc/wallet';
+import { rpcSrvVoiceJoin, rpcSrvVoiceLeave, rpcVoiceIdentity } from './rpc/voice';
 import { nkDb } from './db';
 import { runMigrations } from './migrate';
 import { validateContent } from './domain/content';
@@ -44,6 +45,12 @@ function InitModule(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkrunt
 	initializer.registerRpc('faction_review', rpcFactionReview);
 	initializer.registerRpc('faction_leave', rpcFactionLeave);
 	initializer.registerRpc('faction_promote', rpcFactionPromote);
+	initializer.registerRpc('faction_remove', rpcFactionRemove);
+	initializer.registerRpc('faction_members', rpcFactionMembers);
+	initializer.registerRpc('faction_log', rpcFactionLog);
+	initializer.registerRpc('voice_identity', rpcVoiceIdentity);
+	initializer.registerRpc('srv_voice_join', rpcSrvVoiceJoin);
+	initializer.registerRpc('srv_voice_leave', rpcSrvVoiceLeave);
 	initializer.registerRpc('faction_bank_deposit', rpcFactionBankDeposit);
 	initializer.registerRpc('faction_bank_withdraw', rpcFactionBankWithdraw);
 	initializer.registerRpc('srv_faction_duty', rpcSrvFactionDuty);
@@ -108,7 +115,7 @@ function InitModule(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkrunt
 
 	initializer.registerRtBefore('ChannelMessageSend', beforeChannelMessageSend);
 	initializer.registerPurchaseNotificationGoogle(purchaseNotificationGoogle);
-	logger.info('%s', JSON.stringify({ event: 'module_ready', rpcs: 81 }));
+	logger.info('%s', JSON.stringify({ event: 'module_ready', rpcs: 87 }));
 }
 
 // Keeps InitModule in the bundle: nothing in the module calls it, Nakama does.

@@ -27,15 +27,15 @@ None of this code has been compiled yet, because this machine has no Unreal Engi
 ## 4. Founder settings
 
 1. **Privacy policy.** `PrivacyPolicyUrl` is `https://example.invalid/privacy`. Publish the policy, then set the real address under **Project Settings > Dabdaba Platform**. Until then the "Read the privacy policy" button is hidden on the consent screen and in Settings. Do not release to players without it.
-2. **Advertising id.** Confirm row 16 of `legal/DATA_INVENTORY.md`: rewarded ads bring the Android advertising id into scope.
-3. **AdMob.** The app uses Google's public sample ids. Replace `AdMobAppId` and `RewardedAdUnitId` in the same settings page before release. Keep the maximum ad rating at Teen.
+2. **Ads are off** (decision D-805). Leave **Include Rewarded Ads** unticked on the same settings page. After the first Android build, prove that the advertising id is really gone: run `aapt2 dump permissions <app>.apk` from the Android build tools and check that `com.google.android.gms.permission.AD_ID` is not in the list.
+3. To turn ads on one day: rewrite row 16 of `legal/DATA_INVENTORY.md` and the Play forms, replace `AdMobAppId` and `RewardedAdUnitId` (Google's public sample ids now), tick the setting, build, set `DABDABA_REWARDED_ADS=on` on Nakama, then set the remote config key `ads.rewarded_enabled` to true. All of them are needed.
 
 ## 5. Firebase and Play services
 
 1. Create the Firebase project and download `google-services.json` to `Game/Build/Android/google-services.json`. Do not commit it.
 2. Turn on the Play Integrity API in the linked Google Cloud project, set `CloudProjectNumber` in Dabdaba Platform settings, and give Nakama `GOOGLE_PLAY_PACKAGE_NAME`, `GOOGLE_IAP_CLIENT_EMAIL` and `GOOGLE_IAP_PRIVATE_KEY`. Without them the app check is skipped.
 3. Remote config keys the game reads include `city_address_<server id>` (the address of each city server) and `content_overrides`. Game servers read the same values from the file named in `DABDABA_REMOTE_CONFIG_FILE`.
-4. On a phone, sign in with a test account aged 16 or 17. Confirm in Firebase DebugView that no analytics events arrive, and that the consent screen shows no analytics or ads choice. Then sign out of an adult account and confirm events stop.
+4. On a phone, type a birth year 17 years ago. Confirm that the game refuses, that nothing was saved in Nakama, and that typing an older year straight afterwards does not get round it. Then sign in as an adult, agree to analytics, see events in Firebase DebugView, sign out and confirm they stop.
 
 ## 6. Purchases (needs a licence tester)
 
@@ -54,7 +54,27 @@ None of this code has been compiled yet, because this machine has no Unreal Engi
 
 ## 8. Voice
 
-Voice is off for everyone (decision D-223), and the settings page and HUD say so. To turn it on later, three things are needed: an age check that the backend itself verifies, a backend call that issues voice room tokens, and an Epic Online Services product for the `EOSVoiceChat` plugin. Voice must stay limited to verified adults.
+The code is ready, but voice stays off until you do these steps. Only players verified as 18 or over ever get in. It is free, but you must accept Epic's terms yourself.
+
+1. In the Epic Developer Portal, create an organisation, a product and one deployment for each environment (test, live).
+2. Create **two clients**. One for Nakama: type *Trusted Server*, with the voice feature (`createRoomToken`, `removeParticipant`) and the Connect permission to look up external accounts of any user. One for the phone: type *Peer2Peer* or *Game Client*, with Connect only.
+3. Under **Identity Providers**, add **OpenID**. Type: *UserInfo endpoint*. Address: `https://<your Nakama address>/v2/rpc/voice_identity?unwrap`. Account field: `sub`. The address must be public and use HTTPS.
+4. Put the server client in Nakama's secrets: `EOS_DEPLOYMENT_ID`, `EOS_CLIENT_ID`, `EOS_CLIENT_SECRET`. Restart Nakama.
+5. Put the phone client in `Game/Platforms/Android/Config/AndroidEngine.ini`. Git ignores this file. Anyone can read these values out of an app, so never use the server client here:
+
+   ```ini
+   [EOSVoiceChat]
+   ProductId=
+   SandboxId=
+   DeploymentId=
+   ClientId=
+   ClientSecret=
+   ```
+
+6. Compile. If `EOSShared` or `EOSSDK` is reported as an unknown module, turn on the **EOS Shared** plugin in the editor.
+7. **Verify an adult.** Google Play's age signal works only in some countries and may answer nothing in India. Until it does, support checks a player and calls `srv_set_verified_adult` from the Nakama console. Decide with your lawyer what proof support may look at, and do not keep it.
+8. On two phones with verified accounts, stand 3, 12 and 30 m apart and try whisper, talk and shout. Then mute one account from the moderation panel: its voice must stop within half a minute.
+9. With a third account that is not verified, check that the microphone is never asked for and that the Epic portal shows no new user.
 
 ## 9. Assets to make
 

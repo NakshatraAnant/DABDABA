@@ -14,6 +14,7 @@
 #include "Net/DabdabaPlayerController.h"
 #include "Net/DabdabaPlayerState.h"
 #include "Phone/DabdabaPhoneComponent.h"
+#include "Platform/DabdabaAdsSubsystem.h"
 #include "Platform/DabdabaConsentSubsystem.h"
 #include "Platform/DabdabaGraphicsTierSubsystem.h"
 #include "Platform/DabdabaPlatformTypes.h"
@@ -54,22 +55,6 @@ const TCHAR* UDabdabaSettingsApp::PageId(EDabdabaSettingsPage InPage)
 	case EDabdabaSettingsPage::Account: return TEXT("Account");
 	default: return TEXT("Credits");
 	}
-}
-
-bool UDabdabaSettingsApp::IsPin(const FString& Text)
-{
-	if (Text.Len() < 4 || Text.Len() > 6)
-	{
-		return false;
-	}
-	for (const TCHAR Each : Text)
-	{
-		if (Each < TEXT('0') || Each > TEXT('9'))
-		{
-			return false;
-		}
-	}
-	return true;
 }
 
 void UDabdabaSettingsApp::SwapControls(FDabdabaClientPrefs& Prefs, bool bVehicle, FName Place, FName NewAction)
@@ -281,7 +266,7 @@ UWidget* UDabdabaSettingsApp::BuildVoice(const FDabdabaUI& UI)
 	const UDabdabaVoiceSubsystem* Voice = Sub<UDabdabaVoiceSubsystem>();
 	const EDabdabaVoiceStatus VoiceStatus = Voice ? Voice->GetStatus() : EDabdabaVoiceStatus::NotConnected;
 	const bool bReady = VoiceStatus == EDabdabaVoiceStatus::Available;
-	// D-223: voice stays off until an adult is verified and a server is connected, and the reason is always said here.
+	// Voice is for verified adults in a connected room (D-807); the reason it is off is always said here.
 	TArray<FDabdabaItem> Rows = { UI.Marked(UI.Row({ FDabdabaItem(UI.Icon(bReady ? EDabdabaShape::Mic : EDabdabaShape::MicOff, bReady ? EDabdabaUIColour::Teal : EDabdabaUIColour::Saffron, 22.f), 0.f, HAlign_Center, VAlign_Center),
 		FDabdabaItem(UI.Para(DabdabaText::Get(UDabdabaVoiceSubsystem::GetStatusKey(VoiceStatus)), EDabdabaUIColour::Paper, 15.f), 1.f) }), bReady ? EDabdabaUIColour::Teal : EDabdabaUIColour::Saffron),
 		UI.Small(DabdabaText::Get(TEXT("Settings.VoiceRule"))) };
@@ -332,14 +317,10 @@ UWidget* UDabdabaSettingsApp::BuildPrivacy(const FDabdabaUI& UI)
 			Redraw();
 		};
 		Rows.Add(UI.Toggle(DabdabaText::Get(TEXT("Consent.Crash")), Now.bCrashReports, [Set](bool bOn) { Set([bOn](FDabdabaConsentState& Each) { Each.bCrashReports = bOn; }); }));
-		if (Consent->CanOfferTracking())
+		Rows.Add(UI.Toggle(DabdabaText::Get(TEXT("Consent.Analytics")), Now.bAnalytics, [Set](bool bOn) { Set([bOn](FDabdabaConsentState& Each) { Each.bAnalytics = bOn; }); }));
+		if (const UDabdabaAdsSubsystem* Ads = Sub<UDabdabaAdsSubsystem>(); Ads && Ads->IsEnabled())
 		{
-			Rows.Add(UI.Toggle(DabdabaText::Get(TEXT("Consent.Analytics")), Now.bAnalytics, [Set](bool bOn) { Set([bOn](FDabdabaConsentState& Each) { Each.bAnalytics = bOn; }); }));
 			Rows.Add(UI.Toggle(DabdabaText::Get(TEXT("Consent.Ads")), Now.bPersonalisedAds, [Set](bool bOn) { Set([bOn](FDabdabaConsentState& Each) { Each.bPersonalisedAds = bOn; }); }));
-		}
-		else
-		{
-			Rows.Add(UI.Small(DabdabaText::Get(TEXT("Consent.MinorNote"))));
 		}
 	}
 	if (UDabdabaPlatformSettings::Get()->HasPrivacyPolicy())
@@ -381,22 +362,10 @@ UWidget* UDabdabaSettingsApp::BuildLimits(const FDabdabaUI& UI)
 	return UI.Column({
 		UI.Para(DabdabaText::Format(TEXT("Settings.PlayedToday"), Profile.PlaytimeTodaySeconds / 3600, Profile.PlaytimeTodaySeconds % 3600 / 60), EDabdabaUIColour::Paper),
 		UI.Choice(DabdabaText::Get(TEXT("Settings.DailyLimit")), Labels, Chosen, [this](int32 Pick) { const int32 Minutes[] = { 0, 60, 120, 180, 240 }; LimitMinutes = Minutes[Pick]; Redraw(); }),
-		UI.Para(DabdabaText::Get(TEXT("Settings.PinHelp"))),
-		UI.Input(DabdabaText::Get(TEXT("Settings.Pin")), Pin, [this](const FString& Text) { Pin = Text; }, 6, true),
 		UI.Button(DabdabaText::Get(TEXT("Settings.SaveLimit")), [this]()
 		{
-			if (!Pin.IsEmpty() && !IsPin(Pin))
-			{
-				SetStatus(DabdabaText::Get(TEXT("Settings.BadPin")), true);
-				return;
-			}
 			const TSharedRef<FJsonObject> Payload = MakeShared<FJsonObject>();
 			Payload->SetNumberField(TEXT("daily_limit_minutes"), LimitMinutes);
-			if (!Pin.IsEmpty())
-			{
-				Payload->SetStringField(TEXT("parental_pin"), Pin);
-			}
-			Pin.Reset();
 			CallRpc(TEXT("account_set_limits"), Payload, [this](const FJsonObject&)
 			{
 				SetStatus(DabdabaText::Get(TEXT("Settings.LimitSaved")), false);

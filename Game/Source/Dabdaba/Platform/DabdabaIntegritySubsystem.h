@@ -15,8 +15,8 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FDabdabaAgeVerificationChanged, EDab
 
 /**
  * Trust signals from Google Play at login: a Play Integrity token for the backend to check (docs/02 anti-cheat table,
- * "Modified apps") and Play age signals. A signal from the phone can only take voice away: granting it needs proof that
- * the backend checks itself, so voice is off for everyone until then (DECISIONS.md D-035, D-223).
+ * "Modified apps") and Play age signals. The age answer is added to the nonce that Google signs into the token, so
+ * the backend knows that a genuine, unmodified game read it. Only that opens voice (DECISIONS.md D-808).
  */
 UCLASS()
 class DABDABA_API UDabdabaIntegritySubsystem : public UGameInstanceSubsystem
@@ -32,7 +32,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Dabdaba|Integrity", meta = (DisplayName = "Request Integrity Token"))
 	void RequestIntegrityTokenBP(const FString& Nonce, FDabdabaIntegrityTokenReadyDynamic OnReady);
 
-	/** Asks Play for age signals and reports the result to the backend (account_age_signal). */
+	/** Asks Play for age signals, then sends the integrity token with the answer signed into it. */
 	UFUNCTION(BlueprintCallable, Category = "Dabdaba|Integrity")
 	void RefreshAgeSignals();
 
@@ -45,6 +45,11 @@ public:
 	/** Maps the platform signal to the game's verification: an age range wholly 18+ is an adult. */
 	static EDabdabaAgeVerification Classify(bool bVerified, bool bSupervised, int32 AgeLower, int32 AgeUpper);
 
+	/** "unknown", "adult" or "under_18", as the backend expects. */
+	static const TCHAR* StatusName(EDabdabaAgeVerification Verification);
+	/** Four characters added to the nonce (AGE_CODES in Server/nakama/src/rpc/integrity.ts); four keep it valid base64. */
+	static const TCHAR* NonceCode(EDabdabaAgeVerification Verification);
+
 private:
 	UFUNCTION()
 	void HandleLogin(EDabdabaLoginState NewState, const FString& Reason);
@@ -52,7 +57,7 @@ private:
 	/** Nonce from Nakama, token from Google, answer back to Nakama. Failures never stop the player. */
 	void CheckApp();
 
-	void ReportAgeSignal(EDabdabaAgeVerification Verification, int32 AgeLower, int32 AgeUpper);
+	void ReportAgeSignal(EDabdabaAgeVerification Verification);
 
 	EDabdabaAgeVerification AgeVerification = EDabdabaAgeVerification::Unknown;
 };

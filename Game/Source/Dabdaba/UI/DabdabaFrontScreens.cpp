@@ -12,6 +12,7 @@
 #include "Net/DabdabaServerTravelSubsystem.h"
 #include "Platform/DabdabaConsentSubsystem.h"
 #include "Platform/DabdabaPlatformTypes.h"
+#include "Platform/DabdabaAdsSubsystem.h"
 #include "Platform/DabdabaRemoteConfigSubsystem.h"
 #include "UI/DabdabaClientSettings.h"
 #include "UI/DabdabaCreatorScreen.h"
@@ -20,7 +21,8 @@
 namespace
 {
 	FText PendingTitleProblem;
-	constexpr int32 MinimumAge = 16;
+	/** Accounts are 18+ (D-803); the content rating is 16+. */
+	constexpr int32 MinimumAge = 18;
 
 	/** The address of a city server, from remote config. Empty uses the default in the network settings. */
 	FString CityAddressFor(const UDabdabaRemoteConfigSubsystem* Config, const FString& ServerId)
@@ -254,6 +256,12 @@ bool UDabdabaAgeGateScreen::IsPlausibleYear(const FString& Text, int32 CurrentYe
 	return OutYear >= CurrentYear - 120 && OutYear <= CurrentYear;
 }
 
+bool UDabdabaAgeGateScreen::IsOldEnough(int32 BirthYear, int32 CurrentYear)
+{
+	// Only the year is asked, so someone turning 18 this year joins from 1 January.
+	return CurrentYear - BirthYear - 1 >= MinimumAge;
+}
+
 void UDabdabaAgeGateScreen::Submit()
 {
 	int32 Year = 0;
@@ -262,8 +270,8 @@ void UDabdabaAgeGateScreen::Submit()
 		SetStatus(DabdabaText::Get(TEXT("Age.BadYear")), true);
 		return;
 	}
-	// Someone who cannot have turned 16 yet stops here, before any consent is asked or data sent. The server checks again.
-	if (FDateTime::UtcNow().GetYear() - Year < MinimumAge)
+	// Anyone who may still be 17 stops here, before any consent is asked or data sent. The server checks again.
+	if (!IsOldEnough(Year, (FDateTime::UtcNow() + FTimespan::FromMinutes(330)).GetYear()))
 	{
 		bRefused = true;
 		YearText.Reset();
@@ -271,11 +279,6 @@ void UDabdabaAgeGateScreen::Submit()
 		return;
 	}
 	UDabdabaBackendSubsystem* Backend = Sub<UDabdabaBackendSubsystem>();
-	if (UDabdabaConsentSubsystem* Consent = Sub<UDabdabaConsentSubsystem>())
-	{
-		// First, because SubmitAgeGate opens the consent screen straight away.
-		Consent->NoteDeclaredBirthYear(Year);
-	}
 	if (Backend && !Backend->SubmitAgeGate(Year))
 	{
 		SetStatus(DabdabaText::Get(TEXT("Age.BadYear")), true);
@@ -313,24 +316,13 @@ void UDabdabaConsentScreen::Submit(bool bAnalyticsOn, bool bCrashOn, bool bAdsOn
 	}
 }
 
-bool UDabdabaConsentScreen::CanTrack() const
-{
-	const UDabdabaConsentSubsystem* Consent = Sub<UDabdabaConsentSubsystem>();
-	return Consent && Consent->CanOfferTracking();
-}
-
 UWidget* UDabdabaConsentScreen::Build(const FDabdabaUI& UI)
 {
 	TArray<FDabdabaItem> Options;
-	if (CanTrack())
+	Options.Add(UI.Toggle(DabdabaText::Get(TEXT("Consent.Analytics")), bAnalytics, [this](bool b) { bAnalytics = b; Redraw(); }));
+	if (const UDabdabaAdsSubsystem* Ads = Sub<UDabdabaAdsSubsystem>(); Ads && Ads->IsEnabled())
 	{
-		Options.Add(UI.Toggle(DabdabaText::Get(TEXT("Consent.Analytics")), bAnalytics, [this](bool b) { bAnalytics = b; Redraw(); }));
 		Options.Add(UI.Toggle(DabdabaText::Get(TEXT("Consent.Ads")), bAds, [this](bool b) { bAds = b; Redraw(); }));
-	}
-	else
-	{
-		// Under 18 nothing is tracked, so there is nothing to ask (DPDP section 9).
-		Options.Add(UI.Small(DabdabaText::Get(TEXT("Consent.MinorNote"))));
 	}
 	Options.Add(UI.Toggle(DabdabaText::Get(TEXT("Consent.Crash")), bCrash, [this](bool b) { bCrash = b; Redraw(); }));
 	Options.Add(UI.Small(DabdabaText::Get(TEXT("Consent.Change"))));

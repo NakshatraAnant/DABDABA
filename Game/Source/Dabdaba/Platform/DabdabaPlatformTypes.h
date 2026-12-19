@@ -48,11 +48,11 @@ struct DABDABA_API FDabdabaConsentState
 UENUM(BlueprintType)
 enum class EDabdabaAgeVerification : uint8
 {
-	/** No platform signal: voice stays off (D-035). */
+	/** Google Play gave no usable answer, which is normal in many places. */
 	Unknown,
 	VerifiedAdult,
-	VerifiedMinor,
-	Supervised
+	/** The account belongs to someone under 18: the backend closes it (D-803). */
+	Under18
 };
 
 /**
@@ -68,6 +68,13 @@ public:
 	virtual FName GetCategoryName() const override { return TEXT("Game"); }
 
 	static const UDabdabaPlatformSettings* Get() { return GetDefault<UDabdabaPlatformSettings>(); }
+
+	/**
+	 * Puts Google Mobile Ads into the Android build. Off for launch (D-805), so the library is not even there. Turning
+	 * ads on needs this, the remote-config switch ads.rewarded_enabled and DABDABA_REWARDED_ADS=on on the backend.
+	 */
+	UPROPERTY(Config, EditAnywhere, Category = "Ads")
+	bool bIncludeRewardedAds = false;
 
 	/** Google's public sample ids until the real AdMob account exists (docs/manual/WS-G.md). */
 	UPROPERTY(Config, EditAnywhere, Category = "Ads")

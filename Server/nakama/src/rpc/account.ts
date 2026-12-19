@@ -1,32 +1,23 @@
-// Accounts: age gate and DPDP consent, profile, daily play-time limits with a parental PIN
+// Accounts: age gate and DPDP consent, profile, daily play-time limits
 // (2026 Online Gaming Rules), data export and deletion (DPDP Act), verified-adult flag (D-035).
 import { Call, clientRpc, serverRpc } from '../handler';
 import { Db, json, num, one, str } from '../db';
 import { fail } from '../errors';
-import { Payload, optString, reqBool, reqInt, reqObject, reqString, reqUuid, reqEnum } from '../validate';
+import { Payload, reqBool, reqInt, reqObject, reqString, reqUuid, reqEnum } from '../validate';
 import { getProfile, listCharacters, profileView, requireProfile, isNewPlayer, playtimeToday } from '../repo';
-import { isAdult, meetsMinimumAge } from '../domain/age';
+import { meetsMinimumAge } from '../domain/age';
 import { istDay, istYear, DAY_MS } from '../domain/time';
-import { sha256Hex, safeEqual } from '../domain/crypto';
 
 const CONSENT_KEYS = ['analytics', 'crash_reports', 'personalised_ads'];
-const PIN_RE = /^[0-9]{4,6}$/;
-const PIN_MAX_FAILURES = 5;
-const PIN_LOCK_MS = 15 * 60 * 1000;
 /** Grace period before an account deletion runs, so a mistaken request can be cancelled. */
 export const DELETION_GRACE_MS = 7 * DAY_MS;
 /** Longest accepted heartbeat; the dedicated server sends one every minute. */
 const MAX_HEARTBEAT_S = 300;
 
-function readConsents(req: Payload, adult: boolean): { [k: string]: boolean } {
+function readConsents(req: Payload): { [k: string]: boolean } {
 	const raw = reqObject(req, 'consents');
 	const out: { [k: string]: boolean } = {};
 	for (const k of CONSENT_KEYS) out[k] = raw[k] === true;
-	// No tracking and no personalised advertising for players who may be minors (DPDP Act s.9).
-	if (!adult) {
-		out.analytics = false;
-		out.personalised_ads = false;
-	}
 	return out;
 }
 
@@ -36,7 +27,7 @@ function bootstrap(call: Call, req: Payload): { [k: string]: unknown } {
 	const consentVersion = reqString(req, 'consent_version', 32);
 	// Under-age sign-ups are refused before anything about them is stored.
 	if (!meetsMinimumAge(birthYear, year)) fail('below_minimum_age');
-	const consents = readConsents(req, isAdult(birthYear, year));
+	const consents = readConsents(req);
 	const existing = getProfile(call.db, call.userId);
 	if (existing && existing.birth_year !== birthYear) fail('birth_year_locked');
 	if (!existing) {
@@ -69,51 +60,10 @@ function getProfileRpc(call: Call): { [k: string]: unknown } {
 	return { profile: profileView(call.db, requireProfile(call.db, call.userId), call.now) };
 }
 
-export function hashPin(pin: string, salt: string): string {
-	return sha256Hex(`${salt}:${pin}`);
-}
-
 function setLimits(call: Call, req: Payload): { [k: string]: unknown } {
-	const p = requireProfile(call.db, call.userId);
+	requireProfile(call.db, call.userId);
 	const minutes = reqInt(req, 'daily_limit_minutes', 0, 1440);
-	const pin = optString(req, 'parental_pin', 6);
-	const newPin = optString(req, 'new_parental_pin', 6);
-	if (pin !== null && !PIN_RE.test(pin)) fail('bad_payload', 'parental_pin');
-	if (newPin !== null && !PIN_RE.test(newPin)) fail('bad_payload', 'new_parental_pin');
-
-	let salt = p.parental_pin_salt;
-	let hash = p.parental_pin_hash;
-	if (p.has_pin) {
-		if (p.pin_locked_until_ms > call.now) fail('pin_locked');
-		if (pin === null) fail('pin_required');
-		if (!safeEqual(hashPin(pin, p.parental_pin_salt), p.parental_pin_hash)) {
-			const failures = p.pin_failures + 1;
-			const lockUntil = failures >= PIN_MAX_FAILURES ? call.now + PIN_LOCK_MS : 0;
-			call.db.exec('UPDATE account_profiles SET pin_failures = $2, pin_locked_until_ms = $3 WHERE user_id = $1', [
-				call.userId,
-				failures >= PIN_MAX_FAILURES ? 0 : failures,
-				lockUntil,
-			]);
-			call.log.warn('parental_pin_wrong', { failures });
-			fail(lockUntil > 0 ? 'pin_locked' : 'pin_wrong');
-		}
-		if (newPin !== null) {
-			salt = call.nk.uuidv4();
-			hash = hashPin(newPin, salt);
-		}
-	} else {
-		// No PIN yet: whoever sets limits may set one (parent at the child's phone).
-		const first = newPin !== null ? newPin : pin;
-		if (first !== null) {
-			salt = call.nk.uuidv4();
-			hash = hashPin(first, salt);
-		}
-	}
-	call.db.exec(
-		`UPDATE account_profiles SET daily_limit_s = $2, parental_pin_hash = nullif($3, ''), parental_pin_salt = nullif($4, ''),
-			pin_failures = 0, pin_locked_until_ms = 0, updated_ms = $5 WHERE user_id = $1`,
-		[call.userId, minutes * 60, hash, salt, call.now],
-	);
+	call.db.exec('UPDATE account_profiles SET daily_limit_s = $2, updated_ms = $3 WHERE user_id = $1', [call.userId, minutes * 60, call.now]);
 	return { profile: profileView(call.db, requireProfile(call.db, call.userId), call.now) };
 }
 
@@ -141,7 +91,7 @@ export function collectExport(db: Db, userId: string): { [k: string]: unknown } 
 					birth_year: p.birth_year,
 					verified_adult: p.verified_adult,
 					daily_limit_s: p.daily_limit_s,
-					parental_pin_set: p.has_pin,
+					closed_for_age: p.age_blocked,
 					total_playtime_s: p.total_playtime_s,
 					strikes: p.strikes,
 					created_ms: p.created_ms,
@@ -168,6 +118,9 @@ export function collectExport(db: Db, userId: string): { [k: string]: unknown } 
 		property: q('SELECT server_id, flat_id, character_id, price, bought_ms FROM property_ownership WHERE character_id IN (SELECT jsonb_array_elements_text($1::jsonb))', [owners]),
 		tenancies: q('SELECT server_id, room_id, character_id, paid_until_ms FROM tenancies WHERE character_id IN (SELECT jsonb_array_elements_text($1::jsonb))', [owners]),
 		factions: q('SELECT character_id, faction_id, server_id, rank, joined_ms FROM faction_members WHERE character_id IN (SELECT jsonb_array_elements_text($1::jsonb))', [owners]),
+		faction_log: q('SELECT server_id, faction_id, action, old_rank, new_rank, created_ms FROM faction_log WHERE target_id IN (SELECT jsonb_array_elements_text($1::jsonb)) ORDER BY id', [owners]),
+		guide_licences: q('SELECT place_id, knowledge, licensed, updated_ms FROM guide_licences WHERE user_id = $1', [userId]),
+		guide_visits: q('SELECT place_id, day FROM guide_visits WHERE guide_user_id = $1 OR visitor_user_id = $1', [userId]),
 		purchases: q('SELECT id, sku, status, granted::text AS granted, created_ms, refunded_ms FROM purchases WHERE user_id = $1', [userId]),
 		cosmetics: q('SELECT cosmetic_id, source, revoked, created_ms FROM cosmetics_owned WHERE user_id = $1', [userId]),
 		season_pass: q('SELECT season, premium, xp FROM season_pass WHERE user_id = $1', [userId]),
@@ -234,6 +187,7 @@ export function eraseUser(db: Db, nk: nkruntime.Nakama, userId: string, now: num
 	db.exec('DELETE FROM blocks WHERE user_id = $1 OR target_user_id = $1', [userId]);
 	db.exec('DELETE FROM history_badges WHERE user_id = $1', [userId]);
 	db.exec('DELETE FROM guide_licences WHERE user_id = $1', [userId]);
+	db.exec('DELETE FROM guide_visits WHERE guide_user_id = $1 OR visitor_user_id = $1', [userId]);
 	db.exec('DELETE FROM history_completions WHERE user_id = $1', [userId]);
 	db.exec('DELETE FROM cosmetics_owned WHERE user_id = $1', [userId]);
 	db.exec("UPDATE reports SET details = '', chat_excerpt = '', chat_log = NULL WHERE reporter_user_id = $1", [userId]);
@@ -264,6 +218,8 @@ export function purgeExpired(db: Db, now: number): { [k: string]: number } {
 	out.moderation = db.exec('DELETE FROM moderation_actions a WHERE a.created_ms < $1 AND NOT EXISTS (SELECT 1 FROM account_profiles p WHERE p.user_id = a.target_user_id)', [before(365)]);
 	out.data_requests = db.exec("DELETE FROM data_requests WHERE completed_ms < $1 AND status <> 'scheduled'", [before(365)]);
 	out.integrity = db.exec('DELETE FROM integrity_checks WHERE greatest(nonce_ms, coalesce(checked_ms, 0)) < $1', [before(30)]);
+	out.faction_log = db.exec('DELETE FROM faction_log WHERE created_ms < $1', [before(365)]);
+	out.guide_visits = db.exec('DELETE FROM guide_visits WHERE created_ms < $1', [before(7)]);
 	out.moderation_events = db.exec('DELETE FROM moderation_events WHERE created_ms < $1', [before(30)]);
 	return out;
 }
@@ -308,26 +264,29 @@ function heartbeat(call: Call, req: Payload): { [k: string]: unknown } {
 	};
 }
 
-const AGE_STATUSES = ['unknown', 'verified_adult', 'verified_minor', 'supervised'] as const;
+const AGE_STATUSES = ['unknown', 'adult', 'under_18'] as const;
 
 /**
- * The phone's report of Google Play's age signal. A modified client can send anything, so a report
- * may only take adult features away. It never turns verified_adult on: that needs proof the backend
- * can check itself (srv_set_verified_adult). The ages in the payload are neither stored nor logged.
+ * The phone's report of Google Play's age signal. A modified client can send anything, so this report may only
+ * take things away: "under_18" closes the account (accounts are 18+, D-803). Being an adult is proved through
+ * integrity_submit, where Google signs the answer. The ages themselves are neither sent, stored nor logged.
  */
 function ageSignal(call: Call, req: Payload): { [k: string]: unknown } {
 	const status = reqEnum(req, 'status', AGE_STATUSES);
 	requireProfile(call.db, call.userId);
-	if (status === 'verified_minor' || status === 'supervised') {
-		call.db.exec('UPDATE account_profiles SET verified_adult = false, updated_ms = $2 WHERE user_id = $1 AND verified_adult', [call.userId, call.now]);
-	}
+	if (status === 'under_18') closeForAge(call.db, call.userId, call.now);
 	return { profile: profileView(call.db, requireProfile(call.db, call.userId), call.now) };
+}
+
+/** Closes an account that Google Play says belongs to someone under 18. Support can reopen it (srv_set_verified_adult). */
+export function closeForAge(db: Db, userId: string, now: number): void {
+	db.exec('UPDATE account_profiles SET verified_adult = false, age_blocked = true, updated_ms = $2 WHERE user_id = $1', [userId, now]);
 }
 
 function setVerifiedAdult(call: Call, req: Payload): { [k: string]: unknown } {
 	const userId = reqUuid(req, 'user_id');
 	const verified = reqBool(req, 'verified');
-	const n = call.db.exec('UPDATE account_profiles SET verified_adult = $2, updated_ms = $3 WHERE user_id = $1', [userId, verified, call.now]);
+	const n = call.db.exec('UPDATE account_profiles SET verified_adult = $2, age_blocked = age_blocked AND NOT $2, updated_ms = $3 WHERE user_id = $1', [userId, verified, call.now]);
 	if (n === 0) fail('profile_missing');
 	call.log.info('verified_adult_set', { target: userId, verified });
 	const p = requireProfile(call.db, userId);

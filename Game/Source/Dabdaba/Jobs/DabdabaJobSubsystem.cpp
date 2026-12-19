@@ -12,6 +12,7 @@
 #include "Jobs/DabdabaAutoDriverJob.h"
 #include "Jobs/DabdabaCourierJob.h"
 #include "Jobs/DabdabaDeliveryJob.h"
+#include "Jobs/DabdabaGuideJob.h"
 #include "Jobs/DabdabaJobComponent.h"
 #include "Jobs/DabdabaMechanicJob.h"
 #include "Jobs/DabdabaPoliceJob.h"
@@ -37,6 +38,7 @@ TSubclassOf<UDabdabaJobBase> UDabdabaJobSubsystem::GetJobClass(FName JobId)
 	if (JobId == DabdabaJobIds::Mechanic) return UDabdabaMechanicJob::StaticClass();
 	if (JobId == DabdabaJobIds::Police) return UDabdabaPoliceJob::StaticClass();
 	if (JobId == DabdabaJobIds::Courier) return UDabdabaCourierJob::StaticClass();
+	if (JobId == DabdabaJobIds::Guide) return UDabdabaGuideJob::StaticClass();
 	return nullptr;
 }
 
@@ -49,6 +51,7 @@ dabdaba::rules::EJobGate UDabdabaJobSubsystem::CheckGates(const ADabdabaCharacte
 		Candidate.bLicenceSuspended = Profile->bLicenceSuspended;
 		Candidate.StreetRep = Profile->StreetReputation;
 		Candidate.CivicRep = Profile->CivicReputation;
+		Candidate.bGuideLicence = Profile->GuidePlaces.Num() > 0;
 		for (const EDabdabaLicenceClass Licence : Profile->Licences)
 		{
 			switch (Licence)
@@ -165,7 +168,6 @@ void UDabdabaJobSubsystem::ReportTask(ADabdabaCharacter* Character, FName JobId,
 			if (Result.Payload->TryGetNumberField(TEXT("tip"), Number)) Payment.Tip = FMath::RoundToInt64(Number);
 			if (Result.Payload->TryGetNumberField(TEXT("player_tip"), Number)) Payment.Tip += FMath::RoundToInt64(Number);
 			if (Result.Payload->TryGetNumberField(TEXT("xp"), Number)) Payment.Xp = FMath::RoundToInt32(Number);
-			if (Result.Payload->TryGetNumberField(TEXT("xp_bonus"), Number)) Payment.XpBonus = FMath::RoundToInt32(Number);
 			Result.Payload->TryGetBoolField(TEXT("capped"), Payment.bCapped);
 		}
 		else
@@ -177,7 +179,7 @@ void UDabdabaJobSubsystem::ReportTask(ADabdabaCharacter* Character, FName JobId,
 			UDabdabaProgressionComponent* Progression = DabdabaGameplay::GetProgression(Worker);
 			if (Progression && Payment.bOk && Payment.Xp > 0)
 			{
-				Progression->AddXp(Payment.Xp + Payment.XpBonus);
+				Progression->AddXp(Payment.Xp);
 				const FDabdabaJobRow* Row = DabdabaJobs::FindJob(Worker, JobId);
 				const int64 Skill = Row ? StaticEnum<EDabdabaSkill>()->GetValueByNameString(Row->Skill) : INDEX_NONE;
 				if (Skill != INDEX_NONE)

@@ -26,6 +26,7 @@ namespace dabdaba::rules
 		case EJobGate::StreetRepTooLow: return "street_rep_too_low";
 		case EJobGate::CivicRepTooLow: return "civic_rep_too_low";
 		case EJobGate::NeedsApplication: return "needs_application";
+		case EJobGate::NeedsGuideLicence: return "guide_licence";
 		}
 		return "unknown";
 	}
@@ -63,6 +64,10 @@ namespace dabdaba::rules
 		{
 			// An application job is open only to accepted members of its faction (faction_apply / faction_review).
 			return EJobGate::NeedsApplication;
+		}
+		if (Requirements.bGuideLicence && !Candidate.bGuideLicence)
+		{
+			return EJobGate::NeedsGuideLicence;
 		}
 		return EJobGate::Ok;
 	}

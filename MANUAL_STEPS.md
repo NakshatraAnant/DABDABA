@@ -88,7 +88,7 @@ Start these early, because they take weeks.
 
 1. **Lawyer:**
    - The privacy policy, the data list and its retention periods (`legal/`).
-   - **Parental consent for players aged 16 and 17.** The DPDP Act treats them as children. The game switches off tracking and personalised ads for them, but does not collect parental consent.
+   - **Age check.** Accounts are 18+, by the birth year a player types. Ask whether that is enough under the DPDP Act, and what proof support may accept before it opens voice for someone.
    - Online Gaming Act status, GST, and sections 196 and 299 of the BNS for the history missions.
 2. **Two historians** for the Quit India script: [WS-H](docs/manual/WS-H.md), step 6.
 3. **Native speakers** for Hindi text, dialogue, and the blocked-word lists in `Server/nakama/src/domain/wordlists.ts`.
@@ -101,7 +101,7 @@ Start these early, because they take weeks.
 2. **Google Play Console (cost):** create the app, Play Games sign-in ([WS-D](docs/manual/WS-D.md), step 8), products and refunds ([WS-C](docs/manual/WS-C.md), step 4).
 3. **Privacy policy (public):** host the approved text and put its address in the project settings. The current address is a dummy.
 4. **Play forms:** data safety answers are in `legal/PLAY_DATA_SAFETY.md`, the listing in `legal/STORE_LISTING.md`.
-5. **Voice:** leave it off. It stays locked until the backend can check an adult's age itself (decision D-223).
+5. **Voice:** set up Epic Online Services with [WS-G](docs/manual/WS-G.md), part 8. Until then voice stays off.
 
 ## Part 10. Hosting in Mumbai
 

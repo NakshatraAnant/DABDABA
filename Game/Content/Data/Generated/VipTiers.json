@@ -7,9 +7,7 @@
     "DailyGold": 8,
     "QueuePriority": 1,
     "ExtraGarageSlots": 2,
-    "Badge": "vip_basic",
-    "XpBonusPercent": 5,
-    "CashBonusPercent": 0
+    "Badge": "vip_basic"
   },
   {
     "Name": "vip_plus_monthly",
@@ -19,8 +17,6 @@
     "DailyGold": 25,
     "QueuePriority": 2,
     "ExtraGarageSlots": 2,
-    "Badge": "vip_plus",
-    "XpBonusPercent": 10,
-    "CashBonusPercent": 0
+    "Badge": "vip_plus"
   }
 ]

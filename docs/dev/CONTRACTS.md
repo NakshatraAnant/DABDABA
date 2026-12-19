@@ -91,8 +91,8 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | RPC | Request | Response |
 | --- | --- | --- |
 | `account_bootstrap` | `{birth_year, consent_version, consents:{analytics,crash_reports,personalised_ads}}` | `{profile}` |
-| `account_get_profile` | `{}` | `{profile:{user_id, birth_year, is_adult, voice_eligible, new_player_until, consents, playtime_today_s, daily_limit_s}}` |
-| `account_set_limits` | `{daily_limit_minutes, parental_pin?}` | `{profile}` |
+| `account_get_profile` | `{}` | `{profile:{user_id, birth_year, voice_eligible, new_player_until, consents, playtime_today_s, daily_limit_s}}` |
+| `account_set_limits` | `{daily_limit_minutes}` | `{profile}` |
 | `account_export_data` | `{}` | `{export:{...all personal data...}}` |
 | `account_delete_request` | `{confirm:true}` | `{scheduled_for}` |
 | `character_list` | `{}` | `{characters:[...]}` |
@@ -104,7 +104,8 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `bank_transfer` | `{character_id, to_character_id, amount, idempotency_key}` | `{wallet, fee}` |
 | `shop_buy` | `{character_id, shop_id, item_id, quantity, pay_from:"cash"\|"bank", expected_total, idempotency_key}` | `{wallet, items}` |
 | `inventory_list` | `{character_id}` | `{items, vehicles, documents}` |
-| `integrity_nonce` / `integrity_submit` | `{}` / `{token}` | Play Integrity after sign-in. The verdict goes to moderators only |
+| `integrity_nonce` / `integrity_submit` | `{age_status}` / `{token}` | Play Integrity after sign-in, with Play's age answer bound into the signed nonce (D-808). The verdict goes to moderators only |
+| `voice_identity` | `{}` | `{sub}`: the caller's random account id, read by Epic's sign-in (D-809) |
 | `property_list` | `{server_id}` | `{flats:[{id, owner?}], rooms:[...]}` |
 | `property_buy_flat` | `{character_id, flat_id, idempotency_key}` | `{wallet, property}` |
 | `property_rent_room` | `{character_id, room_id, idempotency_key}` | `{wallet, tenancy}` |
@@ -122,11 +123,15 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `report_player` | `{target_user_id, reason, details, clip_id?, chat_excerpt}` | `{report_id}` |
 | `block_player` / `unblock_player` | `{target_user_id}` | `{}` |
 | `block_list` | `{}` | `{blocked:[user_id]}` |
-| `account_age_signal` | `{status, age_lower, age_upper}` | `{profile}`. Can only remove `verified_adult`, never grant it (D-223) |
+| `account_age_signal` | `{status, age_lower, age_upper}` | `{profile}`. An unsigned report can only take adult status away (D-808) |
 | `account_delete_cancel` | `{}` | `{profile}` |
 | `name_check` | `{name}` | Whether a character name is allowed and free |
 | `property_pay_rent` / `property_pay_tax` | `{character_id, idempotency_key}` plus the property | `{wallet, ...}` |
-| `faction_applications` / `faction_leave` / `faction_promote` / `faction_bank_deposit` / `faction_bank_withdraw` | see `Server/nakama/src/rpc/factions.ts` | Faction management; rank checks on the server |
+| `faction_members` | `{character_id}` | `{members:[{character_id, name, level, rank, on_duty, joined_ms}], seats, my_rank, can_manage}` |
+| `faction_promote` | `{character_id, target_character_id, rank}` | `{member}`. Promotes or demotes someone below the caller, to a rank below the caller |
+| `faction_remove` | `{character_id, target_character_id}` | `{removed}` |
+| `faction_log` | `{character_id, before_id?}` | `{log:[{id, action, actor, target, old_rank, new_rank, created_ms}]}`, newest first (rank ≥ 8 only) |
+| `faction_applications` / `faction_leave` / `faction_bank_deposit` / `faction_bank_withdraw` | see `Server/nakama/src/rpc/factions.ts` | Faction management; rank checks on the server |
 | `history_session_status` | `{session_id}` | `{session_id, status, host, port, ticket}`; poll while `starting` |
 | `history_progress` | `{}` | `{badges, completed_missions, guide_licences}` |
 | `mod_queue` / `mod_action` | moderators only | review queue / `{action}` |
@@ -155,7 +160,9 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `srv_jail_release` / `srv_licence_grant` / `srv_faction_duty` / `srv_faction_set_rank` | see `src/rpc/law.ts`, `src/rpc/factions.ts` | Jail end, licence after the test (`{character_id, licence_class, kind}`), police duty, rank |
 | `srv_licence_collect` | `{character_id, idempotency_key}` | Issues the licence for a test passed earlier, once its fee receipt is held. `nothing_due` when no pass is waiting |
 | `srv_vehicle_save` | `{character_id, vehicle_id, condition}` | Keeps fuel and damage of an owned vehicle (4 KB at most). `srv_vehicle_documents` returns it as `condition` |
-| `srv_moderation_poll` | `{user_ids}` (1–200) | For each player on this server: `{user_id, muted, shadow_muted, banned, kick, reason}`. Each kick is reported once |
+| `srv_moderation_poll` | `{user_ids, character_ids?}` (1–200) | For each player on this server: `{user_id, muted, shadow_muted, banned, voice_eligible, kick, reason}`, and `factions:[{character_id, faction_id, rank}]`. Each kick is reported once |
+| `srv_voice_join` | `{user_id, server_id}` | `{status:"ready", room, participant_id, credentials}`, or `{status:"no_account"}` until the phone has signed in to Epic. Refuses anyone not verified as 18+, muted or banned |
+| `srv_voice_leave` | `{user_id, server_id}` | `{removed}` |
 | `srv_ad_rewards_pending` | `{character_id}` | Collects fuel and jail-minute ad rewards to apply in the world |
 | `srv_iap_refund` / `srv_pass_xp` | `{purchase_token}` / `{user_id, xp, source, idempotency_key?}` | Revokes a purchase; season pass XP |
 | `srv_set_verified_adult` | `{user_id, verified}` | Only after a check the backend can trust |
@@ -198,6 +205,8 @@ The client opens `<host>:<port>?nk=<session token>?char=<character id>`, plus `?
 | `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | Nakama IAP validation |
 | `GOOGLE_IAP_CLIENT_EMAIL`, `GOOGLE_IAP_PRIVATE_KEY` | Nakama refunds and Play Integrity |
 | `DABDABA_FACTION_RADIO_KEY` | dedicated server (secret, 16+ characters); without it faction radio is off |
+| `DABDABA_REWARDED_ADS` | Nakama; `on` allows ad rewards. Unset at launch (D-805) |
+| `EOS_DEPLOYMENT_ID`, `EOS_CLIENT_ID`, `EOS_CLIENT_SECRET` | Nakama; makes voice room passes. Unset keeps voice off |
 | `DABDABA_REMOTE_CONFIG_FILE` | dedicated server; JSON file with the same keys as Firebase Remote Config |
 
 ## 9. Shared classes and cross-system APIs

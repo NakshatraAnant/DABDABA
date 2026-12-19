@@ -267,17 +267,12 @@ describe('store and history reads', () => {
 	});
 });
 
-describe('consent of minors', () => {
-	const storedConsents = (birthYear: number) => {
+describe('consent', () => {
+	it('stores exactly what an adult chose', () => {
 		const userId = key();
-		h.call('account_bootstrap', userId, { birth_year: birthYear, consent_version: 'v1', consents: { analytics: true, crash_reports: true, personalised_ads: true } });
-		return JSON.parse(h.pg.query('SELECT consents::text AS c FROM account_profiles WHERE user_id = $1', [userId]).rows[0].c as string);
-	};
-
-	it('never allows tracking or personalised ads under 18, whatever the client sends', () => {
-		const year = new Date(h.now).getUTCFullYear();
-		expect(storedConsents(year - 17)).toEqual({ analytics: false, crash_reports: true, personalised_ads: false });
-		expect(storedConsents(year - 30)).toEqual({ analytics: true, crash_reports: true, personalised_ads: true });
+		const consents = { analytics: true, crash_reports: false, personalised_ads: true };
+		h.call('account_bootstrap', userId, { birth_year: 1990, consent_version: 'v1', consents });
+		expect(JSON.parse(h.pg.query('SELECT consents::text AS c FROM account_profiles WHERE user_id = $1', [userId]).rows[0].c as string)).toEqual(consents);
 	});
 });
 
@@ -325,20 +320,37 @@ describe('Play Integrity', () => {
 	it('records a genuine app, flags a copied token, and accepts each nonce once', () => {
 		const p = h.player();
 		const nonce = h.call('integrity_nonce', p.userId).nonce;
-		answer(good(nonce));
-		expect(h.call('integrity_submit', p.userId, { token: 'x' }).checked).toBe(true);
+		answer(good(`${nonce}_unk`));
+		expect(h.call('integrity_submit', p.userId, { token: 'x', age_status: 'unknown' }).checked).toBe(true);
 		expect(verdict(p.userId)).toMatchObject({ verdict: 'genuine' });
-		expect(h.fail('integrity_submit', p.userId, { token: 'x' })).toBe('nonce_expired');
+		expect(h.fail('integrity_submit', p.userId, { token: 'x', age_status: 'unknown' })).toBe('nonce_expired');
 		h.call('integrity_nonce', p.userId);
-		expect(h.call('integrity_submit', p.userId, { token: 'x' }).checked).toBe(true);
+		expect(h.call('integrity_submit', p.userId, { token: 'x', age_status: 'unknown' }).checked).toBe(true);
 		expect(verdict(p.userId)).toMatchObject({ verdict: 'suspicious', detail: 'nonce' });
+	});
+
+	it('turns voice on only when Google signed the adult answer', () => {
+		const verified = (id: string) => h.pg.query('SELECT verified_adult AS v FROM account_profiles WHERE user_id = $1', [id]).rows[0].v;
+		const p = h.player();
+		// The token was signed for "unknown", so claiming "adult" beside it fails.
+		answer(good(`${h.call('integrity_nonce', p.userId).nonce}_unk`));
+		h.call('integrity_submit', p.userId, { token: 'x', age_status: 'adult' });
+		expect([verified(p.userId), verdict(p.userId)?.detail]).toEqual([false, 'nonce']);
+		// A modified app cannot vouch for itself either.
+		answer({ ...good(`${h.call('integrity_nonce', p.userId).nonce}_a18`), appIntegrity: { appRecognitionVerdict: 'UNRECOGNIZED_VERSION' } });
+		h.call('integrity_submit', p.userId, { token: 'x', age_status: 'adult' });
+		expect(verified(p.userId)).toBe(false);
+		answer(good(`${h.call('integrity_nonce', p.userId).nonce}_a18`));
+		h.call('integrity_submit', p.userId, { token: 'x', age_status: 'adult' });
+		expect(verified(p.userId)).toBe(true);
+		expect(h.call('account_get_profile', p.userId).profile.voice_eligible).toBe(true);
 	});
 
 	it('blames nobody when Google cannot be reached', () => {
 		const p = h.player();
 		h.call('integrity_nonce', p.userId);
 		answer({}, 503);
-		expect(h.call('integrity_submit', p.userId, { token: 'x' }).checked).toBe(false);
+		expect(h.call('integrity_submit', p.userId, { token: 'x', age_status: 'unknown' }).checked).toBe(false);
 		expect(verdict(p.userId)?.verdict ?? null).toBeNull();
 	});
 });

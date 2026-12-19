@@ -30,8 +30,6 @@ public:
 	static const TCHAR* PageId(EDabdabaSettingsPage InPage);
 	/** Puts a control's action in this slot and the slot's old action where that one was. */
 	static void SwapControls(FDabdabaClientPrefs& Prefs, bool bVehicle, FName Place, FName NewAction);
-	/** A parental PIN is 4 to 6 digits, as the backend requires. */
-	static bool IsPin(const FString& Text);
 
 protected:
 	virtual UWidget* BuildApp(const FDabdabaUI& UI) override;
@@ -55,7 +53,6 @@ private:
 
 	EDabdabaSettingsPage Page = EDabdabaSettingsPage::Picture;
 	int32 LimitMinutes = -1;
-	FString Pin;
 	FString RetireText;
 	bool bVehicleControls = false;
 	FName PickedSlot;

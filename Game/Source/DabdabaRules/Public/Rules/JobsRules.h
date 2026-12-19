@@ -25,6 +25,7 @@ namespace dabdaba::rules
 		int StreetRepMin = 0;
 		bool bHasCivicRepMin = false;
 		int CivicRepMin = 0;
+		bool bGuideLicence = false;
 	};
 
 	struct FJobCandidate
@@ -39,6 +40,8 @@ namespace dabdaba::rules
 		int CivicRep = 0;
 		/** Faction id the player is a member of ("police", "bichhoo_company", ...), empty for none. */
 		std::string Faction;
+		/** Holds a guide licence for at least one heritage site. Which site counts is checked when a tour starts. */
+		bool bGuideLicence = false;
 	};
 
 	enum class EJobGate : int
@@ -50,7 +53,8 @@ namespace dabdaba::rules
 		MissingPermit,
 		StreetRepTooLow,
 		CivicRepTooLow,
-		NeedsApplication
+		NeedsApplication,
+		NeedsGuideLicence
 	};
 
 	/** Stable reason id, matching the backend's job_list "reason" strings. */

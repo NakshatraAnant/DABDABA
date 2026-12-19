@@ -77,6 +77,7 @@ export interface JobRequires {
 	permit?: string;
 	faction?: string | null;
 	civic_rep_min?: number;
+	guide_licence?: boolean;
 }
 
 export interface Job {
@@ -154,6 +155,18 @@ export interface PackageTask {
 	min_distance_m: number;
 }
 
+export interface TourTask {
+	type: 'tour';
+	base_pay: number;
+	per_stop: number;
+	per_npc_visitor: number;
+	per_player_visitor: number;
+	max_visitors: number;
+	min_stops: number;
+	max_stops: number;
+	min_stop_seconds: number;
+}
+
 export interface Firearm {
 	id: string;
 	name: string;
@@ -219,7 +232,6 @@ export interface VipTier {
 	price_inr: number;
 	days: number;
 	daily_gold: number;
-	xp_bonus_percent: number;
 	cash_bonus_percent: number;
 	badge: string;
 	extra_garage_slots: number;
@@ -375,7 +387,7 @@ export function validateContent(): string[] {
 	}
 	for (const j of C.jobs.jobs) {
 		need(isNum(j.max_pay_per_minute) && isNum(j.task_cooldown_s), `job ${j.id} caps`, p);
-		need(['fare', 'delivery', 'sale', 'repair', 'duty', 'package'].indexOf(j.task.type) >= 0, `job ${j.id} task type`, p);
+		need(['fare', 'delivery', 'sale', 'repair', 'duty', 'package', 'tour'].indexOf(j.task.type) >= 0, `job ${j.id} task type`, p);
 	}
 	for (const o of C.fines.offences) need(isNum(o.fine) && isNum(o.repeat_fine), `offence ${o.id}`, p);
 	for (const l of C.wanted.levels) if (l.bail_item) need(!!price(l.bail_item), `bail ${l.level}`, p);

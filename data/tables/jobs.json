@@ -65,6 +65,16 @@
         "fir_on_caught": 2, "max_plausible_speed_kmh": 140, "min_distance_m": 400
       },
       "xp_per_task": 40, "skill": "Driving", "vehicle": null, "clip_moment": "Cops chasing a courier through the market"
+    },
+    {
+      "id": "tour_guide", "name": "Heritage tour guide", "unlock_level": 2, "requires": { "licence": null, "street_rep_min": null, "application": false, "guide_licence": true },
+      "pay_band": [900, 1800], "max_pay_per_minute": 110, "task_cooldown_s": 45,
+      "task": {
+        "type": "tour",
+        "base_pay": 120, "per_stop": 45, "per_npc_visitor": 20, "per_player_visitor": 80,
+        "max_visitors": 8, "min_stops": 3, "max_stops": 8, "min_stop_seconds": 15
+      },
+      "xp_per_task": 35, "skill": "Charisma", "vehicle": null, "clip_moment": "A whole group silent at the last stop"
     }
   ]
 }

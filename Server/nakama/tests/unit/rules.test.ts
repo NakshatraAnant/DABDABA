@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { C, historyMissions, job, validateContent } from '../../src/domain/content';
-import { ageBounds, isAdult, meetsMinimumAge, voiceEligible } from '../../src/domain/age';
+import { ageBounds, meetsMinimumAge } from '../../src/domain/age';
 import { IST_OFFSET_MS, WEEK_MS, gameDaysToMs, inHourWindow, istDay, nextIstMidnight, rotationWeekStart, seasonEndsMs, seasonNumber } from '../../src/domain/time';
 import { roundHalfUp, transferFee, unitPrice } from '../../src/domain/money';
 import { checkName, containsProfanity, containsSlur, filterChat, nameKey } from '../../src/domain/textfilter';
@@ -8,6 +8,7 @@ import { SLUR_TOKENS } from '../../src/domain/wordlists';
 import { evaluateTask, meterFare, rateCapAllowance, saleBounds, saleTask } from '../../src/domain/jobs';
 import { featuredFor, packGold, passReward, passRewards, skuKind, tierForXp } from '../../src/domain/store';
 import { addsStrike, strikePenalty } from '../../src/domain/moderation';
+import { base64 } from '../../src/domain/voice';
 import { knowledgeFor, periodCosmeticAllowed, resolveMission } from '../../src/domain/history';
 
 const reason = (f: () => unknown): string => {
@@ -32,18 +33,26 @@ describe('money', () => {
 });
 
 describe('age', () => {
-	it('knows only a birth year, so treats borderline years cautiously for adult features', () => {
+	it('knows only a birth year, so someone turning 18 this year waits until 1 January', () => {
 		const b = ageBounds(2008, 2026);
 		expect([b.min, b.max]).toEqual([17, 18]);
-		expect(isAdult(2008, 2026)).toBe(false);
-		expect(isAdult(2007, 2026)).toBe(true);
-		expect(meetsMinimumAge(2010, 2026)).toBe(true);
-		expect(meetsMinimumAge(2011, 2026)).toBe(false);
+		expect(meetsMinimumAge(2008, 2026)).toBe(false);
+		expect(meetsMinimumAge(2008, 2027)).toBe(true);
+		expect(meetsMinimumAge(2007, 2026)).toBe(true);
 	});
-	it('voice needs both an adult birth year and verification', () => {
-		expect(voiceEligible(1990, 2026, false)).toBe(false);
-		expect(voiceEligible(2008, 2026, true)).toBe(false);
-		expect(voiceEligible(1990, 2026, true)).toBe(true);
+});
+
+describe('founder values (D-806)', () => {
+	it('keeps 50 and 20 km/h and two vehicles for each player', () => {
+		expect((C.fines as any).speed_limits_kmh).toMatchObject({ bazaar_lanes: 20 });
+		expect(Object.values((C.fines as any).speed_limits_kmh)).toContain(50);
+		expect(C.economy.property.base_garage_slots).toBe(2);
+	});
+});
+
+describe('voice', () => {
+	it('encodes the service login the way HTTP Basic expects', () => {
+		for (const s of ['a', 'ab', 'abc', 'id:secret/+']) expect(base64(s)).toBe(Buffer.from(s).toString('base64'));
 	});
 });
 

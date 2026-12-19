@@ -4,7 +4,7 @@
     "Gold never converts to Cash and neither converts to real money.",
     "Nothing sold changes who wins a fight, a race or a job.",
     "No random paid rewards (no loot boxes).",
-    "VIP gives no XP or Cash multiplier above +10%."
+    "VIP gives no XP or Cash bonus. It is looks and convenience only."
   ],
   "gold_packs": [
     { "sku": "gold_pack_10", "price_inr": 10, "gold": 12, "first_purchase_double": true },
@@ -20,8 +20,8 @@
     "gold_back_total_premium": 150, "gold_back_total_free": 30
   },
   "vip": [
-    { "sku": "vip_basic_monthly", "price_inr": 99, "days": 30, "daily_gold": 8, "queue_priority": 1, "extra_garage_slots": 2, "badge": "vip_basic", "xp_bonus_percent": 5, "cash_bonus_percent": 0 },
-    { "sku": "vip_plus_monthly", "price_inr": 249, "days": 30, "daily_gold": 25, "queue_priority": 2, "extra_garage_slots": 2, "badge": "vip_plus", "xp_bonus_percent": 10, "cash_bonus_percent": 0 }
+    { "sku": "vip_basic_monthly", "price_inr": 99, "days": 30, "daily_gold": 8, "queue_priority": 1, "extra_garage_slots": 2, "badge": "vip_basic" },
+    { "sku": "vip_plus_monthly", "price_inr": 249, "days": 30, "daily_gold": 25, "queue_priority": 2, "extra_garage_slots": 2, "badge": "vip_plus" }
   ],
   "starter_pack": {
     "sku": "starter_pack", "price_inr": 49, "once_per_account": true, "min_playtime_minutes": 60,

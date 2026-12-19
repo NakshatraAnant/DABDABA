@@ -130,8 +130,13 @@ UWidget* UDabdabaStoreApp::BuildApp(const FDabdabaUI& UI)
 	}
 	Pill(TEXT("pass"), DabdabaText::Get(TEXT("Store.Pass")));
 	Pill(TEXT("vip"), DabdabaText::Get(TEXT("Store.Vip")));
-	Pill(TEXT("free"), DabdabaText::Get(TEXT("Store.Free")));
-	UWidget* Body = Tab == TEXT("gold") ? BuildGold(UI) : Tab == TEXT("vip") ? BuildVip(UI) : Tab == TEXT("pass") ? BuildPass(UI) : Tab == TEXT("free") ? BuildFree(UI) : BuildCosmetics(UI);
+	const UDabdabaAdsSubsystem* Ads = Sub<UDabdabaAdsSubsystem>();
+	const bool bAds = Ads && Ads->IsEnabled();
+	if (bAds)
+	{
+		Pill(TEXT("free"), DabdabaText::Get(TEXT("Store.Free")));
+	}
+	UWidget* Body = Tab == TEXT("gold") ? BuildGold(UI) : Tab == TEXT("vip") ? BuildVip(UI) : Tab == TEXT("pass") ? BuildPass(UI) : bAds && Tab == TEXT("free") ? BuildFree(UI) : BuildCosmetics(UI);
 	return UI.Row({
 		FDabdabaItem(UI.Column({ UI.Scroll(UI.Wrap(Pills, 6.f), true), FDabdabaItem(MainScroll(UI, Body), 1.f) }), 1.f),
 		UI.Sized(BuildPassPanel(UI), 220.f) }, 16.f);

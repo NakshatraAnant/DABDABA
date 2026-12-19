@@ -109,6 +109,26 @@ FText ADabdabaHeritageSite::GetPlaqueText() const
 		FText::FromString(Place.State), FText::FromString(Place.Summary));
 }
 
+TArray<FVector> ADabdabaHeritageSite::GetTourStops() const
+{
+	TArray<FVector> Stops;
+	if (TourStops.Num() >= 3)
+	{
+		for (const FVector& Stop : TourStops)
+		{
+			Stops.Add(GetActorTransform().TransformPosition(Stop));
+		}
+		return Stops;
+	}
+	constexpr int32 RingStops = 4;
+	for (int32 Index = 0; Index < RingStops; ++Index)
+	{
+		const double Angle = UE_DOUBLE_TWO_PI * Index / RingStops;
+		Stops.Add(GetActorLocation() + FVector(FMath::Cos(Angle), FMath::Sin(Angle), 0.0) * TriggerRadius * 0.6);
+	}
+	return Stops;
+}
+
 bool ADabdabaHeritageSite::ContainsLocation(const FVector& Location) const
 {
 	return FVector::DistSquared(Location, GetActorLocation()) <= FMath::Square(TriggerRadius);

@@ -9,7 +9,7 @@ import { Action, Entry, ItemEntry, charEntry, mintCash, runIdempotent, scopedKey
 import { Character, documentValid, hasLicence, licenceState, membership, requireCharacter, requireOwnCharacter } from '../repo';
 import { C, Job, job as jobById } from '../domain/content';
 import { TaskOutcome, dutyTask, evaluateTask, policeBonus, rateCapAllowance, saleTask, shiftIdleMs } from '../domain/jobs';
-import { gameHour } from '../domain/time';
+import { gameHour, istDay } from '../domain/time';
 import { currentSeason, passXpAction } from '../season';
 import { walletAfter } from './wallet';
 
@@ -31,6 +31,7 @@ export function jobGate(call: Call, c: Character, j: Job): string | null {
 		const m = membership(call.db, c.id);
 		if (!m || m.faction_id !== r.faction) return 'faction';
 	}
+	if (r.guide_licence && !one(call.db, 'SELECT 1 AS g FROM guide_licences WHERE user_id = $1 AND licensed LIMIT 1', [c.user_id])) return 'guide_licence';
 	if (typeof r.street_rep_min === 'number' && c.street_rep < r.street_rep_min) return 'street_rep';
 	if (typeof r.civic_rep_min === 'number' && c.civic_rep < r.civic_rep_min) return 'civic_rep';
 	return null;
@@ -92,10 +93,26 @@ function lastSalaryMs(call: Call, characterId: string): number {
 	return num(one(call.db, "SELECT max(created_ms) AS t FROM job_tasks WHERE character_id = $1 AND kind = 'salary'", [characterId]), 't');
 }
 
-function vipXpPercent(call: Call, userId: string): number {
-	const r = one(call.db, 'SELECT sku FROM vip_status WHERE user_id = $1 AND active_until_ms > $2', [userId, call.now]);
-	const tier = r ? C.store.vip.find((v) => v.sku === str(r, 'sku')) : undefined;
-	return tier ? tier.xp_bonus_percent : 0;
+/**
+ * Guides need the licence for this very place. Each visiting player counts once per guide, place and day;
+ * the guide's own account never counts. Returns the extra pay.
+ */
+function tourVisitors(call: Call, c: Character, t: { place_id: string; visitor_character_ids: string[]; per_visitor: number }, actions: Action[]): number {
+	if (!one(call.db, 'SELECT 1 AS g FROM guide_licences WHERE user_id = $1 AND place_id = $2 AND licensed', [c.user_id, t.place_id])) fail('guide_licence_required');
+	const day = istDay(call.now);
+	const visitors = call.db.query(
+		`SELECT DISTINCT v.user_id FROM characters v WHERE v.id IN (SELECT jsonb_array_elements_text($1::jsonb)) AND v.server_id = $2 AND v.user_id <> $3 AND v.deleted_ms IS NULL
+		 AND NOT EXISTS (SELECT 1 FROM guide_visits g WHERE g.guide_user_id = $3 AND g.visitor_user_id = v.user_id AND g.place_id = $4 AND g.day = $5)`,
+		[JSON.stringify(t.visitor_character_ids), c.server_id, c.user_id, t.place_id, day],
+	);
+	for (const v of visitors) {
+		actions.push({
+			sql: `INSERT INTO guide_visits (guide_user_id, visitor_user_id, place_id, day, created_ms) VALUES ($1->>'guide', $1->>'visitor', $1->>'place', $1->>'day', ($1->>'now')::bigint)`,
+			args: { guide: c.user_id, visitor: str(v, 'user_id'), place: t.place_id, day, now: call.now },
+			conflict: 'conflict',
+		});
+	}
+	return visitors.length * t.per_visitor;
 }
 
 export function runTask(call: Call, c: Character, j: Job, o: TaskOutcome, key: string): { [k: string]: unknown } {
@@ -137,7 +154,8 @@ export function runTask(call: Call, c: Character, j: Job, o: TaskOutcome, key: s
 				if (o.counterparty_character_id) items.push({ character_id: o.counterparty_character_id, item_id: itemId, delta: o.units });
 			}
 
-			let pay = o.pay;
+			let pay = o.pay + (o.tour ? tourVisitors(call, c, o.tour, actions) : 0);
+			const asked = pay;
 			let tip = o.tip;
 			let capped = false;
 			let bonusTotal = shift.bonus_total;
@@ -242,11 +260,9 @@ export function runTask(call: Call, c: Character, j: Job, o: TaskOutcome, key: s
 					pay,
 					tip,
 					player_tip: o.counterparty_character_id && j.task.type !== 'sale' ? o.player_tip : 0,
-					requested: o.pay + o.tip,
+					requested: asked + o.tip,
 					capped,
 					xp: j.xp_per_task,
-					// VIP's bonus counts towards the level only, not towards skills or the season pass.
-					xp_bonus: Math.round((j.xp_per_task * vipXpPercent(call, c.user_id)) / 100),
 					facts: o.facts,
 					shift: { id: shift.id, started_ms: shift.started_ms, paid_total: shift.paid_total + mintedTotal },
 				},

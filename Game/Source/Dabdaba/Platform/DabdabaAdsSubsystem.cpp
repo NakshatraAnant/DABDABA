@@ -35,6 +35,12 @@ void UDabdabaAdsSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	SyncAdPersonalisation();
 }
 
+bool UDabdabaAdsSubsystem::IsEnabled() const
+{
+	const UDabdabaRemoteConfigSubsystem* Config = GetGameInstance()->GetSubsystem<UDabdabaRemoteConfigSubsystem>();
+	return ComputeEnabled(UDabdabaPlatformSettings::Get()->bIncludeRewardedAds, Config && Config->GetBool(TEXT("ads.rewarded_enabled"), false));
+}
+
 bool UDabdabaAdsSubsystem::WantsPersonalisedAds() const
 {
 	const UDabdabaConsentSubsystem* Consent = GetGameInstance()->GetSubsystem<UDabdabaConsentSubsystem>();
@@ -45,6 +51,10 @@ bool UDabdabaAdsSubsystem::WantsPersonalisedAds() const
 
 void UDabdabaAdsSubsystem::SyncAdPersonalisation()
 {
+	if (!IsEnabled())
+	{
+		return;
+	}
 	const bool bPersonalised = WantsPersonalisedAds();
 	if (bAdsInitialised && bPersonalised == bPersonalisedApplied)
 	{
@@ -74,6 +84,10 @@ int32 UDabdabaAdsSubsystem::GetDailyMax() const
 
 int32 UDabdabaAdsSubsystem::GetAdsRemainingToday() const
 {
+	if (!IsEnabled())
+	{
+		return 0;
+	}
 	dabdaba::rules::FAdState State;
 	State.AdsWatchedOnDay = AdsWatchedOnDay;
 	State.IstDay = IstDay;
@@ -84,6 +98,11 @@ void UDabdabaAdsSubsystem::WatchAdForReward(FName RewardId)
 {
 	if (bBusy || !IsKnownReward(RewardId))
 	{
+		return;
+	}
+	if (!IsEnabled())
+	{
+		Finish(RewardId, EDabdabaAdOutcome::Unavailable, TEXT("ads_disabled"));
 		return;
 	}
 	dabdaba::rules::FAdState State;

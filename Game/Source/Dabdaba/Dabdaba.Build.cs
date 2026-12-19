@@ -42,6 +42,14 @@ public class Dabdaba : ModuleRules
 			PrivateDependencyModuleNames.Add("DabdabaPlatform");
 		}
 
+		// Proximity voice accounts use Epic's SDK directly; servers only call our own backend (D-809).
+		bool bWithEos = Target.Type != TargetType.Server;
+		if (bWithEos)
+		{
+			PrivateDependencyModuleNames.AddRange(new string[] { "EOSShared", "EOSSDK" });
+		}
+		PrivateDefinitions.Add("DABDABA_WITH_EOS=" + (bWithEos ? "1" : "0"));
+
 		// Iris replication (docs/02_Technical_design.md, "Networking and servers").
 		SetupIrisSupport(Target);
 

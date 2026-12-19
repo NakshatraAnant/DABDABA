@@ -3,6 +3,7 @@
 #include "Engine/GameInstance.h"
 #include "Misc/AutomationTest.h"
 #include "Platform/DabdabaConsentSubsystem.h"
+#include "Platform/DabdabaAdsSubsystem.h"
 #include "Platform/DabdabaAnalyticsSubsystem.h"
 #include "Platform/DabdabaGraphicsTierSubsystem.h"
 #include "Platform/DabdabaIntegritySubsystem.h"
@@ -58,8 +59,14 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FDabdabaAgeClassifyTest, "Dabdaba.Platform.AgeS
 bool FDabdabaAgeClassifyTest::RunTest(const FString&)
 {
 	TestEqual(TEXT("adult"), UDabdabaIntegritySubsystem::Classify(true, false, 18, 0), EDabdabaAgeVerification::VerifiedAdult);
-	TestEqual(TEXT("minor"), UDabdabaIntegritySubsystem::Classify(true, false, 16, 17), EDabdabaAgeVerification::VerifiedMinor);
-	TestEqual(TEXT("supervised"), UDabdabaIntegritySubsystem::Classify(false, true, 13, 15), EDabdabaAgeVerification::Supervised);
+	TestEqual(TEXT("under 18"), UDabdabaIntegritySubsystem::Classify(true, false, 16, 17), EDabdabaAgeVerification::Under18);
+	TestEqual(TEXT("supervised child"), UDabdabaIntegritySubsystem::Classify(false, true, 13, 15), EDabdabaAgeVerification::Under18);
+	TestEqual(TEXT("supervised without a range"), UDabdabaIntegritySubsystem::Classify(false, true, 0, 0), EDabdabaAgeVerification::Under18);
+	TestEqual(TEXT("a range that touches 18 proves nothing"), UDabdabaIntegritySubsystem::Classify(true, false, 16, 20), EDabdabaAgeVerification::Unknown);
+	for (const EDabdabaAgeVerification Each : {EDabdabaAgeVerification::Unknown, EDabdabaAgeVerification::VerifiedAdult, EDabdabaAgeVerification::Under18})
+	{
+		TestEqual(TEXT("four characters keep the nonce valid base64"), FCString::Strlen(UDabdabaIntegritySubsystem::NonceCode(Each)), 4);
+	}
 	TestEqual(TEXT("unverified"), UDabdabaIntegritySubsystem::Classify(false, false, 25, 30), EDabdabaAgeVerification::Unknown);
 	return true;
 }
@@ -81,26 +88,24 @@ bool FDabdabaRemoteConfigValuesTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FDabdabaMinorConsentTest, "Dabdaba.Platform.MinorsAreNeverTracked", DabdabaPlatformTestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FDabdabaConsentTest, "Dabdaba.Platform.Consent", DabdabaPlatformTestFlags)
 
-bool FDabdabaMinorConsentTest::RunTest(const FString&)
+bool FDabdabaConsentTest::RunTest(const FString&)
 {
 	FDabdabaConsentState All;
 	All.bDecided = true;
 	All.bAnalytics = true;
 	All.bCrashReports = true;
 	All.bPersonalisedAds = true;
-	const FDabdabaConsentState Adult = UDabdabaConsentSubsystem::ComputeEffective(All, true, true);
-	TestTrue(TEXT("an adult's choice counts"), Adult.bAnalytics && Adult.bCrashReports && Adult.bPersonalisedAds);
-	const FDabdabaConsentState Minor = UDabdabaConsentSubsystem::ComputeEffective(All, true, false);
-	TestFalse(TEXT("no analytics for a minor"), Minor.bAnalytics);
-	TestFalse(TEXT("no ad personalisation for a minor"), Minor.bPersonalisedAds);
-	TestTrue(TEXT("crash reports follow the choice"), Minor.bCrashReports);
-	const FDabdabaConsentState SignedOut = UDabdabaConsentSubsystem::ComputeEffective(All, false, true);
+	const FDabdabaConsentState SignedIn = UDabdabaConsentSubsystem::ComputeEffective(All, true);
+	TestTrue(TEXT("the player's choice counts"), SignedIn.bAnalytics && SignedIn.bCrashReports && SignedIn.bPersonalisedAds);
+	const FDabdabaConsentState Refused = UDabdabaConsentSubsystem::ComputeEffective(FDabdabaConsentState(), true);
+	TestFalse(TEXT("nothing without a yes"), Refused.bAnalytics || Refused.bCrashReports || Refused.bPersonalisedAds);
+	const FDabdabaConsentState SignedOut = UDabdabaConsentSubsystem::ComputeEffective(All, false);
 	TestFalse(TEXT("nothing while signed out"), SignedOut.bAnalytics || SignedOut.bCrashReports || SignedOut.bPersonalisedAds);
-	TestTrue(TEXT("19 this year is surely an adult"), UDabdabaConsentSubsystem::IsAdultBirthYear(2007, 2026));
-	TestFalse(TEXT("18 this year may still be 17"), UDabdabaConsentSubsystem::IsAdultBirthYear(2008, 2026));
-	TestFalse(TEXT("unknown age is not adult"), UDabdabaConsentSubsystem::IsAdultBirthYear(0, 2026));
+	TestFalse(TEXT("launch build carries no ads"), UDabdabaPlatformSettings::Get()->bIncludeRewardedAds);
+	TestFalse(TEXT("the remote switch alone cannot turn ads on"), UDabdabaAdsSubsystem::ComputeEnabled(false, true));
+	TestFalse(TEXT("nor can the build alone"), UDabdabaAdsSubsystem::ComputeEnabled(true, false));
 	return true;
 }
 

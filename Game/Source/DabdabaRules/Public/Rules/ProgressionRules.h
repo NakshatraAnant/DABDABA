@@ -45,13 +45,10 @@ namespace dabdaba::rules
 	FLevelState LevelFromTotalXp(std::int64_t TotalXp, const FXpCurve& Curve);
 
 	/**
-	 * Adds XP with a bonus percent (VIP), capped at MaxBonusPercent (Game design: no multiplier above +10%).
+	 * Adds XP. There is no bonus or multiplier: nothing sold makes a player level faster (D-804).
 	 * Negative amounts are ignored. Returns the number of levels gained. At the max level XP stops accumulating.
 	 */
-	int AddXp(FLevelState& State, std::int64_t Amount, double BonusPercent, double MaxBonusPercent, const FXpCurve& Curve);
-
-	/** The bonus actually granted for an amount: floor(Amount * min(Bonus, Max) / 100). */
-	std::int64_t XpBonus(std::int64_t Amount, double BonusPercent, double MaxBonusPercent);
+	int AddXp(FLevelState& State, std::int64_t Amount, const FXpCurve& Curve);
 
 	enum class ESkill : int
 	{

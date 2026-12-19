@@ -22,8 +22,6 @@ import {
 } from '../repo';
 import { C } from '../domain/content';
 import { checkName, cleanName, nameKey } from '../domain/textfilter';
-import { isAdult, voiceEligible } from '../domain/age';
-import { istYear } from '../domain/time';
 import { verifySessionToken } from '../domain/jwt';
 
 const MAX_APPEARANCE_BYTES = 8 * 1024;
@@ -162,10 +160,10 @@ function sessionValidate(call: Call, req: Payload): { [k: string]: unknown } {
 	const ban = activeBan(call.db, userId, call.now);
 	if (ban) fail('banned', ban.until === null ? 'permanent' : `until ${ban.until}`);
 	const p = getProfile(call.db, userId);
-	if (!p) fail('profile_missing');
+	if (!p) return fail('profile_missing');
+	if (p.age_blocked) fail('below_minimum_age');
 	const today = playtimeToday(call.db, userId, call.now);
 	if (p.daily_limit_s > 0 && today >= p.daily_limit_s) fail('playtime_limit_reached');
-	const year = istYear(call.now);
 	const m = membership(call.db, c.id);
 	const jail = one(
 		call.db,
@@ -182,9 +180,8 @@ function sessionValidate(call: Call, req: Payload): { [k: string]: unknown } {
 		flags: {
 			new_player: isNewPlayer(p),
 			new_player_tag: isNewPlayer(p) ? C.economy.new_player_protection.tag : null,
-			adult: isAdult(p.birth_year, year),
 			verified_adult: p.verified_adult,
-			voice_eligible: voiceEligible(p.birth_year, year, p.verified_adult),
+			voice_eligible: p.verified_adult,
 			banned: false,
 			muted: p.chat_muted_until_ms > call.now,
 			muted_until: p.chat_muted_until_ms > call.now ? p.chat_muted_until_ms : null,
@@ -192,6 +189,8 @@ function sessionValidate(call: Call, req: Payload): { [k: string]: unknown } {
 		},
 		faction: m ? { faction_id: m.faction_id, rank: m.rank, on_duty: m.on_duty } : null,
 		licences: licenceState(call.db, c.id, call.now),
+		// Sites where this player passed the mission and the quiz, so may work as a guide.
+		guide_places: call.db.query('SELECT place_id FROM guide_licences WHERE user_id = $1 AND licensed ORDER BY place_id', [userId]).map((r) => str(r, 'place_id')),
 		weapon_licence: weapon !== null,
 		home: home ? { flat_id: str(home, 'flat_id') } : room && num(room, 'paid_until_ms') > call.now ? { room_id: str(room, 'room_id') } : null,
 		jail: jail

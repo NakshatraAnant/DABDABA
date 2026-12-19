@@ -28,7 +28,7 @@ void UDabdabaProgressionComponent::GetLifetimeReplicatedProps(TArray<FLifetimePr
 	DOREPLIFETIME_CONDITION(UDabdabaProgressionComponent, StreetReputation, COND_OwnerOnly);
 }
 
-void UDabdabaProgressionComponent::AddXp(int64 Amount, float BonusPercent)
+void UDabdabaProgressionComponent::AddXp(int64 Amount)
 {
 	if (!HasAuthority() || Amount <= 0)
 	{
@@ -36,10 +36,9 @@ void UDabdabaProgressionComponent::AddXp(int64 Amount, float BonusPercent)
 	}
 	const UDabdabaContentSubsystem* Content = DabdabaCharacterData::GetContent(this);
 	const ProgRules::FXpCurve Curve = DabdabaCharacterData::BuildXpCurve(Content);
-	const double Cap = DabdabaCharacterData::BuildSkillConfig(Content).PerkCapPercent;
 
 	const int64 Before = TotalXp;
-	TotalXp += Amount + static_cast<int64>(ProgRules::XpBonus(Amount, BonusPercent, Cap));
+	TotalXp += Amount;
 	const int32 OldLevel = Level;
 	Level = ProgRules::LevelFromTotalXp(TotalXp, Curve).Level;
 	UE_LOG(LogDabdabaCharacter, Verbose, TEXT("XP %lld -> %lld (level %d)."), Before, TotalXp, Level);

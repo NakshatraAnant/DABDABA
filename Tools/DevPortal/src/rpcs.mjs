@@ -32,7 +32,7 @@ export function readRpcs(root) {
     let who = 'Signed-in player';
     if (r.kind === 'serverRpc') who = 'Game server only';
     else if (/requireModerator\(/.test(r.body)) who = 'Moderator';
-    else if (/reviewer\(/.test(r.body)) who = 'Faction officer';
+    else if (/(reviewer|subordinate)\(/.test(r.body)) who = 'Faction officer';
     return { id, who, banned: r.banned, file: r.file, ...(notes.get(id) ?? { request: '', result: '' }) };
   });
 }

@@ -49,6 +49,8 @@ class DABDABA_API UDabdabaAgeGateScreen : public UDabdabaScreen
 public:
 	/** A birth year a living player could have. */
 	static bool IsPlausibleYear(const FString& Text, int32 CurrentYear, int32& OutYear);
+	/** True when someone born in this year is 18 for certain. The same rule as Server/nakama/src/domain/age.ts. */
+	static bool IsOldEnough(int32 BirthYear, int32 CurrentYear);
 
 protected:
 	virtual UWidget* Build(const FDabdabaUI& UI) override;
@@ -70,7 +72,6 @@ protected:
 
 private:
 	void Submit(bool bAnalyticsOn, bool bCrashOn, bool bAdsOn);
-	bool CanTrack() const;
 	bool bAnalytics = false;
 	bool bCrash = false;
 	bool bAds = false;

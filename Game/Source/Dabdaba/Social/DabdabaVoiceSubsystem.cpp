@@ -2,6 +2,7 @@
 
 #include "Social/DabdabaVoiceSubsystem.h"
 
+#include "Backend/DabdabaBackendSubsystem.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "GameFramework/GameStateBase.h"
@@ -24,6 +25,8 @@
 namespace
 {
 	const TCHAR* VoiceSlot = TEXT("DabdabaVoice");
+	/** Between tries while the voice service or the room is not available. */
+	constexpr float RetrySeconds = 60.f;
 	const TCHAR* RecordAudioPermission = TEXT("android.permission.RECORD_AUDIO");
 }
 
@@ -95,14 +98,55 @@ void UDabdabaVoiceSubsystem::SetRoomAccess(const FDabdabaVoiceRoomAccess& Access
 		Provider->Leave();
 		return;
 	}
-#if PLATFORM_ANDROID
-	// The microphone is asked for only when an eligible player actually has a room to talk in.
+	if (!bEnabled)
+	{
+		return; // turned off while the server was answering
+	}
+	Provider->Join(Access);
+}
+
+void UDabdabaVoiceSubsystem::SeekRoom(float DeltaSeconds)
+{
+	SecondsToNextTry -= DeltaSeconds;
+	if (bSigningIn || SecondsToNextTry > 0.f || Provider->IsConnected())
+	{
+		return;
+	}
 	if (!HasMicrophonePermission())
 	{
-		UAndroidPermissionFunctionLibrary::AcquirePermissions({RecordAudioPermission});
-	}
+#if PLATFORM_ANDROID
+		// Asked once, and only of a player who can really use voice.
+		if (!bMicrophoneAsked)
+		{
+			bMicrophoneAsked = true;
+			UAndroidPermissionFunctionLibrary::AcquirePermissions({RecordAudioPermission});
+		}
 #endif
-	Provider->Join(Access);
+		return;
+	}
+	const UDabdabaBackendSubsystem* Backend = GetGameInstance()->GetSubsystem<UDabdabaBackendSubsystem>();
+	if (!Backend || Backend->GetSession().Token.IsEmpty())
+	{
+		return;
+	}
+	SecondsToNextTry = RetrySeconds;
+	bSigningIn = true;
+	const TWeakObjectPtr<UDabdabaVoiceSubsystem> WeakThis(this);
+	Provider->SignIn(Backend->GetSession().Token, [WeakThis](bool bOk)
+	{
+		UDabdabaVoiceSubsystem* Self = WeakThis.Get();
+		if (!Self)
+		{
+			return;
+		}
+		Self->bSigningIn = false;
+		const UWorld* World = Self->GetGameInstance()->GetWorld();
+		const APlayerController* Controller = World ? World->GetFirstPlayerController() : nullptr;
+		if (UDabdabaVoiceStateComponent* State = bOk && Self->bEnabled && Controller ? UDabdabaVoiceStateComponent::Get(Controller->PlayerState) : nullptr)
+		{
+			State->ServerRequestRoom();
+		}
+	});
 }
 
 void UDabdabaVoiceSubsystem::SetMode(EDabdabaVoiceMode Mode)
@@ -124,6 +168,11 @@ void UDabdabaVoiceSubsystem::CycleMode()
 void UDabdabaVoiceSubsystem::SetEnabled(bool bInEnabled)
 {
 	bEnabled = bInEnabled;
+	SecondsToNextTry = 0.f;
+	if (!bEnabled && Provider.IsValid())
+	{
+		Provider->Leave();
+	}
 	Persist();
 }
 
@@ -174,6 +223,11 @@ bool UDabdabaVoiceSubsystem::Tick(float DeltaSeconds)
 	{
 		Status = NewStatus;
 		OnStatusChanged.Broadcast(Status);
+	}
+
+	if (Availability == EVoiceAvailability::Available || Availability == EVoiceAvailability::NoMicrophonePermission)
+	{
+		SeekRoom(DeltaSeconds);
 	}
 
 	const dabdaba::rules::FTransmitDecision Transmit = dabdaba::rules::DecideTransmit(Availability, bPushToTalk, bTalkHeld,

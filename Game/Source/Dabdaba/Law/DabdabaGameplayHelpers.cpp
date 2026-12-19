@@ -84,6 +84,9 @@ const TMap<FName, float>& FDabdabaTuning::Defaults()
 		{TEXT("jobs.fast_trip_kmh"), 25.f},             // straight-line average that earns the "fast" tip
 		{TEXT("jobs.salary_reminder_s"), 900.f},
 		{TEXT("jobs.arrive_radius_m"), 20.f},
+		{TEXT("jobs.guide_stop_radius_m"), 4.f},       // how close to a stop the guide must stand
+		{TEXT("jobs.guide_group_radius_m"), 10.f},     // how close to the guide a visitor must be to count
+		{TEXT("jobs.guide_attendance_min"), 0.6f},     // share of the talking time a visitor must hear
 		{TEXT("jobs.vendor_npc_customers_per_minute"), 4.f},
 		{TEXT("jobs.vendor_cart_spacing_m"), 15.f},
 		{TEXT("jobs.vendor_queue_max"), 5.f},

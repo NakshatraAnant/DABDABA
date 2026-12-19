@@ -27,7 +27,7 @@ const fare = (charId: string, over: Record<string, unknown> = {}, k = key()) => 
 });
 
 describe('jobs', () => {
-	it('adds the VIP bonus to XP and never to pay', () => {
+	it('VIP changes neither XP nor pay (D-804)', () => {
 		const vip = C.store.vip.find((v) => v.sku === 'vip_plus_monthly')!;
 		const work = (active: boolean) => {
 			const p = h.player({ level: 5 });
@@ -36,8 +36,9 @@ describe('jobs', () => {
 			return h.srv('srv_job_task', fare(p.charId));
 		};
 		const [plain, paid] = [work(false), work(true)];
-		expect(paid.xp_bonus).toBe(Math.round((plain.xp * vip.xp_bonus_percent) / 100));
-		expect(paid.xp_bonus).toBeGreaterThan(0);
+		expect(paid.xp).toBe(plain.xp);
+		expect(paid).not.toHaveProperty('xp_bonus');
+		for (const v of C.store.vip) expect(Object.keys(v).filter((k) => /bonus|multiplier/.test(k))).toEqual([]);
 		expect([paid.xp, paid.pay]).toEqual([plain.xp, plain.pay]);
 	});
 	it('pays from the tables, never above the per-minute cap, and replays safely', () => {
@@ -52,7 +53,6 @@ describe('jobs', () => {
 		expect(paid).toBeGreaterThan(0);
 		expect(paid).toBeLessThanOrEqual(auto.max_pay_per_minute * 5);
 		expect(h.srv('srv_job_task', fare(p.charId, {}, k))).toEqual(a);
-		expect(a.xp_bonus).toBe(0);
 		expect(h.wallet(p.userId, p.charId).cash - before).toBe(paid);
 	});
 
@@ -268,10 +268,19 @@ describe('store', () => {
 		expect(h.fail('iap_validate', p.userId, { sku: 'starter_pack', purchase_token: `tok-${key()}`, character_id: p.charId })).toBe('already_owned');
 	});
 
+	it('rewarded ads pay nothing while the server switch is off, which is the default', () => {
+		const p = h.player();
+		const ad = { character_id: p.charId, reward_id: 'fuel_topup', ad_unit: 'u', ad_impression_id: key() };
+		expect(h.env.DABDABA_REWARDED_ADS).toBeUndefined();
+		expect(h.fail('ads_claim_reward', p.userId, ad)).toBe('ads_disabled');
+		expect(h.srv('srv_ad_rewards_pending', { character_id: p.charId }).rewards ?? []).toEqual([]);
+	});
+
 	it('rewarded ads stop at the daily maximum and an impression counts once', () => {
 		const p = h.player();
 		const claim = (imp: string) => ({ character_id: p.charId, reward_id: 'fuel_topup', ad_unit: 'unit', ad_impression_id: imp });
 		const max = C.store.rewarded_ads.daily_max;
+		h.env.DABDABA_REWARDED_ADS = 'on';
 		for (let i = 0; i < max; i++) h.call('ads_claim_reward', p.userId, claim(`${p.userId}-${i}`));
 		expect(h.fail('ads_claim_reward', p.userId, claim(`${p.userId}-x`))).toBe('ad_daily_limit');
 		const q = h.player();
@@ -337,8 +346,14 @@ describe('history', () => {
 describe('accounts and moderation', () => {
 	const consent = { consent_version: 'v1', consents: { analytics: false, crash_reports: false, personalised_ads: false } };
 
-	it('refuses players under 16', () => {
-		expect(h.fail('account_bootstrap', key(), { birth_year: 2015, ...consent })).toBe('below_minimum_age');
+	it('refuses anyone who may be under 18, and stores nothing about them', () => {
+		const year = new Date(h.now).getUTCFullYear();
+		for (const born of [year - 10, year - 17, year - 18]) {
+			const id = key();
+			expect(h.fail('account_bootstrap', id, { birth_year: born, ...consent })).toBe('below_minimum_age');
+			expect(h.pg.query('SELECT 1 FROM account_profiles WHERE user_id = $1', [id]).rows).toEqual([]);
+		}
+		expect(h.call('account_bootstrap', key(), { birth_year: year - 19, ...consent }).profile.birth_year).toBe(year - 19);
 	});
 
 	it('validates a session token and enforces the daily playtime limit', () => {
@@ -352,10 +367,11 @@ describe('accounts and moderation', () => {
 		h.srv('srv_character_save', { character_id: p.charId, state });
 		expect(h.srv('srv_session_validate', req).character.state).toEqual(state);
 		expect(h.fail('srv_session_validate', null, { ...req, token: token.slice(0, -3) + 'abc' })).toBe('invalid_token');
-		h.call('account_set_limits', p.userId, { daily_limit_minutes: 30, new_parental_pin: '4821' });
+		h.call('account_set_limits', p.userId, { daily_limit_minutes: 30 });
 		for (let i = 0; i < 6; i++) h.srv('srv_playtime_heartbeat', { user_id: p.userId, seconds: 300 });
 		expect(h.fail('srv_session_validate', null, req)).toBe('playtime_limit_reached');
-		expect(h.fail('account_set_limits', p.userId, { daily_limit_minutes: 0, parental_pin: '0000' })).toBe('pin_wrong');
+		h.call('account_set_limits', p.userId, { daily_limit_minutes: 0 });
+		expect(h.srv('srv_session_validate', req).user_id).toBe(p.userId);
 	});
 
 	it('exports data and erases the account only after the grace period', () => {

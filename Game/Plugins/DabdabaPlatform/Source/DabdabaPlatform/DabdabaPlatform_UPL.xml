@@ -2,13 +2,15 @@
 <!--
 	DabdabaPlatform Unreal Plugin Language file (DECISIONS.md D-041).
 	Adds through Gradle: Firebase Analytics, Crashlytics (+NDK), Remote Config and Messaging; Play Integrity;
-	Play Age Signals; Google Mobile Ads (rewarded only). Adds Java bridge methods and JNI natives to GameActivity.
+	Play Age Signals; Google Mobile Ads (rewarded only) when bIncludeRewardedAds is on, which it is not at launch
+	(D-805). The advertising ID permission is removed in every build without ads. Adds Java bridge methods and JNI natives to GameActivity.
 	Needs Build/Android/google-services.json and the AdMob app id in DefaultEngine.ini (docs/manual/WS-G.md).
 -->
 <root xmlns:android="http://schemas.android.com/apk/res/android">
 	<init>
 		<log text="DabdabaPlatform UPL: Firebase, Play Integrity, Age Signals, Mobile Ads"/>
 		<setStringFromProperty result="AdMobAppId" ini="Engine" section="/Script/Dabdaba.DabdabaPlatformSettings" property="AdMobAppId" default="ca-app-pub-3940256099942544~3347511713"/>
+		<setBoolFromProperty result="bIncludeRewardedAds" ini="Engine" section="/Script/Dabdaba.DabdabaPlatformSettings" property="bIncludeRewardedAds" default="false"/>
 	</init>
 
 	<prebuildCopies>
@@ -49,7 +51,6 @@ dependencies {
 	implementation 'com.google.firebase:firebase-messaging'
 	implementation 'com.google.android.play:integrity:1.4.0'
 	implementation 'com.google.android.play:age-signals:0.0.1-beta02'
-	implementation 'com.google.android.gms:play-services-ads:23.6.0'
 }
 
 android {
@@ -62,6 +63,15 @@ android {
 	}
 }
 		</insert>
+		<if condition="bIncludeRewardedAds">
+			<true>
+				<insert>
+dependencies {
+	implementation 'com.google.android.gms:play-services-ads:23.6.0'
+}
+				</insert>
+			</true>
+		</if>
 	</buildGradleAdditions>
 
 	<androidManifestUpdates>
@@ -72,10 +82,25 @@ android {
 			<meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false"/>
 			<meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false"/>
 		</addElements>
-		<setElement result="AdMobMeta" value="meta-data"/>
-		<addAttribute tag="$AdMobMeta" name="android:name" value="com.google.android.gms.ads.APPLICATION_ID"/>
-		<addAttribute tag="$AdMobMeta" name="android:value" value="$S(AdMobAppId)"/>
-		<addElement tag="application" name="AdMobMeta"/>
+		<if condition="bIncludeRewardedAds">
+			<true>
+				<setElement result="AdMobMeta" value="meta-data"/>
+				<addAttribute tag="$AdMobMeta" name="android:name" value="com.google.android.gms.ads.APPLICATION_ID"/>
+				<addAttribute tag="$AdMobMeta" name="android:value" value="$S(AdMobAppId)"/>
+				<addElement tag="application" name="AdMobMeta"/>
+			</true>
+			<false>
+				<!-- Firebase Analytics asks for the advertising ID too; the launch build never reads it. -->
+				<addElements tag="application">
+					<meta-data android:name="google_analytics_adid_collection_enabled" android:value="false"/>
+				</addElements>
+				<addAttribute tag="manifest" name="xmlns:tools" value="http://schemas.android.com/tools"/>
+				<setElement result="NoAdId" value="uses-permission"/>
+				<addAttribute tag="$NoAdId" name="android:name" value="com.google.android.gms.permission.AD_ID"/>
+				<addAttribute tag="$NoAdId" name="tools:node" value="remove"/>
+				<addElement tag="manifest" name="NoAdId"/>
+			</false>
+		</if>
 	</androidManifestUpdates>
 
 	<proguardAdditions>
@@ -83,8 +108,14 @@ android {
 -keep class com.google.firebase.** { *; }
 -keep class com.google.android.play.core.integrity.** { *; }
 -keep class com.google.android.play.agesignals.** { *; }
--keep class com.google.android.gms.ads.** { *; }
 		</insert>
+		<if condition="bIncludeRewardedAds">
+			<true>
+				<insert>
+-keep class com.google.android.gms.ads.** { *; }
+				</insert>
+			</true>
+		</if>
 	</proguardAdditions>
 
 	<gameActivityImportAdditions>
@@ -105,6 +136,10 @@ import com.google.android.play.agesignals.AgeSignalsManagerFactory;
 import com.google.android.play.agesignals.AgeSignalsRequest;
 import com.google.android.play.agesignals.AgeSignalsResult;
 import com.google.android.play.agesignals.model.AgeSignalsVerificationStatus;
+		</insert>
+		<if condition="bIncludeRewardedAds">
+			<true>
+				<insert>
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.RequestConfiguration;
@@ -114,7 +149,9 @@ import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.rewarded.RewardedAd;
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
 import com.google.ads.mediation.admob.AdMobAdapter;
-		</insert>
+				</insert>
+			</true>
+		</if>
 	</gameActivityImportAdditions>
 
 	<gameActivityClassAdditions>
@@ -126,8 +163,6 @@ import com.google.ads.mediation.admob.AdMobAdapter;
 	public native void nativeDabdabaOnAdLoaded(int requestId, boolean ok, String error);
 	public native void nativeDabdabaOnAdFinished(int requestId, boolean rewarded, String impressionId, String error);
 
-	private final Map&lt;String, RewardedAd&gt; dabdabaRewardedAds = new HashMap&lt;String, RewardedAd&gt;();
-	private boolean dabdabaPersonalisedAds = false;
 
 	public void AndroidThunkJava_DabdabaSetAnalyticsEnabled(boolean enabled) {
 		FirebaseAnalytics.getInstance(this).setAnalyticsCollectionEnabled(enabled);
@@ -226,6 +261,13 @@ import com.google.ads.mediation.admob.AdMobAdapter;
 		}
 	}
 
+		</insert>
+		<if condition="bIncludeRewardedAds">
+			<true>
+				<insert>
+	private final Map&lt;String, RewardedAd&gt; dabdabaRewardedAds = new HashMap&lt;String, RewardedAd&gt;();
+	private boolean dabdabaPersonalisedAds = false;
+
 	public void AndroidThunkJava_DabdabaInitAds(boolean personalised, String maxRating) {
 		dabdabaPersonalisedAds = personalised;
 		String rating = RequestConfiguration.MAX_AD_CONTENT_RATING_T;
@@ -285,6 +327,30 @@ import com.google.ads.mediation.admob.AdMobAdapter;
 		});
 	}
 
+				</insert>
+			</true>
+			<false>
+				<insert>
+	// No ad library in this build. The methods stay, so a call fails at once instead of waiting for ever.
+	public void AndroidThunkJava_DabdabaInitAds(boolean personalised, String maxRating) {
+	}
+
+	public void AndroidThunkJava_DabdabaLoadRewarded(int requestId, String unitId) {
+		nativeDabdabaOnAdLoaded(requestId, false, "ads_not_in_build");
+	}
+
+	public boolean AndroidThunkJava_DabdabaIsRewardedReady(String unitId) {
+		return false;
+	}
+
+	public void AndroidThunkJava_DabdabaShowRewarded(int requestId, String unitId) {
+		nativeDabdabaOnAdFinished(requestId, false, "", "ads_not_in_build");
+	}
+
+				</insert>
+			</false>
+		</if>
+		<insert>
 	public void AndroidThunkJava_DabdabaSetPush(boolean enabled, String[] topics) {
 		if (enabled &amp;&amp; android.os.Build.VERSION.SDK_INT &gt;= 33
 			&amp;&amp; checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {

@@ -200,8 +200,8 @@ bool FDabdabaUIControlsTest::RunTest(const FString&)
 	}
 	TestEqual(TEXT("horn's place brakes"), Prefs.ControlSwaps.FindRef(TEXT("horn")), FName(TEXT("brake")));
 	TestEqual(TEXT("brake's place sounds the horn"), Prefs.ControlSwaps.FindRef(TEXT("brake")), FName(TEXT("horn")));
-	TestTrue(TEXT("pin"), UDabdabaSettingsApp::IsPin(TEXT("1234")) && UDabdabaSettingsApp::IsPin(TEXT("123456")));
-	TestFalse(TEXT("not a pin"), UDabdabaSettingsApp::IsPin(TEXT("123")) || UDabdabaSettingsApp::IsPin(TEXT("12a4")) || UDabdabaSettingsApp::IsPin(TEXT("1234567")));
+	TestFalse(TEXT("18 this year may still be 17"), UDabdabaAgeGateScreen::IsOldEnough(2008, 2026));
+	TestTrue(TEXT("19 this year is surely 18"), UDabdabaAgeGateScreen::IsOldEnough(2007, 2026));
 	return true;
 }
 

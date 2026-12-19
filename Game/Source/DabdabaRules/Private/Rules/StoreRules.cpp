@@ -42,11 +42,6 @@ namespace dabdaba::rules
 		return (bFirstPurchaseDouble && PreviousPurchasesOfThisPack <= 0) ? BaseGold * 2 : BaseGold;
 	}
 
-	int ClampVipBonusPercent(int Percent)
-	{
-		return Clamp(Percent, 0, VipBonusCeilingPercent);
-	}
-
 	bool CanClaimVipDaily(std::int64_t NowUnix, std::int64_t VipActiveUntilUnix, std::int64_t LastClaimUnix)
 	{
 		if (NowUnix >= VipActiveUntilUnix)

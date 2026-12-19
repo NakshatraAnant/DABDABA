@@ -97,7 +97,7 @@ function catalog(call: Call): { [k: string]: unknown } {
 		rotation: { started_ms: rotationWeekStart(call.now), ends_ms: rotationWeekStart(call.now) + WEEK_MS },
 		pass: { sku: C.store.season_pass.sku, price_inr: C.store.season_pass.price_inr, season: pass.season, ends_ms: pass.ends_ms, premium: pass.premium, tiers: C.store.season_pass.tiers },
 		vip: {
-			tiers: C.store.vip.map((v) => ({ sku: v.sku, price_inr: v.price_inr, days: v.days, daily_gold: v.daily_gold, xp_bonus_percent: v.xp_bonus_percent })),
+			tiers: C.store.vip.map((v) => ({ sku: v.sku, price_inr: v.price_inr, days: v.days, daily_gold: v.daily_gold })),
 			active: vip ? { sku: vip.sku, until_ms: vip.until } : null,
 		},
 		starter_pack_offer: starterEligible(call)
@@ -434,7 +434,13 @@ function vipDaily(call: Call): { [k: string]: unknown } {
 	return out;
 }
 
+/** Rewarded ads are off at launch (D-805). This is the server's own switch, because a modified client could flip remote config. */
+export function rewardedAdsOn(env: { [k: string]: string }): boolean {
+	return env['DABDABA_REWARDED_ADS'] === 'on';
+}
+
 function adsClaim(call: Call, req: Payload): { [k: string]: unknown } {
+	if (!rewardedAdsOn(call.env)) fail('ads_disabled');
 	const c = requireOwnCharacter(call.db, call.userId, reqId(req, 'character_id'));
 	const rewardId = reqId(req, 'reward_id');
 	const adUnit = reqString(req, 'ad_unit', 128);

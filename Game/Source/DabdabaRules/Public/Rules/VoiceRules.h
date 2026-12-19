@@ -32,7 +32,7 @@ namespace dabdaba::rules
 	enum class EVoiceAvailability : int
 	{
 		Available,
-		/** Under 18 or not verified by platform age signals (D-035): text chat and quick phrases only. */
+		/** The backend has not verified this player as 18+ (D-807): text chat and quick phrases only. */
 		NotVerifiedAdult,
 		DisabledInSettings,
 		NoMicrophonePermission

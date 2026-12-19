@@ -207,7 +207,7 @@ UWidget* UDabdabaHud::BuildTopRight(const FDabdabaUI& UI)
 		}
 		else if (VoiceChat && bDown)
 		{
-			// A plain reason beats a dead button: voice is off for everyone until age can be verified (D-223).
+			// A plain reason beats a dead button: voice is only for players verified as 18 or over (D-807).
 			Say(DabdabaText::Get(UDabdabaVoiceSubsystem::GetStatusKey(VoiceChat->GetStatus())), 5.0);
 		}
 	}, UDabdabaUIStyle::MinTouch);

@@ -3,7 +3,7 @@
 import { Db, Row, bool, json, num, numOrNull, one, str } from './db';
 import { fail } from './errors';
 import { C } from './domain/content';
-import { ageBounds, isAdult, voiceEligible } from './domain/age';
+import { ageBounds } from './domain/age';
 import { istDay, istYear } from './domain/time';
 
 export interface Character {
@@ -81,11 +81,8 @@ export interface Profile {
 	consents: { [key: string]: boolean };
 	verified_adult: boolean;
 	daily_limit_s: number;
-	has_pin: boolean;
-	pin_failures: number;
-	pin_locked_until_ms: number;
-	parental_pin_hash: string;
-	parental_pin_salt: string;
+	/** Google Play says this player is under 18; the account is closed until support reopens it. */
+	age_blocked: boolean;
 	total_playtime_s: number;
 	gold_debt: number;
 	chat_muted_until_ms: number;
@@ -99,8 +96,7 @@ export function getProfile(db: Db, userId: string): Profile | null {
 	const r = one(
 		db,
 		`SELECT user_id, birth_year, consent_version, consents::text AS consents, verified_adult, daily_limit_s,
-			coalesce(parental_pin_hash, '') AS parental_pin_hash, coalesce(parental_pin_salt, '') AS parental_pin_salt,
-			pin_failures, pin_locked_until_ms, total_playtime_s, gold_debt, chat_muted_until_ms, shadow_muted, strikes,
+			age_blocked, total_playtime_s, gold_debt, chat_muted_until_ms, shadow_muted, strikes,
 			deletion_scheduled_ms, created_ms
 		 FROM account_profiles WHERE user_id = $1`,
 		[userId],
@@ -113,11 +109,7 @@ export function getProfile(db: Db, userId: string): Profile | null {
 		consents: json(r, 'consents', {}),
 		verified_adult: bool(r, 'verified_adult'),
 		daily_limit_s: num(r, 'daily_limit_s'),
-		has_pin: str(r, 'parental_pin_hash') !== '',
-		pin_failures: num(r, 'pin_failures'),
-		pin_locked_until_ms: num(r, 'pin_locked_until_ms'),
-		parental_pin_hash: str(r, 'parental_pin_hash'),
-		parental_pin_salt: str(r, 'parental_pin_salt'),
+		age_blocked: bool(r, 'age_blocked'),
 		total_playtime_s: num(r, 'total_playtime_s'),
 		gold_debt: num(r, 'gold_debt'),
 		chat_muted_until_ms: num(r, 'chat_muted_until_ms'),
@@ -153,9 +145,8 @@ export function profileView(db: Db, p: Profile, now: number): { [key: string]: u
 		user_id: p.user_id,
 		birth_year: p.birth_year,
 		age_range: ageBounds(p.birth_year, year),
-		is_adult: isAdult(p.birth_year, year),
 		verified_adult: p.verified_adult,
-		voice_eligible: voiceEligible(p.birth_year, year, p.verified_adult),
+		voice_eligible: p.verified_adult,
 		// Protection is measured in play time; this is when it ends if the player keeps playing now.
 		new_player_until: remaining > 0 ? now + remaining * 1000 : null,
 		new_player_remaining_s: Math.max(0, remaining),
@@ -163,7 +154,6 @@ export function profileView(db: Db, p: Profile, now: number): { [key: string]: u
 		consents: p.consents,
 		playtime_today_s: playtimeToday(db, p.user_id, now),
 		daily_limit_s: p.daily_limit_s,
-		parental_pin_set: p.has_pin,
 		total_playtime_s: p.total_playtime_s,
 		chat_muted_until: p.chat_muted_until_ms > now ? p.chat_muted_until_ms : null,
 		deletion_scheduled_for: p.deletion_scheduled_ms,

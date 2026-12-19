@@ -87,7 +87,7 @@ export function validate(sources) {
 
   const jobs = has('jobs.json') ? sources['jobs.json'].jobs : [];
   uniqueIds(jobs, 'id', 'jobs.json');
-  if (jobs.length && jobs.length !== 6) fail('jobs.json', `version 1 has 6 jobs, found ${jobs.length}`);
+  if (jobs.length && jobs.length !== 7) fail('jobs.json', `version 1 has 6 city jobs and the heritage guide, found ${jobs.length}`);
   for (const j of jobs) {
     const where = `jobs.json ${j.id}`;
     const [min, max] = j.pay_band;
@@ -174,7 +174,8 @@ export function validate(sources) {
     const inr = store.gold_packs.map((p) => p.price_inr).join(',');
     if (inr !== '10,49,99,199,499,999,1999') fail('store.json', 'Gold pack prices must be ₹10, 49, 99, 199, 499, 999, 1,999');
     for (const v of store.vip) {
-      if (v.xp_bonus_percent > 10 || v.cash_bonus_percent > 10) fail(`store.json ${v.sku}`, 'VIP bonus above +10%');
+      // D-804: VIP is looks and convenience. Any percentage here would be an advantage for money.
+      for (const k of Object.keys(v)) if (/bonus|multiplier/.test(k)) fail(`store.json ${v.sku}`, `VIP bonus '${k}' is not allowed`);
     }
     if (store.season_pass.tiers !== 50 || store.season_pass.price_inr !== 149) fail('store.json', 'season pass is 50 tiers, premium ₹149');
     if (store.starter_pack.price_inr !== 49 || store.starter_pack.min_playtime_minutes < 60) fail('store.json', 'starter pack is ₹49 after the first hour');

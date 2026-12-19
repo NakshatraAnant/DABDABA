@@ -126,10 +126,10 @@ Work is split into workstreams that write to disjoint folders so they can run in
 ## M11 Finish what is open
 
 - [x] M11.1 Rename to DABDABA: project, modules, config, package name, title screen, mockups, redirects.
-- [ ] M11.2 Founder decisions: 18+ accounts, no VIP XP bonus, rewarded ads off, starting values confirmed. Files: `Server/nakama/src/{domain/age,rpc/account,rpc/jobs,rpc/store}.ts`, `data/tables/store.json`, `UI/DabdabaFrontScreens`, `Platform/*`, `legal/*`.
-- [ ] M11.3 Voice for players whose age the server has verified. Files: `Server/nakama/src/rpc/voice.ts`, `Social/DabdabaVoice*`.
-- [ ] M11.4 Faction promotions, demotions and removals from the phone, with an audit log. Files: `Server/nakama/migrations/009_*.sql`, `rpc/factions.ts`, `UI/Apps/DabdabaFactionApp*`.
-- [ ] M11.5 Tourist-guide job paid by the server. Files: `data/tables/jobs.json`, `rpc/guide.ts`, `Jobs/DabdabaGuideTour*`.
+- [x] M11.2 Founder decisions: 18+ accounts, no VIP XP bonus, rewarded ads off, starting values confirmed. Files: `Server/nakama/src/{domain/age,rpc/account,rpc/jobs,rpc/store}.ts`, `data/tables/store.json`, `UI/DabdabaFrontScreens`, `Platform/*`, `legal/*`.
+- [x] M11.3 Voice for players whose age the server has verified. Files: `Server/nakama/src/rpc/voice.ts`, `Social/DabdabaVoice*`.
+- [x] M11.4 Faction promotions, demotions and removals from the phone, with an audit log. Files: `Server/nakama/migrations/009_*.sql`, `rpc/factions.ts`, `UI/Apps/DabdabaWorkApps*`.
+- [x] M11.5 Tourist-guide job paid by the server. Files: `data/tables/jobs.json`, `rpc/jobs.ts`, `Jobs/DabdabaGuideJob*`.
 - [ ] M11.6 Close or hand over every gap in `HANDOVER.md`.
 
 ## M12 The Vanshavali story campaign

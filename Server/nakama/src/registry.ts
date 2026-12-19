@@ -2,7 +2,7 @@
 // same pairs literally (see main.ts).
 import { rpcAccountBootstrap, rpcAccountGetProfile, rpcAccountSetLimits, rpcAccountExportData, rpcAccountDeleteRequest, rpcAccountDeleteCancel, rpcAccountAgeSignal, rpcSrvPlaytimeHeartbeat, rpcSrvSetVerifiedAdult, rpcSrvProcessDeletions } from './rpc/account';
 import { rpcCharacterList, rpcCharacterCreate, rpcCharacterDelete, rpcNameCheck, rpcSrvCharacterSave, rpcSrvSessionValidate } from './rpc/characters';
-import { rpcFactionApply, rpcFactionApplications, rpcFactionReview, rpcFactionLeave, rpcFactionPromote, rpcFactionBankDeposit, rpcFactionBankWithdraw, rpcSrvFactionDuty, rpcSrvFactionSetRank } from './rpc/factions';
+import { rpcFactionApply, rpcFactionApplications, rpcFactionReview, rpcFactionLeave, rpcFactionPromote, rpcFactionRemove, rpcFactionMembers, rpcFactionLog, rpcFactionBankDeposit, rpcFactionBankWithdraw, rpcSrvFactionDuty, rpcSrvFactionSetRank } from './rpc/factions';
 import { rpcHistoryStartSession, rpcHistorySessionStatus, rpcHistoryProgress, rpcSrvHistorySessionTicket, rpcSrvHistoryComplete } from './rpc/history';
 import { rpcJobList, rpcSrvJobTask, rpcSrvPoliceBonus } from './rpc/jobs';
 import { rpcSrvChallanIssue, rpcChallanList, rpcChallanPay, rpcSrvLicenceGrant, rpcSrvLicenceCollect, rpcSrvVehicleSave, rpcSrvArrestRecord, rpcSrvBailPay, rpcSrvJailRelease, rpcSrvVehicleDocuments, rpcSrvRobberyPayout, rpcSrvHeatEvent } from './rpc/law';
@@ -12,6 +12,7 @@ import { rpcShopBuy, rpcInventoryList, rpcSrvInventoryList } from './rpc/shop';
 import { rpcReportPlayer, rpcBlockPlayer, rpcUnblockPlayer, rpcBlockList, rpcModQueue, rpcModAction, rpcSrvReportClip, rpcSrvModerationPoll, rpcSrvModGrant } from './rpc/social';
 import { rpcStoreCatalog, rpcStoreBuyCosmetic, rpcIapValidate, rpcPassStatus, rpcPassClaim, rpcVipClaimDaily, rpcAdsClaimReward, rpcSrvAdRewardsPending, rpcSrvIapRefund, rpcSrvPassXp } from './rpc/store';
 import { rpcWalletGet, rpcBankDeposit, rpcBankWithdraw, rpcBankTransfer, rpcSrvCashTransfer, rpcSrvCharge, rpcSrvItemConsume } from './rpc/wallet';
+import { rpcSrvVoiceJoin, rpcSrvVoiceLeave, rpcVoiceIdentity } from './rpc/voice';
 
 export const RPC_TABLE: { [id: string]: nkruntime.RpcFunction } = {
 	account_bootstrap: rpcAccountBootstrap,
@@ -34,6 +35,12 @@ export const RPC_TABLE: { [id: string]: nkruntime.RpcFunction } = {
 	faction_review: rpcFactionReview,
 	faction_leave: rpcFactionLeave,
 	faction_promote: rpcFactionPromote,
+	faction_remove: rpcFactionRemove,
+	faction_members: rpcFactionMembers,
+	faction_log: rpcFactionLog,
+	voice_identity: rpcVoiceIdentity,
+	srv_voice_join: rpcSrvVoiceJoin,
+	srv_voice_leave: rpcSrvVoiceLeave,
 	faction_bank_deposit: rpcFactionBankDeposit,
 	faction_bank_withdraw: rpcFactionBankWithdraw,
 	srv_faction_duty: rpcSrvFactionDuty,

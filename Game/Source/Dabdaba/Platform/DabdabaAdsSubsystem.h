@@ -38,6 +38,9 @@ public:
  * Rewarded ads only: double a shift's tips, skip a jail minute, a free fuel top-up (docs/01 "Monetization design").
  * Never forced, never banners, at most 5 a day (remote config ads.daily_max). The reward is granted by Nakama
  * (ads_claim_reward), which records each impression once (D-034).
+ *
+ * Off at launch (D-805): needs a build with bIncludeRewardedAds and remote config ads.rewarded_enabled. While off, no
+ * ad code runs and no screen mentions ads.
  */
 UCLASS()
 class DABDABA_API UDabdabaAdsSubsystem : public UGameInstanceSubsystem
@@ -50,6 +53,13 @@ public:
 	/** Only call from a button the player tapped. */
 	UFUNCTION(BlueprintCallable, Category = "Dabdaba|Ads")
 	void WatchAdForReward(FName RewardId);
+
+	/** Are rewarded ads switched on at all? False at launch. */
+	UFUNCTION(BlueprintPure, Category = "Dabdaba|Ads")
+	bool IsEnabled() const;
+
+	/** The rule on its own: both the build and the remote switch must say yes. */
+	static bool ComputeEnabled(bool bInBuild, bool bRemoteSwitch) { return bInBuild && bRemoteSwitch; }
 
 	UFUNCTION(BlueprintPure, Category = "Dabdaba|Ads")
 	int32 GetAdsRemainingToday() const;

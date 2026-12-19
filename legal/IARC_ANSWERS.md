@@ -22,4 +22,4 @@ Answer honestly from what is actually in the build you submit; these answers des
 | Shares user location with other users | No (in-game location only) | |
 | Allows purchases of digital goods | Yes | Cosmetics, season pass, VIP; no random rewards |
 | Unrestricted internet access | No | |
-| Ads | Rewarded video ads, opt-in | Set AdMob max ad content rating to "T" (teen) so ads are never more mature than the game |
+| Ads | No | Rewarded ads are off at launch (D-805). Answer again before turning them on |

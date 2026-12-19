@@ -119,15 +119,154 @@ describe('what the game server reports', () => {
 		expect([a.flagged, a.street_rep]).toEqual([true, crime.street_rep]);
 		expect(h.srv('srv_heat_event', { character_id: p.charId, kind: 'hit_validation', ref: 'range x20' }).flagged).toBe(false);
 	});
-	it('a client age report can remove adult status but never grant it', () => {
+	it('a phone that reports an under-18 player closes the account, and can never prove an adult', () => {
 		const p = h.player();
 		const adult = () => h.pg.query('SELECT verified_adult AS v FROM account_profiles WHERE user_id = $1', [p.userId]).rows[0].v;
-		h.call('account_age_signal', p.userId, { status: 'verified_adult', age_lower: 18, age_upper: 99 });
+		h.call('account_age_signal', p.userId, { status: 'adult' });
 		expect(adult()).toBe(false);
 		h.srv('srv_set_verified_adult', { user_id: p.userId, verified: true });
 		expect(adult()).toBe(true);
-		h.call('account_age_signal', p.userId, { status: 'supervised', age_lower: 13, age_upper: 15 });
+		h.call('account_age_signal', p.userId, { status: 'under_18' });
 		expect(adult()).toBe(false);
+		expect(h.fail('wallet_get', p.userId, { character_id: p.charId })).toBe('below_minimum_age');
+		expect(h.srv('srv_moderation_poll', { user_ids: [p.userId] }).players[0]).toMatchObject({ kick: true, reason: 'below_minimum_age' });
+		// Their rights over their own data stay open, and support can correct a mistake.
+		expect(JSON.stringify(h.call('account_export_data', p.userId))).toContain(p.charId);
+		h.srv('srv_set_verified_adult', { user_id: p.userId, verified: true });
+		expect(h.wallet(p.userId, p.charId)).toBeTruthy();
+	});
+});
+
+describe('voice rooms', () => {
+	const PUID = '0002' + 'ab'.repeat(14);
+	const eos = { EOS_DEPLOYMENT_ID: 'dep', EOS_CLIENT_ID: 'id', EOS_CLIENT_SECRET: 'secret' };
+	const join = (userId: string) => ({ user_id: userId, server_id: 'mumbai-1' });
+	const withEos = (known: () => Record<string, string>, f: () => void) => {
+		const old = h.env;
+		const oldHttp = h.nk.httpHandler;
+		h.env = { ...old, ...eos };
+		h.nk.httpHandler = (url, method) => {
+			const reply = (o: unknown, code = 200) => ({ code, headers: {}, body: JSON.stringify(o) });
+			if (url.endsWith('/oauth/token')) return reply({ access_token: 'client' });
+			if (url.includes('/user/v1/accounts')) return reply({ ids: known() });
+			if (method === 'delete') return { code: 204, headers: {}, body: '' };
+			return reply({ clientBaseUrl: 'wss://media.example', participants: [{ puid: PUID, token: 'room-token', hardMuted: false }] });
+		};
+		try {
+			f();
+		} finally {
+			h.env = old;
+			h.nk.httpHandler = oldHttp;
+		}
+	};
+	it('open only for players the server has verified as adults', () => {
+		const p = h.player();
+		withEos(() => ({ [p.userId]: PUID }), () => {
+			expect(h.fail('srv_voice_join', null, join(p.userId))).toBe('not_verified_adult');
+			expect(h.fail('voice_identity', p.userId)).toBe('not_verified_adult');
+			h.srv('srv_set_verified_adult', { user_id: p.userId, verified: true });
+			expect(h.call('voice_identity', p.userId)).toEqual({ sub: p.userId });
+			const r = h.srv('srv_voice_join', join(p.userId));
+			expect(r).toMatchObject({ status: 'ready', room: 'mumbai-1', participant_id: PUID });
+			expect(JSON.parse(r.credentials)).toEqual({ client_base_url: 'wss://media.example', participant_token: 'room-token' });
+			expect(h.srv('srv_voice_leave', join(p.userId)).removed).toBe(true);
+			h.srv('srv_set_verified_adult', { user_id: p.userId, verified: false });
+			expect(h.fail('srv_voice_join', null, join(p.userId))).toBe('not_verified_adult');
+		});
+	});
+	it('a mute covers voice, a shadow mute joins silently, and a missing voice account is reported', () => {
+		const p = h.player();
+		h.srv('srv_set_verified_adult', { user_id: p.userId, verified: true });
+		withEos(() => ({}), () => expect(h.srv('srv_voice_join', join(p.userId))).toEqual({ status: 'no_account' }));
+		withEos(() => ({ [p.userId]: PUID }), () => {
+			h.pg.query('UPDATE account_profiles SET shadow_muted = true WHERE user_id = $1', [p.userId]);
+			h.srv('srv_voice_join', join(p.userId));
+			expect(h.nk.httpCalls[h.nk.httpCalls.length - 1].body).toContain('"hardMuted":true');
+			h.pg.query('UPDATE account_profiles SET chat_muted_until_ms = $2 WHERE user_id = $1', [p.userId, h.now + 60_000]);
+			expect(h.fail('srv_voice_join', null, join(p.userId))).toBe('voice_muted');
+		});
+	});
+	it('stay shut without a voice service', () => {
+		const p = h.player();
+		h.srv('srv_set_verified_adult', { user_id: p.userId, verified: true });
+		expect(h.fail('srv_voice_join', null, join(p.userId))).toBe('voice_unavailable');
+	});
+});
+
+describe('faction leadership', () => {
+	const seat = (rank: number, faction = 'laal_topi') => {
+		const p = h.player({ level: 20 });
+		h.srv('srv_faction_set_rank', { character_id: p.charId, faction_id: faction, rank });
+		return p;
+	};
+	const set = (by: any, target: any, rank: number) => ({ character_id: by.charId, target_character_id: target.charId, rank });
+	it('leaders promote, demote and remove members below them, and every step is logged', () => {
+		const boss = seat(10);
+		const member = seat(2);
+		expect(h.call('faction_promote', boss.userId, set(boss, member, 5)).member.rank).toBe(5);
+		expect(h.call('faction_promote', boss.userId, set(boss, member, 3)).member.rank).toBe(3);
+		const list = h.call('faction_members', member.userId, { character_id: member.charId });
+		expect(list).toMatchObject({ my_rank: 3, can_manage: false });
+		expect(list.members.map((m: any) => m.character_id)).toEqual(expect.arrayContaining([boss.charId, member.charId]));
+		expect(h.srv('srv_moderation_poll', { user_ids: [member.userId], character_ids: [member.charId] }).factions).toEqual([{ character_id: member.charId, faction_id: 'laal_topi', rank: 3 }]);
+		h.call('faction_remove', boss.userId, { character_id: boss.charId, target_character_id: member.charId });
+		expect(h.srv('srv_moderation_poll', { user_ids: [member.userId], character_ids: [member.charId] }).factions).toEqual([{ character_id: member.charId, faction_id: null, rank: 0 }]);
+		const log = h.call('faction_log', boss.userId, { character_id: boss.charId }).log.slice(0, 3);
+		expect(log.map((l: any) => [l.action, l.old_rank, l.new_rank])).toEqual([['remove', 3, null], ['demote', 5, 3], ['promote', 2, 5]]);
+		expect(() => h.pg.query("UPDATE faction_log SET action = 'join' WHERE id = $1", [log[0].id])).toThrow(/append-only/);
+	});
+	it('nobody reaches their own rank, above it, or into another faction', () => {
+		const officer = seat(8);
+		const equal = seat(8);
+		const low = seat(1);
+		const rival = seat(1, 'bichhoo_company');
+		expect(h.fail('faction_promote', officer.userId, set(officer, low, 8))).toBe('rank_too_low');
+		expect(h.fail('faction_promote', officer.userId, set(officer, equal, 1))).toBe('rank_too_low');
+		expect(h.fail('faction_remove', officer.userId, { character_id: officer.charId, target_character_id: equal.charId })).toBe('rank_too_low');
+		expect(h.fail('faction_promote', officer.userId, set(officer, rival, 2))).toBe('not_member');
+		expect(h.fail('faction_promote', low.userId, set(low, rival, 1))).toBe('rank_too_low');
+		expect(h.fail('faction_log', low.userId, { character_id: low.charId })).toBe('rank_too_low');
+		expect(h.fail('faction_promote', officer.userId, set(low, rival, 1))).toBe('character_not_found');
+	});
+});
+
+describe('tourist guide', () => {
+	const PLACE = 'H122';
+	const facts = (over: Record<string, unknown> = {}) => ({ place_id: PLACE, stops: 4, duration_s: 180, npc_visitors: 2, visitor_character_ids: [], ...over });
+	const tour = (charId: string, over: Record<string, unknown> = {}) => ({ character_id: charId, job_id: 'tour_guide', idempotency_key: key(), task: facts(over) });
+	const t = C.jobs.jobs.find((j) => j.id === 'tour_guide')!.task as any;
+	const guide = () => {
+		const p = h.player({ level: 5 });
+		h.pg.query('INSERT INTO guide_licences (user_id, place_id, knowledge, licensed, updated_ms) VALUES ($1, $2, 50, true, $3)', [p.userId, PLACE, h.now]);
+		return p;
+	};
+	it('needs the mission and quiz for that very site', () => {
+		const p = h.player({ level: 5 });
+		expect(h.fail('srv_job_task', null, tour(p.charId))).toBe('job_locked');
+		h.pg.query('INSERT INTO guide_licences (user_id, place_id, knowledge, licensed, updated_ms) VALUES ($1, $2, 50, false, $3)', [p.userId, PLACE, h.now]);
+		expect(h.fail('srv_job_task', null, tour(p.charId))).toBe('job_locked');
+		const g = guide();
+		expect(h.fail('srv_job_task', null, tour(g.charId, { place_id: 'H012' }))).toBe('guide_licence_required');
+		expect(h.srv('srv_job_task', tour(g.charId, { duration_s: 300 })).pay).toBe(t.base_pay + 4 * t.per_stop + 2 * t.per_npc_visitor);
+	});
+	it('pays for each visiting player once a day, and never for the guide', () => {
+		const g = guide();
+		const v = h.player();
+		const group = { visitor_character_ids: [v.charId, g.charId], npc_visitors: 0, duration_s: 600 };
+		const first = h.srv('srv_job_task', tour(g.charId, group));
+		expect(first.requested).toBe(t.base_pay + 4 * t.per_stop + t.per_player_visitor);
+		h.advance(700_000);
+		expect(h.srv('srv_job_task', tour(g.charId, group)).requested).toBe(t.base_pay + 4 * t.per_stop);
+	});
+	it('refuses empty, rushed and oversized tours, and stays under the pay cap', () => {
+		const g = guide();
+		expect(h.fail('srv_job_task', null, tour(g.charId, { npc_visitors: 0 }))).toBe('no_visitors');
+		expect(h.fail('srv_job_task', null, tour(g.charId, { stops: 1 }))).toBe('too_short');
+		expect(h.fail('srv_job_task', null, tour(g.charId, { duration_s: 10 }))).toBe('implausible_speed');
+		expect(h.fail('srv_job_task', null, tour(g.charId, { npc_visitors: 8, visitor_character_ids: [h.player().charId] }))).toBe('bad_task');
+		const quick = h.srv('srv_job_task', tour(g.charId, { npc_visitors: 8, duration_s: 60 }));
+		expect(quick.capped).toBe(true);
+		expect(quick.pay).toBeLessThanOrEqual(110);
 	});
 });
 

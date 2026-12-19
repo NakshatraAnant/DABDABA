@@ -25,23 +25,13 @@ bool UDabdabaConsentSubsystem::NeedsConsent() const
 	return !Chosen.bDecided || Chosen.Version != UDabdabaPlatformSettings::Get()->ConsentVersion;
 }
 
-FDabdabaConsentState UDabdabaConsentSubsystem::ComputeEffective(const FDabdabaConsentState& Wanted, bool bSignedIn, bool bIsAdult)
+FDabdabaConsentState UDabdabaConsentSubsystem::ComputeEffective(const FDabdabaConsentState& Wanted, bool bSignedIn)
 {
 	FDabdabaConsentState Out = Wanted;
-	Out.bAnalytics = Wanted.bAnalytics && bSignedIn && bIsAdult;
-	Out.bPersonalisedAds = Wanted.bPersonalisedAds && bSignedIn && bIsAdult;
+	Out.bAnalytics = Wanted.bAnalytics && bSignedIn;
+	Out.bPersonalisedAds = Wanted.bPersonalisedAds && bSignedIn;
 	Out.bCrashReports = Wanted.bCrashReports && bSignedIn;
 	return Out;
-}
-
-bool UDabdabaConsentSubsystem::CanOfferTracking() const
-{
-	const UDabdabaBackendSubsystem* Backend = GetGameInstance()->GetSubsystem<UDabdabaBackendSubsystem>();
-	if (Backend && Backend->GetLoginState() == EDabdabaLoginState::Ready)
-	{
-		return Backend->GetProfile().bIsAdult;
-	}
-	return IsAdultBirthYear(DeclaredBirthYear, (FDateTime::UtcNow() + FTimespan::FromMinutes(330)).GetYear());
 }
 
 void UDabdabaConsentSubsystem::HandleSession(bool)
@@ -49,12 +39,8 @@ void UDabdabaConsentSubsystem::HandleSession(bool)
 	Refresh();
 }
 
-void UDabdabaConsentSubsystem::HandleLogin(EDabdabaLoginState NewState, const FString&)
+void UDabdabaConsentSubsystem::HandleLogin(EDabdabaLoginState, const FString&)
 {
-	if (NewState == EDabdabaLoginState::SignedOut || NewState == EDabdabaLoginState::Ready)
-	{
-		DeclaredBirthYear = 0;
-	}
 	Refresh();
 }
 
@@ -89,7 +75,7 @@ void UDabdabaConsentSubsystem::Refresh()
 			Chosen.bPersonalisedAds = Profile.bConsentPersonalisedAds;
 		}
 	}
-	Effective = ComputeEffective(Chosen, bReady, bReady && Backend->GetProfile().bIsAdult);
+	Effective = ComputeEffective(Chosen, bReady);
 	ApplyToPlatform();
 	if (Before.bAnalytics != Effective.bAnalytics || Before.bCrashReports != Effective.bCrashReports || Before.bPersonalisedAds != Effective.bPersonalisedAds || bNeededBefore != NeedsConsent())
 	{
@@ -99,17 +85,15 @@ void UDabdabaConsentSubsystem::Refresh()
 
 void UDabdabaConsentSubsystem::SetConsent(bool bAnalytics, bool bCrashReports, bool bPersonalisedAds)
 {
-	// A minor's choice is stored and sent as "no", so nothing switches on by itself later.
-	const bool bMayTrack = CanOfferTracking();
 	Chosen.bDecided = true;
 	Chosen.Version = UDabdabaPlatformSettings::Get()->ConsentVersion;
-	Chosen.bAnalytics = bAnalytics && bMayTrack;
+	Chosen.bAnalytics = bAnalytics;
 	Chosen.bCrashReports = bCrashReports;
-	Chosen.bPersonalisedAds = bPersonalisedAds && bMayTrack;
+	Chosen.bPersonalisedAds = bPersonalisedAds;
 	Save();
 	UDabdabaBackendSubsystem* Backend = GetGameInstance()->GetSubsystem<UDabdabaBackendSubsystem>();
 	const bool bReady = Backend && Backend->GetLoginState() == EDabdabaLoginState::Ready;
-	Effective = ComputeEffective(Chosen, bReady, bReady && Backend->GetProfile().bIsAdult);
+	Effective = ComputeEffective(Chosen, bReady);
 	ApplyToPlatform();
 	UE_LOG(LogDabdabaPlatform, Log, TEXT("Consent %s: analytics=%d crash=%d ads=%d"), *Chosen.Version, Chosen.bAnalytics, Chosen.bCrashReports, Chosen.bPersonalisedAds);
 	OnConsentChanged.Broadcast(Effective);

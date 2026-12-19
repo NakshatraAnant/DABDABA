@@ -74,7 +74,7 @@ TArray<EDabdabaJobAction> UDabdabaJobsApp::ActionsFor(FName JobId, EDabdabaJobSt
 		}
 		return Stage == EDabdabaJobStage::Idle ? TArray<A>{ A::RequestTask } : TArray<A>{ A::AbandonTask };
 	}
-	if (JobId == DabdabaJobIds::Delivery || JobId == DabdabaJobIds::Courier)
+	if (JobId == DabdabaJobIds::Delivery || JobId == DabdabaJobIds::Courier || JobId == DabdabaJobIds::Guide)
 	{
 		return Stage == EDabdabaJobStage::Idle ? TArray<A>{ A::RequestTask } : TArray<A>{ A::AbandonTask };
 	}
@@ -522,6 +522,7 @@ UWidget* UDabdabaFactionApp::BuildMember(const FDabdabaUI& UI)
 		FDabdabaItem(UI.Input(DabdabaText::Get(TEXT("Bank.Amount")), Amount > 0 ? FString::Printf(TEXT("%lld"), Amount) : FString(), [this](const FString& Text) { Amount = FCString::Atoi64(*Text); }, 9), 1.f),
 		UI.Button(DabdabaText::Get(TEXT("Bank.Deposit")), [this]() { MoveMoney(TEXT("faction_bank_deposit")); }, EDabdabaButtonStyle::Outline, 44.f, Pending == 0),
 		UI.Button(DabdabaText::Get(TEXT("Bank.Withdraw")), [this]() { MoveMoney(TEXT("faction_bank_withdraw")); }, EDabdabaButtonStyle::Outline, 44.f, Pending == 0) }));
+	BuildMembers(UI, Rows);
 	Rows.Add(UI.Section(DabdabaText::Get(TEXT("Faction.Applications"))));
 	Rows.Add(UI.Button(DabdabaText::Get(TEXT("Faction.ShowApplications")), [this]() { LoadApplicants(); }));
 	for (const FApplicant& Each : Applicants)
@@ -549,6 +550,110 @@ UWidget* UDabdabaFactionApp::BuildMember(const FDabdabaUI& UI)
 		});
 	}, EDabdabaButtonStyle::Danger));
 	return UI.Column(Rows);
+}
+
+void UDabdabaFactionApp::BuildMembers(const FDabdabaUI& UI, TArray<FDabdabaItem>& Rows)
+{
+	const ADabdabaPlayerState* Mine = GetDabdabaPlayerState();
+	Rows.Add(UI.Section(DabdabaText::Get(TEXT("Faction.Members"))));
+	Rows.Add(UI.Button(DabdabaText::Get(TEXT("Faction.ShowMembers")), [this]() { LoadMembers(); }, EDabdabaButtonStyle::Outline, 44.f, Pending == 0));
+	for (const FMember& Each : Members)
+	{
+		TArray<FDabdabaItem> Line = { FDabdabaItem(UI.Column({ UI.Text(FText::FromString(Each.Name), 15.f, EDabdabaUIColour::Paper, true),
+			UI.Small(DabdabaText::Format(Each.bOnDuty ? TEXT("Faction.MemberOnDuty") : TEXT("Faction.Member"), Each.Rank, Each.Level)) }, 2.f), 1.f) };
+		// The server checks every one of these again; the phone only hides what it would refuse.
+		if (bCanManage && Each.Rank < MyRank && (!Mine || Each.Id != Mine->GetCharacterId()))
+		{
+			Line.Add(UI.Button(DabdabaText::Get(TEXT("Faction.Promote")), [this, Each]() { SetRank(Each, Each.Rank + 1); }, EDabdabaButtonStyle::Primary, 44.f, Pending == 0 && Each.Rank + 1 < MyRank));
+			Line.Add(UI.Button(DabdabaText::Get(TEXT("Faction.Demote")), [this, Each]() { SetRank(Each, Each.Rank - 1); }, EDabdabaButtonStyle::Outline, 44.f, Pending == 0 && Each.Rank > 1));
+			Line.Add(UI.Button(DabdabaText::Get(TEXT("Faction.Remove")), [this, Each]()
+			{
+				const FString Id = Each.Id;
+				Confirm(DabdabaText::Get(TEXT("Faction.Remove")), DabdabaText::Format(TEXT("Faction.RemoveBody"), FText::FromString(Each.Name)), DabdabaText::Get(TEXT("Faction.Remove")), [this, Id]()
+				{
+					const TSharedRef<FJsonObject> Payload = CharacterPayload();
+					Payload->SetStringField(TEXT("target_character_id"), Id);
+					CallRpc(TEXT("faction_remove"), Payload, [this](const FJsonObject&) { LoadMembers(); });
+				});
+			}, EDabdabaButtonStyle::Danger, 44.f, Pending == 0));
+		}
+		Rows.Add(UI.Box(UI.Row(Line)));
+	}
+	if (!bCanManage)
+	{
+		return;
+	}
+	Rows.Add(UI.Button(DabdabaText::Get(TEXT("Faction.ShowLog")), [this]() { LoadLog(); }, EDabdabaButtonStyle::Outline, 44.f, Pending == 0));
+	for (const FText& Line : Log)
+	{
+		Rows.Add(UI.Small(Line));
+	}
+}
+
+void UDabdabaFactionApp::SetRank(const FMember& Member, int32 Rank)
+{
+	const TSharedRef<FJsonObject> Payload = CharacterPayload();
+	Payload->SetStringField(TEXT("target_character_id"), Member.Id);
+	Payload->SetNumberField(TEXT("rank"), Rank);
+	CallRpc(TEXT("faction_promote"), Payload, [this](const FJsonObject&) { LoadMembers(); });
+}
+
+void UDabdabaFactionApp::LoadMembers()
+{
+	CallRpc(TEXT("faction_members"), CharacterPayload(), [this](const FJsonObject& Payload)
+	{
+		Members.Reset();
+		MyRank = static_cast<int32>(DabdabaBackendJson::GetInt64(Payload, TEXT("my_rank")));
+		bCanManage = DabdabaBackendJson::GetBool(Payload, TEXT("can_manage"));
+		const TArray<TSharedPtr<FJsonValue>>* List = nullptr;
+		if (Payload.TryGetArrayField(TEXT("members"), List))
+		{
+			for (const TSharedPtr<FJsonValue>& Value : *List)
+			{
+				const TSharedPtr<FJsonObject>* Item = nullptr;
+				if (Value.IsValid() && Value->TryGetObject(Item) && Item)
+				{
+					FMember& Each = Members.AddDefaulted_GetRef();
+					Each.Id = DabdabaBackendJson::GetString(**Item, TEXT("character_id"));
+					Each.Name = DabdabaBackendJson::GetString(**Item, TEXT("name"));
+					Each.Level = static_cast<int32>(DabdabaBackendJson::GetInt64(**Item, TEXT("level")));
+					Each.Rank = static_cast<int32>(DabdabaBackendJson::GetInt64(**Item, TEXT("rank")));
+					Each.bOnDuty = DabdabaBackendJson::GetBool(**Item, TEXT("on_duty"));
+				}
+			}
+		}
+		Redraw();
+	});
+}
+
+void UDabdabaFactionApp::LoadLog()
+{
+	CallRpc(TEXT("faction_log"), CharacterPayload(), [this](const FJsonObject& Payload)
+	{
+		Log.Reset();
+		const TArray<TSharedPtr<FJsonValue>>* List = nullptr;
+		if (Payload.TryGetArrayField(TEXT("log"), List))
+		{
+			for (const TSharedPtr<FJsonValue>& Value : *List)
+			{
+				const TSharedPtr<FJsonObject>* Item = nullptr;
+				if (!Value.IsValid() || !Value->TryGetObject(Item) || !Item)
+				{
+					continue;
+				}
+				const FString Actor = DabdabaBackendJson::GetString(**Item, TEXT("actor"));
+				const FDateTime When = FDateTime::FromUnixTimestamp(DabdabaBackendJson::GetInt64(**Item, TEXT("created_ms")) / 1000) + FTimespan::FromMinutes(330);
+				Log.Add(DabdabaText::Format(FString(TEXT("Faction.Log.")) + DabdabaBackendJson::GetString(**Item, TEXT("action")),
+					FText::FromString(Actor.IsEmpty() ? FString(TEXT("-")) : Actor), FText::FromString(DabdabaBackendJson::GetString(**Item, TEXT("target"))),
+					static_cast<int32>(DabdabaBackendJson::GetInt64(**Item, TEXT("new_rank"))), FText::AsDate(When, EDateTimeStyle::Short, FText::GetInvariantTimeZone())));
+			}
+		}
+		if (Log.Num() == 0)
+		{
+			SetStatus(DabdabaText::Get(TEXT("Faction.NoLog")), false);
+		}
+		Redraw();
+	});
 }
 
 UWidget* UDabdabaFactionApp::BuildPolice(const FDabdabaUI& UI)

@@ -219,10 +219,10 @@ bool FDabdabaProgressionComponentTest::RunTest(const FString&)
 	TestEqual(TEXT("250 XP reaches level 2"), Progression->GetLevel(), 2);
 	TestEqual(TEXT("The profile follows"), PlayerState->GetProfile().Level, 2);
 	const int64 Before = Progression->GetTotalXp();
-	Progression->AddXp(100, 500.f);
-	TestEqual(TEXT("Bonuses are capped at 10%"), Progression->GetTotalXp(), Before + 110);
+	Progression->AddXp(100);
+	TestEqual(TEXT("XP has no bonus"), Progression->GetTotalXp(), Before + 100);
 	Progression->AddXp(-1000);
-	TestEqual(TEXT("XP never goes down"), Progression->GetTotalXp(), Before + 110);
+	TestEqual(TEXT("XP never goes down"), Progression->GetTotalXp(), Before + 100);
 
 	Progression->AddReputation(EDabdabaReputationAxis::Civic, 500);
 	Progression->AddReputation(EDabdabaReputationAxis::Street, -500);

@@ -62,32 +62,19 @@ DABDABA_TEST(Progression, AddXpLevelsUpAndCapsAtMax)
 {
 	const FXpCurve Curve;
 	FLevelState State;
-	DABDABA_CHECK_EQ(AddXp(State, 100, 0.0, 10.0, Curve), 0);
+	DABDABA_CHECK_EQ(AddXp(State, 100, Curve), 0);
 	DABDABA_CHECK_EQ(State.XpIntoLevel, 100);
-	DABDABA_CHECK_EQ(AddXp(State, 450, 0.0, 10.0, Curve), 2); // 550 total = level 3 exactly
+	DABDABA_CHECK_EQ(AddXp(State, 450, Curve), 2); // 550 total = level 3 exactly
 	DABDABA_CHECK_EQ(State.Level, 3);
 	DABDABA_CHECK_EQ(State.XpIntoLevel, 0);
-	DABDABA_CHECK_EQ(AddXp(State, -50, 0.0, 10.0, Curve), 0);
+	DABDABA_CHECK_EQ(AddXp(State, -50, Curve), 0);
 	DABDABA_CHECK_EQ(State.XpIntoLevel, 0);
 
 	FLevelState Top;
-	AddXp(Top, INT64_MAX / 4, 0.0, 10.0, Curve);
+	AddXp(Top, INT64_MAX / 4, Curve);
 	DABDABA_CHECK_EQ(Top.Level, 100);
 	DABDABA_CHECK_EQ(Top.XpIntoLevel, 0);
-	DABDABA_CHECK_EQ(AddXp(Top, 1000, 0.0, 10.0, Curve), 0);
-}
-
-DABDABA_TEST(Progression, VipBonusIsCappedAtTenPercent)
-{
-	// D-033: VIP Basic +5%, VIP Plus +10%; Game design: never above +10%.
-	DABDABA_CHECK_EQ(XpBonus(100, 5.0, 10.0), 5);
-	DABDABA_CHECK_EQ(XpBonus(100, 10.0, 10.0), 10);
-	DABDABA_CHECK_EQ(XpBonus(100, 50.0, 10.0), 10);
-	DABDABA_CHECK_EQ(XpBonus(25, 5.0, 10.0), 1);
-	DABDABA_CHECK_EQ(XpBonus(-25, 5.0, 10.0), 0);
-	FLevelState State;
-	AddXp(State, 200, 25.0, 10.0, FXpCurve{});
-	DABDABA_CHECK_EQ(State.XpIntoLevel, 220);
+	DABDABA_CHECK_EQ(AddXp(Top, 1000, Curve), 0);
 }
 
 DABDABA_TEST(Progression, SixSkillsByName)
