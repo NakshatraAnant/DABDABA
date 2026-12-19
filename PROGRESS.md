@@ -26,6 +26,7 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 | M11 Finish what is open | 6 of 6 | Rules and backend tested. Unreal code never compiled |
 | M12 Story campaign | 7 of 7 | Data, rules, backend and portal tested. Unreal code never compiled |
 | M13 Make it look real | 4 of 4 | Data, rules, map and editor scripts tested. Unreal code and shaders never compiled; no art yet |
+| M14 Photo-match | 2 of 2 | Scoring, gate and Look page tested. Capture tool never compiled; no pictures yet |
 
 ## Done
 
@@ -50,10 +51,11 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 - M11: rename, 18+ accounts, no XP bonus, ads off, voice for verified adults, faction management with a log, tourist guide job, bank statement, saved police cases, chat room checks, Hindi names.
 - M12: story campaign. 42 missions in data, 12 playable: Prologue, Act 1, Kalinga and Quit India as Kamla. Story director, gendered dialogue, ancestor faces, Bahi app, server progress, scripts, Dev Portal Story page. Neither chapter may ship until historians sign. Not compiled in Unreal. See `docs/manual/M12_story.md`.
 - M13: the look. Light presets, real sun, manual exposure, weather effects, wet people, vehicle wear, era looks, zone clutter, near and far crowds, master material script, material check in CI. The lighting method still needs a phone test. See `docs/manual/M13_look.md`.
+- M14: photo-match. Capture commandlet for 12 shots on each tier and preset, Dev Portal Look page with a blind test, `RELEASE_CHECKLIST.md` checked by the data build. See `docs/manual/M14_photo_match.md`.
 
 ## In progress
 
-M13 to M15 in `PLAN.md` (see `NEXT_RUN_PROMPT.md`). Start at the first unchecked task.
+M15 in `PLAN.md` (see `NEXT_RUN_PROMPT.md`). Start at the first unchecked task.
 
 ## Next
 
@@ -65,11 +67,11 @@ M13 to M15 in `PLAN.md` (see `NEXT_RUN_PROMPT.md`). Start at the first unchecked
 
 | Suite | Command | Last result |
 | --- | --- | --- |
-| Data validation + generation | `npm test` in `Tools/DataBuild` | 7/7 pass |
+| Data validation + generation | `npm test` in `Tools/DataBuild` | pass |
 | Map pipeline (Python) | `node Tools/TestRunners/run_python_tests.mjs Tools/MapPipeline` | 94/94 pass |
 | Nakama backend | `npm run verify` in `Server/nakama` | 125/125 pass; live tests not run |
 | History rules and tools | `node Tools/TestRunners/run_rules_tests.mjs --only History` and `run_python_tests.mjs docs/history/tools` | 44/44 and 9/9 pass |
 | All C++ rules | `node Tools/TestRunners/run_rules_tests.mjs` | 187/187 pass |
-| Dev Portal | `npm test` in `Tools/DevPortal` | 7/7 pass |
+| Dev Portal | `npm test` in `Tools/DevPortal` | 11/11 pass |
 | Everything above | `bash Scripts/test_all.sh` | pass |
 | Unreal compile + automation | `Scripts\build_editor_win64.bat`, `Scripts\run_automation_tests.bat` | not run: Unreal Engine not installed |

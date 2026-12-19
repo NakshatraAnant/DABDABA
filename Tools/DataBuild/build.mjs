@@ -5,13 +5,16 @@
 //   Game/Content/Localization/StringTables/<language>/DabdabaStory.csv   (subtitles, story titles and Bahi pages)
 //   docs/story/*.md                              (the full scripts, readable)
 // Usage: node build.mjs [--check] [--release]   (--check validates and verifies generated files are up to date,
-// writes nothing; --release also refuses while a playable history chapter is missing its reviews)
+// writes nothing; --release also refuses while a playable history chapter is missing its reviews, a photo-match shot
+// has no passing score, or RELEASE_CHECKLIST.md is not finished)
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TABLES } from './tables.mjs';
 import { flattenRow } from './flatten.mjs';
+import { fingerprintsOnDisk, paths, photoMatchProblems, readScores, validateScores } from './photo_match.mjs';
+import { checklistErrors, checklistItems } from './release_checklist.mjs';
 import { storyDocs } from './story_docs.mjs';
 import { storyStrings } from './story_strings.mjs';
 import { validate } from './validate.mjs';
@@ -96,18 +99,24 @@ function dataHash(sources) {
 function main() {
   const check = process.argv.includes('--check');
   const sources = loadSources();
-  const errors = validate(sources);
+  const shots = sources['look.json'].bookmarks;
+  const answers = readScores(paths(ROOT).scores);
+  const problems = { history: unapprovedChapters(sources), photoMatch: photoMatchProblems(shots, answers, fingerprintsOnDisk(ROOT)) };
+  const checklist = fs.readFileSync(path.join(ROOT, 'RELEASE_CHECKLIST.md'), 'utf8');
+  const errors = [...validate(sources), ...validateScores(answers, shots), ...checklistErrors(checklist, problems)];
   if (errors.length) {
     console.error(`Data validation failed (${errors.length}):`);
     for (const e of errors) console.error(`  - ${e}`);
     process.exit(1);
   }
   if (process.argv.includes('--release')) {
-    const open = sources['campaign.json'] ? unapprovedChapters(sources) : [];
-    if (open.length) {
-      console.error(`Not ready to ship: these history chapters still need their reviews (data/tables/campaign_reviews.json):\n  ${open.join('\n  ')}`);
-      process.exit(1);
-    }
+    const open = [
+      ['these history chapters still need their reviews (data/tables/campaign_reviews.json)', problems.history],
+      ['these photo-match shots still need a passing score (Look page of the Dev Portal)', problems.photoMatch],
+      ['these items of RELEASE_CHECKLIST.md are open', checklistItems(checklist).filter((i) => !i.done).map((i) => i.name)],
+    ].filter(([, list]) => list.length);
+    for (const [what, list] of open) console.error(`Not ready to ship: ${what}:\n  ${list.join('\n  ')}`);
+    if (open.length) process.exit(1);
   }
   const { ue, ts, skipped } = generate(sources);
   if (skipped.length) console.log(`Not present yet (skipped): ${skipped.join(', ')}`);

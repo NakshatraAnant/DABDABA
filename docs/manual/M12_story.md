@@ -88,4 +88,4 @@ node Tools/DataBuild/story_reviews.mjs
 
 3. In `data/tables/campaign_reviews.json`, add the reviewer, role, date and that hash to `sign_offs`. Add only real reviews.
 4. After the community reading and the legal check, set both to `done` and `state` to `approved`.
-5. Confirm that `node Tools/DataBuild/build.mjs --release` passes. Any change to a script cancels its signatures.
+5. Confirm that `node Tools/DataBuild/build.mjs --release` no longer lists the chapter. Any change to a script cancels its signatures.

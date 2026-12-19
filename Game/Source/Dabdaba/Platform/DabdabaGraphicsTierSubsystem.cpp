@@ -11,6 +11,8 @@
 #include "HAL/PlatformMisc.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/App.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "Platform/DabdabaAnalyticsSubsystem.h"
 #include "Platform/DabdabaPlatformTypes.h"
 #include "Rules/DeviceTierRules.h"
@@ -158,8 +160,17 @@ void UDabdabaGraphicsTierSubsystem::Decide()
 		? ChooseTier(RamGb, Chipset, bVulkan, bBenchValid, Save.BenchmarkP10Fps, Rows)
 		: static_cast<EDabdabaGraphicsTier>(FMath::Clamp(CVarDabdabaTier.GetValueOnGameThread(), 0, 2));
 
-	const std::optional<dabdaba::rules::EDeviceTier> Manual = Save.ManualTier >= 0
-		? std::optional<dabdaba::rules::EDeviceTier>(static_cast<dabdaba::rules::EDeviceTier>(FMath::Clamp(Save.ManualTier, 0, 2)))
+	int32 ManualTier = Save.ManualTier;
+#if !UE_BUILD_SHIPPING
+	// The photo-match tool takes pictures of every tier on one machine. This choice is not saved.
+	FString Asked;
+	if (FParse::Value(FCommandLine::Get(), TEXT("LookTier="), Asked))
+	{
+		ManualTier = Asked == TEXT("Ultra") ? 2 : (Asked == TEXT("High") ? 1 : 0);
+	}
+#endif
+	const std::optional<dabdaba::rules::EDeviceTier> Manual = ManualTier >= 0
+		? std::optional<dabdaba::rules::EDeviceTier>(static_cast<dabdaba::rules::EDeviceTier>(FMath::Clamp(ManualTier, 0, 2)))
 		: std::nullopt;
 	const EDabdabaGraphicsTier Resolved = FromRules(dabdaba::rules::ResolveTier(static_cast<dabdaba::rules::EDeviceTier>(AutomaticTier), Manual));
 	UE_LOG(LogDabdabaPlatform, Log, TEXT("Graphics: RAM %.1f GB, chipset '%s', vulkan %d, bench %d (p10 %.1f) -> auto %s, using %s"),

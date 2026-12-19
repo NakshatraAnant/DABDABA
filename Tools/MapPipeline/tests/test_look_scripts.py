@@ -51,6 +51,21 @@ class LookScripts(unittest.TestCase):
         self.assertTrue({"MPC_Weather", "MPC_Look", "M_FloodWater"} <= set(made))
         self.assertEqual(self.sub.spawn_actor_from_class.call_count, 6)  # Sun, moon, sky, atmosphere, fog and the clock.
 
+    def test_one_camera_for_each_shot_of_the_map(self):
+        module = importlib.import_module("dabdaba_look_setup")
+        bc = importlib.import_module("dabdaba_editor_common")
+        kept = mock.MagicMock(tags=["LookShot.docks_dawn"])
+        zone = mock.MagicMock(tags=["Zone.sea_face"])
+        zone.get_actor_location.return_value = mock.MagicMock(x=10.0, y=20.0, z=30.0)
+        self.sub.get_all_level_actors.return_value = [kept, zone]
+        world = mock.MagicMock()
+        world.get_outermost.return_value.get_name.return_value = "/Game/Maps/Mumbai/Mumbai_WP"
+        with mock.patch.object(bc, "world", return_value=world), mock.patch.object(bc, "spawn") as spawn:
+            module.bookmarks(LOOK)
+        placed = {c.args[4]: c.args[1] for c in spawn.call_args_list}
+        self.assertEqual(len(placed), 8)  # Nine shots are in the city, and one has its camera already.
+        self.assertEqual(placed["LookShot.sea_face_sunset"], (10.0, 20.0, 190.0))
+
     def test_every_name_in_the_shaders_is_an_input(self):
         module = importlib.import_module("dabdaba_look_setup")
         used = []

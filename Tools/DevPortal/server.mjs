@@ -3,10 +3,12 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { OUT } from './build.mjs';
+import { OUT, ROOT, buildLook } from './build.mjs';
+import { answerError, paths, readScores, validateScores, writeScores } from '../DataBuild/photo_match.mjs';
 
 export const PORT = 4000;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
+const LOCAL = /^(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 export async function nakamaRunning() {
   try {
@@ -16,11 +18,41 @@ export async function nakamaRunning() {
   }
 }
 
-export function createServer(root = OUT) {
+/** Saves one answer of the blind test. Returns [status, text]. */
+async function saveScore(req, project) {
+  // Another website open in this browser must not be able to write here.
+  const host = req.headers.host ?? '';
+  if (!LOCAL.test(host) || (req.headers.origin && req.headers.origin !== `http://${host}`)) return [403, 'Only from this PC'];
+  if (!/^application\/json\b/.test(req.headers['content-type'] ?? '')) return [415, 'JSON only'];
+  let text = '';
+  for await (const chunk of req) if ((text += chunk).length > 2000) return [413, 'Too long'];
+  let answer;
+  try {
+    answer = { ...JSON.parse(text), date: new Date().toISOString().slice(0, 10) };
+  } catch {
+    return [400, 'Not JSON'];
+  }
+  const shots = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tables/look.json'), 'utf8')).bookmarks;
+  const error = answerError(answer, shots);
+  if (error) return [400, error];
+  const file = paths(project).scores;
+  const answers = [...readScores(file), answer];
+  if (validateScores(answers, shots).length) return [409, 'This person already answered for these pictures'];
+  writeScores(file, answers);
+  return [200, 'Saved'];
+}
+
+/** root: the built pages. project: where the pictures and scores are. */
+export function createServer(root = OUT, project = ROOT) {
   return http.createServer(async (req, res) => {
     const send = (code, type, body) => res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }).end(body);
+    if (req.method === 'POST' && req.url === '/api/look-score') {
+      const [code, text] = await saveScore(req, project).catch((error) => [500, error.message]);
+      return send(code, 'text/plain; charset=utf-8', text);
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, 'text/plain', 'GET only');
     if (req.url === '/api/status') return send(200, 'application/json', JSON.stringify({ portal: 'dabdaba', nakama: await nakamaRunning() }));
+    if (/^\/look\/(test\.html)?(\?|$)/.test(req.url)) buildLook(root, project);
     let file;
     try {
       file = path.join(root, decodeURIComponent(new URL(req.url, 'http://localhost').pathname));

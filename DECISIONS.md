@@ -439,3 +439,11 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-837 Skin in crowds.** At least 80% of the crowd has medium to deep brown skin, checked by the data build.
 
 **D-838 Taxis and lorries are not dressed yet,** because they are not in the vehicle table. Their paint surfaces exist.
+
+**D-839 What counts as a pass in the photo-match test.** Each person sees a pair for 5 seconds and may answer "I can't tell". A shot passes when at most 2 of 5 pick out the game. Answers belong to the two exact pictures, so a new picture needs a new test.
+
+**D-840 The photos stay out of Git,** because the repository is public and people can be recognised in them. The five testers are numbers only, so no new personal data is stored.
+
+**D-841 The gate.** The data build refuses a tick beside Photo match or History chapters in `RELEASE_CHECKLIST.md` before their checks pass. `Scripts\build_android.bat -clientconfig=Shipping` also refuses. Development builds for testers are not blocked.
+
+**D-842 The capture tool starts the real game.** A commandlet cannot draw game frames, so it runs the game once per tier with the phone renderer. The same switch works on a phone, whose pictures are the ones to judge.

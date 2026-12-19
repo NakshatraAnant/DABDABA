@@ -47,6 +47,11 @@ struct DABDABA_API FDabdabaLookPresetRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, Category = "Look") float Contrast = 1.f;
 	UPROPERTY(EditAnywhere, Category = "Look") float Bloom = 0.2f;
 	UPROPERTY(EditAnywhere, Category = "Look") FString Lut;
+	/** A moment in Mumbai that shows this preset, for the capture tool. */
+	UPROPERTY(EditAnywhere, Category = "Look") float SampleHour = 12.f;
+	UPROPERTY(EditAnywhere, Category = "Look") int32 SampleMonth = 1;
+	UPROPERTY(EditAnywhere, Category = "Look") float SampleRain = 0.f;
+	UPROPERTY(EditAnywhere, Category = "Look") float SampleHaze = 0.3f;
 
 	FDabdabaLookGrade ToGrade() const;
 };
@@ -161,6 +166,8 @@ struct DABDABA_API FDabdabaLookBookmarkRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, Category = "Look") float Haze = 0.f;
 	/** Wet ground without rain: the minutes after a shower. */
 	UPROPERTY(EditAnywhere, Category = "Look") float Wet = 0.f;
+	UPROPERTY(EditAnywhere, Category = "Look") float Latitude = 0.f;
+	UPROPERTY(EditAnywhere, Category = "Look") float Longitude = 0.f;
 	UPROPERTY(EditAnywhere, Category = "Look") FString Map;
 	UPROPERTY(EditAnywhere, Category = "Look") FString Zone;
 	UPROPERTY(EditAnywhere, Category = "Look") FString Era;

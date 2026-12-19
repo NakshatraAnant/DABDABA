@@ -43,3 +43,6 @@ Tools/TestRunners/.cache/
 # Dev Portal pages and last test run
 Tools/DevPortal/out/
 Tools/DevPortal/.results/
+# The founder's photos: people can be recognised in them, and the repository is public
+References/photomatch/*
+!References/photomatch/README.md

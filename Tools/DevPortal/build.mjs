@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escapeHtml, inline, renderMarkdown } from './src/markdown.mjs';
 import { readRpcs } from './src/rpcs.mjs';
+import { copyPictures, lookBody, lookState, testBody } from './src/look.mjs';
 import { storyBody } from './src/story.mjs';
 import { loadSources } from '../DataBuild/build.mjs';
 
@@ -12,7 +13,7 @@ export const ROOT = path.resolve(HERE, '../..');
 export const OUT = path.join(HERE, 'out');
 export const RESULTS = path.join(HERE, '.results');
 
-const NAV = [['Home', '/'], ['Docs', '/docs/'], ['Story', '/story/'], ['UI mockups', '/mockups/'], ['History map', '/history-map/'], ['Data', '/data/'], ['Backend', '/backend/']];
+const NAV = [['Home', '/'], ['Docs', '/docs/'], ['Story', '/story/'], ['Look', '/look/'], ['UI mockups', '/mockups/'], ['History map', '/history-map/'], ['Data', '/data/'], ['Backend', '/backend/']];
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const words = (s) => { const t = s.replace(/_/g, ' '); return t[0].toUpperCase() + t.slice(1); };
 
@@ -138,6 +139,15 @@ function home(known, resultsDir) {
 <h2>Next</h2>${show('Next')}`);
 }
 
+/** The Look pages. The server calls this too, so a new picture or answer shows without a new build. */
+export function buildLook(out = OUT, project = ROOT) {
+  const state = lookState(project, JSON.parse(read('data/tables/look.json')).bookmarks);
+  fs.mkdirSync(path.join(out, 'look'), { recursive: true });
+  copyPictures(state, out);
+  fs.writeFileSync(path.join(out, 'look/index.html'), page('Look', '/look/', lookBody(state, docUrl)));
+  fs.writeFileSync(path.join(out, 'look/test.html'), page('Blind test', '/look/', testBody(state)));
+}
+
 // ---- Build --------------------------------------------------------------------------------------
 
 export function build(out = OUT, resultsDir = RESULTS) {
@@ -147,7 +157,7 @@ export function build(out = OUT, resultsDir = RESULTS) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, html);
   };
-  for (const f of ['portal.css', 'portal.js']) write(`/${f}`, fs.readFileSync(path.join(HERE, 'src', f)));
+  for (const f of ['portal.css', 'portal.js', 'look.js']) write(`/${f}`, fs.readFileSync(path.join(HERE, 'src', f)));
 
   const groups = docGroups();
   const known = new Set(groups.flatMap(([, files]) => files));
@@ -161,6 +171,7 @@ export function build(out = OUT, resultsDir = RESULTS) {
   }
   write('/docs/', page('Docs', '/docs/', `<div class="split">${docNav('')}<article><h1>Docs</h1><p>The design documents, every other file in <code>docs/</code>, the project files and the legal drafts.</p><ul>${groups[0][1].map((f) => `<li><a href="${docUrl(f)}">${escapeHtml(path.posix.basename(f, '.md').replace(/^\d+_/, '').replace(/_/g, ' '))}</a></li>`).join('')}</ul></article></div>`));
 
+  buildLook(out);
   write('/story/', page('Story', '/story/', storyBody(loadSources(), docUrl)));
 
   const titles = JSON.parse(read('design/mockups/canvas.json')).boards;

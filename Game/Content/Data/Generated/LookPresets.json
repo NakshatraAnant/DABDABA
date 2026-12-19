@@ -21,7 +21,11 @@
     "Saturation": 0.92,
     "Contrast": 0.96,
     "Bloom": 0.25,
-    "Lut": "/Game/World/Look/LUT/LUT_dawn.LUT_dawn"
+    "Lut": "/Game/World/Look/LUT/LUT_dawn.LUT_dawn",
+    "SampleHour": 7.6,
+    "SampleMonth": 1,
+    "SampleRain": 0,
+    "SampleHaze": 0.3
   },
   {
     "Name": "noon",
@@ -45,7 +49,11 @@
     "Saturation": 0.9,
     "Contrast": 1.08,
     "Bloom": 0.15,
-    "Lut": "/Game/World/Look/LUT/LUT_noon.LUT_noon"
+    "Lut": "/Game/World/Look/LUT/LUT_noon.LUT_noon",
+    "SampleHour": 12.5,
+    "SampleMonth": 1,
+    "SampleRain": 0,
+    "SampleHaze": 0.2
   },
   {
     "Name": "golden",
@@ -69,7 +77,11 @@
     "Saturation": 1.04,
     "Contrast": 1,
     "Bloom": 0.35,
-    "Lut": "/Game/World/Look/LUT/LUT_golden.LUT_golden"
+    "Lut": "/Game/World/Look/LUT/LUT_golden.LUT_golden",
+    "SampleHour": 17.9,
+    "SampleMonth": 1,
+    "SampleRain": 0,
+    "SampleHaze": 0.4
   },
   {
     "Name": "blue_hour",
@@ -93,7 +105,11 @@
     "Saturation": 1,
     "Contrast": 1,
     "Bloom": 0.4,
-    "Lut": "/Game/World/Look/LUT/LUT_blue_hour.LUT_blue_hour"
+    "Lut": "/Game/World/Look/LUT/LUT_blue_hour.LUT_blue_hour",
+    "SampleHour": 18.65,
+    "SampleMonth": 1,
+    "SampleRain": 0,
+    "SampleHaze": 0.3
   },
   {
     "Name": "night",
@@ -117,7 +133,11 @@
     "Saturation": 0.96,
     "Contrast": 1.05,
     "Bloom": 0.45,
-    "Lut": "/Game/World/Look/LUT/LUT_night.LUT_night"
+    "Lut": "/Game/World/Look/LUT/LUT_night.LUT_night",
+    "SampleHour": 21,
+    "SampleMonth": 1,
+    "SampleRain": 0,
+    "SampleHaze": 0.3
   },
   {
     "Name": "monsoon",
@@ -141,7 +161,11 @@
     "Saturation": 0.86,
     "Contrast": 0.94,
     "Bloom": 0.2,
-    "Lut": "/Game/World/Look/LUT/LUT_monsoon.LUT_monsoon"
+    "Lut": "/Game/World/Look/LUT/LUT_monsoon.LUT_monsoon",
+    "SampleHour": 15,
+    "SampleMonth": 7,
+    "SampleRain": 0.8,
+    "SampleHaze": 0.1
   },
   {
     "Name": "haze",
@@ -165,6 +189,10 @@
     "Saturation": 0.82,
     "Contrast": 0.9,
     "Bloom": 0.25,
-    "Lut": "/Game/World/Look/LUT/LUT_haze.LUT_haze"
+    "Lut": "/Game/World/Look/LUT/LUT_haze.LUT_haze",
+    "SampleHour": 13,
+    "SampleMonth": 5,
+    "SampleRain": 0,
+    "SampleHaze": 0.6
   }
 ]

@@ -52,6 +52,13 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .dim { color: var(--dim); }
 .filter { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; }
 input { font: inherit; color: var(--paper); background: var(--panel); border: 1px solid var(--dim); border-radius: 4px; padding: 6px 10px; width: min(360px, 100%); }
+select, main button:not(th button) { font: inherit; color: var(--paper); background: var(--panel); border: 1px solid var(--saffron); border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 16px; }
+.shots figure { margin: 0; }
+.shots img, .shots .empty { display: block; width: 100%; aspect-ratio: 20 / 9; object-fit: cover; background: var(--panel); }
+.shots .empty { display: grid; place-items: center; color: var(--dim); border: 1px dashed var(--line); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 figure { margin: 0 0 36px; }
 figcaption { margin-bottom: 8px; font-weight: 600; }
 .mock { overflow-x: auto; }

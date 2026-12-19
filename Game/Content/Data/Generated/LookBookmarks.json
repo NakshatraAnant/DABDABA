@@ -11,6 +11,8 @@
     "Rain": 0,
     "Haze": 0.45,
     "Wet": 0,
+    "Latitude": 18.94,
+    "Longitude": 72.835,
     "Map": "/Game/Maps/Mumbai/Mumbai_WP",
     "Zone": "sea_face"
   },
@@ -26,6 +28,8 @@
     "Rain": 0,
     "Haze": 0.25,
     "Wet": 0,
+    "Latitude": 18.94,
+    "Longitude": 72.835,
     "Map": "/Game/Maps/Mumbai/Mumbai_WP",
     "Zone": "bazaar_lanes"
   },
@@ -41,6 +45,8 @@
     "Rain": 0,
     "Haze": 0.1,
     "Wet": 1,
+    "Latitude": 18.94,
+    "Longitude": 72.835,
     "Map": "/Game/Maps/Mumbai/Mumbai_WP",
     "Zone": "terminus_square"
   },
@@ -56,6 +62,8 @@
     "Rain": 0,
     "Haze": 0.3,
     "Wet": 0,
+    "Latitude": 18.94,
+    "Longitude": 72.835,
     "Map": "/Game/Maps/Mumbai/Mumbai_WP",
     "Zone": "chawl_blocks"
   },
@@ -66,11 +74,13 @@
     "Id": "docks_dawn",
     "DisplayName": "Docks at dawn",
     "Preset": "dawn",
-    "Hour": 6.8,
+    "Hour": 7,
     "Month": 11,
     "Rain": 0,
     "Haze": 0.4,
     "Wet": 0,
+    "Latitude": 18.94,
+    "Longitude": 72.835,
     "Map": "/Game/Maps/Mumbai/Mumbai_WP",
     "Zone": "harbour_docks"
   },
@@ -86,6 +96,8 @@
     "Rain": 0,
     "Haze": 0.4,
     "Wet": 0,
+    "Latitude": 18.94,
+    "Longitude": 72.835,
     "Map": "/Game/Maps/Mumbai/Mumbai_WP",
     "Zone": "terminus_square"
   },
@@ -101,6 +113,8 @@
     "Rain": 0.9,
     "Haze": 0.1,
     "Wet": 1,
+    "Latitude": 18.94,
+    "Longitude": 72.835,
     "Map": "/Game/Maps/Mumbai/Mumbai_WP",
     "Zone": "bazaar_lanes"
   },
@@ -116,6 +130,8 @@
     "Rain": 0,
     "Haze": 0.2,
     "Wet": 0,
+    "Latitude": 18.94,
+    "Longitude": 72.835,
     "Map": "/Game/Maps/Frontend/Frontend",
     "Zone": ""
   },
@@ -131,6 +147,8 @@
     "Rain": 0,
     "Haze": 0.6,
     "Wet": 0,
+    "Latitude": 18.94,
+    "Longitude": 72.835,
     "Map": "/Game/Maps/Mumbai/Mumbai_WP",
     "Zone": "terminus_square"
   },
@@ -141,11 +159,13 @@
     "Id": "family_house",
     "DisplayName": "The family house interior",
     "Preset": "golden",
-    "Hour": 17.3,
+    "Hour": 17.8,
     "Month": 2,
     "Rain": 0,
     "Haze": 0.4,
     "Wet": 0,
+    "Latitude": 18.94,
+    "Longitude": 72.835,
     "Map": "/Game/Maps/Mumbai/Mumbai_WP",
     "Zone": "bazaar_lanes"
   },
@@ -161,6 +181,8 @@
     "Rain": 0,
     "Haze": 0.5,
     "Wet": 0,
+    "Latitude": 20.192,
+    "Longitude": 85.841,
     "Map": "/Game/Maps/History/Kalinga/Kalinga",
     "Zone": ""
   },
@@ -176,6 +198,8 @@
     "Rain": 0,
     "Haze": 0.5,
     "Wet": 0,
+    "Latitude": 20.192,
+    "Longitude": 85.841,
     "Map": "/Game/Maps/History/Kalinga/Kalinga",
     "Zone": ""
   }

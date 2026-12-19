@@ -40,6 +40,7 @@ export function validateLook(sources) {
       if (!/^\/Game\/World\/Look\/LUT\/(LUT_\w+)\.\1$/.test(r.lut)) fail(at, 'needs its own LUT');
     }
   }
+  for (const p of look.presets) if (!inside(p.sample_hour, [0, 24]) || !inside(p.sample_month, [1, 12])) fail(`preset ${p.id}`, 'needs a sample moment for the capture tool');
   for (const p of look.presets) if (!inside(p.bloom, [0, 0.5])) fail(`preset ${p.id}`, 'bloom is 0 to 0.5: keep it subtle');
   if (look.camera.chromatic_aberration !== 0 || look.camera.motion_blur !== 0 || look.camera.vignette > 0.2) fail('camera', 'no chromatic aberration, motion blur or heavy vignette');
   if (!inside(look.camera.field_of_view, [60, 80])) fail('camera', 'field_of_view is a phone camera\'s, 60 to 80 degrees');
@@ -93,6 +94,7 @@ export function validateLook(sources) {
     if (b.zone && zones.size && !zones.has(b.zone)) fail(at, `unknown zone ${b.zone}`);
     if (b.era && !eras.has(b.era)) fail(at, `unknown era ${b.era}`);
     if (!b.map?.startsWith('/Game/Maps/')) fail(at, 'needs a map');
+    if (!inside(b.latitude, [8, 37]) || !inside(b.longitude, [68, 98])) fail(at, 'the sun needs a real place');
   }
   return errors;
 }

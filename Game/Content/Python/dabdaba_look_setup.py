@@ -316,6 +316,26 @@ def lighting():
         clock.set_editor_property(name, actor)
 
 
+def bookmarks(table):
+    """A camera at eye level for every photo-match shot of the open map. Cameras that exist are left where they are."""
+    here = str(bc.world().get_outermost().get_name())
+    tagged = {str(t): a for a in bc.actors().get_all_level_actors() for t in a.tags}
+    made = 0
+    for shot in table["bookmarks"]:
+        tag = "LookShot." + shot["id"]
+        if shot["map"] != here or tag in tagged:
+            continue
+        at = tagged["Zone." + shot["zone"]].get_actor_location() if "Zone." + shot["zone"] in tagged else None
+        camera = bc.spawn(unreal.CameraActor, (at.x, at.y, at.z + 160.0) if at else (0, 0, 160), 0.0, STEP, tag, "Look/Photo match", (tag,))
+        camera.camera_component.set_editor_property("field_of_view", table["camera"]["field_of_view"])
+        camera.camera_component.set_editor_property("constrain_aspect_ratio", False)
+        # The tool must find it before the streets around it are loaded.
+        camera.set_editor_property("is_spatially_loaded", False)
+        made += 1
+    if made:
+        bc.warn("%d photo-match cameras placed. Move each to match its photo (docs/manual/M14_photo_match.md)" % made)
+
+
 def main():
     table = look_table()
     weather = collection(WEATHER_DIR, "MPC_Weather", WEATHER_SCALARS)
@@ -323,6 +343,7 @@ def main():
     made = sum(surfaces(row, master(row, weather, look)) for row in table["materials"])
     flood_water(weather, look)
     lighting()
+    bookmarks(table)
     bc.save_all()
     bc.log("%d master materials built, %d new surfaces, lights ready" % (len(table["materials"]), made))
 

@@ -3,6 +3,7 @@
 #include "Core/DabdabaContentSubsystem.h"
 #include "GameFramework/Actor.h"
 #include "Look/DabdabaFarCrowd.h"
+#include "Look/DabdabaLookCapture.h"
 #include "Look/DabdabaLookEffects.h"
 #include "Look/DabdabaLookSubsystem.h"
 #include "Look/DabdabaLookTypes.h"
@@ -70,6 +71,22 @@ bool FDabdabaLookBlendTest::RunTest(const FString&)
 	const FDabdabaLookGrade Dark = UDabdabaLookSubsystem::Blend(Presets, dabdaba::rules::LookWeights(Night));
 	TestTrue(TEXT("the sun is strong at noon and gone at night"), Day.SunScale > 1.f && Dark.SunScale < 0.1f);
 	TestTrue(TEXT("night is exposed for longer"), Dark.ExposureBias > Day.ExposureBias + 2.f);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FDabdabaLookCaptureTest, "Dabdaba.Look.Capture", DabdabaLookTests::Flags)
+bool FDabdabaLookCaptureTest::RunTest(const FString&)
+{
+	const TArray<FDabdabaLookPresetRow> PresetRows = DabdabaLookTests::LoadRows<FDabdabaLookPresetRow>(*this, TEXT("LookPresets.json"));
+	const TArray<FDabdabaLookBookmarkRow> BookmarkRows = DabdabaLookTests::LoadRows<FDabdabaLookBookmarkRow>(*this, TEXT("LookBookmarks.json"));
+	TArray<const FDabdabaLookPresetRow*> Presets;
+	TArray<const FDabdabaLookBookmarkRow*> Bookmarks;
+	for (const FDabdabaLookPresetRow& Row : PresetRows) { Presets.Add(&Row); }
+	for (const FDabdabaLookBookmarkRow& Row : BookmarkRows) { Bookmarks.Add(&Row); }
+	TestEqual(TEXT("one picture a shot"), UDabdabaLookCaptureSubsystem::PlanShots(Bookmarks, Presets, {}, false).Num(), 12);
+	TestEqual(TEXT("and one for each preset"), UDabdabaLookCaptureSubsystem::PlanShots(Bookmarks, Presets, {}, true).Num(), 12 * 8);
+	const TArray<FDabdabaLookShot> One = UDabdabaLookCaptureSubsystem::PlanShots(Bookmarks, Presets, {TEXT("docks_dawn")}, false);
+	TestTrue(TEXT("only the shot asked for"), One.Num() == 1 && One[0].CameraTag == TEXT("LookShot.docks_dawn"));
 	return true;
 }
 

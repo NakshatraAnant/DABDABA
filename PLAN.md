@@ -151,8 +151,8 @@ Work is split into workstreams that write to disjoint folders so they can run in
 
 ## M14 Photo-match
 
-- [ ] M14.1 Capture commandlet and 12 camera bookmarks.
-- [ ] M14.2 Dev Portal Look page, scoring form and release gate.
+- [x] M14.1 Capture commandlet and 12 camera bookmarks.
+- [x] M14.2 Dev Portal Look page, scoring form and release gate.
 
 ## M15 Art plan and handover
 
