@@ -195,7 +195,7 @@ function sessionValidate(call: Call, req: Payload): { [k: string]: unknown } {
 		// Sites where this player passed the mission and the quiz, so may work as a guide.
 		guide_places: call.db.query('SELECT place_id FROM guide_licences WHERE user_id = $1 AND licensed ORDER BY place_id', [userId]).map((r) => str(r, 'place_id')),
 		weapon_licence: weapon !== null,
-		home: home ? { flat_id: str(home, 'flat_id') } : room && num(room, 'paid_until_ms') > call.now ? { room_id: str(room, 'room_id') } : null,
+		home: home ? { flat_id: str(home, 'flat_id') } : room && num(room, 'paid_until_ms') > call.now ? { room_id: str(room, 'room_id').split(':')[0] } : null,
 		jail: jail
 			? {
 					record_id: str(jail, 'id'),

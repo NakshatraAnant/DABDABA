@@ -5,6 +5,7 @@
 #include "AIController.h"
 #include "Backend/DabdabaBackendTypes.h"
 #include "Backend/DabdabaServerBackendSubsystem.h"
+#include "Character/DabdabaAppearance.h"
 #include "Character/DabdabaCharacter.h"
 #include "Combat/DabdabaCombatComponent.h"
 #include "Dom/JsonObject.h"
@@ -29,6 +30,7 @@
 #include "Misc/Parse.h"
 #include "Net/DabdabaPlayerController.h"
 #include "Net/DabdabaPlayerState.h"
+#include "Story/DabdabaAncestorLibrary.h"
 #include "TimerManager.h"
 
 #define LOCTEXT_NAMESPACE "DabdabaHistory"
@@ -251,8 +253,8 @@ void ADabdabaHistoryGameMode::ProtectActor(AActor* Actor) const
 void ADabdabaHistoryGameMode::GiveLoadout(UDabdabaHistoryPlayerComponent& Player, FName SideId)
 {
 	const FDabdabaHistoryLoadout* Loadout = Mission->FindLoadout(SideId);
-	const bool bWeapons = Loadout && Loadout->Weapons.Num() > 0 && Mission->AllowsPlayerViolence();
-	Player.SetSide(SideId, Loadout ? Loadout->Clothing : TArray<FName>(), bWeapons);
+	const bool bWeapons = Loadout && Loadout->Weapons.Num() > 0 && Mission->AllowsPlayerViolence() && !bUnarmed;
+	Player.SetSide(SideId, Loadout && !bPresentDay ? Loadout->Clothing : TArray<FName>(), bWeapons);
 	Player.SetCarriedItems(Loadout ? Loadout->Items : TArray<FName>());
 	ApplyWeapons(Player);
 }
@@ -271,6 +273,48 @@ void ADabdabaHistoryGameMode::ApplyWeapons(const UDabdabaHistoryPlayerComponent&
 	Combat->SetInventory(Loadout ? Loadout->Weapons : TArray<FName>(), TMap<FName, int32>(), false);
 	// An empty inventory still leaves fists; restrained characters cannot hit, draw or fire at all.
 	Combat->SetRestrained(!Player.AreWeaponsEnabled());
+}
+
+void ADabdabaHistoryGameMode::ApplyLook(const UDabdabaHistoryPlayerComponent& Player) const
+{
+	const APawn* Pawn = Player.GetPawn();
+	UDabdabaAppearanceComponent* Appearance = Pawn ? Pawn->FindComponentByClass<UDabdabaAppearanceComponent>() : nullptr;
+	if (!Appearance)
+	{
+		return;
+	}
+	const FDabdabaAppearance Hero = Player.HeroLook.IsValid() ? UDabdabaAppearanceLibrary::FromJson(*Player.HeroLook) : Appearance->GetAppearance();
+	FDabdabaAppearance Ancestor;
+	if (!bPresentDay && UDabdabaAncestorLibrary::MakeAncestor(this, Hero, Mission->Ancestor, Ancestor))
+	{
+		Appearance->SetStoryAppearance(Ancestor);
+	}
+	else if (Player.HeroLook.IsValid())
+	{
+		Appearance->SetAppearance(Hero);
+	}
+}
+
+void ADabdabaHistoryGameMode::RefreshPlayers()
+{
+	const ADabdabaHistoryGameState* State = GetHistoryState();
+	if (!State || (State->IsPresentDay() == bPresentDay && State->IsUnarmed() == bUnarmed))
+	{
+		return;
+	}
+	const bool bTimeChanged = State->IsPresentDay() != bPresentDay;
+	bPresentDay = State->IsPresentDay();
+	bUnarmed = State->IsUnarmed();
+	for (UDabdabaHistoryPlayerComponent* Player : GetPlayers())
+	{
+		const FDabdabaHistoryLoadout* Loadout = Mission->FindLoadout(Player->GetSideId());
+		Player->SetSide(Player->GetSideId(), Loadout && !bPresentDay ? Loadout->Clothing : TArray<FName>(), Loadout && Loadout->Weapons.Num() > 0 && Mission->AllowsPlayerViolence() && !bUnarmed);
+		ApplyWeapons(*Player);
+		if (bTimeChanged)
+		{
+			ApplyLook(*Player);
+		}
+	}
 }
 
 // ---- Joining and leaving -------------------------------------------------------------------------------------------
@@ -353,6 +397,8 @@ FString ADabdabaHistoryGameMode::InitNewPlayer(APlayerController* NewPlayerContr
 
 	UDabdabaHistoryPlayerComponent* Player = NewObject<UDabdabaHistoryPlayerComponent>(NewPlayerController, TEXT("DabdabaHistoryPlayer"));
 	Player->UserId = Info ? Info->UserId : FString();
+	Player->HeroLook = Info ? Info->HeroLook : nullptr;
+	Player->SetHeroName(Info ? Info->HeroName : FString());
 	Player->RegisterComponent();
 	GiveLoadout(*Player, Mission->GetFirstPlayableSide());
 	for (const FName& Item : OrphanItems)
@@ -427,6 +473,7 @@ void ADabdabaHistoryGameMode::FinishRestartPlayer(AController* NewPlayer, const 
 	{
 		ProtectActor(Player->GetPawn());
 		ApplyWeapons(*Player);
+		ApplyLook(*Player);
 	}
 }
 
@@ -748,6 +795,7 @@ void ADabdabaHistoryGameMode::ActivateNewObjectives()
 		// Every mission ends at the real place as it is now (docs/05).
 		PhaseSeconds = 0.f;
 		GetHistoryState()->SetPhase(EDabdabaHistoryPhase::Ending);
+		RefreshPlayers();
 	}
 }
 
@@ -776,6 +824,7 @@ void ADabdabaHistoryGameMode::PublishObjectives()
 		Statuses.Add(Status);
 	}
 	State->SetObjectives(Statuses);
+	RefreshPlayers();
 }
 
 // ---- Requests ------------------------------------------------------------------------------------------------------

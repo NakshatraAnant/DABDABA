@@ -274,6 +274,7 @@ UWidget* UDabdabaContactsApp::BuildApp(const FDabdabaUI& UI)
 		const FString Name = Contact.Name;
 		Rows.Add(UI.Box(UI.Row({ FDabdabaItem(UI.Text(FText::FromString(Name), 16.f, EDabdabaUIColour::Paper, true), 1.f, HAlign_Fill, VAlign_Center),
 			UI.Button(DabdabaText::Get(TEXT("Contacts.Message")), [this, Id]() { if (UDabdabaUIManager* Manager = GetManager()) { Manager->OpenApp(DabdabaPhoneApps::Messages, Id); } }, EDabdabaButtonStyle::Primary),
+			UI.Button(DabdabaText::Get(TEXT("Contacts.Page")), [this, Id]() { if (UDabdabaUIManager* Manager = GetManager()) { Manager->OpenApp(DabdabaPhoneApps::Bahi, Id); } }),
 			UI.Button(DabdabaText::Get(TEXT("Contacts.Safety")), [this, Id, Name]() { if (UDabdabaUIManager* Manager = GetManager()) { Manager->OpenReport(Id, Name); } }),
 			UI.Button(DabdabaText::Get(TEXT("Contacts.Remove")), [this, Id]() { if (UDabdabaPhoneComponent* Each = UDabdabaPhoneComponent::Get(GetOwningPlayer())) { Each->RemoveContact(Id); } }) })));
 	}

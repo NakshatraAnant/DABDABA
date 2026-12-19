@@ -3,13 +3,17 @@
 #include "History/DabdabaHistoryGameState.h"
 
 #include "Engine/LevelStreamingDynamic.h"
+#include "Camera/PlayerCameraManager.h"
 #include "EngineUtils.h"
+#include "GameFramework/PlayerController.h"
 #include "History/DabdabaHistoryMissionDefinition.h"
 #include "History/DabdabaHistorySubsystem.h"
 #include "Net/UnrealNetwork.h"
 
 namespace
 {
+	constexpr float TimeFadeSeconds = 2.5f;
+
 	void ShowTaggedActors(UWorld* World, FName Tag, bool bShow)
 	{
 		for (TActorIterator<AActor> It(World); It; ++It)
@@ -30,6 +34,7 @@ void ADabdabaHistoryGameState::BeginPlay()
 	if (!bShowingToday)
 	{
 		ShowTaggedActors(GetWorld(), DabdabaHistoryTags::Today, false);
+		ShowRightTime();
 	}
 }
 
@@ -70,35 +75,74 @@ void ADabdabaHistoryGameState::SetCheckpoint(FName InCheckpointId, int32 InCheck
 
 void ADabdabaHistoryGameState::OnRep_Phase()
 {
-	if (Phase >= EDabdabaHistoryPhase::Ending)
-	{
-		ShowSiteToday();
-	}
+	ShowRightTime();
 	OnHistoryStateChanged.Broadcast();
 }
 
 void ADabdabaHistoryGameState::OnRep_State()
 {
+	ShowRightTime();
 	OnHistoryStateChanged.Broadcast();
 }
 
-void ADabdabaHistoryGameState::ShowSiteToday()
+const UDabdabaHistoryMissionDefinition* ADabdabaHistoryGameState::GetMission() const
 {
 	const UDabdabaHistorySubsystem* History = UDabdabaHistorySubsystem::Get(this);
-	const UDabdabaHistoryMissionDefinition* Mission = History ? History->GetMission(MissionId) : nullptr;
-	// The mission id and the phase can arrive in separate updates; each one calls this again.
-	if (bShowingToday || !Mission)
+	return History ? History->GetMission(MissionId) : nullptr;
+}
+
+bool ADabdabaHistoryGameState::IsAnyActive(const TArray<FName>& Ids) const
+{
+	return Objectives.ContainsByPredicate([&Ids](const FDabdabaHistoryObjectiveStatus& Each)
+	{
+		return Each.State == EDabdabaHistoryObjectiveState::Active && Ids.Contains(Each.Id);
+	});
+}
+
+bool ADabdabaHistoryGameState::IsPresentDay() const
+{
+	const UDabdabaHistoryMissionDefinition* Mission = GetMission();
+	return Phase >= EDabdabaHistoryPhase::Ending || (Mission && IsAnyActive(Mission->PresentObjectives));
+}
+
+bool ADabdabaHistoryGameState::IsUnarmed() const
+{
+	const UDabdabaHistoryMissionDefinition* Mission = GetMission();
+	return IsPresentDay() || (Mission && IsAnyActive(Mission->UnarmedObjectives));
+}
+
+void ADabdabaHistoryGameState::ShowRightTime()
+{
+	// The mission id, the phase and the objectives can arrive in separate updates; each one calls this again.
+	const bool bToday = IsPresentDay();
+	if (!GetMission() || bToday == bShowingToday || !GetWorld())
 	{
 		return;
 	}
-	bShowingToday = true;
-	ShowTaggedActors(GetWorld(), DabdabaHistoryTags::Period, false);
-	ShowTaggedActors(GetWorld(), DabdabaHistoryTags::Today, true);
-	if (!Mission->EndingLevel.IsNull())
+	ShowSite(bToday);
+	const APlayerController* Local = GetWorld()->GetFirstPlayerController();
+	if (Local && Local->IsLocalController() && Local->PlayerCameraManager)
+	{
+		// The page fills with light, and the other time is there.
+		Local->PlayerCameraManager->StartCameraFade(1.f, 0.f, TimeFadeSeconds, FLinearColor(0.93f, 0.86f, 0.72f), true);
+	}
+}
+
+void ADabdabaHistoryGameState::ShowSite(bool bToday)
+{
+	const UDabdabaHistoryMissionDefinition* Mission = GetMission();
+	bShowingToday = bToday;
+	ShowTaggedActors(GetWorld(), DabdabaHistoryTags::Period, !bToday);
+	ShowTaggedActors(GetWorld(), DabdabaHistoryTags::Today, bToday);
+	if (TodayLevel)
+	{
+		TodayLevel->SetShouldBeVisible(bToday);
+	}
+	else if (bToday && !Mission->EndingLevel.IsNull())
 	{
 		bool bSuccess = false;
 		// The same name on the server and every client, so actors in the level resolve over the network.
-		ULevelStreamingDynamic::LoadLevelInstanceBySoftObjectPtr(this, Mission->EndingLevel, FVector::ZeroVector, FRotator::ZeroRotator, bSuccess, TEXT("HistorySiteToday"));
+		TodayLevel = ULevelStreamingDynamic::LoadLevelInstanceBySoftObjectPtr(this, Mission->EndingLevel, FVector::ZeroVector, FRotator::ZeroRotator, bSuccess, TEXT("HistorySiteToday"));
 		if (!bSuccess)
 		{
 			UE_LOG(LogDabdabaHistory, Error, TEXT("Could not load the present-day level of %s"), *MissionId.ToString());

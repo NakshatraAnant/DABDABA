@@ -165,7 +165,19 @@ function heroCall(call: Call, req: Payload): string {
 function load(call: Call, req: Payload): { [k: string]: unknown } {
 	const c = requireCharacter(call.db, reqId(req, 'character_id'));
 	const view = storyView(call.db, c.user_id);
-	return { ...view, is_hero: view['hero_character_id'] === c.id };
+	return { ...view, is_hero: view['hero_character_id'] === c.id, facts: { room_rented: hasRoom(call, c.id) } };
+}
+
+/** The rent was paid through the phone, so the game server has to ask about it. */
+function hasRoom(call: Call, characterId: string): boolean {
+	return !!one(call.db, 'SELECT 1 AS x FROM tenancies WHERE character_id = $1 AND paid_until_ms > $2', [characterId, call.now]);
+}
+
+/** What a phone may know about another player's hero: the face for the co-op chapter, and the name. */
+export function heroLook(db: Db, userId: string): { hero_name: string; appearance: unknown } | null {
+	if (listCharacters(db, userId).length === 0) return null;
+	const r = one(db, 'SELECT name, appearance::text AS appearance FROM characters WHERE id = $1', [heroOf(db, userId).id]);
+	return r ? { hero_name: str(r, 'name'), appearance: JSON.parse(str(r, 'appearance') || '{}') } : null;
 }
 
 function openMission(call: Call, userId: string, req: Payload): CampaignMission {
@@ -200,6 +212,7 @@ function objective(call: Call, req: Payload): { [k: string]: unknown } {
 	const reached = json<{ [k: string]: number }>(row, 'objectives', {});
 	const o = m.objectives.find((x) => x.id === objectiveId);
 	if (o && o.kind === 'choose' && !one(call.db, 'SELECT 1 AS x FROM campaign_choices WHERE user_id = $1 AND choice_id = $2', [userId, o.target])) fail('story_out_of_order', 'the choice has not been made');
+	if (o && o.target === 'room_rented' && !hasRoom(call, reqId(req, 'character_id'))) fail('story_out_of_order', 'no room has been rented');
 	const problem = checkStep(m, reached, objectiveId, count, call.now - num(row, 'step_ms'));
 	if (problem || !o) return fail(problem || 'objective_not_found');
 	const before = reached[o.id] || 0;

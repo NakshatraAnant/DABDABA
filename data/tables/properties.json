@@ -1,6 +1,7 @@
 {
   "version": 1,
   "note": "Supply is limited per server: each flat id exists once per city server. Flat prices are compressed from real Mumbai prices so that a committed player can buy at level 20 (DECISIONS.md D-031). Rooms are rented per game week.",
+  "story_room": { "id": "room_shanta_tai", "zone": "chawl_blocks", "name": "Shanta Tai's upstairs room", "rent_item": "rent_chawl_room", "first_rent_item": "rent_story_room", "storage_slots": 10, "min_level": 1 },
   "rooms": [
     { "id": "room_chawl_a1", "zone": "chawl_blocks", "name": "Chawl room A-1", "rent_item": "rent_chawl_room", "storage_slots": 10, "min_level": 10 },
     { "id": "room_chawl_a2", "zone": "chawl_blocks", "name": "Chawl room A-2", "rent_item": "rent_chawl_room", "storage_slots": 10, "min_level": 10 },

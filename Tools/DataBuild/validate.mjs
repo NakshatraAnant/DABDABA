@@ -167,6 +167,8 @@ export function validate(sources) {
     const gates = economy ? economy.gates : { buy_property_level: 20, rent_room_level: 10 };
     for (const f of props.flats) if (f.min_level < gates.buy_property_level) fail(`properties.json ${f.id}`, 'buying property needs level 20');
     for (const r of props.rooms) if (r.min_level < gates.rent_room_level) fail(`properties.json ${r.id}`, 'renting needs level 10');
+    for (const id of [props.story_room?.rent_item, props.story_room?.first_rent_item]) if (!priceIds.has(id)) fail('properties.json story_room', `rent item '${id}' missing`);
+    if (props.rooms.some((r) => r.id === props.story_room?.id)) fail('properties.json story_room', 'id is also a normal room');
     for (const r of props.rooms) if (!priceIds.has(r.rent_item)) fail(`properties.json ${r.id}`, `rent item '${r.rent_item}' missing`);
   }
 

@@ -16,6 +16,7 @@
 #include "Law/DabdabaSafeZoneVolume.h"
 #include "Law/DabdabaWantedComponent.h"
 #include "Net/DabdabaPlayerState.h"
+#include "Story/DabdabaStoryDirector.h"
 
 #define LOCTEXT_NAMESPACE "DabdabaLaw"
 
@@ -104,6 +105,11 @@ bool UDabdabaLawSubsystem::CanPlayerHarm(const APawn* Attacker, const APawn* Vic
 	if (Attacker == Victim)
 	{
 		return Facts.bHistoryPolicyAllows && Facts.bVictimCanBeDamaged;
+	}
+	// Someone still in the prologue is alone in the story: no other player can reach them, and they reach no one.
+	if (UDabdabaStoryDirector::AreApart(DabdabaGameplay::GetDabdabaPlayerState(Attacker), DabdabaGameplay::GetDabdabaPlayerState(Victim)))
+	{
+		return false;
 	}
 	// A null attacker (the shooter left while the bullet flew, a fire nobody owns) still respects the victim's protections.
 	Facts.bInSafeZone = IsInSafeZone(Victim->GetActorLocation()) || (Attacker && IsInSafeZone(Attacker->GetActorLocation()));

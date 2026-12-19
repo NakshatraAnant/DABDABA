@@ -132,6 +132,12 @@ bool FDabdabaHistoryTicketInfo::FromJson(const TSharedPtr<FJsonObject>& Json, FD
 		return false;
 	}
 	Info.MissionId = FName(*Mission);
+	Json->TryGetStringField(TEXT("hero_name"), Info.HeroName);
+	const TSharedPtr<FJsonObject>* Look = nullptr;
+	if (Json->TryGetObjectField(TEXT("appearance"), Look))
+	{
+		Info.HeroLook = *Look;
+	}
 	Out = Info;
 	return true;
 }

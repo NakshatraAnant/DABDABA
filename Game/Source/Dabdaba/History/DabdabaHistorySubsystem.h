@@ -129,6 +129,9 @@ public:
 	 * in fighting missions; there is no friendly fire.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Dabdaba|History")
+	/** The story has reached this mission, so the Bahi's page leads into it from anywhere in the city. */
+	bool IsOpenChapter(FName MissionId) const;
+
 	bool IsDamageAllowed(const AActor* Instigator, const AActor* Target) const;
 
 	/** Combat reports a defeated enemy so defeat objectives progress. Server only. */

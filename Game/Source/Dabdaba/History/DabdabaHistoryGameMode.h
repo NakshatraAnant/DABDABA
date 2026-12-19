@@ -94,6 +94,10 @@ private:
 	void ProtectActor(AActor* Actor) const;
 	void GiveLoadout(UDabdabaHistoryPlayerComponent& Player, FName SideId);
 	void ApplyWeapons(const UDabdabaHistoryPlayerComponent& Player) const;
+	/** The hero at the site today, or this family's ancestor in the past. */
+	void ApplyLook(const UDabdabaHistoryPlayerComponent& Player) const;
+	/** Clothes, weapons and faces follow the running objective. */
+	void RefreshPlayers();
 
 	void TickLobby();
 	void TickObjectives(float DeltaSeconds);
@@ -169,6 +173,8 @@ private:
 	float PhaseSeconds = 0.f;
 	float EmptyServerSeconds = 0.f;
 	bool bHadPlayers = false;
+	bool bPresentDay = false;
+	bool bUnarmed = false;
 	FRandomStream Random;
 	FDelegateHandle ActorSpawnedHandle;
 };

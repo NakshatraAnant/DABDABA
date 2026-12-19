@@ -34,6 +34,11 @@ struct DABDABA_API FDabdabaAppearance
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Appearance") FName HairColour;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Appearance") FName FacialHair;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Appearance") TArray<FName> Tattoos;
+	/** The family birthmark: every ancestor in the story carries it in the same place. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Appearance") FName MarkShape;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Appearance") FName MarkSite;
+	/** One of the four hero voice sets. It also decides the hero's grammatical gender in Hindi. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Appearance") FName Voice;
 	/** 0 (smooth) to 1 (deep lines). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Appearance") float AgeLines = 0.f;
 	/** Fine adjustments on top of the face preset, -1..1, in the order of GetFaceSliderNames. */
@@ -111,6 +116,10 @@ public:
 	/** Server: replaces the whole appearance (sanitised first). */
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Dabdaba|Appearance")
 	void SetAppearance(const FDabdabaAppearance& NewAppearance);
+
+	/** Server: a look from the game's own data, such as an ancestor of the family. Keeps a child's height and period clothes,
+	 *  which the creator's limits would take away, so it must never be given anything a client sent. */
+	void SetStoryAppearance(const FDabdabaAppearance& NewAppearance);
 
 	/** Wears an owned item (None takes the slot off). The server checks the slot and the wardrobe. */
 	UFUNCTION(Server, Reliable, BlueprintCallable, Category = "Dabdaba|Appearance")

@@ -10,6 +10,7 @@
 #include "Misc/PackageName.h"
 #include "Net/DabdabaPlayerController.h"
 #include "Phone/DabdabaPhoneComponent.h"
+#include "Story/DabdabaStoryComponent.h"
 #include "UI/DabdabaUIManager.h"
 
 const TArray<UDabdabaPhoneHome::FTile>& UDabdabaPhoneHome::Tiles()
@@ -21,7 +22,7 @@ const TArray<UDabdabaPhoneHome::FTile>& UDabdabaPhoneHome::Tiles()
 		{ DabdabaPhoneApps::Taxi, C::Saffron, C::Ink }, { DabdabaPhoneApps::Food, C::Teal, C::Ink }, { DabdabaPhoneApps::Health, C::Siren, C::Ink },
 		{ DabdabaPhoneApps::Kaagaz, C::Saffron, C::Ink }, { DabdabaPhoneApps::Faction, C::Line, C::Paper }, { DabdabaPhoneApps::History, C::Gold, C::Ink },
 		{ DabdabaPhoneApps::Wardrobe, C::Violet, C::Paper }, { DabdabaPhoneApps::Store, C::Gold, C::Ink }, { DabdabaPhoneApps::Camera, C::Line, C::Paper },
-		{ DabdabaPhoneApps::Settings, C::Line, C::Paper } };
+		{ DabdabaPhoneApps::Settings, C::Line, C::Paper }, { DabdabaPhoneApps::Bahi, C::Paper, C::Ink } };
 	return All;
 }
 
@@ -63,7 +64,10 @@ UWidget* UDabdabaPhoneHome::BuildPhone(const FDabdabaUI& UI)
 		UI.Small(DabdabaText::Format(TEXT("Phone.Balance"), DabdabaText::Gold(Economy ? Economy->GetWallet().Gold : 0)), EDabdabaUIColour::Paper) }, 0.f), Open(DabdabaPhoneApps::Bank), EDabdabaButtonStyle::Selected, FMargin(10.f, 6.f), 12.f));
 
 	TArray<FDabdabaItem> Grid;
-	const TArray<FTile>& All = Tiles();
+	// The Bahi is not an app anyone installs: it is there once the trunk has been opened.
+	const UDabdabaStoryComponent* Story = UDabdabaStoryComponent::Get(GetOwningPlayer());
+	const bool bBahi = Story && Story->GetView().bBahiApp;
+	const TArray<FTile> All = Tiles().FilterByPredicate([bBahi](const FTile& Tile) { return bBahi || Tile.App != DabdabaPhoneApps::Bahi; });
 	for (int32 First = 0; First < All.Num(); First += 3)
 	{
 		TArray<FDabdabaItem> Line;

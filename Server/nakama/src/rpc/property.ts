@@ -7,9 +7,10 @@ import { fail } from '../errors';
 import { Payload, optId, reqEnum, reqId, reqIdempotencyKey } from '../validate';
 import { runIdempotent, scopedKey, sinkCash } from '../ledger';
 import { requireLevel, requireOwnCharacter } from '../repo';
-import { C, flat, price, room } from '../domain/content';
+import { C, Room, flat, isStoryRoom, price, room } from '../domain/content';
 import { roundHalfUp } from '../domain/money';
 import { gameDaysToMs } from '../domain/time';
+import { isOnlineOpen } from './campaign';
 import { walletAfter } from './wallet';
 
 function rentPeriodMs(): number {
@@ -45,6 +46,7 @@ function list(call: Call, req: Payload): { [k: string]: unknown } {
 		tenants[str(r, 'room_id')] = { character_id: str(r, 'character_id'), paid_until_ms: num(r, 'paid_until_ms') };
 	}
 	const mine = optId(req, 'character_id');
+	const prologue = !isOnlineOpen(call.db, call.userId);
 	const flats = C.properties.flats.map((f) => {
 		const o = owners[f.id];
 		const own = !!(o && mine && o.character_id === mine);
@@ -59,16 +61,19 @@ function list(call: Call, req: Payload): { [k: string]: unknown } {
 			tax_due: own ? taxDue(o.price, o.tax_paid_until_ms, call.now) : undefined,
 		};
 	});
-	const rooms = C.properties.rooms.map((r) => {
-		const t = tenants[r.id];
-		const rent = price(r.rent_item);
+	const storyRoom = C.properties.story_room;
+	const storyTenant = mine ? tenants[`${storyRoom.id}:${mine}`] : undefined;
+	const listed: Room[] = prologue ? [storyRoom] : C.properties.rooms.concat(storyTenant ? [storyRoom] : []);
+	const rooms = listed.map((r) => {
+		const t = r === storyRoom ? storyTenant : tenants[r.id];
+		const rent = price(r === storyRoom && !t ? storyRoom.first_rent_item : r.rent_item);
 		return {
 			id: r.id,
 			name: r.name,
 			zone: r.zone,
 			rent: rent ? rent.price : null,
 			period_game_days: C.economy.property.room_rent_period_game_days,
-			min_level: Math.max(r.min_level, C.economy.gates.rent_room_level),
+			min_level: prologue ? 1 : Math.max(r.min_level, C.economy.gates.rent_room_level),
 			taken: !!t,
 			mine: !!(t && mine && t.character_id === mine),
 			paid_until_ms: t && mine && t.character_id === mine ? t.paid_until_ms : undefined,
@@ -113,7 +118,8 @@ function buyFlat(call: Call, req: Payload): { [k: string]: unknown } {
 function rentRoom(call: Call, req: Payload): { [k: string]: unknown } {
 	const c = requireOwnCharacter(call.db, call.userId, reqId(req, 'character_id'));
 	const roomId = reqId(req, 'room_id');
-	const payFrom = req['pay_from'] === undefined ? 'bank' : reqEnum(req, 'pay_from', ['cash', 'bank'] as const);
+	// A newcomer has only cash: nothing has reached the bank yet.
+	const payFrom = req['pay_from'] === undefined ? (isStoryRoom(roomId) ? 'cash' : 'bank') : reqEnum(req, 'pay_from', ['cash', 'bank'] as const);
 	const key = scopedKey(call.userId, 'property_rent_room', reqIdempotencyKey(req));
 	return runIdempotent(
 		call.db,
@@ -122,12 +128,16 @@ function rentRoom(call: Call, req: Payload): { [k: string]: unknown } {
 		() => {
 			const r = room(roomId);
 			if (!r) return fail('room_not_found');
-			requireLevel(c, Math.max(r.min_level, C.economy.gates.rent_room_level));
-			const rent = price(r.rent_item)!.price || 0;
+			// The hero of the prologue rents Shanta Tai's room, at any level; everyone else rents the city's eight.
+			const story = isStoryRoom(roomId);
+			if (story === isOnlineOpen(call.db, c.user_id)) fail('room_not_found');
+			if (!story) requireLevel(c, Math.max(r.min_level, C.economy.gates.rent_room_level));
+			const saved = story ? `${r.id}:${c.id}` : r.id;
+			const rent = price(story ? C.properties.story_room.first_rent_item : r.rent_item)!.price || 0;
 			const until = call.now + rentPeriodMs();
 			const existing = one(call.db, 'SELECT room_id, paid_until_ms FROM tenancies WHERE character_id = $1', [c.id]);
 			if (existing && num(existing, 'paid_until_ms') > call.now) fail('already_renting');
-			const holder = one(call.db, 'SELECT character_id FROM tenancies WHERE server_id = $1 AND room_id = $2 AND paid_until_ms > $3', [c.server_id, r.id, call.now]);
+			const holder = one(call.db, 'SELECT character_id FROM tenancies WHERE server_id = $1 AND room_id = $2 AND paid_until_ms > $3', [c.server_id, saved, call.now]);
 			if (holder) fail('room_taken');
 			return {
 				reason: 'property_rent_room',
@@ -137,12 +147,12 @@ function rentRoom(call: Call, req: Payload): { [k: string]: unknown } {
 					{
 						sql: `DELETE FROM tenancies WHERE paid_until_ms <= ($1->>'now')::bigint
 							AND ((server_id = $1->>'server_id' AND room_id = $1->>'room_id') OR character_id = $1->>'character_id')`,
-						args: { server_id: c.server_id, room_id: r.id, character_id: c.id, now: call.now },
+						args: { server_id: c.server_id, room_id: saved, character_id: c.id, now: call.now },
 					},
 					{
 						sql: `INSERT INTO tenancies (server_id, room_id, character_id, started_ms, paid_until_ms)
 							VALUES ($1->>'server_id', $1->>'room_id', $1->>'character_id', ($1->>'now')::bigint, ($1->>'until')::bigint)`,
-						args: { server_id: c.server_id, room_id: r.id, character_id: c.id, now: call.now, until },
+						args: { server_id: c.server_id, room_id: saved, character_id: c.id, now: call.now, until },
 					},
 				],
 				entries: sinkCash(c.id, rent, payFrom),

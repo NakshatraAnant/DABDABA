@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { generate, loadSources } from '../build.mjs';
 import { storyEntries, storyStrings } from '../story_strings.mjs';
 import { storyDocs } from '../story_docs.mjs';
@@ -22,6 +23,22 @@ function playable(allowed) {
   }
   return done;
 }
+
+test('the game and the data agree on keys, the hero share and the story points', () => {
+  const root = new URL('../../../Game/', import.meta.url);
+  const read = (f) => readFileSync(new URL(f, root), 'utf8');
+  const keys = (f) => [...read(f).matchAll(/^"([^"]+)",/gm)].map((m) => m[1]);
+  for (const language of ['en', 'hi', 'hi-Latn']) {
+    // The game loads both tables into one list (UI/DabdabaText.cpp), so a key may be in only one of them, once.
+    const all = ['DabdabaUI', 'DabdabaStory'].flatMap((t) => keys(`Content/Localization/StringTables/${language}/${t}.csv`));
+    assert.deepEqual(all.filter((k, i) => all.indexOf(k) !== i), [], language);
+  }
+  const share = /HeroShare = ([\d.]+)/.exec(read('Source/Dabdaba/Story/DabdabaAncestorLibrary.h'))[1];
+  assert.equal(Number(share), campaign.rules.hero_face_share);
+  const manual = readFileSync(new URL('../docs/manual/M12_story.md', root), 'utf8');
+  for (const m of campaign.missions.filter((x) => x.playable && x.kind === 'present'))
+    for (const o of m.objectives) if (o.target.startsWith('story_')) assert.ok(manual.includes(o.target), `the manual steps do not say where to place ${o.target}`);
+});
 
 test('the launch content can be played from the first mission to the last', () => {
   const launch = campaign.missions.filter((m) => m.playable);

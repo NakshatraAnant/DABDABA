@@ -295,6 +295,19 @@ bool UDabdabaHistoryMissionDefinition::InitFromRow(const FDabdabaHistoryMissionR
 		}
 	}
 
+	const auto ToNames = [](const TArray<FString>& Ids)
+	{
+		TArray<FName> Out;
+		for (const FString& Id : Ids)
+		{
+			Out.Add(FName(*Id));
+		}
+		return Out;
+	};
+	PresentObjectives = ToNames(Row.PresentObjectives);
+	UnarmedObjectives = ToNames(Row.UnarmedObjectives);
+	Ancestor = Row.Ancestor.IsEmpty() ? NAME_None : FName(*Row.Ancestor);
+
 	HistoricalOutcome = Row.HistoricalOutcome;
 	bOutcomeLocked = Row.bOutcomeLocked;
 	WhatReallyHappened = FText::FromString(Row.WhatReallyHappened);

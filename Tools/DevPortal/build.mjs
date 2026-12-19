@@ -4,13 +4,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escapeHtml, inline, renderMarkdown } from './src/markdown.mjs';
 import { readRpcs } from './src/rpcs.mjs';
+import { storyBody } from './src/story.mjs';
+import { loadSources } from '../DataBuild/build.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, '../..');
 export const OUT = path.join(HERE, 'out');
 export const RESULTS = path.join(HERE, '.results');
 
-const NAV = [['Home', '/'], ['Docs', '/docs/'], ['UI mockups', '/mockups/'], ['History map', '/history-map/'], ['Data', '/data/'], ['Backend', '/backend/']];
+const NAV = [['Home', '/'], ['Docs', '/docs/'], ['Story', '/story/'], ['UI mockups', '/mockups/'], ['History map', '/history-map/'], ['Data', '/data/'], ['Backend', '/backend/']];
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const words = (s) => { const t = s.replace(/_/g, ' '); return t[0].toUpperCase() + t.slice(1); };
 
@@ -157,7 +159,9 @@ export function build(out = OUT, resultsDir = RESULTS) {
     const body = file.endsWith('.md') ? renderMarkdown(text, linkFrom(file, known)).html : `<h1>${escapeHtml(path.posix.basename(file))}</h1><pre><code>${escapeHtml(text)}</code></pre>`;
     write(docUrl(file), page(path.posix.basename(file), '/docs/', `<div class="split">${docNav(file)}<article><p class="dim">${escapeHtml(file)}</p>${body}</article></div>`));
   }
-  write('/docs/', page('Docs', '/docs/', `<div class="split">${docNav('')}<article><h1>Docs</h1><p>The five design documents, every other file in <code>docs/</code>, the project files and the legal drafts.</p><ul>${groups[0][1].map((f) => `<li><a href="${docUrl(f)}">${escapeHtml(path.posix.basename(f, '.md').replace(/^\d+_/, '').replace(/_/g, ' '))}</a></li>`).join('')}</ul></article></div>`));
+  write('/docs/', page('Docs', '/docs/', `<div class="split">${docNav('')}<article><h1>Docs</h1><p>The design documents, every other file in <code>docs/</code>, the project files and the legal drafts.</p><ul>${groups[0][1].map((f) => `<li><a href="${docUrl(f)}">${escapeHtml(path.posix.basename(f, '.md').replace(/^\d+_/, '').replace(/_/g, ' '))}</a></li>`).join('')}</ul></article></div>`));
+
+  write('/story/', page('Story', '/story/', storyBody(loadSources(), docUrl)));
 
   const titles = JSON.parse(read('design/mockups/canvas.json')).boards;
   const order = Object.keys(titles);

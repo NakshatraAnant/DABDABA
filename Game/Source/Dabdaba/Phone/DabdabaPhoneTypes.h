@@ -37,6 +37,8 @@ namespace DabdabaPhoneApps
 	inline const FName Food(TEXT("food"));
 	inline const FName History(TEXT("history"));
 	inline const FName Wardrobe(TEXT("wardrobe"));
+	/** Appears on the home screen once the trunk has been opened. */
+	inline const FName Bahi(TEXT("bahi"));
 
 	/** Every app in home-screen order. */
 	DABDABA_API const TArray<FName>& All();

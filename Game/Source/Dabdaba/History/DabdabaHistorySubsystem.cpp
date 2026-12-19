@@ -15,8 +15,12 @@
 #include "HAL/IConsoleManager.h"
 #include "History/DabdabaHeritageSite.h"
 #include "History/DabdabaHistoryGameMode.h"
+#include "History/DabdabaHistoryGameState.h"
 #include "History/DabdabaHistoryMissionDefinition.h"
 #include "History/DabdabaHistoryRulesBridge.h"
+#include "Story/DabdabaStoryComponent.h"
+#include "Story/DabdabaStoryDirector.h"
+#include "UI/DabdabaClientSettings.h"
 #include "Net/DabdabaServerTravelSubsystem.h"
 #include "TimerManager.h"
 #include "UI/DabdabaText.h"
@@ -207,13 +211,21 @@ bool UDabdabaHistorySubsystem::CanStartMission(FName MissionId, FText& OutReason
 	const ADabdabaHeritageSite* Site = ActiveSite.Get();
 	const APlayerController* Controller = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
 	const APawn* Pawn = Controller ? Controller->GetPawn() : nullptr;
-	if (!Site || Site->MissionId != MissionId || !Pawn || !Site->ContainsLocation(Pawn->GetActorLocation()))
+	if (!Pawn || (!IsOpenChapter(MissionId) && (!Site || Site->MissionId != MissionId || !Site->ContainsLocation(Pawn->GetActorLocation()))))
 	{
 		OutReason = LOCTEXT("NotAtSite", "Go to the site to step into its flashback.");
 		return false;
 	}
 	OutReason = FText::GetEmpty();
 	return true;
+}
+
+bool UDabdabaHistorySubsystem::IsOpenChapter(FName MissionId) const
+{
+	const UDabdabaStoryComponent* Story = GetWorld() ? UDabdabaStoryComponent::Get(GetWorld()->GetFirstPlayerController()) : nullptr;
+	const UDabdabaStoryDirector* Director = UDabdabaStoryDirector::Get(GetWorld());
+	const UDabdabaStoryMissionDefinition* Chapter = Story && Director ? Director->GetMission(Story->GetView().OpenChapter) : nullptr;
+	return Chapter && Chapter->HistoryMission == MissionId;
 }
 
 void UDabdabaHistorySubsystem::StartMission(FName MissionId)
@@ -227,7 +239,9 @@ void UDabdabaHistorySubsystem::StartMission(FName MissionId)
 	const ADabdabaHeritageSite* Site = ActiveSite.Get();
 	const APawn* Pawn = GetWorld()->GetFirstPlayerController()->GetPawn();
 	const FTransform ReturnTransform = Pawn->GetActorTransform();
-	const FDabdabaHistoryReturnSpot Spot = FDabdabaHistoryReturnSpot::FromTransform(Site->CityServerId, ReturnTransform);
+	const UDabdabaClientSettings* Settings = GetWorld()->GetGameInstance() ? GetWorld()->GetGameInstance()->GetSubsystem<UDabdabaClientSettings>() : nullptr;
+	const FString CityServerId = Site ? Site->CityServerId : Settings ? Settings->GetPrefs().LastServerId : FString();
+	const FDabdabaHistoryReturnSpot Spot = FDabdabaHistoryReturnSpot::FromTransform(CityServerId.IsEmpty() ? FString(TEXT("local")) : CityServerId, ReturnTransform);
 
 	UDabdabaBackendSubsystem* Backend = GetWorld()->GetGameInstance() ? GetWorld()->GetGameInstance()->GetSubsystem<UDabdabaBackendSubsystem>() : nullptr;
 	if (!Backend)
@@ -454,6 +468,12 @@ bool UDabdabaHistorySubsystem::IsDamageAllowed(const AActor* Instigator, const A
 	{
 		// Live city: the Law system decides everything else (safe zones, new-player protection).
 		return true;
+	}
+	const ADabdabaHistoryGameState* State = GetWorld() ? GetWorld()->GetGameState<ADabdabaHistoryGameState>() : nullptr;
+	if (State && State->IsUnarmed())
+	{
+		// The battle is over, or has not begun: what follows is only watched.
+		return false;
 	}
 	return R::CanDamage(DabdabaHistoryBridge::ToRules(ActiveMission->MissionType), DabdabaHistoryBridge::RoleOf(Instigator), TargetRole);
 }

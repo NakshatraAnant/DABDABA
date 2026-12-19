@@ -138,6 +138,13 @@
     "lon": 0,
     "description": "<description>"
   },
+  "ancestor": "<id from ancestors in campaign.json, or empty>",
+  "present_objectives": [
+    "<objective ids set at the site today: the first and the last>"
+  ],
+  "unarmed_objectives": [
+    "<objective ids in which nobody carries a weapon, always including the present ones>"
+  ],
   "protected_sites": [
     "<protected_sites>"
   ],

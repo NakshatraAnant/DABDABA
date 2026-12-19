@@ -88,6 +88,19 @@ DABDABA_TEST(Dialogue, ASceneRunsLineByLineAndCanBeSkipped)
 	DABDABA_CHECK(Scene.IsFinished() && Scene.Current() == nullptr && !Scene.Skip());
 }
 
+DABDABA_TEST(Dialogue, ALongRecordingKeepsItsLine)
+{
+	FScenePlayer Scene;
+	Scene.HoldCurrent(9.0); // nothing is playing yet
+	Scene.Start({{"a", 2.0}, {"b", 1.0}});
+	Scene.HoldCurrent(5.0);
+	DABDABA_CHECK(!Scene.Advance(4.9));
+	DABDABA_CHECK(Scene.Advance(0.2));
+	// No recording, or one shorter than the reading time, changes nothing.
+	Scene.HoldCurrent(0.0);
+	DABDABA_CHECK_NEAR(Scene.Current()->Seconds, 1.0, 1e-9);
+}
+
 DABDABA_TEST(Ancestor, TheFaceIsSeventyPercentTheHero)
 {
 	DABDABA_CHECK_NEAR(BlendMorph(1.0, 0.0, 0.7), 0.7, 1e-9);

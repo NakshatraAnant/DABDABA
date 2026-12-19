@@ -24,6 +24,7 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 | M9 History missions | 5 of 5 | Rules and backend tested. Unreal code never compiled |
 | M10 Ship readiness | 4 of 4 | Test gates run. No build, store page or server exists yet |
 | M11 Finish what is open | 6 of 6 | Rules and backend tested. Unreal code never compiled |
+| M12 Story campaign | 7 of 7 | Data, rules, backend and portal tested. Unreal code never compiled |
 
 ## Done
 
@@ -46,10 +47,11 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 - `Scripts/test_all.sh` runs every offline suite at once in about a minute.
 - Dev Portal (`Tools/DevPortal`, started by `Scripts/dev_up`). The game and the code are named DABDABA (D-801).
 - M11: rename, 18+ accounts, no XP bonus, ads off, voice for verified adults, faction management with a log, tourist guide job, bank statement, saved police cases, chat room checks, Hindi names.
+- M12: story campaign. 42 missions in data, 12 playable: Prologue, Act 1, Kalinga and Quit India as Kamla. Story director, gendered dialogue, ancestor faces, Bahi app, server progress, scripts, Dev Portal Story page. Neither chapter may ship until historians sign. Not compiled in Unreal. See `docs/manual/M12_story.md`.
 
 ## In progress
 
-M12 to M15 in `PLAN.md` (see `NEXT_RUN_PROMPT.md`). Start at the first unchecked task.
+M13 to M15 in `PLAN.md` (see `NEXT_RUN_PROMPT.md`). Start at the first unchecked task.
 
 ## Next
 

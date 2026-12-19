@@ -52,6 +52,7 @@ void ADabdabaPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& 
 	DOREPLIFETIME(ADabdabaPlayerState, PublicName);
 	DOREPLIFETIME(ADabdabaPlayerState, PublicFaction);
 	DOREPLIFETIME(ADabdabaPlayerState, bNewInTown);
+	DOREPLIFETIME(ADabdabaPlayerState, bInPrologue);
 }
 
 void ADabdabaPlayerState::SetProfile(const FDabdabaPlayerProfile& NewProfile)

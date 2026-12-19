@@ -119,6 +119,27 @@ bool FDabdabaHistoryQuitIndiaTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FDabdabaHistoryKalingaTest, "Dabdaba.History.KalingaAftermathIsUnarmed", DabdabaHistoryTests::Flags)
+bool FDabdabaHistoryKalingaTest::RunTest(const FString&)
+{
+	const TArray<UDabdabaHistoryMissionDefinition*> Missions = DabdabaHistoryTests::LoadMissions(*this);
+	UDabdabaHistoryMissionDefinition* const* Found = Missions.FindByPredicate([](const UDabdabaHistoryMissionDefinition* M) { return M->MissionId == TEXT("flagship_01_kalinga"); });
+	if (!TestNotNull(TEXT("Mission"), Found))
+	{
+		return false;
+	}
+	const UDabdabaHistoryMissionDefinition* Mission = *Found;
+	TestEqual(TEXT("Seen through Vasu's eyes"), Mission->Ancestor, FName(TEXT("vasu")));
+	TestTrue(TEXT("Begins and ends at the site today"), Mission->PresentObjectives.Contains(Mission->Objectives[0].Id) && Mission->PresentObjectives.Contains(Mission->Objectives.Last().Id));
+	for (const FDabdabaHistoryObjective& Objective : Mission->Objectives)
+	{
+		const bool bFighting = Objective.Kind == EDabdabaHistoryObjectiveKind::Defend || Objective.Kind == EDabdabaHistoryObjectiveKind::Defeat;
+		TestTrue(*(Objective.Id.ToString() + TEXT(": weapons only in the battle")), !bFighting || !Mission->UnarmedObjectives.Contains(Objective.Id));
+		TestTrue(*(Objective.Id.ToString() + TEXT(": the aftermath is only watched")), Objective.Kind != EDabdabaHistoryObjectiveKind::Witness || Mission->UnarmedObjectives.Contains(Objective.Id));
+	}
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FDabdabaHistoryRewardsTest, "Dabdaba.History.RewardsAreNeverCashOrWeapons", DabdabaHistoryTests::Flags)
 bool FDabdabaHistoryRewardsTest::RunTest(const FString&)
 {
@@ -160,6 +181,11 @@ bool FDabdabaHistoryReturnSpotTest::RunTest(const FString&)
 	TestEqual(TEXT("City server"), Info.Return.ServerId, FString(TEXT("mumbai-1")));
 	TestTrue(TEXT("Same place"), Back.GetLocation().Equals(Start.GetLocation(), 0.1));
 	TestTrue(TEXT("Same heading"), FMath::IsNearlyEqual(FRotator::NormalizeAxis(Back.Rotator().Yaw - 137.5), 0.0, 0.01));
+
+	TestFalse(TEXT("A player without a hero still gets in"), Info.HeroLook.IsValid());
+	Ticket->SetStringField(TEXT("hero_name"), TEXT("Asha Pawar"));
+	Ticket->SetObjectField(TEXT("appearance"), MakeShared<FJsonObject>());
+	TestTrue(TEXT("The hero comes along"), FDabdabaHistoryTicketInfo::FromJson(Ticket, Info) && Info.HeroLook.IsValid() && Info.HeroName == TEXT("Asha Pawar"));
 
 	Ticket->RemoveField(TEXT("user_id"));
 	TestFalse(TEXT("A ticket without a user is refused"), FDabdabaHistoryTicketInfo::FromJson(Ticket, Info));

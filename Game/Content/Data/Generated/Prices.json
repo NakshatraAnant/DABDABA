@@ -508,6 +508,13 @@
     "Price": 2000
   },
   {
+    "Name": "rent_story_room",
+    "Id": "rent_story_room",
+    "DisplayName": "Shanta Tai's upstairs room, first week",
+    "Category": "rent",
+    "Price": 600
+  },
+  {
     "Name": "bail_level_1",
     "Id": "bail_level_1",
     "DisplayName": "Bail, FIR level 1",

@@ -95,6 +95,14 @@ namespace dabdaba::rules::story
 		return bMoved;
 	}
 
+	void FScenePlayer::HoldCurrent(double Seconds)
+	{
+		if (IsPlaying() && Seconds > Cues[Index].Seconds)
+		{
+			Cues[Index].Seconds = Seconds;
+		}
+	}
+
 	bool FScenePlayer::Skip()
 	{
 		if (!IsPlaying())

@@ -22,6 +22,7 @@
 #include "Law/DabdabaFactionComponent.h"
 #include "Law/DabdabaGameplayHelpers.h"
 #include "Net/DabdabaPlayerState.h"
+#include "Story/DabdabaStoryComponent.h"
 
 #define LOCTEXT_NAMESPACE "DabdabaJobs"
 
@@ -74,6 +75,12 @@ dabdaba::rules::EJobGate UDabdabaJobSubsystem::CheckGates(const ADabdabaCharacte
 	if (const UDabdabaFactionComponent* Faction = UDabdabaFactionComponent::Get(Character))
 	{
 		Candidate.Faction = TCHAR_TO_UTF8(*UDabdabaFactionComponent::FactionId(Faction->GetFaction()));
+	}
+	const ADabdabaPlayerState* PlayerState = Character ? Character->GetDabdabaPlayerState() : nullptr;
+	if (PlayerState && PlayerState->IsInPrologue() && Row.Id == DabdabaJobIds::AutoDriver.ToString())
+	{
+		// Pinto lends his auto for the prologue's fares. Nakama makes the same exception (rules.prologue_job).
+		Candidate.Licences.push_back("auto");
 	}
 	return dabdaba::rules::CheckJobGates(DabdabaJobs::ToRequirements(Row), Candidate);
 }
@@ -190,6 +197,11 @@ void UDabdabaJobSubsystem::ReportTask(ADabdabaCharacter* Character, FName JobId,
 			if (UDabdabaJobComponent* Component = UDabdabaJobComponent::Get(Worker))
 			{
 				Component->ClientTaskPaid(Payment);
+			}
+			UDabdabaStoryComponent* Story = Payment.bOk ? UDabdabaStoryComponent::Get(Worker) : nullptr;
+			if (Story)
+			{
+				Story->ReportEvent(TEXT("job_task_paid"));
 			}
 		}
 		OnDone.ExecuteIfBound(Payment);

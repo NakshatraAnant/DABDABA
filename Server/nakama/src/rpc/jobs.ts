@@ -11,6 +11,7 @@ import { C, Job, job as jobById } from '../domain/content';
 import { TaskOutcome, dutyTask, evaluateTask, policeBonus, rateCapAllowance, saleTask, shiftIdleMs } from '../domain/jobs';
 import { gameHour, istDay } from '../domain/time';
 import { currentSeason, passXpAction } from '../season';
+import { isOnlineOpen } from './campaign';
 import { walletAfter } from './wallet';
 
 /** Seconds of clock skew tolerated between the dedicated server's task timing and Nakama's. */
@@ -20,7 +21,9 @@ const OVERLAP_TOLERANCE_MS = 2000;
 export function jobGate(call: Call, c: Character, j: Job): string | null {
 	if (c.level < j.unlock_level) return `level_${j.unlock_level}`;
 	const r = j.requires;
-	if (r.licence) {
+	// Pinto lends his auto for the prologue's fares, long before anyone can have passed the RTO test.
+	const lent = j.id === C.campaign.rules.prologue_job && !isOnlineOpen(call.db, c.user_id);
+	if (r.licence && !lent) {
 		const lic = licenceState(call.db, c.id, call.now);
 		if (lic.status === 'suspended') return 'licence_suspended';
 		// Paid driving work needs a full licence of the right class; a learner may not carry fares.

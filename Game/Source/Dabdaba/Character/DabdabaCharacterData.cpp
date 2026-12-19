@@ -301,6 +301,9 @@ namespace DabdabaCharacterData
 		Ids(TEXT("hair_colour"), Catalog.HairColours);
 		Ids(TEXT("facial_hair"), Catalog.FacialHair);
 		Ids(TEXT("tattoo"), Catalog.Tattoos);
+		Ids(TEXT("mark_shape"), Catalog.MarkShapes);
+		Ids(TEXT("mark_site"), Catalog.MarkSites);
+		Ids(TEXT("voice"), Catalog.Voices);
 		for (const FDabdabaAppearanceRow* Row : GetAppearanceOptions(Content, TEXT("clothing")))
 		{
 			EClothingSlot Slot = EClothingSlot::Count;

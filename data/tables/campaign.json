@@ -1,7 +1,7 @@
 {
   "version": 1,
   "note": "Vanshavali, the story campaign (docs/06_Story_campaign.md). The server runs the graph; rewards are cosmetics and reputation only. Missions with playable false are outlines for later seasons. Lines are in campaign_dialogue.json, Bahi pages in bahi_pages.json, history chapters in history_missions.json.",
-  "rules": {"vow":"Jo dekha, woh likha","vow_hi":"जो देखा, वह लिखा","vow_en":"What we saw, we wrote","max_coop_players":4,"historian_reviews_required":2,"hero_face_share":0.7,"max_reputation_per_mission":5},
+  "rules": {"vow":"Jo dekha, woh likha","vow_hi":"जो देखा, वह लिखा","vow_en":"What we saw, we wrote","prologue_job":"auto_driver","max_coop_players":4,"historian_reviews_required":2,"hero_face_share":0.7,"max_reputation_per_mission":5},
   "acts": [
     {"id":"prologue","number":0,"title":"Platform 1","title_hi":"प्लेटफ़ॉर्म नंबर एक","release":"launch"},
     {"id":"act1","number":1,"title":"Kaagaz (Papers)","title_hi":"काग़ज़","release":"launch"},

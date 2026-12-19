@@ -26,16 +26,21 @@ namespace
 		return Instance;
 	}
 
+	/** The interface texts and the story texts of one language. Their keys never clash: the data build checks it. */
 	bool LoadUiTable(const FString& Language, TMap<FString, FString>& Out)
 	{
-		const FString File = FPaths::ProjectContentDir() / TEXT("Localization/StringTables") / Language / TEXT("DabdabaUI.csv");
-		FString Csv;
-		if (!FFileHelper::LoadFileToString(Csv, *File) || !DabdabaText::ParseCsv(Csv, Out))
+		bool bAll = true;
+		for (const TCHAR* Table : { TEXT("DabdabaUI.csv"), TEXT("DabdabaStory.csv") })
 		{
-			UE_LOG(LogDabdabaUI, Error, TEXT("Cannot read the string table %s"), *File);
-			return false;
+			const FString File = FPaths::ProjectContentDir() / TEXT("Localization/StringTables") / Language / Table;
+			FString Csv;
+			if (!FFileHelper::LoadFileToString(Csv, *File) || !DabdabaText::ParseCsv(Csv, Out))
+			{
+				UE_LOG(LogDabdabaUI, Error, TEXT("Cannot read the string table %s"), *File);
+				bAll = false;
+			}
 		}
-		return true;
+		return bAll;
 	}
 
 	const FString* FindUiString(const FString& Key)

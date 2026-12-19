@@ -39,7 +39,9 @@ enum class EDabdabaCreatorTab : uint8
 	Face,
 	Skin,
 	Hair,
-	Clothes
+	Clothes,
+	/** The birthmark that runs in the family, and the voice. */
+	Family
 };
 
 UCLASS()
@@ -53,6 +55,8 @@ public:
 
 	/** Length and spacing only. The server also checks words and uniqueness. */
 	static bool IsNameShapeOk(const FString& Name);
+	/** A first name and a family name make one character name. The story calls the hero by the first. */
+	static FString JoinName(const FString& First, const FString& Family);
 	/** The first free character slot from 1, or INDEX_NONE when all are used. */
 	static int32 FirstFreeSlot(const TArray<int32>& UsedSlots, int32 MaxSlots);
 
@@ -68,6 +72,7 @@ private:
 	void Create();
 	void RefreshName();
 	bool IsNameReady() const;
+	FString FullName() const { return JoinName(FirstName, FamilyName); }
 
 	UFUNCTION() void HandleNameChecked(bool bAvailable, const FString& Reason);
 	UFUNCTION() void HandleCreated(bool bSuccess, const FString& CharacterId, const FString& Reason);
@@ -76,7 +81,8 @@ private:
 	UPROPERTY() TObjectPtr<UDabdabaCharacterPreview> Preview;
 	UPROPERTY() FDabdabaAppearance Look;
 	EDabdabaCreatorTab Tab = EDabdabaCreatorTab::Skin;
-	FString NameText;
+	FString FirstName;
+	FString FamilyName;
 	FString CheckedName;
 	double NameEditedAt = 0.0;
 	bool bNameFree = false;

@@ -55,6 +55,8 @@ namespace dabdaba::rules::story
 		bool Advance(double DeltaSeconds);
 		/** Jumps to the next line. */
 		bool Skip();
+		/** Keeps the current line at least this long, for a recording longer than the reading time. */
+		void HoldCurrent(double Seconds);
 		bool IsPlaying() const { return Index < Cues.size(); }
 		const FCue* Current() const { return IsPlaying() ? &Cues[Index] : nullptr; }
 		/** True once the scene has been played to its end. */

@@ -117,6 +117,11 @@ bool UDabdabaCreatorScreen::IsNameShapeOk(const FString& Name)
 	return Name.Len() >= 3 && Name.Len() <= 24 && Name == Name.TrimStartAndEnd() && !Name.Contains(TEXT("  "));
 }
 
+FString UDabdabaCreatorScreen::JoinName(const FString& First, const FString& Family)
+{
+	return (First.TrimStartAndEnd() + TEXT(" ") + Family.TrimStartAndEnd()).TrimStartAndEnd();
+}
+
 int32 UDabdabaCreatorScreen::FirstFreeSlot(const TArray<int32>& UsedSlots, int32 MaxSlots)
 {
 	// Slots are numbered from 1 in the backend.
@@ -170,7 +175,7 @@ void UDabdabaCreatorScreen::Change(TFunctionRef<void(FDabdabaAppearance&)> Edit)
 
 void UDabdabaCreatorScreen::Poll()
 {
-	const FString Wanted = NameText.TrimStartAndEnd();
+	const FString Wanted = FullName();
 	if (!Creator || Wanted == CheckedName || FPlatformTime::Seconds() - NameEditedAt < NameCheckDelaySeconds)
 	{
 		return;
@@ -211,7 +216,7 @@ void UDabdabaCreatorScreen::RefreshName()
 
 bool UDabdabaCreatorScreen::IsNameReady() const
 {
-	return bNameFree && CheckedName == NameText.TrimStartAndEnd() && !bCreating;
+	return bNameFree && !FirstName.TrimStartAndEnd().IsEmpty() && !FamilyName.TrimStartAndEnd().IsEmpty() && CheckedName == FullName() && !bCreating;
 }
 
 void UDabdabaCreatorScreen::Create()
@@ -235,7 +240,7 @@ void UDabdabaCreatorScreen::Create()
 		HandleCreated(false, FString(), TEXT("character_limit"));
 		return;
 	}
-	Creator->CreateCharacter(FreeSlot, NameText.TrimStartAndEnd(), Argument, Look);
+	Creator->CreateCharacter(FreeSlot, FullName(), Argument, Look);
 }
 
 void UDabdabaCreatorScreen::HandleCreated(bool bSuccess, const FString& CharacterId, const FString& Reason)
@@ -359,13 +364,19 @@ UWidget* UDabdabaCreatorScreen::BuildOptions(const FDabdabaUI& UI)
 		Items.Add(UI.Wrap(Clothes, 6.f));
 		break;
 	}
+	case EDabdabaCreatorTab::Family:
+		Items.Add(UI.Para(DabdabaText::Get(TEXT("Creator.MarkAbout")), EDabdabaUIColour::Faint));
+		Items.Add(BuildPicker(UI, TEXT("mark_shape"), DabdabaText::Get(TEXT("Creator.MarkShape")), Look.MarkShape, [this](FName Id) { Change([Id](FDabdabaAppearance& A) { A.MarkShape = Id; }); }));
+		Items.Add(BuildPicker(UI, TEXT("mark_site"), DabdabaText::Get(TEXT("Creator.MarkSite")), Look.MarkSite, [this](FName Id) { Change([Id](FDabdabaAppearance& A) { A.MarkSite = Id; }); }));
+		Items.Add(BuildPicker(UI, TEXT("voice"), DabdabaText::Get(TEXT("Creator.Voice")), Look.Voice, [this](FName Id) { Change([Id](FDabdabaAppearance& A) { A.Voice = Id; }); }));
+		break;
 	}
 	return MainScroll(UI, UI.Column(Items));
 }
 
 UWidget* UDabdabaCreatorScreen::Build(const FDabdabaUI& UI)
 {
-	static const TCHAR* const TabKeys[] = { TEXT("Creator.Tab.Body"), TEXT("Creator.Tab.Face"), TEXT("Creator.Tab.Skin"), TEXT("Creator.Tab.Hair"), TEXT("Creator.Tab.Clothes") };
+	static const TCHAR* const TabKeys[] = { TEXT("Creator.Tab.Body"), TEXT("Creator.Tab.Face"), TEXT("Creator.Tab.Skin"), TEXT("Creator.Tab.Hair"), TEXT("Creator.Tab.Clothes"), TEXT("Creator.Tab.Family") };
 	TArray<FDabdabaItem> Tabs;
 	Tabs.Add(UI.Section(DabdabaText::Get(TEXT("Creator.Title"))));
 	for (int32 Index = 0; Index < UE_ARRAY_COUNT(TabKeys); ++Index)
@@ -395,12 +406,17 @@ UWidget* UDabdabaCreatorScreen::Build(const FDabdabaUI& UI)
 			UI.Button(DabdabaText::Get(TEXT("Creator.TurnLeft")), [this]() { if (Preview) { Preview->Turn(-30.f); } }),
 			UI.Button(DabdabaText::Get(TEXT("Creator.TurnRight")), [this]() { if (Preview) { Preview->Turn(30.f); } }) }), 0.f, HAlign_Center) });
 
-	UDabdabaInput* Name = UI.Input(DabdabaText::Get(TEXT("Creator.NameHint")), NameText, [this](const FString& Value)
+	const auto NameBox = [this, &UI](const TCHAR* Hint, FString& Target)
 	{
-		NameText = Value;
-		NameEditedAt = FPlatformTime::Seconds();
-		RefreshName();
-	}, 24);
+		return UI.Input(DabdabaText::Get(Hint), Target, [this, &Target](const FString& Value)
+		{
+			Target = Value;
+			NameEditedAt = FPlatformTime::Seconds();
+			RefreshName();
+		}, 16);
+	};
+	// Both strings are members of this screen, so the references outlive the boxes.
+	UWidget* Names = UI.Row({ FDabdabaItem(NameBox(TEXT("Creator.FirstName"), FirstName), 1.f), FDabdabaItem(NameBox(TEXT("Creator.FamilyName"), FamilyName), 1.f) }, 6.f);
 	NameNoteText = UI.Small(NameNote);
 	ArriveButton = UI.Button(DabdabaText::Get(TEXT("Creator.Arrive")), [this]() { Create(); }, EDabdabaButtonStyle::Primary);
 	RefreshName();
@@ -408,7 +424,7 @@ UWidget* UDabdabaCreatorScreen::Build(const FDabdabaUI& UI)
 		UI.Heading(DabdabaText::Get(TabKeys[static_cast<int32>(Tab)]), 28.f),
 		FDabdabaItem(BuildOptions(UI), 1.f),
 		UI.Small(DabdabaText::Get(TEXT("Creator.Name"))),
-		Name,
+		Names,
 		NameNoteText.Get(),
 		StatusLine(UI),
 		ArriveButton.Get() }, 6.f);

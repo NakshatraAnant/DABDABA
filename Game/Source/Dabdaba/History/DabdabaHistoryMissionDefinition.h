@@ -83,6 +83,13 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Realism") TArray<FString> SubtitleLanguages;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Realism") TArray<FDabdabaHistoryDialogueLine> Dialogue;
 
+	/** Objectives set at the real site today; the rest happen in the past. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") TArray<FName> PresentObjectives;
+	/** Objectives without any weapon or damage. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") TArray<FName> UnarmedObjectives;
+	/** Whose eyes the past is seen through, or None. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Story") FName Ancestor;
+
 	/** The battle ends the way it really ended. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "What really happened") FString HistoricalOutcome;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "What really happened") bool bOutcomeLocked = true;

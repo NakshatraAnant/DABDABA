@@ -48,6 +48,13 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dabdaba|Player")
 	EDabdabaFaction GetPublicFaction() const { return PublicFaction; }
 
+	/** Public: still in the prologue, so alone in the story. Others do not see or meet this player (Story/DabdabaStoryDirector.h). */
+	UFUNCTION(BlueprintPure, Category = "Dabdaba|Player")
+	bool IsInPrologue() const { return bInPrologue; }
+
+	/** Server: from the saved story only. */
+	void SetInPrologue(bool bNow) { bInPrologue = bNow; }
+
 	/** "New in town" (economy.json new_player_protection.tag) while protected, empty otherwise. */
 	UFUNCTION(BlueprintPure, Category = "Dabdaba|Player")
 	FText GetStatusTag() const;
@@ -95,6 +102,9 @@ private:
 
 	UPROPERTY(ReplicatedUsing = OnRep_Public)
 	bool bNewInTown = false;
+
+	UPROPERTY(Replicated)
+	bool bInPrologue = false;
 
 	/** Owned clothing, for the owner's wardrobe screen and the server's check. */
 	UPROPERTY(ReplicatedUsing = OnRep_Profile)

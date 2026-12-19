@@ -19,6 +19,9 @@
 #include "Net/DabdabaPlayerController.h"
 #include "Net/DabdabaPlayerState.h"
 #include "Phone/DabdabaPhoneComponent.h"
+#include "Rules/DialogueRules.h"
+#include "Story/DabdabaStoryComponent.h"
+#include "UI/Apps/DabdabaBahiApp.h"
 #include "UI/DabdabaActionScreens.h"
 #include "UI/DabdabaClientSettings.h"
 #include "UI/DabdabaHistoryMissionScreen.h"
@@ -184,7 +187,7 @@ AActor* UDabdabaHud::FindInteractable(FText& OutLabel) const
 		const ADabdabaPlayerState* State = *It != Character ? It->GetPlayerState<ADabdabaPlayerState>() : nullptr;
 		const FVector Way = It->GetActorLocation() - Character->GetActorLocation();
 		const double Score = FVector::DotProduct(Way.GetSafeNormal2D(), Look.GetSafeNormal2D()) - Way.Size2D() / (2.0 * ContextReachCm);
-		if (State && !State->GetNakamaUserId().IsEmpty() && Way.Size() <= ContextReachCm && Score > FMath::Max(0.0, BestScore))
+		if (State && !It->IsHidden() && !State->GetNakamaUserId().IsEmpty() && Way.Size() <= ContextReachCm && Score > FMath::Max(0.0, BestScore))
 		{
 			BestScore = Score;
 			Best = *It;
@@ -306,7 +309,7 @@ void UDabdabaHud::PressControl(FName Id, bool bDown)
 		for (TActorIterator<ADabdabaCharacter> It(GetWorld()); It; ++It)
 		{
 			const FVector Way = It->GetActorLocation() - Character->GetActorLocation();
-			if (*It != Character && Way.Size() < NearestDistance && FVector::DotProduct(Way.GetSafeNormal2D(), Character->GetActorForwardVector()) > 0.3)
+			if (*It != Character && !It->IsHidden() && Way.Size() < NearestDistance && FVector::DotProduct(Way.GetSafeNormal2D(), Character->GetActorForwardVector()) > 0.3)
 			{
 				NearestDistance = Way.Size();
 				Nearest = *It;
@@ -482,6 +485,14 @@ void UDabdabaHud::BindActions()
 		Test->OnCourseProgress.AddUniqueDynamic(this, &UDabdabaHud::HandleCourseProgress);
 		Test->OnCourseFinished.AddUniqueDynamic(this, &UDabdabaHud::HandleCourseFinished);
 	}
+	UDabdabaStoryComponent* Story = Controller->FindComponentByClass<UDabdabaStoryComponent>();
+	if (Story && BoundStory.Get() != Story)
+	{
+		BoundStory = Story;
+		Story->OnLine.AddUniqueDynamic(this, &UDabdabaHud::HandleStoryLine);
+		Story->OnNotice.AddUniqueDynamic(this, &UDabdabaHud::HandleNotice);
+		Story->OnChoiceOffered.AddUniqueDynamic(this, &UDabdabaHud::HandleStoryChoice);
+	}
 	UDabdabaCrimeComponent* Crime = UDabdabaCrimeComponent::Get(GetDabdabaCharacter());
 	if (Crime && BoundCrime.Get() != Crime)
 	{
@@ -654,10 +665,27 @@ void UDabdabaHud::HandleLine(const FDabdabaHistoryDialogueLine& Line)
 	{
 		return;
 	}
-	const FText& Words = Prefs.Language == TEXT("hi") && !Line.Hindi.IsEmpty() ? Line.Hindi : Line.English;
+	const FText Words = BoundHistory.IsValid() ? BoundHistory->GetLineText(Line) : Line.English;
 	const FText Speaker = UDabdabaHistoryMissionScreen::SpeakerName(this, Line.Speaker);
-	// A reading speed of about 15 characters a second, with a floor for short lines.
-	Say(Prefs.bSpeakerNames && !Speaker.IsEmpty() ? DabdabaText::Format(TEXT("Hud.Subtitle"), Speaker, Words) : Words, FMath::Clamp(Words.ToString().Len() / 15.0, 2.5, 10.0));
+	// The history component waits just as long before the next line.
+	HandleStoryLine(Speaker, Words, static_cast<float>(dabdaba::rules::story::ReadingSeconds(TCHAR_TO_UTF8(*Words.ToString()))));
+}
+
+void UDabdabaHud::HandleStoryLine(const FText& Speaker, const FText& Words, float Seconds)
+{
+	const FDabdabaClientPrefs& Prefs = GetPrefs();
+	if (Prefs.bSubtitles)
+	{
+		Say(Prefs.bSpeakerNames && !Speaker.IsEmpty() ? DabdabaText::Format(TEXT("Hud.Subtitle"), Speaker, Words) : Words, Seconds);
+	}
+}
+
+void UDabdabaHud::HandleStoryChoice(FName ChoiceId)
+{
+	if (UDabdabaUIManager* Manager = GetManager())
+	{
+		Manager->OpenScreen(UDabdabaStoryChoiceScreen::StaticClass(), ChoiceId.ToString());
+	}
 }
 
 void UDabdabaHud::HandleNotice(const FText& Message)

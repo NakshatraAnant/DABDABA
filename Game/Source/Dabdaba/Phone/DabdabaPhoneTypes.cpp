@@ -6,7 +6,7 @@ DEFINE_LOG_CATEGORY(LogDabdabaPhone);
 
 const TArray<FName>& DabdabaPhoneApps::All()
 {
-	static const TArray<FName> Apps = {Map, Jobs, Bank, Messages, Contacts, Chirp, Camera, Store, Faction, Kaagaz, Health, Settings, Taxi, Food, History, Wardrobe};
+	static const TArray<FName> Apps = {Map, Jobs, Bank, Messages, Contacts, Chirp, Camera, Store, Faction, Kaagaz, Health, Settings, Taxi, Food, History, Wardrobe, Bahi};
 	return Apps;
 }
 
@@ -20,7 +20,7 @@ FName DabdabaPhoneApps::Resolve(FName App)
 		{TEXT("police"), Kaagaz}, {TEXT("law"), Kaagaz}, {TEXT("challan"), Kaagaz}, {TEXT("documents"), Kaagaz}, {TEXT("rto"), Kaagaz},
 		{TEXT("job"), Jobs}, {TEXT("work"), Jobs}, {TEXT("wallet"), Bank}, {TEXT("economy"), Bank}, {TEXT("property"), Bank},
 		{TEXT("hospital"), Health}, {TEXT("needs"), Health}, {TEXT("phone"), Messages}, {TEXT("events"), Chirp}, {TEXT("news"), Chirp},
-		{TEXT("itihaas"), History}, {TEXT("gang"), Faction}};
+		{TEXT("itihaas"), History}, {TEXT("story"), Bahi}, {TEXT("gang"), Faction}};
 	const FName* Found = Aliases.Find(App);
 	return Found ? *Found : Messages;
 }

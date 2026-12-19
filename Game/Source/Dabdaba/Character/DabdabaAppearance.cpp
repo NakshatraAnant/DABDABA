@@ -19,6 +19,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Net/DabdabaPlayerState.h"
 #include "Net/UnrealNetwork.h"
+#include "Rules/AncestorRules.h"
 
 namespace
 {
@@ -32,6 +33,9 @@ namespace
 	const FString KindFacialHair(TEXT("facial_hair"));
 	const FString KindClothing(TEXT("clothing"));
 	const FString KindTattoo(TEXT("tattoo"));
+	const FString KindMarkShape(TEXT("mark_shape"));
+	const FString KindMarkSite(TEXT("mark_site"));
+	const FString KindVoice(TEXT("voice"));
 
 	std::string AppearanceIdToStd(FName Name)
 	{
@@ -105,6 +109,33 @@ namespace
 		bool bIsColour = false;
 	};
 
+	/** The skin materials draw the mark inside a texture rectangle. The face or the body gets it; the other gets zero. */
+	void AddFamilyMark(const UObject* Context, const FDabdabaAppearance& Appearance, TArray<FMaterialValue>& Values)
+	{
+		namespace Story = dabdaba::rules::story;
+		std::vector<Story::FMarkSite> Sites;
+		for (const FDabdabaAppearanceRow* Row : DabdabaCharacterData::GetAppearanceOptions(DabdabaCharacterData::GetContent(Context), KindMarkSite))
+		{
+			Sites.push_back({AppearanceIdToStd(FName(*Row->Id)), std::string(TCHAR_TO_UTF8(*Row->Slot)), Row->MarkU, Row->MarkV, Row->MarkSize});
+		}
+		const FDabdabaAppearanceRow* Shape = FindOption(Context, Appearance.MarkShape);
+		Story::FMarkSite Site;
+		Story::FMarkRect Rect;
+		const bool bPlaced = Shape && Story::PlaceMark(Sites, UDabdabaAppearanceLibrary::ToRules(Appearance), Site, Rect);
+		const FLinearColor Drawn(static_cast<float>(Rect.MinU), static_cast<float>(Rect.MinV), static_cast<float>(Rect.MaxU), static_cast<float>(Rect.MaxV));
+		for (const bool bFace : {true, false})
+		{
+			FMaterialValue& Value = Values.AddDefaulted_GetRef();
+			Value.Parameter = bFace ? FName(TEXT("FamilyMarkFaceRect")) : FName(TEXT("FamilyMarkBodyRect"));
+			Value.Colour = bPlaced && (Site.Part == "face") == bFace ? Drawn : FLinearColor(0.f, 0.f, 0.f, 0.f);
+			Value.bIsColour = true;
+		}
+		// 0 draws nothing; otherwise the shape's cell in the mark atlas, counted from 1.
+		FMaterialValue& Cell = Values.AddDefaulted_GetRef();
+		Cell.Parameter = FName(TEXT("FamilyMarkShape"));
+		Cell.Scalar = bPlaced ? static_cast<float>(Shape->Index + 1) : 0.f;
+	}
+
 	TArray<FMaterialValue> CollectMaterialValues(const UObject* Context, const FDabdabaAppearance& Appearance)
 	{
 		TArray<FMaterialValue> Values;
@@ -127,6 +158,7 @@ namespace
 			Value.Parameter = Tattoo;
 			Value.Scalar = 1.f;
 		}
+		AddFamilyMark(Context, Appearance, Values);
 		return Values;
 	}
 }
@@ -153,7 +185,7 @@ bool FDabdabaAppearance::operator==(const FDabdabaAppearance& Other) const
 {
 	return FacePreset == Other.FacePreset && SkinTone == Other.SkinTone && BodyType == Other.BodyType && HeightCm == Other.HeightCm
 		&& WeightKg == Other.WeightKg && Hair == Other.Hair && HairColour == Other.HairColour && FacialHair == Other.FacialHair
-		&& Tattoos == Other.Tattoos && AgeLines == Other.AgeLines && FaceSliders == Other.FaceSliders && Clothing == Other.Clothing;
+		&& MarkShape == Other.MarkShape && MarkSite == Other.MarkSite && Voice == Other.Voice && Tattoos == Other.Tattoos && AgeLines == Other.AgeLines && FaceSliders == Other.FaceSliders && Clothing == Other.Clothing;
 }
 
 // --- Library ---
@@ -169,6 +201,9 @@ dabdaba::rules::FAppearance UDabdabaAppearanceLibrary::ToRules(const FDabdabaApp
 	Out.Hair = AppearanceIdToStd(In.Hair);
 	Out.HairColour = AppearanceIdToStd(In.HairColour);
 	Out.FacialHair = AppearanceIdToStd(In.FacialHair);
+	Out.MarkShape = AppearanceIdToStd(In.MarkShape);
+	Out.MarkSite = AppearanceIdToStd(In.MarkSite);
+	Out.Voice = AppearanceIdToStd(In.Voice);
 	for (const FName Tattoo : In.Tattoos)
 	{
 		Out.Tattoos.push_back(AppearanceIdToStd(Tattoo));
@@ -196,6 +231,9 @@ FDabdabaAppearance UDabdabaAppearanceLibrary::FromRules(const dabdaba::rules::FA
 	Out.Hair = AppearanceIdFromStd(In.Hair);
 	Out.HairColour = AppearanceIdFromStd(In.HairColour);
 	Out.FacialHair = AppearanceIdFromStd(In.FacialHair);
+	Out.MarkShape = AppearanceIdFromStd(In.MarkShape);
+	Out.MarkSite = AppearanceIdFromStd(In.MarkSite);
+	Out.Voice = AppearanceIdFromStd(In.Voice);
 	for (const std::string& Tattoo : In.Tattoos)
 	{
 		Out.Tattoos.Add(AppearanceIdFromStd(Tattoo));
@@ -288,6 +326,9 @@ FDabdabaAppearance UDabdabaAppearanceLibrary::MakeRandomAppearance(const UObject
 	Out.Hair = PickId(KindHair);
 	Out.HairColour = PickId(KindHairColour);
 	Out.FacialHair = PickId(KindFacialHair);
+	Out.MarkShape = PickId(KindMarkShape);
+	Out.MarkSite = PickId(KindMarkSite);
+	Out.Voice = PickId(KindVoice);
 	Out.AgeLines = Stream.FRandRange(0.f, 0.5f);
 	for (int32 Slot = 0; Slot < AppearanceSlotCount; ++Slot)
 	{
@@ -316,6 +357,9 @@ TSharedRef<FJsonObject> UDabdabaAppearanceLibrary::ToJson(const FDabdabaAppearan
 	Out->SetStringField(TEXT("hair"), IdOrEmpty(In.Hair));
 	Out->SetStringField(TEXT("hair_colour"), IdOrEmpty(In.HairColour));
 	Out->SetStringField(TEXT("facial_hair"), IdOrEmpty(In.FacialHair));
+	Out->SetStringField(TEXT("mark_shape"), IdOrEmpty(In.MarkShape));
+	Out->SetStringField(TEXT("mark_site"), IdOrEmpty(In.MarkSite));
+	Out->SetStringField(TEXT("voice"), IdOrEmpty(In.Voice));
 	Out->SetNumberField(TEXT("age_lines"), In.AgeLines);
 
 	TArray<TSharedPtr<FJsonValue>> Tattoos;
@@ -361,6 +405,9 @@ FDabdabaAppearance UDabdabaAppearanceLibrary::FromJson(const FJsonObject& Json)
 	Out.Hair = IdOrNone(TEXT("hair"));
 	Out.HairColour = IdOrNone(TEXT("hair_colour"));
 	Out.FacialHair = IdOrNone(TEXT("facial_hair"));
+	Out.MarkShape = IdOrNone(TEXT("mark_shape"));
+	Out.MarkSite = IdOrNone(TEXT("mark_site"));
+	Out.Voice = IdOrNone(TEXT("voice"));
 	Out.AgeLines = static_cast<float>(DabdabaBackendJson::GetNumber(Json, TEXT("age_lines")));
 
 	const TArray<TSharedPtr<FJsonValue>>* Values = nullptr;
@@ -441,6 +488,15 @@ void UDabdabaAppearanceComponent::SetAppearance(const FDabdabaAppearance& NewApp
 		Appearance = UDabdabaAppearanceLibrary::SanitizeAppearance(this, NewAppearance);
 		ApplyToMeshes();
 		OnAppearanceChanged.Broadcast();
+	}
+}
+
+void UDabdabaAppearanceComponent::SetStoryAppearance(const FDabdabaAppearance& NewAppearance)
+{
+	if (GetOwner() && GetOwner()->HasAuthority())
+	{
+		Appearance = NewAppearance;
+		OnRep_Appearance();
 	}
 }
 

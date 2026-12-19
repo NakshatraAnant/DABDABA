@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "Engine/TimerHandle.h"
 #include "History/DabdabaHistoryTypes.h"
 
 #include "DabdabaHistoryPlayerComponent.generated.h"
@@ -51,6 +52,9 @@ public:
 	UFUNCTION(Client, Reliable) void ClientMissionCompleted(const FDabdabaHistoryCompletion& Completion);
 	UFUNCTION(Client, Reliable) void ClientReturnToCity();
 
+	/** A line in the player's language, with the Hindi grammar of whoever they are at that moment and their own name. */
+	FText GetLineText(const FDabdabaHistoryDialogueLine& Line) const;
+
 	/** Owning client: back to the spot in the city the player left from. Allowed at any time. */
 	UFUNCTION(BlueprintCallable, Category = "Dabdaba|History") void ReturnToCity();
 
@@ -80,6 +84,9 @@ public:
 
 	/** Backend user id from the validated ticket. Empty only in a local editor playtest. */
 	FString UserId;
+	/** The hero's saved look from the validated ticket. */
+	TSharedPtr<class FJsonObject> HeroLook;
+	void SetHeroName(const FString& Name) { HeroName = Name; }
 	float DialInput = 0.f;
 	bool bReady = false;
 	bool bQuizDone = false;
@@ -90,6 +97,15 @@ protected:
 	UFUNCTION() void OnRep_Player();
 
 	ADabdabaHistoryGameMode* GetGameMode() const;
+	const class UDabdabaHistoryMissionDefinition* GetMission() const;
+	/** Owning client: lines wait for each other, so two people never speak at once. */
+	void PlayNextLine();
+
+	TArray<FName> LineQueue;
+	FTimerHandle LineTimer;
+	bool bLullabyPlayed = false;
+
+	UPROPERTY(Replicated) FString HeroName;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Player) FName SideId;
 	UPROPERTY(ReplicatedUsing = OnRep_Player) TArray<FName> Clothing;

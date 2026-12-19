@@ -342,7 +342,7 @@ interface Shape {
 	jobs: { shift: { nominal_minutes: number; min_minutes_for_salary: number }; jobs: Job[] };
 	weapons: { firearms: Firearm[] };
 	wanted: { max_fir_level_default: number; levels: FirLevel[]; crimes: Crime[]; random_killing: { street_rep_penalty: number; auto_flag_moderation: boolean } };
-	properties: { rooms: Room[]; flats: Flat[] };
+	properties: { story_room: Room & { first_rent_item: string }; rooms: Room[]; flats: Flat[] };
 	store: {
 		gold_packs: GoldPack[];
 		season_pass: SeasonPass;
@@ -364,7 +364,7 @@ interface Shape {
 		licence: { serious_offences_for_suspension: number; suspension_game_days: number };
 	};
 	campaign: {
-		rules: { max_coop_players: number };
+		rules: { max_coop_players: number; prologue_job: string };
 		missions: CampaignMission[];
 		choices: { id: string; mission: string; permanent: boolean; options: { id: string }[] }[];
 		endings: CampaignEnding[];
@@ -403,7 +403,9 @@ export const job = (id: string): Job | undefined => jobsById[id];
 export const firearm = (id: string): Firearm | undefined => firearmsById[id];
 export const crime = (id: string): Crime | undefined => crimesById[id];
 export const flat = (id: string): Flat | undefined => flatsById[id];
-export const room = (id: string): Room | undefined => roomsById[id];
+/** Shanta Tai's room in the prologue. Every hero has their own copy, saved as "<room id>:<character id>", so it is never taken. */
+export const isStoryRoom = (id: string): boolean => id.split(':')[0] === C.properties.story_room.id;
+export const room = (id: string): Room | undefined => (isStoryRoom(id) ? C.properties.story_room : roomsById[id]);
 export const cosmetic = (id: string): Cosmetic | undefined => cosmeticsById[id];
 export const place = (id: string): HistoryPlace | undefined => placesById[id];
 export const firLevel = (level: number): FirLevel | undefined => C.wanted.levels.find((l) => l.level === level);
@@ -442,7 +444,8 @@ export function validateContent(): string[] {
 	}
 	for (const o of C.fines.offences) need(isNum(o.fine) && isNum(o.repeat_fine), `offence ${o.id}`, p);
 	for (const l of C.wanted.levels) if (l.bail_item) need(!!price(l.bail_item), `bail ${l.level}`, p);
-	for (const r of C.properties.rooms) need(!!price(r.rent_item), `room ${r.id} rent`, p);
+	need(!!price(C.properties.story_room.first_rent_item), 'story room rent', p);
+	for (const r of C.properties.rooms.concat([C.properties.story_room])) need(!!price(r.rent_item), `room ${r.id} rent`, p);
 	for (const c of C.store.starter_pack.contents.cosmetics) need(!!cosmetic(c), `starter cosmetic ${c}`, p);
 	const e = C.economy;
 	need(isNum(e.transfers.fee_percent) && isNum(e.transfers.daily_cap_cash), 'economy.transfers', p);

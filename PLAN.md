@@ -134,13 +134,13 @@ Work is split into workstreams that write to disjoint folders so they can run in
 
 ## M12 The Vanshavali story campaign
 
-- [ ] M12.1 Campaign data: 42 missions, 13 chapters, endings, dialogue, Bahi pages. Files: `data/tables/{campaign,campaign_dialogue,bahi_pages}.json`, `Tools/DataBuild/validate_campaign.mjs`.
-- [ ] M12.2 Server progress and rewards. Files: `migrations/011_campaign.sql`, `rpc/campaign.ts`.
-- [ ] M12.3 Story rules, tested without Unreal: mission graph, gendered lines, ancestor faces, family mark. Files: `DabdabaRules/*/{Campaign,Dialogue,Ancestor}Rules`.
-- [ ] M12.4 Story director, dialogue, chapter loading, Prologue and Act 1 in Unreal. Files: `Game/Source/Dabdaba/Story`.
-- [ ] M12.5 The Bahi app and the player's own page. Files: `UI/Apps/DabdabaBahiApp*`.
-- [ ] M12.6 Full scripts: Prologue, Act 1, Kalinga, Quit India as Kamla. Files: `docs/story/*.md`, `data/tables`.
-- [ ] M12.7 Dev Portal Story page.
+- [x] M12.1 Campaign data: 42 missions, 13 chapters, endings, dialogue, Bahi pages. Files: `data/tables/{campaign,campaign_dialogue,bahi_pages}.json`, `Tools/DataBuild/validate_campaign.mjs`.
+- [x] M12.2 Server progress and rewards. Files: `migrations/011_campaign.sql`, `rpc/campaign.ts`.
+- [x] M12.3 Story rules, tested without Unreal: mission graph, gendered lines, ancestor faces, family mark. Files: `DabdabaRules/*/{Campaign,Dialogue,Ancestor}Rules`.
+- [x] M12.4 Story director, dialogue, chapter loading, Prologue and Act 1 in Unreal. Files: `Game/Source/Dabdaba/Story`.
+- [x] M12.5 The Bahi app and the player's own page. Files: `UI/Apps/DabdabaBahiApp*`.
+- [x] M12.6 Full scripts: Prologue, Act 1, Kalinga, Quit India as Kamla. Files: `docs/story/*.md`, `data/tables`.
+- [x] M12.7 Dev Portal Story page.
 
 ## M13 Make it look real
 

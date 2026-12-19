@@ -14,6 +14,7 @@
 #include "Net/DabdabaPlayerController.h"
 #include "Phone/DabdabaPhoneComponent.h"
 #include "Social/DabdabaVoiceSubsystem.h"
+#include "Story/DabdabaStoryComponent.h"
 #include "UI/DabdabaClientSettings.h"
 #include "UI/DabdabaMapSubsystem.h"
 #include "UI/DabdabaUIManager.h"
@@ -426,7 +427,16 @@ UWidget* UDabdabaHud::Build(const FDabdabaUI& UI)
 
 	SubtitleText = UI.Para(FText::GetEmpty(), EDabdabaUIColour::Paper, 16.f);
 	SubtitleText->SetJustification(ETextJustify::Center);
-	SubtitleBox = UI.Sized(UI.Box(SubtitleText, EDabdabaUIColour::HudShade, 8.f, FMargin(12.f, 6.f)), 440.f);
+	// A tap on a story line goes on to the next one.
+	SubtitleBox = UI.Sized(UI.Tappable(UI.Box(SubtitleText, EDabdabaUIColour::HudShade, 8.f, FMargin(12.f, 6.f)), [this]()
+	{
+		UDabdabaStoryComponent* Story = UDabdabaStoryComponent::Get(GetOwningPlayer());
+		if (Story && Story->IsSceneRunning())
+		{
+			SubtitleUntil = 0.0;
+			Story->SkipLine();
+		}
+	}, EDabdabaButtonStyle::Bare, FMargin(0.f)), 440.f);
 	FDabdabaUI::Place(Panel, SubtitleBox, FVector2D(0.5, 1), FVector2D(0.5, 1), FVector2D(-20, -136), FVector2D::ZeroVector, 5);
 
 	Cues = UI.Canvas(FVector2D(100.0, 100.0), [this](FDabdabaPainter& P) { DrawCues(P); });
@@ -588,7 +598,15 @@ void UDabdabaHud::UpdateTexts()
 
 	const UDabdabaJobComponent* Job = UDabdabaJobComponent::Get(Character);
 	const bool bTask = Job && !Job->GetActiveJob().IsNone() && !Job->GetTaskState().Instruction.IsEmpty();
-	SetShown(TaskBox, bTask);
+	const UDabdabaStoryComponent* Story = UDabdabaStoryComponent::Get(Controller);
+	const FText StoryTask = Story && !bTask ? Story->GetObjectiveText() : FText::GetEmpty();
+	SetShown(TaskBox, bTask || !StoryTask.IsEmpty());
+	if (!StoryTask.IsEmpty() && TaskText)
+	{
+		const float Metres = Story->GetDistanceM();
+		const FText Where = Metres >= 0.f ? DabdabaText::Format(TEXT("Hud.Task"), StoryTask, DabdabaText::Format(TEXT("Common.Metres"), FMath::RoundToInt(Metres))) : StoryTask;
+		TaskText->SetText(Story->GetView().Suspicion > 0.f ? DabdabaText::Format(TEXT("Story.Watched"), Where, FMath::RoundToInt(Story->GetView().Suspicion * 100.f)) : Where);
+	}
 	if (bTask && TaskText)
 	{
 		const FDabdabaJobTaskState& Task = Job->GetTaskState();

@@ -429,6 +429,12 @@ struct DABDABA_API FDabdabaHistoryMissionRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, Category = "History") bool bReviewLocationCheck = false;
 	UPROPERTY(EditAnywhere, Category = "History") FString SensitivityNotes;
 	UPROPERTY(EditAnywhere, Category = "History") FString DialogueJson;
+	/** Objectives that happen at the site as it is today, before and after the past. */
+	UPROPERTY(EditAnywhere, Category = "History") TArray<FString> PresentObjectives;
+	/** Objectives during which nobody carries or uses a weapon, such as the aftermath of a battle. */
+	UPROPERTY(EditAnywhere, Category = "History") TArray<FString> UnarmedObjectives;
+	/** The ancestor whose eyes the past is seen through (campaign.json), or empty. */
+	UPROPERTY(EditAnywhere, Category = "History") FString Ancestor;
 
 	UPROPERTY(EditAnywhere, Category = "Mechanics") float MechanicsRadioTargetWavelengthM = 42.34f;
 	UPROPERTY(EditAnywhere, Category = "Mechanics") float MechanicsRadioToleranceM = 0.1f;
@@ -498,6 +504,9 @@ struct DABDABA_API FDabdabaHistoryTicketInfo
 	UPROPERTY(BlueprintReadOnly, Category = "History") FName MissionId;
 	UPROPERTY(BlueprintReadOnly, Category = "History") FString SessionId;
 	UPROPERTY(BlueprintReadOnly, Category = "History") FDabdabaHistoryReturnSpot Return;
+	/** The player's story hero, whose face the ancestor inherits. Both stay empty before a character exists. */
+	UPROPERTY(BlueprintReadOnly, Category = "History") FString HeroName;
+	TSharedPtr<FJsonObject> HeroLook;
 
 	/** Parses the RPC payload; false if any required field is missing or malformed. */
 	static bool FromJson(const TSharedPtr<FJsonObject>& Json, FDabdabaHistoryTicketInfo& Out);

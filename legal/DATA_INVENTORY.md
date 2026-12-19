@@ -27,6 +27,7 @@ Storage location: all servers in India (Mumbai region): Nakama + PostgreSQL, Edg
 | 19 | Chirp posts | In-game screenshots the player chooses to post, captions, likes | Nakama storage | The in-game social feed | Necessary when the player posts | Until the player deletes the post or the account | Other players in the game |
 | 20 | Faction log | Who accepted, promoted, demoted or removed whom | Nakama | Lets faction leaders and moderators settle disputes | Legitimate use | 1 year | Leaders of that faction, moderators |
 | 21 | Guided tours | Which characters joined a paid tour on a day | Nakama | Stops the same visitor being paid for again and again | Legitimate use | 7 days | No one |
+| 22 | Story progress | Finished missions, story choices, ending, and dated milestones on the hero's own Bahi page | Nakama | Saving the story | Necessary | Until account deletion | Accepted friends can read the hero's name and Bahi page |
 
 Not collected: real names, phone contacts, precise location, photos (the in-game camera saves screenshots on the device only, unless the player posts to the in-game Chirp feed), payment card details (Google Play handles payment), government IDs.
 

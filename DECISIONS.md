@@ -395,3 +395,31 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-816 Names in Hindi.** Item, shop, vehicle and heist names are string-table keys `Name.<row id>`. Hinglish keeps the English names. A test fails if a new row has no name in one of the three languages.
 
 **D-817 Gaps left open on purpose.** Chirp pictures need paid image storage and people to check every picture, so they wait for a decision. The fine for using a phone while driving trusts the phone, because the server cannot see a phone screen. It costs a cheater's victims nothing, so the only harm is one missed fine.
+
+## The story campaign (M12)
+
+**D-818 One story per account.** The hero is the account's first character. Other characters of the same player do not play it.
+
+**D-819 The present-day story runs on the city server.** During the Prologue the hero and other players cannot see, push or harm each other, and no fines are given. After it, missions run in the shared city.
+
+**D-820 The voice set decides the Hindi grammar.** There are two male and two female sets. Subtitles in Hinglish repeat the English text.
+
+**D-821 Ancestors.** Vasu follows the hero's gender and the others have their own. In co-op every player is their own family's ancestor. Children keep their own height and weight, so only the face is blended.
+
+**D-822 Quit India opens after Act 1 at launch,** though the story tells it last. It is the only finished chapter besides Kalinga.
+
+**D-823 Kalinga is for 4 players, not 8,** as every chapter now is.
+
+**D-824 The Prologue lends what it needs.** The city's own rules asked for an auto licence, level 10 and ₹2,000 rent, which a newcomer cannot have. So the auto needs no licence until the Prologue ends. Shanta Tai's room costs ₹600 for the first week, from level 1, and can be rented by everyone at once. Later weeks cost the normal rent.
+
+**D-825 What the story pays.** Cosmetics and reputation, from Nakama. Fares earned during a mission are ordinary job pay.
+
+**D-826 A failed objective restarts alone.** Everything before it stays done.
+
+**D-827 Chapters start from the Bahi, anywhere in the city.** The walk at the real site today is the first scene inside the chapter, because most sites are far from Mumbai. Nobody is armed at the site today.
+
+**D-828 Signatures belong to one exact script.** Each is tied to a hash of the words and rules, so any edit cancels it. A release build and the live server both refuse an unsigned chapter.
+
+**D-829 Creator names.** The creator asks for a first name and a family name in two fields. Characters made earlier keep their names.
+
+**D-830 Street races are not built,** so the own-page milestone for a first win waits for them.

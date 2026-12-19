@@ -102,6 +102,8 @@ private:
 	UFUNCTION() void HandlePrefs();
 	UFUNCTION() void HandleLine(const FDabdabaHistoryDialogueLine& Line);
 	UFUNCTION() void HandleNotice(const FText& Message);
+	UFUNCTION() void HandleStoryLine(const FText& Speaker, const FText& Words, float Seconds);
+	UFUNCTION() void HandleStoryChoice(FName ChoiceId);
 	UFUNCTION() void HandleHorn(ADabdabaVehiclePawn* Vehicle);
 	UFUNCTION() void HandleHeistInvite(const FText& LeaderName, FName HeistId);
 	UFUNCTION() void HandleCartOpened(ADabdabaVendorCart* Cart, APawn* Customer);
@@ -154,6 +156,7 @@ private:
 	TArray<FSoundCue> SoundCues;
 	TWeakObjectPtr<UDabdabaHistoryPlayerComponent> BoundHistory;
 	TWeakObjectPtr<UObject> BoundVehicleMessages;
+	TWeakObjectPtr<UObject> BoundStory;
 	TWeakObjectPtr<UObject> BoundCrime;
 	TWeakObjectPtr<UObject> BoundQuiz;
 };

@@ -135,6 +135,8 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `faction_applications` / `faction_leave` / `faction_bank_deposit` / `faction_bank_withdraw` | see `Server/nakama/src/rpc/factions.ts` | Faction management; rank checks on the server |
 | `history_session_status` | `{session_id}` | `{session_id, status, host, port, ticket}`; poll while `starting` |
 | `history_progress` | `{}` | `{badges, completed_missions, guide_licences}` |
+| `campaign_state` | `{}` | `{hero_character_id, done, open, active:[{mission_id, objectives, checkpoint}], flags, choices, ending, pages, online_city, ...}`. Read only: a phone can never move the story |
+| `bahi_page` | `{user_id?}` | `{hero_name, entries:[{entry_id, created_ms}]}`, the player's own page or that of an accepted friend |
 | `mod_queue` / `mod_action` | moderators only | review queue / `{action}` |
 
 ### Server RPCs (dedicated server → Nakama)
@@ -154,6 +156,11 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `srv_police_bonus` | `{character_id, kind, ref, idempotency_key}` | Police bonuses, capped per shift |
 | `srv_vehicle_documents` | `{character_id, vehicle_id}` | Licence/registration/insurance/PUC state for a police stop |
 | `srv_history_complete` | `{user_id, mission_id, score, checkpoint_count, session_id}` | Badges, guide knowledge, period cosmetics; never Cash or weapons |
+| `srv_history_session_ticket` | `{ticket}` | Also returns the hero's `hero_name` and `appearance`, from which the session server makes the ancestor |
+| `srv_campaign_load` | `{user_id, character_id}` | The story state, plus `facts:{room_rented}` that Nakama knows better than the city server |
+| `srv_campaign_start` / `srv_campaign_objective` / `srv_campaign_choice` | see `src/rpc/campaign.ts` | Start a mission, record one objective step, record a choice. Nakama checks order, counts and time, and pays only cosmetics and reputation |
+| `srv_bahi_milestone` | see `src/rpc/campaign.ts` | One line of the player's own Bahi page, from a fact the server measured |
+| `srv_campaign_debug` | see `src/rpc/campaign.ts` | Tests only. Refused unless `DABDABA_STORY_DEBUG=on` |
 | `srv_playtime_heartbeat` | `{user_id, seconds}` | Daily time limits from the 2026 Rules |
 | `srv_report_clip` | `{report_id, clip_uri, chat_log}` | Attaches the 60 s clip to a report |
 | `srv_heat_event` | `{character_id, kind}` | Moderation flags (random killing) and street-rep penalties |
@@ -209,6 +216,8 @@ The client opens `<host>:<port>?nk=<session token>?char=<character id>`, plus `?
 | `DABDABA_FACTION_RADIO_KEY` | dedicated server (secret, 16+ characters); without it faction radio is off |
 | `DABDABA_REWARDED_ADS` | Nakama; `on` allows ad rewards. Unset at launch (D-805) |
 | `EOS_DEPLOYMENT_ID`, `EOS_CLIENT_ID`, `EOS_CLIENT_SECRET` | Nakama; makes voice room passes. Unset keeps voice off |
+| `DABDABA_STORY_DEBUG` | Nakama, test servers only; `on` allows `srv_campaign_debug` |
+| `DABDABA_ALLOW_UNREVIEWED_STORY` | Nakama, test servers only; `on` opens chapters that historians have not signed |
 | `DABDABA_REMOTE_CONFIG_FILE` | dedicated server; JSON file with the same keys as Firebase Remote Config |
 
 ## 9. Shared classes and cross-system APIs

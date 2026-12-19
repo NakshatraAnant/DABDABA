@@ -66,6 +66,7 @@ Do these in order. Designs must be fictional: no real brands, car designs, polic
 3. **Combat input, shops, safe zones, police, jobs, heist:** [WS-F](docs/manual/WS-F.md), steps 3 to 8. Put a safe zone on **every place of worship of every faith**.
 4. **Fonts, interface art, sounds, upscaler:** [WS-G](docs/manual/WS-G.md).
 5. **1942 characters, props and dialogue:** [WS-H](docs/manual/WS-H.md), steps 4 and 5.
+6. **Story campaign:** [M12](docs/manual/M12_story.md), steps 2 to 6. Points, guards, fonts, pages, family mark, levels and sound.
 
 ## Part 6. Play it locally
 
@@ -73,6 +74,7 @@ Do these in order. Designs must be fictional: no real brands, car designs, polic
 2. Two players on one PC: [WS-D](docs/manual/WS-D.md), step 5. Then the 150 ms lag test, step 6.
 3. Traffic, police and fines: [WS-E](docs/manual/WS-E.md), step 9, and [WS-F](docs/manual/WS-F.md), step 9.
 4. The Quit India mission: [WS-H](docs/manual/WS-H.md), step 7.
+5. The Prologue, Act 1 and Kalinga, with a new account.
 
 ## Part 7. On phones
 
@@ -90,7 +92,7 @@ Start these early, because they take weeks.
    - The privacy policy, the data list and its retention periods (`legal/`).
    - **Age check.** Accounts are 18+, by the birth year a player types. Ask whether that is enough under the DPDP Act, and what proof support may accept before it opens voice for someone.
    - Online Gaming Act status, GST, and sections 196 and 299 of the BNS for the history missions.
-2. **Two historians** for the Quit India script: [WS-H](docs/manual/WS-H.md), step 6.
+2. **Two historians** for each of the Kalinga and Quit India scripts, plus a community reading: [M12](docs/manual/M12_story.md), step 7. A release build fails without them.
 3. **Native speakers** for Hindi text, dialogue, and the blocked-word lists in `Server/nakama/src/domain/wordlists.ts`.
 4. **An RTO expert** for the 34 questions in `data/tables/rto_questions.json`.
 5. **A trademark search** for every fictional brand and the game's name.

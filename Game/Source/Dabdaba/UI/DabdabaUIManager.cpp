@@ -15,6 +15,7 @@
 #include "Net/DabdabaPlayerController.h"
 #include "Net/DabdabaServerTravelSubsystem.h"
 #include "Phone/DabdabaPhoneComponent.h"
+#include "UI/Apps/DabdabaBahiApp.h"
 #include "UI/Apps/DabdabaHealthApps.h"
 #include "UI/Apps/DabdabaHistoryApp.h"
 #include "UI/Apps/DabdabaMapApp.h"
@@ -302,6 +303,7 @@ TSubclassOf<UDabdabaScreen> UDabdabaUIManager::GetAppClass(FName App)
 		{ DabdabaPhoneApps::Food, UDabdabaFoodApp::StaticClass() },
 		{ DabdabaPhoneApps::History, UDabdabaHistoryApp::StaticClass() },
 		{ DabdabaPhoneApps::Wardrobe, UDabdabaWardrobeApp::StaticClass() },
+		{ DabdabaPhoneApps::Bahi, UDabdabaBahiApp::StaticClass() },
 	};
 	UClass* const* Found = Classes.Find(App);
 	return Found ? *Found : nullptr;

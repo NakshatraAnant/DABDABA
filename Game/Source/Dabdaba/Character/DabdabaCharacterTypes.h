@@ -217,7 +217,7 @@ struct DABDABA_API FDabdabaAppearanceRow : public FTableRowBase
 	GENERATED_BODY()
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") FString Id;
-	/** face_preset, skin_tone, body_type, hair, hair_colour, facial_hair, tattoo, clothing_slot, clothing, parameter. */
+	/** face_preset, skin_tone, body_type, hair, hair_colour, facial_hair, tattoo, mark_shape, mark_site, voice, clothing_slot, clothing, parameter. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") FString Kind;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") int32 Index = 0;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") FString DisplayName;
@@ -234,6 +234,10 @@ struct DABDABA_API FDabdabaAppearanceRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") bool bIsHelmet = false;
 	/** Every new character owns this item without buying it. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") bool bStarter = false;
+	/** Mark sites: the centre on the skin texture and the width as a fraction of it. Slot says which texture. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") float MarkU = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") float MarkV = 0.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") float MarkSize = 0.f;
 };
 
 /** economy.json root (generated as one row "default"): the columns Character reads. */

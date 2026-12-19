@@ -314,6 +314,9 @@ describe('history', () => {
 		const t = h.srv('srv_history_session_ticket', { ticket: s.ticket });
 		expect(t.user_id).toBe(p.userId);
 		expect(t.return).toEqual(back);
+		// The session server needs the hero's face for the ancestor.
+		expect(t.hero_name).toBeTruthy();
+		expect(t.appearance).toBeTypeOf('object');
 		const done = { user_id: p.userId, mission_id: t.mission_id, score: 90, checkpoint_count: 4, session_id: s.session_id, quiz_passed: true };
 		const r = h.srv('srv_history_complete', done);
 		expect(r.badge).toBeTruthy();

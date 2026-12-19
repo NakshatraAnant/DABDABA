@@ -79,6 +79,7 @@
     { "id": "vendor_stock_vada_pav", "name": "Vada pav stock (30 pieces)", "category": "vendor_stock", "price": 300, "yields": { "item": "food_vada_pav", "units": 30 } },
 
     { "id": "rent_chawl_room", "name": "Chawl room rent (per game week)", "category": "rent", "price": 2000 },
+    { "id": "rent_story_room", "name": "Shanta Tai's upstairs room, first week", "category": "rent", "price": 600 },
     { "id": "bail_level_1", "name": "Bail, FIR level 1", "category": "bail", "price": 1000 },
     { "id": "bail_level_2", "name": "Bail, FIR level 2", "category": "bail", "price": 5000 },
     { "id": "bail_level_3", "name": "Bail, FIR level 3", "category": "bail", "price": 20000 },

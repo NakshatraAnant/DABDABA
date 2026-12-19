@@ -10,7 +10,7 @@ import { getProfile } from '../repo';
 import { MAX_PARTY, knowledgeFor, resolveMission } from '../domain/history';
 import { toHex, sha256 } from '../domain/crypto';
 import { chapterFor, isOpen } from '../domain/campaign';
-import { completeChapter, loadStory } from './campaign';
+import { completeChapter, heroLook, loadStory } from './campaign';
 import { utf8Bytes } from '../domain/crypto';
 
 /** Tickets are valid long enough to load the mission and reconnect after a drop. */
@@ -222,7 +222,7 @@ function sessionTicket(call: Call, req: Payload): { [k: string]: unknown } {
 	if (!s) return fail('session_not_found');
 	if (isBanned(call.db, str(t, 'user_id'), call.now)) fail('banned');
 	call.db.exec('UPDATE history_tickets SET used_ms = coalesce(used_ms, $2) WHERE ticket = $1', [ticket, call.now]);
-	return { user_id: str(t, 'user_id'), mission_id: str(s, 'mission_id'), session_id: str(s, 'id'), return: json(s, 'return_to', {}) };
+	return { user_id: str(t, 'user_id'), mission_id: str(s, 'mission_id'), session_id: str(s, 'id'), return: json(s, 'return_to', {}), ...heroLook(call.db, str(t, 'user_id')) };
 }
 
 function complete(call: Call, req: Payload): { [k: string]: unknown } {

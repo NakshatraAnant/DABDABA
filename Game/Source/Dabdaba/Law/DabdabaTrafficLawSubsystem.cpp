@@ -379,6 +379,11 @@ void UDabdabaTrafficLawSubsystem::IssueChallan(ADabdabaCharacter* Offender, FNam
 		UE_LOG(LogDabdabaTrafficLaw, Verbose, TEXT("No challan: '%s' for %s"), *OffenceId.ToString(), *GetNameSafe(Offender));
 		return;
 	}
+	const ADabdabaPlayerState* StoryState = DabdabaGameplay::GetDabdabaPlayerState(Offender);
+	if (StoryState && StoryState->IsInPrologue())
+	{
+		return; // Pinto's driving lesson comes before the licence
+	}
 	const FString Key = CooldownKey(CharacterId, OffenceId);
 	const double* Until = FinedUntil.Find(Key);
 	if (Until && Now < *Until)

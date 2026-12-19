@@ -15,8 +15,16 @@ afterEach(() => {
 	expect(h.verify()).toEqual([]);
 });
 
+const RENT = C.prices.items.find((x) => x.id === 'rent_story_room')!.price as number;
 const mission = (id: string): CampaignMission => storyMission(id) as CampaignMission;
 const chars = (id: string) => h.pg.query('SELECT civic_rep, street_rep FROM characters WHERE id = $1', [id]).rows[0] as { civic_rep: number; street_rep: number };
+
+/** Rents Shanta Tai's room, then hands back what it cost so a test can compare wallets. */
+function rentStoryRoom(charId: string): void {
+	const userId = (h.pg.query('SELECT user_id FROM characters WHERE id = $1', [charId]).rows[0] as { user_id: string }).user_id;
+	h.fund(charId, RENT);
+	h.call('property_rent_room', userId, { character_id: charId, room_id: 'room_shanta_tai', idempotency_key: key() });
+}
 
 /** Plays a present-day mission the way the game server reports it. */
 function play(charId: string, id: string, skipOptional = false): Record<string, any> {
@@ -25,6 +33,7 @@ function play(charId: string, id: string, skipOptional = false): Record<string, 
 	for (const o of mission(id).objectives) {
 		if (o.optional && skipOptional) continue;
 		h.advance((o.min_seconds ?? 0) * 1000 + 1);
+		if (o.target === 'room_rented') rentStoryRoom(charId);
 		out = h.srv('srv_campaign_objective', { character_id: charId, mission_id: id, objective_id: o.id, count: o.count });
 	}
 	return out;
@@ -52,6 +61,42 @@ describe('the prologue', () => {
 		expect(chars(p.charId).civic_rep).toBe(PROLOGUE.reduce((n, id) => n + mission(id).reputation.civic, 0));
 		const owned = h.pg.query('SELECT cosmetic_id FROM cosmetics_owned WHERE user_id = $1', [p.userId]).rows;
 		expect(owned).toEqual([{ cosmetic_id: 'wallpaper_story_brass_key' }]);
+	});
+
+	it('lends the auto and the room only while the prologue lasts, and checks that the room was really rented', () => {
+		const p = h.player({ story: true });
+		const jobs = () => (h.call('job_list', p.userId, { character_id: p.charId }).jobs as { id: string; unlocked: boolean }[]).filter((j) => j.unlocked).map((j) => j.id);
+		expect(jobs()).toContain('auto_driver');
+		expect(jobs()).not.toContain('delivery_rider');
+		play(p.charId, 'p1_platform_1');
+		play(p.charId, 'p2_first_fare');
+		h.srv('srv_campaign_start', { character_id: p.charId, mission_id: 'p3_room_of_your_own' });
+		const step = (objective_id: string, count: number) => {
+			h.advance(61_000);
+			return { character_id: p.charId, mission_id: 'p3_room_of_your_own', objective_id, count };
+		};
+		h.srv('srv_campaign_objective', step('p3_o1_mess', 1));
+		h.srv('srv_campaign_objective', step('p3_o2_fares', 3));
+		expect(h.srv('srv_campaign_load', { character_id: p.charId }).facts).toEqual({ room_rented: false });
+		expect(() => h.srv('srv_campaign_objective', step('p3_o3_room', 1))).toThrow(/story_out_of_order/);
+		const room = (userId: string, charId: string) => h.call('property_list', userId, { character_id: charId, server_id: 'mumbai-1' }).rooms as { id: string; rent: number; mine: boolean }[];
+		expect(room(p.userId, p.charId)).toMatchObject([{ id: 'room_shanta_tai', rent: RENT, mine: false }]);
+		const rent = (charId: string, room_id: string) => ({ character_id: charId, room_id, pay_from: 'cash', idempotency_key: key() });
+		expect(h.fail('property_rent_room', p.userId, rent(p.charId, 'room_chawl_a1'))).toBe('room_not_found');
+		rentStoryRoom(p.charId);
+		// Never taken: the next newcomer gets the same room.
+		const next = h.player({ story: true });
+		rentStoryRoom(next.charId);
+		expect(room(p.userId, p.charId)).toMatchObject([{ id: 'room_shanta_tai', mine: true }]);
+		const online = h.player();
+		expect(room(online.userId, online.charId).some((r) => r.id === 'room_shanta_tai')).toBe(false);
+		expect(h.fail('property_rent_room', online.userId, rent(online.charId, 'room_shanta_tai'))).toBe('room_not_found');
+		expect(h.srv('srv_campaign_load', { character_id: p.charId }).facts).toEqual({ room_rented: true });
+		h.srv('srv_campaign_objective', step('p3_o3_room', 1));
+		h.env['DABDABA_STORY_DEBUG'] = 'on';
+		h.srv('srv_campaign_debug', { character_id: p.charId, complete_through: 'p5_brass_key' });
+		delete h.env['DABDABA_STORY_DEBUG'];
+		expect(jobs()).not.toContain('auto_driver');
 	});
 
 	it('refuses steps out of order, too fast, or in a mission that is not open', () => {
