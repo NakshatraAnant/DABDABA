@@ -8,7 +8,7 @@ import { SLUR_TOKENS } from '../../src/domain/wordlists';
 import { MIGRATIONS, runMigrations } from '../../src/migrate';
 import { RPC_TABLE } from '../../src/registry';
 import { purchaseNotificationGoogle } from '../../src/rpc/store';
-import { beforeChannelMessageSend } from '../../src/rpc/social';
+import { beforeChannelJoin, beforeChannelMessageSend } from '../../src/rpc/social';
 
 let h: Harness;
 beforeAll(() => {
@@ -334,6 +334,62 @@ describe('chat hook', () => {
 		expect(send(p.userId, 'hello')).toBeFalsy();
 		h.advance(600_001);
 		expect(send(p.userId, 'hello')).toBeTruthy();
+	});
+});
+
+describe('chat room doors', () => {
+	const join = (userId: string, target: string, type = 1) =>
+		!!beforeChannelJoin(h.ctx(userId), silentLogger, h.nk, { channelJoin: { target, type, persistence: false, hidden: false } });
+	it('opens city rooms to people of that city only', () => {
+		const p = h.player();
+		expect(['city.mumbai-1', 'chirp.mumbai-1', 'zone.mumbai-1.bazaar_lanes'].map((r) => join(p.userId, r))).toEqual([true, true, true]);
+		expect(['city.delhi-1', 'secret', 'city.mumbai-1.x', 'zone.mumbai-1', ''].map((r) => join(p.userId, r))).toEqual([false, false, false, false, false]);
+		expect(join('00000000-0000-4000-8000-000000000000', 'city.mumbai-1')).toBe(false);
+	});
+	it('wants a radio for public radio and membership for faction radio', () => {
+		const p = h.player();
+		expect(join(p.userId, 'radio.mumbai-1.4465')).toBe(false);
+		h.pg.query("INSERT INTO inventory (character_id, item_id, quantity) VALUES ($1, 'gear_radio', 1)", [p.charId]);
+		expect(join(p.userId, 'radio.mumbai-1.4465')).toBe(true);
+		h.pg.query('DELETE FROM inventory WHERE character_id = $1', [p.charId]);
+		expect(join(p.userId, 'fr.0123456789abcdef')).toBe(false);
+		h.srv('srv_faction_set_rank', { character_id: p.charId, faction_id: 'police', rank: 1 });
+		expect(join(p.userId, 'fr.0123456789abcdef')).toBe(true);
+	});
+	it('keeps blocked players out of direct messages', () => {
+		const p = h.player();
+		const q = h.player();
+		expect(join(p.userId, q.userId, 2)).toBe(true);
+		h.call('block_player', q.userId, { target_user_id: p.userId });
+		expect(join(p.userId, q.userId, 2)).toBe(false);
+	});
+});
+
+describe('police case book', () => {
+	it('gives a restarted server its cases back, and forgets servers that are gone', () => {
+		const server_id = 'mumbai-cases';
+		expect(h.srv('srv_cases_load', { server_id }).book).toBeNull();
+		h.srv('srv_cases_save', { server_id, book: { cases: [{ caseId: 'a' }], warrants: [] } });
+		h.srv('srv_cases_save', { server_id, book: { cases: [{ caseId: 'b' }], warrants: [] } });
+		expect(h.srv('srv_cases_load', { server_id }).book.cases).toEqual([{ caseId: 'b' }]);
+		h.advance(8 * 86_400_000);
+		h.srv('srv_process_deletions', {});
+		expect(h.srv('srv_cases_load', { server_id }).book).toBeNull();
+	});
+});
+
+describe('bank statement', () => {
+	it('lists cash and bank movements newest first and is private', () => {
+		const p = h.player();
+		h.fund(p.charId, 1000, 'cash');
+		h.call('bank_deposit', p.userId, { character_id: p.charId, amount: 400, idempotency_key: key() });
+		const { entries } = h.call('bank_statement', p.userId, { character_id: p.charId });
+		const deposit = entries.filter((e: any) => e.reason === 'bank_deposit');
+		expect(deposit.map((e: any) => [e.currency, e.delta]).sort()).toEqual([['bank', 400], ['cash', -400]]);
+		expect(entries[0].id).toBeGreaterThan(entries[entries.length - 1].id);
+		const older = h.call('bank_statement', p.userId, { character_id: p.charId, before_id: entries[0].id }).entries;
+		expect(older[0].id).toBe(entries[1].id);
+		expect(h.fail('bank_statement', h.player().userId, { character_id: p.charId })).toBeTruthy();
 	});
 });
 

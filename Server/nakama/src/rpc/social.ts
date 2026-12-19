@@ -5,7 +5,7 @@ import { Call, clientRpc, serverRpc, isBanned } from '../handler';
 import { Db, json, num, nkDb, one, str } from '../db';
 import { fail } from '../errors';
 import { Payload, optId, optInt, optString, reqEnum, reqString, reqStringArray, reqUuid } from '../validate';
-import { getProfile } from '../repo';
+import { getProfile, membership } from '../repo';
 import { MOD_ACTIONS, ModAction, DEFAULT_MUTE_S, DEFAULT_TEMP_BAN_S, MAX_DURATION_S, addsStrike, strikePenalty } from '../domain/moderation';
 import { filterChat } from '../domain/textfilter';
 import { istDay } from '../domain/time';
@@ -15,6 +15,10 @@ import { nowMs } from '../clock';
 export const REPORT_REASONS = ['harassment', 'hate_speech', 'cheating', 'random_killing', 'vehicle_ramming', 'griefing', 'impersonation', 'real_money_trading', 'underage', 'inappropriate_name', 'other'] as const;
 /** Reports one player may file per IST day, so the queue cannot be flooded. */
 export const MAX_REPORTS_PER_DAY = 20;
+
+/** Nakama's channel types. */
+const CHANNEL_ROOM = 1;
+const CHANNEL_DIRECT = 2;
 
 /** Notification codes the client understands (positive codes are ours; Nakama reserves negatives). */
 export const NOTIFY = { WARN: 101, MUTE: 102, KICK: 103, BAN: 104 } as const;
@@ -319,6 +323,49 @@ export function beforeChannelMessageSend(
 	if (verdict.profanity) content['masked'] = verdict.masked;
 	envelope.channelMessageSend.content = JSON.stringify(content);
 	return envelope;
+}
+
+/** The same shortening the game applies to each part of a room name (DabdabaRules ChatChannels.cpp). */
+function channelPart(part: string): string {
+	return part.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+}
+
+const RADIO_ITEM = 'gear_radio';
+
+/**
+ * Who may enter a chat room. City, zone and Chirp rooms need a character in that city; public radio also needs a radio;
+ * faction radio needs a member. Knowing a room's name is never enough.
+ */
+export function mayJoinRoom(db: Db, userId: string, room: string): boolean {
+	const parts = room.split('.');
+	const characters = db.query('SELECT id, server_id FROM characters WHERE user_id = $1', [userId]);
+	if (parts[0] === 'fr') return /^fr\.[0-9a-f]{16}$/.test(room) && characters.some((c) => membership(db, str(c, 'id')) !== null);
+	const here = characters.filter((c) => channelPart(str(c, 'server_id')) === parts[1]);
+	if (here.length === 0) return false;
+	if (parts[0] === 'city' || parts[0] === 'chirp') return parts.length === 2;
+	if (parts[0] === 'zone') return parts.length === 3 && parts[2] !== '';
+	if (parts[0] !== 'radio' || parts.length !== 3 || !/^\d{1,5}$/.test(parts[2] as string)) return false;
+	return here.some((c) => one(db, 'SELECT 1 AS c FROM inventory WHERE character_id = $1 AND item_id = $2 AND quantity > 0', [str(c, 'id'), RADIO_ITEM]) !== null);
+}
+
+/** Room join check (ChannelJoin before-hook). Returning nothing refuses the join. Nakama checks group membership itself. */
+export function beforeChannelJoin(
+	ctx: nkruntime.Context,
+	logger: nkruntime.Logger,
+	nk: nkruntime.Nakama,
+	envelope: nkruntime.EnvelopeChannelJoin,
+): nkruntime.EnvelopeChannelJoin | void {
+	const db = nkDb(nk);
+	const userId = ctx.userId || '';
+	const join = envelope.channelJoin;
+	if (!userId || isBanned(db, userId, nowMs())) return;
+	let allowed = true;
+	if (join.type === CHANNEL_ROOM) allowed = mayJoinRoom(db, userId, join.target);
+	else if (join.type === CHANNEL_DIRECT) {
+		allowed = one(db, 'SELECT 1 AS c FROM blocks WHERE (user_id = $1 AND target_user_id = $2) OR (user_id = $2 AND target_user_id = $1)', [userId, join.target]) === null;
+	}
+	if (allowed) return envelope;
+	makeLog(logger, { hook: 'channel_join', user: userId }).warn('join_rejected', { type: join.type });
 }
 
 export function rpcReportPlayer(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {

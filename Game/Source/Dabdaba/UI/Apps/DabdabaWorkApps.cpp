@@ -327,7 +327,7 @@ UWidget* UDabdabaJobsApp::BuildShift(const FDabdabaUI& UI)
 					const float Low = Row->TaskMinPricePercent;
 					const float High = 100.f + Row->TaskMaxMarkupPercent;
 					const float Now = Price && Price->Price > 0 ? FMath::Clamp(100.f * Item.UnitPrice / Price->Price, Low, High) : 100.f;
-					Rows.Add(UI.Slider(DabdabaText::Format(TEXT("Jobs.Price"), Price ? FText::FromString(Price->DisplayName) : FText::FromName(ItemId), DabdabaText::Rupees(Item.UnitPrice), Item.Stock),
+					Rows.Add(UI.Slider(DabdabaText::Format(TEXT("Jobs.Price"), Price ? DabdabaText::RowName(ItemId, FText::FromString(Price->DisplayName)) : FText::FromName(ItemId), DabdabaText::Rupees(Item.UnitPrice), Item.Stock),
 						Now, Low, High, [this, ItemId](float Value) { Act(EDabdabaJobAction::SetPrice, nullptr, ItemId, Value); }));
 				}
 			}

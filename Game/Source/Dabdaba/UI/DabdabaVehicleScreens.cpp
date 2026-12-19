@@ -31,7 +31,7 @@ namespace
 	FText VehicleName(const UObject* Context, FName RowId)
 	{
 		const FDabdabaVehicleRow* Row = FDabdabaVehicleStatics::FindVehicle(Context, RowId);
-		return Row ? Row->DisplayName : FText::FromName(RowId);
+		return Row ? DabdabaText::RowName(RowId, Row->DisplayName) : FText::FromName(RowId);
 	}
 
 	const TArray<EDabdabaLicenceClass>& TestedClasses()
@@ -134,7 +134,7 @@ UWidget* UDabdabaFuelScreen::BuildApp(const FDabdabaUI& UI)
 	TArray<FDabdabaItem> Rows = {
 		UI.Heading(VehicleName(this, Vehicle->GetVehicleRowId()), 26.f),
 		UI.Bar(Fuel->GetTankUnits() > 0.f ? Fuel->GetUnits() / Fuel->GetTankUnits() : 0.f, EDabdabaUIColour::Saffron, 10.f),
-		UI.Text(DabdabaText::Format(TEXT("Fuel.Tank"), Number(Fuel->GetUnits()), Number(Fuel->GetTankUnits()), FText::FromString(Price->DisplayName))) };
+		UI.Text(DabdabaText::Format(TEXT("Fuel.Tank"), Number(Fuel->GetUnits()), Number(Fuel->GetTankUnits()), DabdabaText::RowName(FName(*Price->Id), FText::FromString(Price->DisplayName)))) };
 	if (Fits <= 0)
 	{
 		Rows.Add(UI.Para(DabdabaText::Get(TEXT("Fuel.Full"))));
@@ -227,7 +227,7 @@ UWidget* UDabdabaGarageScreen::BuildApp(const FDabdabaUI& UI)
 			{
 				continue;
 			}
-			const FText Label = DabdabaText::Format(TEXT("Garage.Job"), FText::FromString(Price->DisplayName), DabdabaText::Rupees(Price->Price));
+			const FText Label = DabdabaText::Format(TEXT("Garage.Job"), DabdabaText::RowName(FName(*Price->Id), FText::FromString(Price->DisplayName)), DabdabaText::Rupees(Price->Price));
 			Left.Add(UI.Button(Label, [this, ItemId, Label]()
 			{
 				Confirm(DabdabaText::Get(TEXT("Garage.Service")), Label, DabdabaText::Get(TEXT("Pay.Pay")), [this, ItemId]()

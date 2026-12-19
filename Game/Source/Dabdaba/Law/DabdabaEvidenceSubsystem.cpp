@@ -2,12 +2,17 @@
 
 #include "Law/DabdabaEvidenceSubsystem.h"
 
+#include "Backend/DabdabaBackendJson.h"
+#include "Backend/DabdabaServerBackendSubsystem.h"
+#include "Dom/JsonObject.h"
 #include "Economy/DabdabaEconomyTypes.h"
+#include "Engine/GameInstance.h"
 #include "Engine/OverlapResult.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "HAL/IConsoleManager.h"
 #include "Jobs/DabdabaJobSubsystem.h"
+#include "JsonObjectConverter.h"
 #include "Law/DabdabaCctvCamera.h"
 #include "Law/DabdabaEvidenceActor.h"
 #include "Law/DabdabaGameplayHelpers.h"
@@ -43,7 +48,7 @@ void UDabdabaEvidenceSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	if (InWorld.GetNetMode() != NM_Client)
 	{
 		// Evidence ages in game days; a one-minute sweep is plenty and keeps the server cheap.
-		InWorld.GetTimerManager().SetTimer(PurgeTimer, FTimerDelegate::CreateUObject(this, &UDabdabaEvidenceSubsystem::PurgeExpired), 60.f, true);
+		InWorld.GetTimerManager().SetTimer(PurgeTimer, FTimerDelegate::CreateUObject(this, &UDabdabaEvidenceSubsystem::PurgeExpired), 60.f, true, 5.f);
 	}
 }
 
@@ -450,6 +455,95 @@ void UDabdabaEvidenceSubsystem::PurgeExpired()
 		}
 		It.Value().RemoveAll([&](const FFingerprint& Print) { return Now - Print.Unix >= Retention.SecondsFor(dabdaba::rules::EEvidenceKind::Fingerprint); });
 	}
+	SyncBook();
+}
+
+FDabdabaCaseBook UDabdabaEvidenceSubsystem::ExportBook() const
+{
+	FDabdabaCaseBook Book;
+	for (const TPair<FString, FDabdabaCase>& Pair : Cases)
+	{
+		if (!Pair.Value.bClosed)
+		{
+			Book.Cases.Add(Pair.Value);
+		}
+	}
+	Book.Warrants = Warrants;
+	return Book;
+}
+
+void UDabdabaEvidenceSubsystem::ImportBook(const FDabdabaCaseBook& Book)
+{
+	for (const FDabdabaCase& Case : Book.Cases)
+	{
+		if (!Case.CaseId.IsEmpty() && !Case.SuspectCharacterId.IsEmpty() && !Cases.Contains(Case.CaseId))
+		{
+			Cases.Add(Case.CaseId, Case);
+		}
+	}
+	for (const FDabdabaWarrant& Warrant : Book.Warrants)
+	{
+		if (!Warrants.ContainsByPredicate([&Warrant](const FDabdabaWarrant& Each) { return Each.WarrantId == Warrant.WarrantId; }))
+		{
+			Warrants.Add(Warrant);
+		}
+	}
+}
+
+void UDabdabaEvidenceSubsystem::SyncBook()
+{
+	const UGameInstance* GameInstance = GetWorld() ? GetWorld()->GetGameInstance() : nullptr;
+	const UDabdabaServerBackendSubsystem* Backend = GameInstance ? GameInstance->GetSubsystem<UDabdabaServerBackendSubsystem>() : nullptr;
+	if (bBookPending || !Backend || !Backend->IsConfigured() || Backend->GetServerId().IsEmpty())
+	{
+		return;
+	}
+	const TSharedRef<FJsonObject> Payload = MakeShared<FJsonObject>();
+	Payload->SetStringField(TEXT("server_id"), Backend->GetServerId());
+	if (!bBookLoaded)
+	{
+		// Nothing is saved before the old book is read, so a failed read can never wipe it.
+		bBookPending = true;
+		DabdabaGameplay::CallServerRpc(this, TEXT("srv_cases_load"), Payload, FDabdabaRpcComplete::CreateWeakLambda(this, [this](const FDabdabaRpcResult& Result)
+		{
+			bBookPending = false;
+			if (!Result.bOk || !Result.Payload.IsValid())
+			{
+				UE_LOG(LogDabdabaLaw, Warning, TEXT("Saved cases not read yet: %s"), *Result.Reason);
+				return;
+			}
+			bBookLoaded = true;
+			FDabdabaCaseBook Book;
+			const TSharedPtr<FJsonObject> Saved = DabdabaBackendJson::GetObject(*Result.Payload, TEXT("book"));
+			if (Saved.IsValid() && FJsonObjectConverter::JsonObjectToUStruct(Saved.ToSharedRef(), &Book))
+			{
+				ImportBook(Book);
+				UE_LOG(LogDabdabaLaw, Log, TEXT("%d saved cases are open again"), Book.Cases.Num());
+			}
+		}));
+		return;
+	}
+	const FDabdabaCaseBook Book = ExportBook();
+	FString Text;
+	const TSharedPtr<FJsonObject> BookJson = FJsonObjectConverter::UStructToJsonObject(Book);
+	if (!BookJson.IsValid() || !FJsonObjectConverter::UStructToJsonObjectString(Book, Text) || Text == SavedBook)
+	{
+		return;
+	}
+	Payload->SetObjectField(TEXT("book"), BookJson);
+	bBookPending = true;
+	DabdabaGameplay::CallServerRpc(this, TEXT("srv_cases_save"), Payload, FDabdabaRpcComplete::CreateWeakLambda(this, [this, Text](const FDabdabaRpcResult& Result)
+	{
+		bBookPending = false;
+		if (Result.bOk)
+		{
+			SavedBook = Text;
+		}
+		else
+		{
+			UE_LOG(LogDabdabaLaw, Warning, TEXT("Cases not saved: %s"), *Result.Reason);
+		}
+	}));
 }
 
 void UDabdabaEvidenceSubsystem::PoliceBonus(APawn* Officer, const TCHAR* Kind, const FString& Ref) const

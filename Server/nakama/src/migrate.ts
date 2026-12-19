@@ -11,6 +11,7 @@ import m006 from '../migrations/006_moderation_history.sql';
 import m007 from '../migrations/007_garage_licence_passes.sql';
 import m008 from '../migrations/008_integrity.sql';
 import m009 from '../migrations/009_adults_factions_guides.sql';
+import m010 from '../migrations/010_police_cases.sql';
 import { Db, str } from './db';
 import { sha256Hex } from './domain/crypto';
 
@@ -24,6 +25,7 @@ export const MIGRATIONS: { id: string; sql: string }[] = [
 	{ id: '007_garage_licence_passes', sql: m007 },
 	{ id: '008_integrity', sql: m008 },
 	{ id: '009_adults_factions_guides', sql: m009 },
+	{ id: '010_police_cases', sql: m010 },
 ];
 
 export interface MigrationReport {

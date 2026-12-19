@@ -25,6 +25,9 @@ namespace DabdabaText
 	DABDABA_API FText Get(FName Key);
 	DABDABA_API bool Has(const FString& Key);
 
+	/** Name of an item, shop, vehicle or heist in the player's language (key "Name.<row id>"), or the data table's own name. */
+	DABDABA_API FText RowName(FName RowId, const FText& TableName);
+
 	/** Text with {0}, {1}... filled in. */
 	template <typename... TArgs>
 	FText Format(const TCHAR* Key, TArgs&&... Args)

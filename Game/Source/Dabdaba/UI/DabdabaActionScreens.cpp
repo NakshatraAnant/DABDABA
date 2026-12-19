@@ -41,7 +41,7 @@ namespace
 	{
 		const UDabdabaContentSubsystem* Content = ActionContent(Screen);
 		const FDabdabaHeistRow* Row = Content ? Content->FindRow<FDabdabaHeistRow>(DabdabaLawTables::Heists, HeistId) : nullptr;
-		return Row ? FText::FromString(Row->DisplayName) : FText::FromName(HeistId);
+		return Row ? DabdabaText::RowName(HeistId, FText::FromString(Row->DisplayName)) : FText::FromName(HeistId);
 	}
 
 	FText ClockText(int64 Seconds)
@@ -440,7 +440,7 @@ UWidget* UDabdabaCartScreen::BuildApp(const FDabdabaUI& UI)
 	{
 		BoardHash = HashCombine(BoardHash, HashCombine(GetTypeHash(Item.ItemId), HashCombine(GetTypeHash(Item.UnitPrice), GetTypeHash(Item.Stock))));
 		const FDabdabaPriceRow* Price = Content ? Content->FindRow<FDabdabaPriceRow>(DabdabaEconomyTables::Prices, Item.ItemId) : nullptr;
-		const FText Name = Price ? FText::FromString(Price->DisplayName) : FText::FromName(Item.ItemId);
+		const FText Name = Price ? DabdabaText::RowName(Item.ItemId, FText::FromString(Price->DisplayName)) : FText::FromName(Item.ItemId);
 		const FName ItemId = Item.ItemId;
 		const int32 Seen = Item.UnitPrice;
 		Rows.Add(UI.Box(UI.Row({

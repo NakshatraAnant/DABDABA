@@ -3,7 +3,8 @@
 // charges for fuel, services and hospital bills, and item consumption.
 import { Call, clientRpc, serverRpc } from '../handler';
 import { fail } from '../errors';
-import { Payload, reqEnum, reqId, reqIdempotencyKey, reqInt, reqNumber, optString } from '../validate';
+import { Payload, reqEnum, reqId, reqIdempotencyKey, reqInt, reqNumber, optInt, optString } from '../validate';
+import { num, str } from '../db';
 import {
 	Action,
 	Entry,
@@ -43,6 +44,27 @@ function walletGet(call: Call, req: Payload): { [k: string]: unknown } {
 	const c = requireOwnCharacter(call.db, call.userId, reqId(req, 'character_id'));
 	const w = walletOf(call, c);
 	return { cash: w.cash, bank: w.bank, gold: w.gold };
+}
+
+/** Cash and bank movements of one character, newest first. Reads the ledger itself, so it always adds up. */
+function statement(call: Call, req: Payload): { [k: string]: unknown } {
+	const c = requireOwnCharacter(call.db, call.userId, reqId(req, 'character_id'));
+	const before = optInt(req, 'before_id', 1, Number.MAX_SAFE_INTEGER);
+	const rows = call.db.query(
+		`SELECT id, currency, delta, balance_after, reason, created_ms FROM ledger_entries
+		 WHERE owner_kind = 'character' AND owner_id = $1 AND currency IN ('cash', 'bank') AND ($2::bigint IS NULL OR id < $2::bigint) ORDER BY id DESC LIMIT 50`,
+		[c.id, before],
+	);
+	return {
+		entries: rows.map((x) => ({
+			id: num(x, 'id'),
+			currency: str(x, 'currency'),
+			delta: num(x, 'delta'),
+			balance_after: num(x, 'balance_after'),
+			reason: str(x, 'reason'),
+			created_ms: num(x, 'created_ms'),
+		})),
+	};
 }
 
 function moveBetween(call: Call, req: Payload, from: 'cash' | 'bank', to: 'cash' | 'bank', rpc: string): { [k: string]: unknown } {
@@ -221,4 +243,7 @@ export function rpcSrvCharge(ctx: nkruntime.Context, logger: nkruntime.Logger, n
 }
 export function rpcSrvItemConsume(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {
 	return serverRpc('srv_item_consume', ctx, logger, nk, payload, consume);
+}
+export function rpcBankStatement(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkruntime.Nakama, payload: string): string {
+	return clientRpc('bank_statement', ctx, logger, nk, payload, statement);
 }

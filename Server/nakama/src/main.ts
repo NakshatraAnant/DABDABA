@@ -10,10 +10,11 @@ import { rpcSrvChallanIssue, rpcChallanList, rpcChallanPay, rpcSrvLicenceGrant, 
 import { rpcIntegrityNonce, rpcIntegritySubmit } from './rpc/integrity';
 import { rpcPropertyList, rpcPropertyBuyFlat, rpcPropertyRentRoom, rpcPropertyPayRent, rpcPropertyPayTax } from './rpc/property';
 import { rpcShopBuy, rpcInventoryList, rpcSrvInventoryList } from './rpc/shop';
-import { rpcReportPlayer, rpcBlockPlayer, rpcUnblockPlayer, rpcBlockList, rpcModQueue, rpcModAction, rpcSrvReportClip, rpcSrvModerationPoll, rpcSrvModGrant, beforeChannelMessageSend } from './rpc/social';
+import { rpcReportPlayer, rpcBlockPlayer, rpcUnblockPlayer, rpcBlockList, rpcModQueue, rpcModAction, rpcSrvReportClip, rpcSrvModerationPoll, rpcSrvModGrant, beforeChannelMessageSend, beforeChannelJoin } from './rpc/social';
 import { rpcStoreCatalog, rpcStoreBuyCosmetic, rpcIapValidate, rpcPassStatus, rpcPassClaim, rpcVipClaimDaily, rpcAdsClaimReward, rpcSrvAdRewardsPending, rpcSrvIapRefund, rpcSrvPassXp, purchaseNotificationGoogle } from './rpc/store';
-import { rpcWalletGet, rpcBankDeposit, rpcBankWithdraw, rpcBankTransfer, rpcSrvCashTransfer, rpcSrvCharge, rpcSrvItemConsume } from './rpc/wallet';
+import { rpcWalletGet, rpcBankDeposit, rpcBankWithdraw, rpcBankTransfer, rpcBankStatement, rpcSrvCashTransfer, rpcSrvCharge, rpcSrvItemConsume } from './rpc/wallet';
 import { rpcSrvVoiceJoin, rpcSrvVoiceLeave, rpcVoiceIdentity } from './rpc/voice';
+import { rpcSrvCasesSave, rpcSrvCasesLoad } from './rpc/cases';
 import { nkDb } from './db';
 import { runMigrations } from './migrate';
 import { validateContent } from './domain/content';
@@ -109,13 +110,17 @@ function InitModule(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkrunt
 	initializer.registerRpc('bank_deposit', rpcBankDeposit);
 	initializer.registerRpc('bank_withdraw', rpcBankWithdraw);
 	initializer.registerRpc('bank_transfer', rpcBankTransfer);
+	initializer.registerRpc('bank_statement', rpcBankStatement);
+	initializer.registerRpc('srv_cases_save', rpcSrvCasesSave);
+	initializer.registerRpc('srv_cases_load', rpcSrvCasesLoad);
 	initializer.registerRpc('srv_cash_transfer', rpcSrvCashTransfer);
 	initializer.registerRpc('srv_charge', rpcSrvCharge);
 	initializer.registerRpc('srv_item_consume', rpcSrvItemConsume);
 
+	initializer.registerRtBefore('ChannelJoin', beforeChannelJoin);
 	initializer.registerRtBefore('ChannelMessageSend', beforeChannelMessageSend);
 	initializer.registerPurchaseNotificationGoogle(purchaseNotificationGoogle);
-	logger.info('%s', JSON.stringify({ event: 'module_ready', rpcs: 87 }));
+	logger.info('%s', JSON.stringify({ event: 'module_ready', rpcs: 90 }));
 }
 
 // Keeps InitModule in the bundle: nothing in the module calls it, Nakama does.

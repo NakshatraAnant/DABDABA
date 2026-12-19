@@ -108,6 +108,12 @@ FText DabdabaText::Get(FName Key)
 	return Get(Key.ToString());
 }
 
+FText DabdabaText::RowName(FName RowId, const FText& TableName)
+{
+	const FString Key = TEXT("Name.") + RowId.ToString();
+	return Has(Key) ? Get(Key) : TableName;
+}
+
 bool DabdabaText::Has(const FString& Key)
 {
 	return FindUiString(Key) != nullptr;

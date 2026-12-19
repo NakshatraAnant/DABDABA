@@ -387,3 +387,11 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-812 Tourist guide.** A seventh job. The licence is per site and comes from that site's mission and quiz. Pay is ₹120, ₹45 a stop, ₹20 a city visitor and ₹80 a player, at most 8 visitors and ₹110 a minute. A player counts as a visitor if they stood within 10 m for 60% of the talk, and the same visitor pays a guide once a day at each site. A few city visitors always join, because the crowd on the pavement exists only on phones.
 
 **D-813 XP has no bonus of any kind.** The bonus parameters are gone from the rules, so a later change cannot sell XP by accident.
+
+**D-814 Police cases survive a restart.** Each city server saves its open cases and warrants to Nakama once a minute when they change, and reads them back before its first save. This replaces that part of D-506. Cases a server has not saved for a week are deleted.
+
+**D-815 Chat room doors.** Nakama now checks every room join. City, zone and Chirp rooms need a character in that city, public radio also needs a radio, faction radio needs a faction member, and a blocked player cannot open a direct message. One gap stays: Nakama cannot tell which faction a hashed room belongs to, so a member of one faction who learned another's hash could listen in. The hash is made with a secret key, so it cannot be guessed.
+
+**D-816 Names in Hindi.** Item, shop, vehicle and heist names are string-table keys `Name.<row id>`. Hinglish keeps the English names. A test fails if a new row has no name in one of the three languages.
+
+**D-817 Gaps left open on purpose.** Chirp pictures need paid image storage and people to check every picture, so they wait for a decision. The fine for using a phone while driving trusts the phone, because the server cannot see a phone screen. It costs a cheater's victims nothing, so the only harm is one missed fine.

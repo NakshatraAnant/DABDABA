@@ -103,6 +103,11 @@ declare namespace nkruntime {
 		channelMessageSend: { channelId: string; content: string };
 	}
 
+	/** type: 1 room, 2 direct message, 3 group. */
+	interface EnvelopeChannelJoin {
+		channelJoin: { target: string; type: number; persistence: boolean; hidden: boolean };
+	}
+
 	type RtBeforeHookFunction<T> = (ctx: Context, logger: Logger, nk: Nakama, envelope: T) => T | void;
 
 	type PurchaseNotificationGoogleFunction = (
@@ -115,6 +120,7 @@ declare namespace nkruntime {
 
 	interface Initializer {
 		registerRpc(id: string, func: RpcFunction): void;
+		registerRtBefore(id: 'ChannelJoin', func: RtBeforeHookFunction<EnvelopeChannelJoin>): void;
 		registerRtBefore(id: 'ChannelMessageSend', func: RtBeforeHookFunction<EnvelopeChannelMessageSend>): void;
 		registerPurchaseNotificationGoogle(func: PurchaseNotificationGoogleFunction): void;
 	}

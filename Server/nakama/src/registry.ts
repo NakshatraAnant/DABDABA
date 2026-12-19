@@ -11,8 +11,9 @@ import { rpcPropertyList, rpcPropertyBuyFlat, rpcPropertyRentRoom, rpcPropertyPa
 import { rpcShopBuy, rpcInventoryList, rpcSrvInventoryList } from './rpc/shop';
 import { rpcReportPlayer, rpcBlockPlayer, rpcUnblockPlayer, rpcBlockList, rpcModQueue, rpcModAction, rpcSrvReportClip, rpcSrvModerationPoll, rpcSrvModGrant } from './rpc/social';
 import { rpcStoreCatalog, rpcStoreBuyCosmetic, rpcIapValidate, rpcPassStatus, rpcPassClaim, rpcVipClaimDaily, rpcAdsClaimReward, rpcSrvAdRewardsPending, rpcSrvIapRefund, rpcSrvPassXp } from './rpc/store';
-import { rpcWalletGet, rpcBankDeposit, rpcBankWithdraw, rpcBankTransfer, rpcSrvCashTransfer, rpcSrvCharge, rpcSrvItemConsume } from './rpc/wallet';
+import { rpcWalletGet, rpcBankDeposit, rpcBankWithdraw, rpcBankTransfer, rpcBankStatement, rpcSrvCashTransfer, rpcSrvCharge, rpcSrvItemConsume } from './rpc/wallet';
 import { rpcSrvVoiceJoin, rpcSrvVoiceLeave, rpcVoiceIdentity } from './rpc/voice';
+import { rpcSrvCasesSave, rpcSrvCasesLoad } from './rpc/cases';
 
 export const RPC_TABLE: { [id: string]: nkruntime.RpcFunction } = {
 	account_bootstrap: rpcAccountBootstrap,
@@ -99,6 +100,9 @@ export const RPC_TABLE: { [id: string]: nkruntime.RpcFunction } = {
 	bank_deposit: rpcBankDeposit,
 	bank_withdraw: rpcBankWithdraw,
 	bank_transfer: rpcBankTransfer,
+	bank_statement: rpcBankStatement,
+	srv_cases_save: rpcSrvCasesSave,
+	srv_cases_load: rpcSrvCasesLoad,
 	srv_cash_transfer: rpcSrvCashTransfer,
 	srv_charge: rpcSrvCharge,
 	srv_item_consume: rpcSrvItemConsume,

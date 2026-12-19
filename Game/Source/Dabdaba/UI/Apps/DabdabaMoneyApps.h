@@ -36,7 +36,18 @@ private:
 		bool bMine = false;
 	};
 
+	struct FEntry
+	{
+		FText What;
+		FText When;
+		int64 Delta = 0;
+		bool bBank = false;
+	};
+
 	UWidget* BuildMoney(const FDabdabaUI& UI);
+	/** What a ledger reason such as "shop:shop_rto" means, in words. */
+	FText ReasonText(const FString& Reason) const;
+	void LoadStatement(bool bOlder);
 	UWidget* BuildHomes(const FDabdabaUI& UI);
 	void Move(const TCHAR* RpcId);
 	void LoadHomes();
@@ -49,6 +60,9 @@ private:
 	bool bHomes = false;
 	bool bHomesLoaded = false;
 	TArray<FHome> Homes;
+	TArray<FEntry> Entries;
+	int64 OldestEntry = 0;
+	bool bMoreEntries = false;
 };
 
 /** One unpaid or paid fine, as challan_list returns it. */

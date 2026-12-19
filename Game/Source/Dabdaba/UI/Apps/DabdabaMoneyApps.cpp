@@ -54,10 +54,10 @@ namespace
 	{
 		if (const FDabdabaPriceRow* Price = PriceOf(Content, ItemId))
 		{
-			return FText::FromString(Price->DisplayName);
+			return DabdabaText::RowName(ItemId, FText::FromString(Price->DisplayName));
 		}
 		const FDabdabaVehicleRow* Vehicle = FDabdabaVehicleStatics::FindVehicle(Context, ItemId);
-		return Vehicle ? Vehicle->DisplayName : FText::FromName(ItemId);
+		return Vehicle ? DabdabaText::RowName(ItemId, Vehicle->DisplayName) : FText::FromName(ItemId);
 	}
 
 	/** "Filling and refreshing" in numbers: what a snack does, before paying for it. */
@@ -168,7 +168,71 @@ UWidget* UDabdabaBankApp::BuildMoney(const FDabdabaUI& UI)
 			Confirm(DabdabaText::Get(TEXT("Bank.Send")), DabdabaText::Format(TEXT("Bank.SendConfirm"), DabdabaText::Rupees(Amount), SendToName), DabdabaText::Get(TEXT("Bank.SendYes")), [this]() { Move(TEXT("bank_transfer")); });
 		}, EDabdabaButtonStyle::Primary, 44.f, bIdle));
 	}
+	Rows.Add(UI.Section(DabdabaText::Get(TEXT("Bank.Statement"))));
+	Rows.Add(UI.Button(DabdabaText::Get(TEXT("Bank.ShowStatement")), [this]() { LoadStatement(false); }, EDabdabaButtonStyle::Outline, 44.f, bIdle));
+	for (const FEntry& Entry : Entries)
+	{
+		const FText Money = DabdabaText::Format(Entry.Delta > 0 ? TEXT("Bank.In") : TEXT("Bank.Out"), DabdabaText::Rupees(FMath::Abs(Entry.Delta)));
+		Rows.Add(UI.Box(UI.Row({ FDabdabaItem(UI.Column({ UI.Text(Entry.What, 15.f), UI.Small(DabdabaText::Format(Entry.bBank ? TEXT("Bank.EntryBank") : TEXT("Bank.EntryCash"), Entry.When)) }, 2.f), 1.f),
+			FDabdabaItem(UI.Text(Money, 16.f, Entry.Delta > 0 ? EDabdabaUIColour::Teal : EDabdabaUIColour::Paper, true), 0.f, HAlign_Right, VAlign_Center) })));
+	}
+	if (bMoreEntries)
+	{
+		Rows.Add(UI.Button(DabdabaText::Get(TEXT("Bank.Older")), [this]() { LoadStatement(true); }, EDabdabaButtonStyle::Outline, 44.f, bIdle));
+	}
 	return UI.Column(Rows);
+}
+
+FText UDabdabaBankApp::ReasonText(const FString& Reason) const
+{
+	FString Kind = Reason;
+	FString Detail;
+	Reason.Split(TEXT(":"), &Kind, &Detail);
+	const FString Key = TEXT("Ledger.") + Kind;
+	const FText What = DabdabaText::Get(DabdabaText::Has(Key) ? Key : FString(TEXT("Ledger.other")));
+	for (const TCHAR* Prefix : { TEXT("Name."), TEXT("Jobs.Name.") })
+	{
+		if (!Detail.IsEmpty() && DabdabaText::Has(Prefix + Detail))
+		{
+			return DabdabaText::Format(TEXT("Ledger.With"), What, DabdabaText::Get(Prefix + Detail));
+		}
+	}
+	return What;
+}
+
+void UDabdabaBankApp::LoadStatement(bool bOlder)
+{
+	const TSharedRef<FJsonObject> Payload = CharacterPayload();
+	if (bOlder && OldestEntry > 0)
+	{
+		Payload->SetNumberField(TEXT("before_id"), static_cast<double>(OldestEntry));
+	}
+	CallRpc(TEXT("bank_statement"), Payload, [this, bOlder](const FJsonObject& Reply)
+	{
+		constexpr int32 PageSize = 50;
+		if (!bOlder)
+		{
+			Entries.Reset();
+		}
+		int32 Count = 0;
+		for (const FJsonObject* Item : ObjectsIn(Reply, TEXT("entries")))
+		{
+			FEntry& Entry = Entries.AddDefaulted_GetRef();
+			Entry.What = ReasonText(DabdabaBackendJson::GetString(*Item, TEXT("reason")));
+			Entry.Delta = DabdabaBackendJson::GetInt64(*Item, TEXT("delta"));
+			Entry.bBank = DabdabaBackendJson::GetString(*Item, TEXT("currency")) == TEXT("bank");
+			const FDateTime Local = FDateTime::FromUnixTimestamp(DabdabaBackendJson::GetInt64(*Item, TEXT("created_ms")) / 1000) + FTimespan::FromMinutes(330);
+			Entry.When = FText::AsDateTime(Local, EDateTimeStyle::Short, EDateTimeStyle::Short, FText::GetInvariantTimeZone());
+			OldestEntry = DabdabaBackendJson::GetInt64(*Item, TEXT("id"));
+			++Count;
+		}
+		bMoreEntries = Count == PageSize;
+		if (Entries.Num() == 0)
+		{
+			SetStatus(DabdabaText::Get(TEXT("Bank.NoEntries")), false);
+		}
+		Redraw();
+	});
 }
 
 void UDabdabaBankApp::LoadHomes()
@@ -479,7 +543,7 @@ UWidget* UDabdabaFoodApp::BuildApp(const FDabdabaUI& UI)
 			{
 				return;
 			}
-			Rows.Add(UI.Section(FText::FromString(Shop.DisplayName)));
+			Rows.Add(UI.Section(DabdabaText::RowName(FName(*Shop.Id), FText::FromString(Shop.DisplayName))));
 			for (const FString& ItemId : Shop.Items)
 			{
 				const FName Id(*ItemId);
@@ -490,7 +554,7 @@ UWidget* UDabdabaFoodApp::BuildApp(const FDabdabaUI& UI)
 					continue;
 				}
 				const int64 Total = DabdabaEconomy::ExpectedTotal(Unit, 1, Shop.PriceModifierPercent);
-				Rows.Add(Line(FText::FromString(Price->DisplayName), EffectsText(*Price), UI.Button(DabdabaText::Rupees(Total), [this, ShopId, Id]()
+				Rows.Add(Line(DabdabaText::RowName(FName(*Price->Id), FText::FromString(Price->DisplayName)), EffectsText(*Price), UI.Button(DabdabaText::Rupees(Total), [this, ShopId, Id]()
 				{
 					if (UDabdabaEconomySubsystem* Economy = Sub<UDabdabaEconomySubsystem>())
 					{
@@ -575,7 +639,7 @@ UWidget* UDabdabaShopScreen::BuildApp(const FDabdabaUI& UI)
 	const UDabdabaEconomySubsystem* Economy = Sub<UDabdabaEconomySubsystem>();
 	const FDabdabaWallet Wallet = Economy ? Economy->GetWallet() : FDabdabaWallet();
 	TArray<FDabdabaItem> Rows = {
-		UI.Heading(FText::FromString(Shop->DisplayName), 28.f),
+		UI.Heading(DabdabaText::RowName(FName(*Shop->Id), FText::FromString(Shop->DisplayName)), 28.f),
 		UI.Choice(DabdabaText::Get(TEXT("Pay.From")), { DabdabaText::Format(TEXT("Shop.Cash"), DabdabaText::Rupees(Wallet.Cash)), DabdabaText::Format(TEXT("Shop.Bank"), DabdabaText::Rupees(Wallet.Bank)) }, bFromBank ? 1 : 0, [this](int32 Pick) { bFromBank = Pick == 1; Redraw(); }) };
 	for (const FString& ItemText : Shop->Items)
 	{

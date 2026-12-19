@@ -219,6 +219,7 @@ export function purgeExpired(db: Db, now: number): { [k: string]: number } {
 	out.data_requests = db.exec("DELETE FROM data_requests WHERE completed_ms < $1 AND status <> 'scheduled'", [before(365)]);
 	out.integrity = db.exec('DELETE FROM integrity_checks WHERE greatest(nonce_ms, coalesce(checked_ms, 0)) < $1', [before(30)]);
 	out.faction_log = db.exec('DELETE FROM faction_log WHERE created_ms < $1', [before(365)]);
+	out.case_books = db.exec('DELETE FROM police_case_books WHERE updated_ms < $1', [before(7)]);
 	out.guide_visits = db.exec('DELETE FROM guide_visits WHERE created_ms < $1', [before(7)]);
 	out.moderation_events = db.exec('DELETE FROM moderation_events WHERE created_ms < $1', [before(30)]);
 	return out;

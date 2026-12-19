@@ -23,6 +23,7 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 | M8 UI, store and live ops | 6 of 6 | Rules and backend tested. Unreal code never compiled |
 | M9 History missions | 5 of 5 | Rules and backend tested. Unreal code never compiled |
 | M10 Ship readiness | 4 of 4 | Test gates run. No build, store page or server exists yet |
+| M11 Finish what is open | 6 of 6 | Rules and backend tested. Unreal code never compiled |
 
 ## Done
 
@@ -35,19 +36,20 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 - M0.9 build scripts (`Scripts/`).
 - M0.10 CI workflows; M10 perf budget gate, server cost estimator, compliance and store documents.
 - M0.11 and M2.1–M2.4, M2.6 (WS-B) map pipeline, history importer, editor import tools, zones table. Written but never compiled or run in Unreal, and no real map data downloaded yet: see `docs/manual/WS-B.md`. M2.5 waits for the map credit on the map screen (WS-G).
-- WS-C Nakama backend (`Server/nakama`): ledger, accounts, jobs, law, property, store, moderation, history sessions. Offline tests only; it has never run on a real Nakama server. Do steps 1 and 2 of `docs/manual/WS-C.md` before relying on it. Open gap: voice stays off until the backend can verify adults itself (D-223).
+- WS-C Nakama backend (`Server/nakama`): ledger, accounts, jobs, law, property, store, moderation, history sessions. Offline tests only; it has never run on a real Nakama server. Do steps 1 and 2 of `docs/manual/WS-C.md` before relying on it.
 - WS-H history missions: framework, rules (44 tests), Quit India mission in full, 12 flagship outlines. Not compiled in Unreal; `DabdabaHeritageSite.cpp` needs the Phone headers from WS-G. See `docs/manual/WS-H.md`.
 - WS-D online core, character, needs, injuries, progression, appearance, Edgegap files. Not compiled in Unreal, no image built, nothing deployed. See `docs/manual/WS-D.md`. The sign-in screens for M1.3 come with WS-G.
 - WS-F jobs, economy client, crime, police and combat. Not compiled in Unreal. See `docs/manual/WS-F.md`.
 - WS-E vehicles, garages, traffic, traffic law, RTO tests, time and weather. Rules and backend tests pass. Not compiled in Unreal. See `docs/manual/WS-E.md`.
-- WS-G phone, interface, social, store, platform, live ops. Not compiled in Unreal. Voice is written but off. See `docs/manual/WS-G.md`.
-- Kicks, mutes, Play Integrity, VIP bonus and data retention connected from end to end.
+- WS-G phone, interface, social, store, platform, live ops. Not compiled in Unreal. See `docs/manual/WS-G.md`.
+- Kicks, mutes, Play Integrity, and data retention connected from end to end.
 - `Scripts/test_all.sh` runs every offline suite at once in about a minute.
-- Dev Portal (`Tools/DevPortal`, started by `Scripts/dev_up`). The game is named DABDABA; the code rename is pending (D-801).
+- Dev Portal (`Tools/DevPortal`, started by `Scripts/dev_up`). The game and the code are named DABDABA (D-801).
+- M11: rename, 18+ accounts, no XP bonus, ads off, voice for verified adults, faction management with a log, tourist guide job, bank statement, saved police cases, chat room checks, Hindi names.
 
 ## In progress
 
-Nothing. All planned code is written.
+M12 to M15 in `PLAN.md` (see `NEXT_RUN_PROMPT.md`). Start at the first unchecked task.
 
 ## Next
 
@@ -59,11 +61,11 @@ Nothing. All planned code is written.
 
 | Suite | Command | Last result |
 | --- | --- | --- |
-| Data validation + generation | `npm test` in `Tools/DataBuild` | 6/6 pass |
+| Data validation + generation | `npm test` in `Tools/DataBuild` | 7/7 pass |
 | Map pipeline (Python) | `node Tools/TestRunners/run_python_tests.mjs Tools/MapPipeline` | 88/88 pass |
-| Nakama backend | `npm run verify` in `Server/nakama` | 109/109 pass; live tests not run |
+| Nakama backend | `npm run verify` in `Server/nakama` | 125/125 pass; live tests not run |
 | History rules and tools | `node Tools/TestRunners/run_rules_tests.mjs --only History` and `run_python_tests.mjs docs/history/tools` | 44/44 and 9/9 pass |
-| All C++ rules | `node Tools/TestRunners/run_rules_tests.mjs` | 188/188 pass |
+| All C++ rules | `node Tools/TestRunners/run_rules_tests.mjs` | 187/187 pass |
 | Dev Portal | `npm test` in `Tools/DevPortal` | 7/7 pass |
 | Everything above | `bash Scripts/test_all.sh` | pass |
 | Unreal compile + automation | `Scripts\build_editor_win64.bat`, `Scripts\run_automation_tests.bat` | not run: Unreal Engine not installed |

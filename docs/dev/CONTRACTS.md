@@ -101,10 +101,11 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `name_check` | `{name}` | `{ok, reason?}` |
 | `wallet_get` | `{character_id}` | `{cash, bank, gold}` |
 | `bank_deposit` / `bank_withdraw` | `{character_id, amount, idempotency_key}` | `{wallet}` |
+| `bank_statement` | `{character_id, before_id?}` | `{entries:[{id, currency, delta, balance_after, reason, created_ms}]}`, newest first, 50 at a time |
 | `bank_transfer` | `{character_id, to_character_id, amount, idempotency_key}` | `{wallet, fee}` |
 | `shop_buy` | `{character_id, shop_id, item_id, quantity, pay_from:"cash"\|"bank", expected_total, idempotency_key}` | `{wallet, items}` |
 | `inventory_list` | `{character_id}` | `{items, vehicles, documents}` |
-| `integrity_nonce` / `integrity_submit` | `{age_status}` / `{token}` | Play Integrity after sign-in, with Play's age answer bound into the signed nonce (D-808). The verdict goes to moderators only |
+| `integrity_nonce` / `integrity_submit` | `{}` / `{token, age_status}` | Play Integrity after sign-in, with Play's age answer bound into the signed nonce (D-808). The verdict goes to moderators only |
 | `voice_identity` | `{}` | `{sub}`: the caller's random account id, read by Epic's sign-in (D-809) |
 | `property_list` | `{server_id}` | `{flats:[{id, owner?}], rooms:[...]}` |
 | `property_buy_flat` | `{character_id, flat_id, idempotency_key}` | `{wallet, property}` |
@@ -162,6 +163,7 @@ All payloads are JSON objects; all money is integer rupees, all Gold integer. Er
 | `srv_vehicle_save` | `{character_id, vehicle_id, condition}` | Keeps fuel and damage of an owned vehicle (4 KB at most). `srv_vehicle_documents` returns it as `condition` |
 | `srv_moderation_poll` | `{user_ids, character_ids?}` (1–200) | For each player on this server: `{user_id, muted, shadow_muted, banned, voice_eligible, kick, reason}`, and `factions:[{character_id, faction_id, rank}]`. Each kick is reported once |
 | `srv_voice_join` | `{user_id, server_id}` | `{status:"ready", room, participant_id, credentials}`, or `{status:"no_account"}` until the phone has signed in to Epic. Refuses anyone not verified as 18+, muted or banned |
+| `srv_cases_save` / `srv_cases_load` | `{server_id, book}` / `{server_id}` | Open police cases and warrants of a city server, kept across a restart. Load returns `{book}` or null |
 | `srv_voice_leave` | `{user_id, server_id}` | `{removed}` |
 | `srv_ad_rewards_pending` | `{character_id}` | Collects fuel and jail-minute ad rewards to apply in the world |
 | `srv_iap_refund` / `srv_pass_xp` | `{purchase_token}` / `{user_id, xp, source, idempotency_key?}` | Revokes a purchase; season pass XP |

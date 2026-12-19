@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { flattenRow } from '../flatten.mjs';
 import { validate } from '../validate.mjs';
 import { loadSources, generate } from '../build.mjs';
@@ -64,4 +65,15 @@ test('validation catches broken design rules', () => {
   assert.ok(errors.some((e) => e.includes('2-3 torso hits')));
   assert.ok(errors.some((e) => e.includes('VIP bonus')));
   assert.ok(errors.some((e) => e.includes('12 buyable flats')));
+});
+
+test('every item, shop, heist and vehicle has a name in all three languages', () => {
+  const root = new URL('../../../', import.meta.url);
+  const table = (f) => JSON.parse(readFileSync(new URL(`data/tables/${f}.json`, root), 'utf8'));
+  const rows = [...table('prices').items, ...table('shops').shops, ...table('shops').heists, ...table('vehicles').vehicles];
+  for (const language of ['en', 'hi', 'hi-Latn']) {
+    const csv = readFileSync(new URL(`Game/Content/Localization/StringTables/${language}/DabdabaUI.csv`, root), 'utf8');
+    for (const row of rows) assert.ok(csv.includes(`"Name.${row.id}","`), `${language}: ${row.id}`);
+    if (language === 'en') for (const row of rows) assert.ok(csv.includes(`"Name.${row.id}","${row.name}"`), `English name of ${row.id} differs from the data`);
+  }
 });

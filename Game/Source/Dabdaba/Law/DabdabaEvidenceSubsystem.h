@@ -77,6 +77,12 @@ public:
 	/** Drops expired evidence and empty, old cases. Public for tests and the debug command. */
 	void PurgeExpired();
 
+	/** Open cases and live warrants, ready to save. */
+	FDabdabaCaseBook ExportBook() const;
+
+	/** Puts saved cases back. A case that is already here wins over its saved copy. */
+	void ImportBook(const FDabdabaCaseBook& Book);
+
 	/** Adds a record to a case (used internally and by tests). */
 	void AddEvidence(const FString& CaseId, const FDabdabaEvidenceRecord& Record);
 
@@ -90,6 +96,8 @@ private:
 	FDabdabaCase* FindLatestOpenCase(const FString& SuspectCharacterId);
 	void PoliceBonus(APawn* Officer, const TCHAR* Kind, const FString& Ref) const;
 	double SecondsPerGameDay() const;
+	/** Reads the book once after a start, then saves it whenever it has changed. Cases stay in memory without a backend. */
+	void SyncBook();
 
 	TMap<FString, FDabdabaCase> Cases;
 	TArray<FDabdabaWarrant> Warrants;
@@ -103,5 +111,8 @@ private:
 	TMap<TWeakObjectPtr<AActor>, TArray<FFingerprint>> Fingerprints;
 
 	FTimerHandle PurgeTimer;
+	FString SavedBook;
+	bool bBookLoaded = false;
+	bool bBookPending = false;
 	int32 NextId = 1;
 };

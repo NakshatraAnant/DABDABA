@@ -115,3 +115,9 @@ Start these early, because they take weeks.
 2. Run a closed test with real players and moderators on duty. Reports, mutes, bans and the block list must all work.
 3. Check that the map credit appears on the map screen and in the credits.
 4. Widen the release in steps, watching crashes and the nightly `ledger_verify()` result.
+
+## Part 12. Left open, and why
+
+1. **Chirp pictures.** They need image storage in India (cost) and people to check every picture before others see it. Decide whether you want them, then approve the storage cost. Until then posts are text only.
+2. **Phone use while driving.** The server cannot see a phone screen, so it trusts the phone's own report. In the closed test, compare fines given with what officers see. If cheating is common, drop the automatic fine and let police players give it.
+3. **Art, sound, fonts and animation.** They need artists and the Unreal Editor. `ART_PRODUCTION.md` will hold the plan (milestone M15).

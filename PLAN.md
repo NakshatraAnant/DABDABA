@@ -130,12 +130,12 @@ Work is split into workstreams that write to disjoint folders so they can run in
 - [x] M11.3 Voice for players whose age the server has verified. Files: `Server/nakama/src/rpc/voice.ts`, `Social/DabdabaVoice*`.
 - [x] M11.4 Faction promotions, demotions and removals from the phone, with an audit log. Files: `Server/nakama/migrations/009_*.sql`, `rpc/factions.ts`, `UI/Apps/DabdabaWorkApps*`.
 - [x] M11.5 Tourist-guide job paid by the server. Files: `data/tables/jobs.json`, `rpc/jobs.ts`, `Jobs/DabdabaGuideJob*`.
-- [ ] M11.6 Close or hand over every gap in `HANDOVER.md`.
+- [x] M11.6 Close or hand over every gap in `HANDOVER.md`.
 
 ## M12 The Vanshavali story campaign
 
 - [ ] M12.1 Campaign data: 42 missions, 13 chapters, endings, dialogue, Bahi pages. Files: `data/tables/{campaign,campaign_dialogue,bahi_pages}.json`, `Tools/DataBuild/validate_campaign.mjs`.
-- [ ] M12.2 Server progress and rewards. Files: `migrations/010_campaign.sql`, `rpc/campaign.ts`.
+- [ ] M12.2 Server progress and rewards. Files: `migrations/011_campaign.sql`, `rpc/campaign.ts`.
 - [ ] M12.3 Story rules, tested without Unreal: mission graph, gendered lines, ancestor faces, family mark. Files: `DabdabaRules/*/{Campaign,Dialogue,Ancestor}Rules`.
 - [ ] M12.4 Story director, dialogue, chapter loading, Prologue and Act 1 in Unreal. Files: `Game/Source/Dabdaba/Story`.
 - [ ] M12.5 The Bahi app and the player's own page. Files: `UI/Apps/DabdabaBahiApp*`.

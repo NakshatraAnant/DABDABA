@@ -191,6 +191,16 @@ struct DABDABA_API FDabdabaWarrant
 	UPROPERTY(BlueprintReadOnly, Category = "Evidence") int64 ExpiresUnix = 0;
 };
 
+/** Everything a city server must remember about open cases across a restart (srv_cases_save). */
+USTRUCT()
+struct DABDABA_API FDabdabaCaseBook
+{
+	GENERATED_BODY()
+
+	UPROPERTY() TArray<FDabdabaCase> Cases;
+	UPROPERTY() TArray<FDabdabaWarrant> Warrants;
+};
+
 /** Conversions from content rows to the engine-free rules. */
 namespace DabdabaLaw
 {

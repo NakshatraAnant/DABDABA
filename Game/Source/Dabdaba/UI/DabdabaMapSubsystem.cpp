@@ -186,7 +186,7 @@ void UDabdabaMapSubsystem::NotePlaces()
 		const FDabdabaShopRow* Row = Content ? Content->FindRow<FDabdabaShopRow>(DabdabaEconomyTables::Shops, It->ShopId) : nullptr;
 		if (Row)
 		{
-			Note(*It, TEXT("shop:") + Row->Id, FText::FromString(Row->DisplayName), EDabdabaMapMarker::Shop);
+			Note(*It, TEXT("shop:") + Row->Id, DabdabaText::RowName(FName(*Row->Id), FText::FromString(Row->DisplayName)), EDabdabaMapMarker::Shop);
 		}
 	}
 	for (TActorIterator<ADabdabaJobPoint> It(World); It; ++It)

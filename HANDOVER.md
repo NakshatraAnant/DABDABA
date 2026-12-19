@@ -13,7 +13,7 @@ Start with [MANUAL_STEPS.md](MANUAL_STEPS.md). It lists everything you need to d
 | Body and life | Movement, needs, injuries, skills, appearance |
 | Vehicles | 10 vehicles, fuel, damage, breakdowns, garages, papers, licence tests, traffic, signals, weather |
 | Law and crime | Fines, wanted levels, arrest, jail, police, robbery, heist, weapons |
-| Jobs | Auto driver, delivery, vendor, mechanic, police, courier |
+| Jobs | Auto driver, delivery, vendor, mechanic, police, courier, tourist guide |
 | Phone and interface | 16 phone apps, HUD, store, reporting, moderation panel, English, Hindi and Hinglish |
 | History | The Quit India mission in full, and outlines for 12 more |
 | Release | Build scripts, CI, Edgegap files, privacy and store documents |
@@ -24,8 +24,8 @@ Last run on 19 December 2026 with `bash Scripts/test_all.sh`.
 
 | Suite | Result |
 | --- | --- |
-| Backend | 109 of 109 pass |
-| Game rules | 188 of 188 pass |
+| Backend | 125 of 125 pass |
+| Game rules | 187 of 187 pass |
 | Map tools | 88 of 88 pass |
 | History tools | 9 of 9 pass |
 | Data tables, static Unreal check, performance tools | Pass |
@@ -46,25 +46,16 @@ Last run on 19 December 2026 with `bash Scripts/test_all.sh`.
 
 ## Not finished
 
-- **Voice chat** is off for everyone. The backend cannot yet prove that a player is an adult or issue voice room passes.
-- **Chirp** posts are text only, without pictures.
-- **Faction leaders** cannot promote members from the phone. The backend supports it, but there is no screen.
-- **The bank app** shows balances but no statement.
-- **Item, shop and vehicle names** are in English in every language.
-- **Police cases still open** are lost if a city server restarts.
-- **The tourist-guide licence** is earned, but there is no paid guide job yet.
-- **Phone use while driving** is reported by the phone itself, so a modified app could hide it.
-- **Public radio and Chirp rooms** can be joined by anyone who knows the room name. The word filter still applies.
+- **Voice chat** is written and opens only for players verified as 18 or over. It needs an Epic account, which you have to set up ([WS-G](docs/manual/WS-G.md), part 8).
+- **Chirp** posts are text only. Pictures need paid storage and people to check them (D-817).
+- **Phone use while driving** is reported by the phone itself, so a modified app could hide it (D-817).
 - **Art, sound, fonts and animation** do not exist yet. Traffic shows as plain boxes.
 
 ## Decisions for you
 
 Reasons for every choice are in [DECISIONS.md](DECISIONS.md).
 
-1. **Players aged 16 and 17.** The law treats them as children and asks for a parent's consent, which the game does not collect. Either raise the minimum age to 18 or have a lawyer approve a consent step. This blocks launch.
-2. **VIP and "looks only".** The design says nothing sold affects play, but VIP gives 5% or 10% more XP. I kept the bonus and made the store say so. Keep it or drop it?
-3. **Rewarded ads.** They bring Google's advertising id into the app. Use them at launch or not?
-4. **Starting values I chose:** two garage slots per player, speed limits, flat prices, season dates (first season 25 October 2027).
-5. **Seven history places** marked High sensitivity name a mission type (H026, H045, H059, H080, H095, H104, H114). They stay as data only until you approve each one.
-6. **Costs.** Nakama hosting, Edgegap and Google Play all need your approval. Nothing has been bought, published or uploaded.
-7. **The package name.** `com.dabdaba.game` is my choice (D-801). Change it before the first Play upload if you want your own domain in it.
+1. **Starting values I chose:** flat prices and season dates (first season 25 October 2027).
+2. **Seven history places** marked High sensitivity name a mission type (H026, H045, H059, H080, H095, H104, H114). They stay as data only until you approve each one.
+3. **Costs.** Nakama hosting, Edgegap and Google Play all need your approval. Nothing has been bought, published or uploaded.
+4. **The package name.** `com.dabdaba.game` is my choice (D-801). Change it before the first Play upload if you want your own domain in it.
