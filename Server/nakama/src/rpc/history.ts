@@ -9,6 +9,8 @@ import { Action, runIdempotent } from '../ledger';
 import { getProfile } from '../repo';
 import { MAX_PARTY, knowledgeFor, resolveMission } from '../domain/history';
 import { toHex, sha256 } from '../domain/crypto';
+import { chapterFor, isOpen } from '../domain/campaign';
+import { completeChapter, loadStory } from './campaign';
 import { utf8Bytes } from '../domain/crypto';
 
 /** Tickets are valid long enough to load the mission and reconnect after a drop. */
@@ -109,6 +111,13 @@ function startSession(call: Call, req: Payload): { [k: string]: unknown } {
 	const mission = resolveMission(missionId);
 	if (!mission) return fail('mission_not_found');
 	if (!mission.startable) return fail('mission_not_found', 'mission is an outline, not yet playable');
+	const chapter = chapterFor(mission.id);
+	if (chapter) {
+		// No history script reaches players before two historians have signed it (docs/05). Test builds switch this off.
+		if (chapter.approved !== true && call.env['DABDABA_ALLOW_UNREVIEWED_STORY'] !== 'on') fail('mission_in_review');
+		// The leader must have reached this page of the Bahi. Friends may come along at any point of their own story.
+		if (!isOpen(chapter, loadStory(call.db, call.userId))) fail('story_locked');
+	}
 	const others = req['party_user_ids'] === undefined ? [] : reqStringArray(req, 'party_user_ids', 0, MAX_PARTY, 36);
 	const party = [call.userId];
 	for (const id of others) {
@@ -270,6 +279,8 @@ function complete(call: Call, req: Payload): { [k: string]: unknown } {
 		},
 		() => ({}),
 	);
+	const chapter = chapterFor(mission.id);
+	const story = chapter ? completeChapter(call, userId, chapter) : false;
 	const guides = mission.place_ids.map((placeId) => {
 		const g = one(call.db, 'SELECT knowledge, licensed FROM guide_licences WHERE user_id = $1 AND place_id = $2', [userId, placeId]);
 		return { place_id: placeId, knowledge: num(g, 'knowledge'), licensed: bool(g, 'licensed') };
@@ -279,6 +290,7 @@ function complete(call: Call, req: Payload): { [k: string]: unknown } {
 		badge: mission.badge,
 		cosmetics: mission.cosmetics,
 		guides,
+		story_advanced: story,
 	};
 }
 

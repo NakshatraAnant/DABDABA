@@ -21,6 +21,9 @@ namespace
 		Catalog.HairColours = {"haircol_black", "haircol_grey"};
 		Catalog.FacialHair = {"beard_full", "moustache_classic"};
 		Catalog.Tattoos = {"tattoo_om_wrist", "tattoo_anchor_forearm", "tattoo_rose_shoulder"};
+		Catalog.MarkShapes = {"mark_crescent", "mark_leaf"};
+		Catalog.MarkSites = {"mark_site_cheek", "mark_site_wrist"};
+		Catalog.Voices = {"voice_f1", "voice_m1"};
 		Catalog.Clothing = {{"cloth_tshirt", EClothingSlot::Top}, {"cloth_jeans", EClothingSlot::Bottom}, {"gear_helmet", EClothingSlot::Head}};
 		return Catalog;
 	}
@@ -55,6 +58,26 @@ namespace
 		}
 		return false;
 	}
+}
+
+DABDABA_TEST(Appearance, FamilyMarkAndVoiceMustExist)
+{
+	const FAppearanceCatalog Catalog = MakeCatalog();
+	FAppearance Look = MakeValid();
+	DABDABA_CHECK(ValidateAppearance(Look, {}, Catalog).empty());
+	Look = SanitizeAppearance(Look, {}, Catalog);
+	DABDABA_CHECK_EQ(Look.MarkShape, std::string("mark_crescent"));
+	DABDABA_CHECK_EQ(Look.MarkSite, std::string("mark_site_cheek"));
+	DABDABA_CHECK_EQ(Look.Voice, std::string("voice_f1"));
+	Look.MarkSite = "mark_site_wrist";
+	Look.Voice = "voice_m1";
+	DABDABA_CHECK_EQ(SanitizeAppearance(Look, {}, Catalog).MarkSite, std::string("mark_site_wrist"));
+	DABDABA_CHECK_EQ(SanitizeAppearance(Look, {}, Catalog).Voice, std::string("voice_m1"));
+	Look.MarkShape = "mark_skull";
+	Look.Voice = "voice_famous_actor";
+	const std::vector<std::string> Problems = ValidateAppearance(Look, {}, Catalog);
+	DABDABA_CHECK(HasProblem(Problems, "unknown_family_mark"));
+	DABDABA_CHECK(HasProblem(Problems, "unknown_voice"));
 }
 
 DABDABA_TEST(Appearance, MockupSkinTonesRunEvenlyLightToDark)

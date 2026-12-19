@@ -1,0 +1,128 @@
+[
+  {
+    "Name": "lullaby_present",
+    "Id": "lullaby_present",
+    "DisplayName": "Dadi's humming",
+    "EraLook": "",
+    "Instruments": "Unaccompanied voice",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_Lullaby_Present.SW_Lullaby_Present"
+  },
+  {
+    "Name": "lullaby_maurya",
+    "Id": "lullaby_maurya",
+    "DisplayName": "Kalinga, 261 BCE",
+    "EraLook": "era_maurya",
+    "Instruments": "Bamboo flute and clay pot drum",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_maurya.SW_lullaby_maurya"
+  },
+  {
+    "Name": "lullaby_chola",
+    "Id": "lullaby_chola",
+    "DisplayName": "The Chola fleet, 1025",
+    "EraLook": "era_chola",
+    "Instruments": "Yazh harp and conch",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_chola.SW_lullaby_chola"
+  },
+  {
+    "Name": "lullaby_tarain",
+    "Id": "lullaby_tarain",
+    "DisplayName": "Tarain, 1191",
+    "EraLook": "era_tarain",
+    "Instruments": "Ravanahatha and dhol",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_tarain.SW_lullaby_tarain"
+  },
+  {
+    "Name": "lullaby_panipat",
+    "Id": "lullaby_panipat",
+    "DisplayName": "Panipat, 1526",
+    "EraLook": "era_panipat",
+    "Instruments": "Rubab and frame drum",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_panipat.SW_lullaby_panipat"
+  },
+  {
+    "Name": "lullaby_mewar",
+    "Id": "lullaby_mewar",
+    "DisplayName": "Haldighati, 1576",
+    "EraLook": "era_haldighati",
+    "Instruments": "Morchang and algoza",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_mewar.SW_lullaby_mewar"
+  },
+  {
+    "Name": "lullaby_sahyadri",
+    "Id": "lullaby_sahyadri",
+    "DisplayName": "Sinhagad, 1670",
+    "EraLook": "era_sinhagad",
+    "Instruments": "Tuntune and dimdi",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_sahyadri.SW_lullaby_sahyadri"
+  },
+  {
+    "Name": "lullaby_assam",
+    "Id": "lullaby_assam",
+    "DisplayName": "Saraighat, 1671",
+    "EraLook": "era_saraighat",
+    "Instruments": "Pepa and dotara",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_assam.SW_lullaby_assam"
+  },
+  {
+    "Name": "lullaby_bengal",
+    "Id": "lullaby_bengal",
+    "DisplayName": "Plassey, 1757",
+    "EraLook": "era_plassey",
+    "Instruments": "Esraj and khol",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_bengal.SW_lullaby_bengal"
+  },
+  {
+    "Name": "lullaby_mysore",
+    "Id": "lullaby_mysore",
+    "DisplayName": "Seringapatam, 1799",
+    "EraLook": "era_seringapatam",
+    "Instruments": "Veena and ghatam",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_mysore.SW_lullaby_mysore"
+  },
+  {
+    "Name": "lullaby_bundelkhand",
+    "Id": "lullaby_bundelkhand",
+    "DisplayName": "Jhansi, 1858",
+    "EraLook": "era_jhansi",
+    "Instruments": "Sarangi and nagara",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_bundelkhand.SW_lullaby_bundelkhand"
+  },
+  {
+    "Name": "lullaby_dandi",
+    "Id": "lullaby_dandi",
+    "DisplayName": "Dandi, 1930",
+    "EraLook": "era_dandi",
+    "Instruments": "Voices and hand claps only",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_dandi.SW_lullaby_dandi"
+  },
+  {
+    "Name": "lullaby_radio",
+    "Id": "lullaby_radio",
+    "DisplayName": "Bombay, 1942",
+    "EraLook": "era_bombay_1942",
+    "Instruments": "Harmonium through a radio speaker",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_radio.SW_lullaby_radio"
+  },
+  {
+    "Name": "lullaby_hills",
+    "Id": "lullaby_hills",
+    "DisplayName": "Kohima and Moirang, 1944",
+    "EraLook": "era_kohima",
+    "Instruments": "Harmonica and flute",
+    "TempoBpm": 66,
+    "Sound": "/Game/Audio/Story/Lullaby/SW_lullaby_hills.SW_lullaby_hills"
+  }
+]

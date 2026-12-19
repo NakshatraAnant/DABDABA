@@ -108,7 +108,7 @@
       "level": "/Game/Maps/History/QuitIndia1942/QuitIndia1942",
       "ending_level": "/Game/Maps/History/QuitIndia1942/QuitIndia1942_Today",
       "script_doc": "docs/history/quit_india_secret_radio.md",
-      "summary": "A fictional volunteer helps the underground Congress Radio of Bombay keep broadcasting after the Quit India arrests: gather and smuggle transmitter parts past police checks, keep the broadcast schedule, move the station ahead of police direction-finding, and witness the raid of 12 November 1942. No player violence.",
+      "summary": "Play Kamla, twelve years old, who carries parts and messages for the secret Congress Radio in Bombay. Nobody looks twice at a child with a tiffin box. Non-violent throughout; she watches the raid from a roof across the lane.",
       "sides": [
         {
           "id": "radio_volunteers",
@@ -161,8 +161,8 @@
       ],
       "characters": [
         {
-          "id": "volunteer",
-          "name": "The volunteer (player)",
+          "id": "kamla",
+          "name": "Kamla, aged twelve (player)",
           "kind": "fictional",
           "depiction": "shown",
           "playable": true,
@@ -275,6 +275,14 @@
         {
           "id": "narrator",
           "name": "Narrator",
+          "kind": "fictional",
+          "depiction": "voice_only",
+          "playable": false,
+          "combatant": false
+        },
+        {
+          "id": "dadi",
+          "name": "Kamla Dadi",
           "kind": "fictional",
           "depiction": "voice_only",
           "playable": false,
@@ -458,8 +466,8 @@
         {
           "id": "o15_witness_raid",
           "kind": "witness",
-          "title": "Witness the raid",
-          "title_hi": "छापा देखें",
+          "title": "Witness the raid from the roof across the lane",
+          "title_hi": "गली के पार वाली छत से छापा देखो",
           "target": "scene_raid",
           "target_kind": "location",
           "count": 1,
@@ -544,6 +552,7 @@
         {
           "side": "radio_volunteers",
           "clothing": [
+            "period_school_frock_1942",
             "cos_period_1942_khadi_kurta",
             "cos_period_1942_khadi_saree"
           ],
@@ -796,6 +805,15 @@
       },
       "dialogue": [
         {
+          "id": "d42",
+          "objective": "o01_reach_maidan",
+          "speaker": "dadi",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "I was twelve. I never told anyone this, not even your father. Sit. This is my page.",
+          "hi": "मैं बारह साल की थी। यह मैंने किसी को नहीं बताया, तेरे पिता को भी नहीं। बैठ। यह मेरा पन्ना है।"
+        },
+        {
           "id": "d01",
           "objective": "o01_reach_maidan",
           "speaker": "narrator",
@@ -810,8 +828,8 @@
           "speaker": "madhav",
           "language": "Hindustani",
           "attested": false,
-          "en": "Stay close. Half of Bombay is here tonight, and so is the CID.",
-          "hi": "पास रहो। आज रात आधा बंबई यहाँ है, और सीआईडी भी।"
+          "en": "Kamla! Does your mother know you are here? Then stay close. Half of Bombay is here tonight, and so is the CID.",
+          "hi": "कमला! तुम्हारी माँ को पता है तुम यहाँ हो? तो पास रहो। आज रात आधा बंबई यहाँ है, और सीआईडी भी।"
         },
         {
           "id": "d03",
@@ -864,17 +882,17 @@
           "speaker": "madhav",
           "language": "Hindustani",
           "attested": false,
-          "en": "Some people want to build a radio. A secret one. Are you with us?",
-          "hi": "कुछ लोग एक रेडियो बनाना चाहते हैं। एक गुप्त रेडियो। क्या तुम हमारे साथ हो?"
+          "en": "Some people are building a radio. A secret one. They need someone nobody looks at twice.",
+          "hi": "कुछ लोग एक रेडियो बना रहे हैं। एक गुप्त रेडियो। उन्हें कोई ऐसा चाहिए जिस पर कोई दूसरी नज़र न डाले।"
         },
         {
           "id": "d09",
           "objective": "o04_speak_madhav",
-          "speaker": "volunteer",
+          "speaker": "kamla",
           "language": "Hindustani",
           "attested": false,
-          "en": "I'm with you. No violence.",
-          "hi": "मैं साथ हूँ। कोई हिंसा नहीं।"
+          "en": "Nobody looks at me once. I'll carry. But no hitting anyone. My mother walked to Dandi and she never did.",
+          "hi": "मुझ पर तो कोई पहली नज़र भी नहीं डालता। मैं ले जाऊँगी। पर किसी को मारेंगे नहीं। मेरी माँ दांडी तक चली थीं, उन्होंने कभी नहीं मारा।"
         },
         {
           "id": "d10",
@@ -904,6 +922,15 @@
           "hi": "रेडियो के पुर्ज़े? इस महीने सबको रेडियो के पुर्ज़े चाहिए। ले जाओ, और तुम यहाँ कभी आए ही नहीं।"
         },
         {
+          "id": "d43",
+          "objective": "o05_gather_parts",
+          "speaker": "kamla",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "Valves, crystal, coil, microphone. Valves, crystal, coil, microphone. Like a skipping song.",
+          "hi": "वाल्व, क्रिस्टल, कॉइल, माइक्रोफ़ोन। वाल्व, क्रिस्टल, कॉइल, माइक्रोफ़ोन। जैसे रस्सी कूदने का गाना।"
+        },
+        {
           "id": "d13",
           "objective": "o06_carry_past_checks",
           "speaker": "constable",
@@ -915,7 +942,7 @@
         {
           "id": "d14",
           "objective": "o06_carry_past_checks",
-          "speaker": "volunteer",
+          "speaker": "kamla",
           "language": "Marathi",
           "attested": false,
           "en": "Lunch for my father at the mill, havaldar-ji.",
@@ -936,8 +963,8 @@
           "speaker": "constable",
           "language": "Marathi",
           "attested": false,
-          "en": "Valves? In a tiffin? Come with me to the chowki.",
-          "hi": "वाल्व? टिफ़िन में? चलो मेरे साथ चौकी।"
+          "en": "Valves? In a tiffin? Give me that. Go home, girl, before I tell your father.",
+          "hi": "वाल्व? टिफ़िन में? इधर दो। घर जाओ, बच्ची, इससे पहले कि मैं तुम्हारे पिताजी को बताऊँ।"
         },
         {
           "id": "d17",
@@ -945,8 +972,8 @@
           "speaker": "printer",
           "language": "English",
           "attested": false,
-          "en": "Set the valves here. Gently. If the coil is wound wrong, nobody will hear us.",
-          "hi": "वाल्व यहाँ लगाओ। आराम से। अगर कॉइल ग़लत लपेटी गई, तो हमारी आवाज़ किसी तक नहीं पहुँचेगी।"
+          "en": "Small fingers. Good. Set the valves here. Gently. If the coil is wound wrong, nobody will hear us.",
+          "hi": "छोटी उँगलियाँ। बढ़िया। वाल्व यहाँ लगाओ। आराम से। अगर कॉइल ग़लत लपेटी गई, तो हमारी आवाज़ किसी तक नहीं पहुँचेगी।"
         },
         {
           "id": "d18",
@@ -974,6 +1001,24 @@
           "attested": false,
           "en": "Most accounts date the first broadcast to mid-August 1942. For three months the voice came back.",
           "hi": "अधिकतर विवरण पहले प्रसारण को अगस्त 1942 के मध्य में रखते हैं। तीन महीने तक यह आवाज़ लौटती रही।"
+        },
+        {
+          "id": "d44",
+          "objective": "o08_first_broadcast",
+          "speaker": "kamla",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "Is it going out? Can they hear us in Poona? In Delhi?",
+          "hi": "क्या आवाज़ जा रही है? पूना में सुनाई देता है? दिल्ली में?"
+        },
+        {
+          "id": "d45",
+          "objective": "o08_first_broadcast",
+          "speaker": "printer",
+          "language": "English",
+          "attested": false,
+          "en": "Nobody can tell us that. That is what makes it brave.",
+          "hi": "यह हमें कोई नहीं बता सकता। इसीलिए तो यह हिम्मत का काम है।"
         },
         {
           "id": "d21",
@@ -1084,6 +1129,15 @@
           "hi": "आख़िरी बुलेटिन, फिर वंदे मातरम्।"
         },
         {
+          "id": "d46",
+          "objective": "o15_witness_raid",
+          "speaker": "madhav",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "Kamla, now. Go to the roof across the lane. You watch, and whatever happens, you do not come down.",
+          "hi": "कमला, अब जाओ। गली के पार वाली छत पर। तुम देखोगी, और चाहे कुछ भी हो, नीचे नहीं आओगी।"
+        },
+        {
           "id": "d33",
           "objective": "o15_witness_raid",
           "speaker": "lookout",
@@ -1129,6 +1183,15 @@
           "hi": "विवरणों के अनुसार पुलिस को स्टेशन का पता तब चला जब गिरफ़्तार एक तकनीशियन ने उन्हें जानकारी दी।"
         },
         {
+          "id": "d47",
+          "objective": "o15_witness_raid",
+          "speaker": "kamla",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "The song is still playing. They are taking them down the stairs, and the song is still playing.",
+          "hi": "गाना अब भी बज रहा है। वे उन्हें सीढ़ियों से नीचे ले जा रहे हैं, और गाना अब भी बज रहा है।"
+        },
+        {
           "id": "d38",
           "objective": "o16_maidan_today",
           "speaker": "narrator",
@@ -1156,6 +1219,25 @@
           "hi": "मिशन पूरा। जानिए असल में क्या हुआ था, फिर वहीं लौटिए जहाँ से आपने शुरू किया था।"
         },
         {
+          "id": "d48",
+          "objective": "o16_maidan_today",
+          "speaker": "dadi",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "I kept one thing. The spare microphone, the one that never worked. It is in the trunk. Now you know what I saw.",
+          "hi": "मैंने एक चीज़ रख ली थी। फ़ालतू माइक्रोफ़ोन, जो कभी चला ही नहीं। वह संदूक में है। अब तू जानता है मैंने क्या देखा।",
+          "hi_f": "मैंने एक चीज़ रख ली थी। फ़ालतू माइक्रोफ़ोन, जो कभी चला ही नहीं। वह संदूक में है। अब तू जानती है मैंने क्या देखा।"
+        },
+        {
+          "id": "d49",
+          "objective": "o16_maidan_today",
+          "speaker": "narrator",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "Kamla and Madhav are fictional. The radio, its wavelength and the people who were tried for it are not.",
+          "hi": "कमला और माधव काल्पनिक हैं। रेडियो, उसकी तरंग और जिन लोगों पर मुक़दमा चला, वे काल्पनिक नहीं।"
+        },
+        {
           "id": "d41",
           "objective": "o10_escort_recording",
           "speaker": "narrator",
@@ -1164,12 +1246,34 @@
           "en": "The courier was taken in and the recording is lost. The station goes on without it.",
           "hi": "संदेशवाहक पकड़ा गया और रिकॉर्डिंग खो गई। स्टेशन इसके बिना चलता रहेगा।"
         }
+      ],
+      "ancestor": "kamla",
+      "present_objectives": [
+        "o16_maidan_today"
+      ],
+      "unarmed_objectives": [
+        "o01_reach_maidan",
+        "o02_witness_resolution",
+        "o03_witness_arrests",
+        "o04_speak_madhav",
+        "o05_gather_parts",
+        "o06_carry_past_checks",
+        "o07_assemble",
+        "o08_first_broadcast",
+        "o09_keep_schedule",
+        "o10_escort_recording",
+        "o11_dismantle",
+        "o12_move_station",
+        "o13_broadcast_new",
+        "o14_last_broadcast",
+        "o15_witness_raid",
+        "o16_maidan_today"
       ]
     },
     {
       "id": "flagship_01_kalinga",
       "name": "Kalinga",
-      "status": "outline",
+      "status": "full",
       "flagship": true,
       "flagship_number": 1,
       "place_ids": [
@@ -1179,13 +1283,13 @@
       "year": -261,
       "date_label": "c. 261 BCE",
       "mission_type": "battle",
-      "max_players": 8,
+      "max_players": 4,
       "duration_minutes": {
         "min": 30,
         "max": 45
       },
       "level": "/Game/Maps/History/Kalinga/Kalinga",
-      "summary": "Fight in the Kalinga war on either side, then walk the field after the battle and see the toll that Ashoka's own edict records. Ends at the Dhauli edicts.",
+      "summary": "Play Vasu, a scribe in the Mauryan army, in the battle for Kalinga. Then walk the field with no weapon and write down what you see. Opens and ends at Dhauli today.",
       "sides": [
         {
           "id": "maurya",
@@ -1224,9 +1328,99 @@
           "depiction": "shown",
           "playable": false,
           "combatant": false
+        },
+        {
+          "id": "vasu",
+          "name": "Vasu, army scribe (player)",
+          "kind": "fictional",
+          "depiction": "shown",
+          "playable": true,
+          "combatant": true
+        },
+        {
+          "id": "hero",
+          "name": "You, at Dhauli today",
+          "kind": "fictional",
+          "depiction": "shown",
+          "playable": false,
+          "combatant": false
+        },
+        {
+          "id": "dadi",
+          "name": "Kamla Dadi",
+          "kind": "fictional",
+          "depiction": "voice_only",
+          "playable": false,
+          "combatant": false
+        },
+        {
+          "id": "gulma",
+          "name": "Commander of the company",
+          "kind": "fictional",
+          "depiction": "shown",
+          "playable": false,
+          "combatant": true
+        },
+        {
+          "id": "naga",
+          "name": "Naga, spearman",
+          "kind": "fictional",
+          "depiction": "shown",
+          "playable": false,
+          "combatant": true
+        },
+        {
+          "id": "kalinga_captain",
+          "name": "Captain of the Kalinga line (composite)",
+          "kind": "fictional",
+          "depiction": "shown",
+          "playable": false,
+          "combatant": true
+        },
+        {
+          "id": "kalinga_woman",
+          "name": "A woman of Kalinga",
+          "kind": "fictional",
+          "depiction": "shown",
+          "playable": false,
+          "combatant": false
+        },
+        {
+          "id": "edict",
+          "name": "Rock Edict XIII (read aloud)",
+          "kind": "historical",
+          "depiction": "voice_only",
+          "playable": false,
+          "combatant": false
+        },
+        {
+          "id": "guide",
+          "name": "Heritage guide at Dhauli today",
+          "kind": "fictional",
+          "depiction": "shown",
+          "playable": false,
+          "combatant": false
+        },
+        {
+          "id": "narrator",
+          "name": "Narrator",
+          "kind": "fictional",
+          "depiction": "voice_only",
+          "playable": false,
+          "combatant": false
         }
       ],
       "objectives": [
+        {
+          "id": "k0_dhauli_morning",
+          "kind": "reach",
+          "title": "Dhauli today: stand by the rock",
+          "target": "pt_dhauli_rock",
+          "target_kind": "location",
+          "count": 1,
+          "requires": [],
+          "title_hi": "आज का धौली: चट्टान के पास खड़े हो"
+        },
         {
           "id": "k1_muster",
           "kind": "reach",
@@ -1234,7 +1428,10 @@
           "target": "pt_muster",
           "target_kind": "location",
           "count": 1,
-          "requires": []
+          "requires": [
+            "k0_dhauli_morning"
+          ],
+          "title_hi": "दया नदी के मैदान में अपनी टुकड़ी से मिलो"
         },
         {
           "id": "k2_hold_line",
@@ -1246,7 +1443,8 @@
           "duration_s": 240,
           "requires": [
             "k1_muster"
-          ]
+          ],
+          "title_hi": "पैदल सेना की क़तार थामे रखो"
         },
         {
           "id": "k3_defeat_wing",
@@ -1257,7 +1455,8 @@
           "count": 40,
           "requires": [
             "k2_hold_line"
-          ]
+          ],
+          "title_hi": "सामने की सेना का पहलू तोड़ो"
         },
         {
           "id": "k4_escort_wounded",
@@ -1269,7 +1468,8 @@
           "requires": [
             "k2_hold_line"
           ],
-          "optional": true
+          "optional": true,
+          "title_hi": "घायल साथियों को शिविर तक पहुँचाओ"
         },
         {
           "id": "k5_aftermath",
@@ -1281,7 +1481,8 @@
           "duration_s": 120,
           "requires": [
             "k3_defeat_wing"
-          ]
+          ],
+          "title_hi": "युद्ध के बाद मैदान में चलो"
         },
         {
           "id": "k6_dhauli_today",
@@ -1293,7 +1494,8 @@
           "requires": [
             "k5_aftermath"
           ],
-          "final": true
+          "final": true,
+          "title_hi": "आज का धौली: शिलालेख पढ़ो"
         }
       ],
       "checkpoints": [
@@ -1314,7 +1516,8 @@
         {
           "id": "f_line_broken",
           "trigger": "defend_point_lost",
-          "consequence": "restart_checkpoint"
+          "consequence": "restart_checkpoint",
+          "line": "k25"
         }
       ],
       "loadouts": [
@@ -1470,7 +1673,252 @@
         "points_per_optional": 10,
         "penalty_per_restart": 5,
         "penalty_per_detection": 0
-      }
+      },
+      "script_doc": "docs/story/ch_kalinga.md",
+      "dialogue": [
+        {
+          "id": "k01",
+          "objective": "k0_dhauli_morning",
+          "speaker": "hero",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "Dhauli. A white rock elephant, stepping out of the stone. The Bahi says: start here.",
+          "hi": "धौली। चट्टान से बाहर निकलता पत्थर का हाथी। बही कहती है: यहीं से शुरू करो।"
+        },
+        {
+          "id": "k02",
+          "objective": "k0_dhauli_morning",
+          "speaker": "dadi",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "Read it aloud, child. A page that is only looked at stays asleep.",
+          "hi": "ज़ोर से पढ़, बच्चे। जिस पन्ने को सिर्फ़ देखा जाए, वह सोया रहता है।"
+        },
+        {
+          "id": "k03",
+          "objective": "k0_dhauli_morning",
+          "speaker": "hero",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "I am Vasu, who counts grain and men for the king's army.",
+          "hi": "मैं वसु हूँ, जो राजा की सेना का अनाज और आदमी गिनता है।",
+          "hi_f": "मैं वसु हूँ, जो राजा की सेना का अनाज और आदमी गिनती है।"
+        },
+        {
+          "id": "k04",
+          "objective": "k1_muster",
+          "speaker": "narrator",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "About 261 BCE, by the river Daya. The army of the emperor Ashoka has come to take Kalinga.",
+          "hi": "लगभग 261 ईसा पूर्व, दया नदी के किनारे। सम्राट अशोक की सेना कलिंग को जीतने आई है।"
+        },
+        {
+          "id": "k05",
+          "objective": "k1_muster",
+          "speaker": "gulma",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "Scribe! Put down the reed. Today we are short of shields, not of letters.",
+          "hi": "लेखक! क़लम रख दो। आज ढालें कम हैं, अक्षर नहीं।",
+          "hi_f": "लेखिका! क़लम रख दो। आज ढालें कम हैं, अक्षर नहीं।"
+        },
+        {
+          "id": "k06",
+          "objective": "k1_muster",
+          "speaker": "vasu",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "I have written every man in this line. I know who has children.",
+          "hi": "मैंने इस क़तार के हर आदमी का नाम लिखा है। जानता हूँ किसके बच्चे हैं।",
+          "hi_f": "मैंने इस क़तार के हर आदमी का नाम लिखा है। जानती हूँ किसके बच्चे हैं।"
+        },
+        {
+          "id": "k07",
+          "objective": "k1_muster",
+          "speaker": "naga",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "Then write me last, friend. I want to be the one who comes back to check your spelling.",
+          "hi": "तो मेरा नाम सबसे आख़िर में लिखना, दोस्त। मैं लौटकर तुम्हारी वर्तनी जाँचना चाहता हूँ।"
+        },
+        {
+          "id": "k08",
+          "objective": "k2_hold_line",
+          "speaker": "gulma",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "Shields together! They are not a mob. Look at that line. They have drilled as long as we have.",
+          "hi": "ढालें मिलाओ! वे भीड़ नहीं हैं। वह क़तार देखो। उन्होंने भी उतना ही अभ्यास किया है जितना हमने।"
+        },
+        {
+          "id": "k09",
+          "objective": "k2_hold_line",
+          "speaker": "kalinga_captain",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "Kalinga! This far, and not one step more!",
+          "hi": "कलिंग! यहाँ तक, और एक क़दम भी आगे नहीं!"
+        },
+        {
+          "id": "k10",
+          "objective": "k2_hold_line",
+          "speaker": "vasu",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "They shout the name of their home. We shout the name of a king.",
+          "hi": "वे अपने घर का नाम पुकारते हैं। हम एक राजा का।"
+        },
+        {
+          "id": "k11",
+          "objective": "k3_defeat_wing",
+          "speaker": "gulma",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "Their flank is open by the river bank. Soldiers only! Any man who throws down his spear is not your enemy.",
+          "hi": "नदी के किनारे उनका पहलू खुला है। केवल सैनिक! जो भाला फेंक दे, वह तुम्हारा शत्रु नहीं।"
+        },
+        {
+          "id": "k12",
+          "objective": "k3_defeat_wing",
+          "speaker": "naga",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "Vasu! Left! I have you.",
+          "hi": "वसु! बाईं ओर! मैं साथ हूँ।"
+        },
+        {
+          "id": "k13",
+          "objective": "k4_escort_wounded",
+          "speaker": "vasu",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "Lean on me. You are on my list. I do not strike out names while they are breathing.",
+          "hi": "मेरा सहारा लो। तुम मेरी सूची में हो। जो साँस ले रहा हो, उसका नाम मैं नहीं काटता।",
+          "hi_f": "मेरा सहारा लो। तुम मेरी सूची में हो। जो साँस ले रहा हो, उसका नाम मैं नहीं काटती।"
+        },
+        {
+          "id": "k14",
+          "objective": "k5_aftermath",
+          "speaker": "narrator",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "The fighting is over. You carry no weapon now. There is nothing here to win.",
+          "hi": "लड़ाई ख़त्म हो चुकी है। अब आपके हाथ में कोई हथियार नहीं। यहाँ जीतने को कुछ नहीं है।"
+        },
+        {
+          "id": "k15",
+          "objective": "k5_aftermath",
+          "speaker": "vasu",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "Naga. I have written you last, as you asked.",
+          "hi": "नाग। जैसा तुमने कहा था, तुम्हारा नाम सबसे आख़िर में लिखा है।"
+        },
+        {
+          "id": "k16",
+          "objective": "k5_aftermath",
+          "speaker": "kalinga_woman",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "You with the reed. Are you counting them for your king?",
+          "hi": "तुम, क़लम वाले। अपने राजा के लिए गिन रहे हो?",
+          "hi_f": "तुम, क़लम वाली। अपने राजा के लिए गिन रही हो?"
+        },
+        {
+          "id": "k17",
+          "objective": "k5_aftermath",
+          "speaker": "vasu",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "I was. Tell me his name. I will write it for you instead.",
+          "hi": "गिन रहा था। इनका नाम बताइए। अब आपके लिए लिखूँगा।",
+          "hi_f": "गिन रही थी। इनका नाम बताइए। अब आपके लिए लिखूँगी।"
+        },
+        {
+          "id": "k18",
+          "objective": "k5_aftermath",
+          "speaker": "narrator",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "Ashoka's own Rock Edict XIII says a hundred and fifty thousand people were carried away, a hundred thousand were killed, and many times that number died.",
+          "hi": "अशोक का अपना तेरहवाँ शिलालेख कहता है: डेढ़ लाख लोग बंदी बनाकर ले जाए गए, एक लाख मारे गए, और उससे कई गुना मरे।"
+        },
+        {
+          "id": "k19",
+          "objective": "k5_aftermath",
+          "speaker": "edict",
+          "language": "Magadhi Prakrit",
+          "attested": true,
+          "en": "On conquering Kalinga, the Beloved of the Gods felt remorse.",
+          "hi": "कलिंग को जीतकर देवानांप्रिय को पश्चाताप हुआ।"
+        },
+        {
+          "id": "k20",
+          "objective": "k5_aftermath",
+          "speaker": "vasu",
+          "language": "Magadhi Prakrit",
+          "attested": false,
+          "en": "A king may be sorry on stone. Who will be sorry in small letters, for one man at a time? What we saw, we wrote.",
+          "hi": "राजा पत्थर पर पछता सकता है। पर छोटे अक्षरों में, एक-एक आदमी के लिए, कौन पछताएगा? जो देखा, वह लिखा।"
+        },
+        {
+          "id": "k21",
+          "objective": "k6_dhauli_today",
+          "speaker": "hero",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "The same river. Children are flying kites on that field.",
+          "hi": "वही नदी। उस मैदान में बच्चे पतंग उड़ा रहे हैं।"
+        },
+        {
+          "id": "k22",
+          "objective": "k6_dhauli_today",
+          "speaker": "guide",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "People look here for Edict XIII, the one with the remorse. It is not on this rock. Here, in Kalinga itself, he left it out.",
+          "hi": "लोग यहाँ तेरहवाँ शिलालेख ढूँढते हैं, पछतावे वाला। वह इस चट्टान पर नहीं है। यहाँ, कलिंग में ही, उन्होंने उसे छोड़ दिया।"
+        },
+        {
+          "id": "k23",
+          "objective": "k6_dhauli_today",
+          "speaker": "hero",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "So the only place it was written down for Kalinga was a scribe's page.",
+          "hi": "तो कलिंग के लिए यह बात सिर्फ़ एक लेखक के पन्ने पर लिखी गई।",
+          "hi_f": "तो कलिंग के लिए यह बात सिर्फ़ एक लेखिका के पन्ने पर लिखी गई।"
+        },
+        {
+          "id": "k24",
+          "objective": "k6_dhauli_today",
+          "speaker": "narrator",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "Vasu and the register are fictional. The battle, the edict and its silence at Dhauli are not.",
+          "hi": "वसु और यह बही काल्पनिक हैं। युद्ध, शिलालेख और धौली में उसकी चुप्पी काल्पनिक नहीं।"
+        },
+        {
+          "id": "k25",
+          "objective": "k2_hold_line",
+          "speaker": "narrator",
+          "language": "Hindustani",
+          "attested": false,
+          "en": "The line broke. It held, as far as we know. Return to the checkpoint.",
+          "hi": "क़तार टूट गई। जहाँ तक हम जानते हैं, वह टिकी रही थी। चेकपॉइंट पर लौटें।"
+        }
+      ],
+      "present_objectives": [
+        "k0_dhauli_morning",
+        "k6_dhauli_today"
+      ],
+      "unarmed_objectives": [
+        "k0_dhauli_morning",
+        "k5_aftermath",
+        "k6_dhauli_today"
+      ],
+      "ancestor": "vasu"
     },
     {
       "id": "flagship_02_chola_fleet",

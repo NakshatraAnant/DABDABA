@@ -398,7 +398,7 @@ describe('Edgegap session start', () => {
 	const req = { mission_id: mission, return: { server_id: 'mumbai-1', x: 0, y: 0, z: 0, yaw: 0 } };
 	const withEnv = (env: Record<string, string>, f: () => void) => {
 		const old = h.env;
-		h.env = env;
+		h.env = { DABDABA_ALLOW_UNREVIEWED_STORY: 'on', ...env };
 		try {
 			f();
 		} finally {

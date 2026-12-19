@@ -2,19 +2,26 @@
 // Validates data/tables and writes:
 //   Game/Content/Data/Generated/<TableId>.json   (Unreal DataTable JSON)
 //   Server/nakama/src/generated/data.ts          (backend copy of the same numbers)
-// Usage: node build.mjs [--check]   (--check validates and verifies generated files are up to date, writes nothing)
+//   Game/Content/Localization/StringTables/<language>/DabdabaStory.csv   (subtitles, story titles and Bahi pages)
+//   docs/story/*.md                              (the full scripts, readable)
+// Usage: node build.mjs [--check] [--release]   (--check validates and verifies generated files are up to date,
+// writes nothing; --release also refuses while a playable history chapter is missing its reviews)
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TABLES } from './tables.mjs';
 import { flattenRow } from './flatten.mjs';
+import { storyDocs } from './story_docs.mjs';
+import { storyStrings } from './story_strings.mjs';
 import { validate } from './validate.mjs';
+import { chapterHash, isApproved, unapprovedChapters } from './validate_campaign.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(here, '..', '..');
 const TABLE_DIR = path.join(ROOT, 'data', 'tables');
 const UE_OUT = path.join(ROOT, 'Game', 'Content', 'Data', 'Generated');
+const STRINGS_OUT = path.join(ROOT, 'Game', 'Content', 'Localization', 'StringTables');
 const TS_OUT = path.join(ROOT, 'Server', 'nakama', 'src', 'generated', 'data.ts');
 
 export function loadSources(tableDir = TABLE_DIR) {
@@ -27,6 +34,9 @@ export function loadSources(tableDir = TABLE_DIR) {
   }
   return sources;
 }
+
+/** Scripts and page texts: the backend only needs their ids, which campaign.json holds. */
+const CLIENT_ONLY = new Set(['campaign.json', 'campaign_dialogue.json', 'campaign_reviews.json', 'bahi_pages.json']);
 
 const pick = (obj, dotted) => (dotted ? dotted.split('.').reduce((o, k) => (o ? o[k] : undefined), obj) : obj);
 
@@ -45,12 +55,22 @@ export function generate(sources) {
       skipped.push(t.id);
       continue;
     }
-    ue[`${t.id}.json`] = JSON.stringify(rows.map((r) => flattenRow(r, t.key)), null, 2) + '\n';
+    ue[`${t.id}.json`] = JSON.stringify(rows.map((r) => flattenRow(t.drop ? Object.fromEntries(Object.entries(r).filter(([k]) => !t.drop.includes(k))) : r, t.key)), null, 2) + '\n';
   }
   const backend = {};
   for (const [file, data] of Object.entries(sources)) {
     if (file.startsWith('..')) continue; // the history dataset is not needed by the economy backend
+    if (CLIENT_ONLY.has(file)) continue;
     backend[file.replace(/\.json$/, '')] = data;
+  }
+  if (sources['campaign.json']) {
+    const reviews = new Map(sources['campaign_reviews.json'].reviews.map((r) => [r.id, r]));
+    backend.campaign = {
+      ...sources['campaign.json'],
+      ancestors: undefined,
+      lullabies: undefined,
+      missions: sources['campaign.json'].missions.map((m) => (m.kind === 'history' ? { ...m, approved: isApproved(reviews.get(m.id), chapterHash(sources, m.id)) } : m)),
+    };
   }
   const history = sources['../india_history_places.json'];
   const ts =
@@ -82,6 +102,13 @@ function main() {
     for (const e of errors) console.error(`  - ${e}`);
     process.exit(1);
   }
+  if (process.argv.includes('--release')) {
+    const open = sources['campaign.json'] ? unapprovedChapters(sources) : [];
+    if (open.length) {
+      console.error(`Not ready to ship: these history chapters still need their reviews (data/tables/campaign_reviews.json):\n  ${open.join('\n  ')}`);
+      process.exit(1);
+    }
+  }
   const { ue, ts, skipped } = generate(sources);
   if (skipped.length) console.log(`Not present yet (skipped): ${skipped.join(', ')}`);
 
@@ -97,6 +124,8 @@ function main() {
   };
   for (const [name, text] of Object.entries(ue)) write(path.join(UE_OUT, name), text);
   write(TS_OUT, ts);
+  for (const [name, text] of Object.entries(storyDocs(sources))) write(path.join(ROOT, 'docs', 'story', name), text);
+  for (const [language, text] of Object.entries(storyStrings(sources))) write(path.join(STRINGS_OUT, language, 'DabdabaStory.csv'), text);
 
   if (check && stale.length) {
     console.error(`Generated data is out of date; run node Tools/DataBuild/build.mjs:\n  ${stale.join('\n  ')}`);

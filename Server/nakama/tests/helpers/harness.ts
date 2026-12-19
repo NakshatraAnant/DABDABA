@@ -21,7 +21,7 @@ export class Harness {
 	nk: FakeNk;
 	db: Db;
 	now = Date.parse('2026-12-16T12:00:00+05:30');
-	env: Record<string, string> = { DABDABA_SESSION_ENCRYPTION_KEY: SESSION_KEY, DABDABA_HISTORY_LOCAL_SERVER: '127.0.0.1:7777', GOOGLE_PLAY_PACKAGE_NAME: PLAY_PACKAGE };
+	env: Record<string, string> = { DABDABA_SESSION_ENCRYPTION_KEY: SESSION_KEY, DABDABA_HISTORY_LOCAL_SERVER: '127.0.0.1:7777', GOOGLE_PLAY_PACKAGE_NAME: PLAY_PACKAGE, DABDABA_ALLOW_UNREVIEWED_STORY: 'on' };
 
 	constructor() {
 		this.pg = new SyncPg();
@@ -65,7 +65,7 @@ export class Harness {
 	}
 
 	/** A bootstrapped adult account with one character; level and reputation set directly. */
-	player(opts: { level?: number; server?: string; birthYear?: number; playtimeS?: number; street?: number; civic?: number; name?: string } = {}): { userId: string; charId: string } {
+	player(opts: { story?: boolean; level?: number; server?: string; birthYear?: number; playtimeS?: number; street?: number; civic?: number; name?: string } = {}): { userId: string; charId: string } {
 		const userId = randomUUID();
 		this.call('account_bootstrap', userId, {
 			birth_year: opts.birthYear ?? 1995,
@@ -77,7 +77,14 @@ export class Harness {
 		const charId = r.character.id as string;
 		this.pg.query('UPDATE characters SET level = $2, street_rep = $3, civic_rep = $4 WHERE id = $1', [charId, opts.level ?? 1, opts.street ?? 0, opts.civic ?? 0]);
 		this.pg.query('UPDATE account_profiles SET total_playtime_s = $2 WHERE user_id = $1', [userId, opts.playtimeS ?? 4 * 3600]);
+		// Most tests are about the online city, which the prologue opens. `story: true` starts at the first mission.
+		if (!opts.story) this.finishStory(userId, ['p5_brass_key', 'a1_2_tin_trunk', 'a1_5_first_page']);
 		return { userId, charId };
+	}
+
+	/** Marks missions as done without rewards (test setup only). */
+	finishStory(userId: string, missions: string[]): void {
+		for (const id of missions) this.pg.query("INSERT INTO campaign_progress (user_id, mission_id, status, started_ms, step_ms, completed_ms) VALUES ($1, $2, 'done', $3, $3, $3)", [userId, id, this.now]);
 	}
 
 	/** Puts Cash or bank money into a character from the mint (test setup only). */

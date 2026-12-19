@@ -1395,6 +1395,154 @@
       "min": 0,
       "max": 6,
       "default_value": 0
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "mark_crescent",
+      "kind": "mark_shape",
+      "index": 0,
+      "name": "Crescent"
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "mark_teardrop",
+      "kind": "mark_shape",
+      "index": 1,
+      "name": "Teardrop"
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "mark_seed",
+      "kind": "mark_shape",
+      "index": 2,
+      "name": "Seed"
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "mark_three_dots",
+      "kind": "mark_shape",
+      "index": 3,
+      "name": "Three dots"
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "mark_leaf",
+      "kind": "mark_shape",
+      "index": 4,
+      "name": "Leaf"
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "mark_site_temple",
+      "kind": "mark_site",
+      "index": 0,
+      "name": "Left temple",
+      "slot": "face",
+      "mark_u": 0.34,
+      "mark_v": 0.3,
+      "mark_size": 0.022
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "mark_site_cheek",
+      "kind": "mark_site",
+      "index": 1,
+      "name": "Right cheek",
+      "slot": "face",
+      "mark_u": 0.62,
+      "mark_v": 0.52,
+      "mark_size": 0.024
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "mark_site_jaw",
+      "kind": "mark_site",
+      "index": 2,
+      "name": "Left jaw",
+      "slot": "face",
+      "mark_u": 0.36,
+      "mark_v": 0.68,
+      "mark_size": 0.022
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "mark_site_neck",
+      "kind": "mark_site",
+      "index": 3,
+      "name": "Side of the neck",
+      "slot": "body",
+      "mark_u": 0.44,
+      "mark_v": 0.12,
+      "mark_size": 0.02
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "mark_site_collarbone",
+      "kind": "mark_site",
+      "index": 4,
+      "name": "Collarbone",
+      "slot": "body",
+      "mark_u": 0.47,
+      "mark_v": 0.17,
+      "mark_size": 0.024
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "mark_site_wrist",
+      "kind": "mark_site",
+      "index": 5,
+      "name": "Inside of the right wrist",
+      "slot": "body",
+      "mark_u": 0.81,
+      "mark_v": 0.46,
+      "mark_size": 0.02
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "voice_f1",
+      "kind": "voice",
+      "index": 0,
+      "name": "Voice 1: warm, low",
+      "slot": "feminine"
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "voice_f2",
+      "kind": "voice",
+      "index": 1,
+      "name": "Voice 2: bright, quick",
+      "slot": "feminine"
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "voice_m1",
+      "kind": "voice",
+      "index": 2,
+      "name": "Voice 3: calm, deep",
+      "slot": "masculine"
+    },
+    {
+      "asset": "",
+      "morphs": [],
+      "id": "voice_m2",
+      "kind": "voice",
+      "index": 3,
+      "name": "Voice 4: light, dry",
+      "slot": "masculine"
     }
   ]
 }

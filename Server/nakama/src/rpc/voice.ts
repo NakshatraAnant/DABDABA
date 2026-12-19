@@ -4,6 +4,7 @@ import { Call, clientRpc, isBanned, serverRpc } from '../handler';
 import { fail } from '../errors';
 import { Payload, reqId, reqUuid } from '../validate';
 import { requireProfile } from '../repo';
+import { requireOnlineCity } from './campaign';
 import { VoiceProvider, voiceProvider } from '../domain/voice';
 
 function provider(call: Call): VoiceProvider {
@@ -17,6 +18,7 @@ function join(call: Call, req: Payload): { [k: string]: unknown } {
 	const p = requireProfile(call.db, userId);
 	if (isBanned(call.db, userId, call.now)) fail('banned');
 	if (!p.verified_adult || p.age_blocked) fail('not_verified_adult');
+	requireOnlineCity(call.db, userId);
 	// A moderator's mute covers speech as well as text.
 	if (p.chat_muted_until_ms > call.now) fail('voice_muted');
 	const answer = provider(call).admit(userId, room, p.shadow_muted);

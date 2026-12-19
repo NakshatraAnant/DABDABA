@@ -1,0 +1,50 @@
+[
+  {
+    "Name": "prologue",
+    "Id": "prologue",
+    "Number": 0,
+    "Title": "Platform 1",
+    "TitleHi": "प्लेटफ़ॉर्म नंबर एक",
+    "Release": "launch"
+  },
+  {
+    "Name": "act1",
+    "Id": "act1",
+    "Number": 1,
+    "Title": "Kaagaz (Papers)",
+    "TitleHi": "काग़ज़",
+    "Release": "launch"
+  },
+  {
+    "Name": "act2",
+    "Id": "act2",
+    "Number": 2,
+    "Title": "Dabdaba (Clout)",
+    "TitleHi": "दबदबा",
+    "Release": "season_2"
+  },
+  {
+    "Name": "act3",
+    "Id": "act3",
+    "Number": 3,
+    "Title": "Bahi (The Register)",
+    "TitleHi": "बही",
+    "Release": "season_3"
+  },
+  {
+    "Name": "act4",
+    "Id": "act4",
+    "Number": 4,
+    "Title": "Do Shaakhen (Two Branches)",
+    "TitleHi": "दो शाखें",
+    "Release": "season_4"
+  },
+  {
+    "Name": "act5",
+    "Id": "act5",
+    "Number": 5,
+    "Title": "Azad Awaaz (Free Voice)",
+    "TitleHi": "आज़ाद आवाज़",
+    "Release": "season_5"
+  }
+]

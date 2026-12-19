@@ -1,0 +1,55 @@
+[
+  {
+    "Name": "ending_house_saved",
+    "Id": "ending_house_saved",
+    "Title": "The Reading Room",
+    "TitleHi": "वाचनालय",
+    "Choice": "copper_plate",
+    "Option": "refuse",
+    "RequiresFlags": [
+      "kalra_exposed",
+      "house_case_won"
+    ],
+    "Summary": "Kalra exposed, the plate in the City Museum, the house saved. It becomes a reading room for the lane, and you keep a room upstairs.",
+    "Cosmetics": [
+      "title_story_keeper",
+      "decor_story_reading_room"
+    ],
+    "ReputationCivic": 5,
+    "ReputationStreet": 0
+  },
+  {
+    "Name": "ending_name_cleared",
+    "Id": "ending_name_cleared",
+    "Title": "The Lane Remembers",
+    "TitleHi": "गली को याद है",
+    "Choice": "copper_plate",
+    "Option": "refuse",
+    "RequiresFlags": [
+      "kalra_exposed"
+    ],
+    "Summary": "Kalra exposed, the house lost. The family name is cleared, the Bahi is safe, and the lane remembers.",
+    "Cosmetics": [
+      "title_story_free_voice",
+      "decor_story_tin_trunk"
+    ],
+    "ReputationCivic": 5,
+    "ReputationStreet": 0
+  },
+  {
+    "Name": "ending_deal",
+    "Id": "ending_deal",
+    "Title": "The Blank Page",
+    "TitleHi": "ख़ाली पन्ना",
+    "Choice": "copper_plate",
+    "Option": "sell",
+    "RequiresFlags": [],
+    "Summary": "The deal with Kalra: the plate leaves India, and the last page of the Bahi stays blank until it is earned back in the online city's seasons.",
+    "Cosmetics": [
+      "title_story_blank_page",
+      "decor_story_empty_frame"
+    ],
+    "ReputationCivic": 0,
+    "ReputationStreet": 5
+  }
+]

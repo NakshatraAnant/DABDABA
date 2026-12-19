@@ -130,6 +130,11 @@ export function collectExport(db: Db, userId: string): { [k: string]: unknown } 
 		integrity: q('SELECT verdict, detail, checked_ms FROM integrity_checks WHERE user_id = $1', [userId]),
 		blocks: q('SELECT target_user_id, created_ms FROM blocks WHERE user_id = $1', [userId]),
 		history: q('SELECT mission_id, best_score, completed_ms FROM history_completions WHERE user_id = $1', [userId]),
+		story: q("SELECT mission_id, status, objectives::text AS objectives, started_ms, completed_ms FROM campaign_progress WHERE user_id = $1", [userId]),
+		story_flags: q('SELECT flag, created_ms FROM campaign_flags WHERE user_id = $1', [userId]),
+		story_choices: q('SELECT choice_id, option_id, created_ms FROM campaign_choices WHERE user_id = $1', [userId]),
+		story_hero: q('SELECT character_id, ending_id, ended_ms FROM campaign_heroes WHERE user_id = $1', [userId]),
+		bahi_own_page: q('SELECT entry_id, created_ms FROM bahi_own_page WHERE user_id = $1', [userId]),
 		data_requests: q('SELECT kind, status, requested_ms, scheduled_ms, completed_ms FROM data_requests WHERE user_id = $1', [userId]),
 	};
 }
@@ -185,6 +190,7 @@ export function eraseUser(db: Db, nk: nkruntime.Nakama, userId: string, now: num
 	db.exec('DELETE FROM consent_log WHERE user_id = $1', [userId]);
 	db.exec('DELETE FROM playtime_daily WHERE user_id = $1', [userId]);
 	db.exec('DELETE FROM blocks WHERE user_id = $1 OR target_user_id = $1', [userId]);
+	for (const table of ['campaign_heroes', 'campaign_progress', 'campaign_flags', 'campaign_choices', 'bahi_own_page']) db.exec(`DELETE FROM ${table} WHERE user_id = $1`, [userId]);
 	db.exec('DELETE FROM history_badges WHERE user_id = $1', [userId]);
 	db.exec('DELETE FROM guide_licences WHERE user_id = $1', [userId]);
 	db.exec('DELETE FROM guide_visits WHERE guide_user_id = $1 OR visitor_user_id = $1', [userId]);

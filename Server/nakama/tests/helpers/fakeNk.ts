@@ -14,6 +14,8 @@ export interface FakeNk extends nkruntime.Nakama {
 	pg: SyncPg;
 	notifications: Notification[];
 	banned: Set<string>;
+	/** Accepted friends by user id. */
+	friends: Map<string, string[]>;
 	deletedAccounts: string[];
 	httpHandler: (url: string, method: string, body?: string) => nkruntime.HttpResponse;
 	httpCalls: { url: string; method: string; body?: string }[];
@@ -26,6 +28,7 @@ export function fakeNk(pg: SyncPg): FakeNk {
 		pg,
 		notifications: [],
 		banned: new Set(),
+		friends: new Map(),
 		deletedAccounts: [],
 		httpCalls: [],
 		invalidTokens: new Set(),
@@ -41,6 +44,7 @@ export function fakeNk(pg: SyncPg): FakeNk {
 			nk.httpCalls.push({ url, method, body });
 			return nk.httpHandler(url, method, body);
 		},
+		friendsList: (userId) => ({ friends: (nk.friends.get(userId) || []).map((id) => ({ user: { userId: id }, state: 0 })) }),
 		uuidv4: () => randomUUID(),
 		jwtGenerate: (algorithm, _key, claims) => `${algorithm}.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.signed`,
 		notificationSend(userId, subject, content, code) {

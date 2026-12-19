@@ -281,6 +281,51 @@ export interface HistoryMission {
 	rewards: { kind: string; id: string; name: string }[];
 }
 
+export interface CampaignObjective {
+	id: string;
+	kind: string;
+	target: string;
+	count: number;
+	optional?: boolean;
+	checkpoint?: boolean;
+	min_seconds?: number;
+	/** Story flag set when this objective is finished. */
+	flag?: string;
+}
+
+export interface CampaignReputation {
+	civic: number;
+	street: number;
+}
+
+export interface CampaignMission {
+	id: string;
+	kind: 'present' | 'history';
+	act: string;
+	playable: boolean;
+	requires: string[];
+	objectives: CampaignObjective[];
+	unlocks: string[];
+	flags: string[];
+	cosmetics: string[];
+	reputation: CampaignReputation;
+	bahi_pages: string[];
+	history_mission?: string;
+	/** History chapters: two historians signed the current script, and the other checks are done. */
+	approved?: boolean;
+	/** The mission that ends the story. */
+	ending?: boolean;
+}
+
+export interface CampaignEnding {
+	id: string;
+	choice: string;
+	option: string;
+	requires_flags: string[];
+	cosmetics: string[];
+	reputation: CampaignReputation;
+}
+
 export interface HistoryPlace {
 	id: string;
 	name: string;
@@ -317,6 +362,12 @@ interface Shape {
 		characters: { max_per_account: number; name_min_length: number; name_max_length: number };
 		property: { base_garage_slots: number; room_rent_period_game_days: number; property_tax_percent_per_game_week: number };
 		licence: { serious_offences_for_suspension: number; suspension_game_days: number };
+	};
+	campaign: {
+		rules: { max_coop_players: number };
+		missions: CampaignMission[];
+		choices: { id: string; mission: string; permanent: boolean; options: { id: string }[] }[];
+		endings: CampaignEnding[];
 	};
 	history_missions: { period_cosmetics: { id: string; name: string; slot: string; era: string }[]; missions: HistoryMission[] };
 }

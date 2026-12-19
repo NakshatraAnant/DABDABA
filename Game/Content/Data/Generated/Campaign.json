@@ -1,0 +1,1118 @@
+[
+  {
+    "Name": "p1_platform_1",
+    "Number": 1,
+    "bPlayable": true,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "p1_platform_1",
+    "Kind": "present",
+    "Act": "prologue",
+    "Title": "Platform 1",
+    "TitleHi": "प्लेटफ़ॉर्म नंबर एक",
+    "Zone": "terminus_square",
+    "Requires": [],
+    "ObjectivesJson": "[{\"id\":\"p1_o1_arrive\",\"kind\":\"reach\",\"title\":\"Leave the train and find the platform phone\",\"title_hi\":\"ट्रेन से उतरो और प्लेटफ़ॉर्म का फ़ोन ढूँढो\",\"target\":\"story_platform_phone\",\"count\":1,\"scene\":\"arrival\"},{\"id\":\"p1_o2_call\",\"kind\":\"speak\",\"title\":\"Call the number on Dadi's paper\",\"title_hi\":\"दादी के काग़ज़ वाला नंबर मिलाओ\",\"target\":\"story_platform_phone\",\"count\":1,\"scene\":\"call\",\"checkpoint\":true,\"min_seconds\":10},{\"id\":\"p1_o3_stand\",\"kind\":\"reach\",\"title\":\"Find Pinto at the auto stand\",\"title_hi\":\"ऑटो स्टैंड पर पिंटो को ढूँढो\",\"target\":\"story_auto_stand\",\"count\":1,\"scene\":\"stand\"}]"
+  },
+  {
+    "Name": "p2_first_fare",
+    "Number": 2,
+    "bPlayable": true,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "p2_first_fare",
+    "Kind": "present",
+    "Act": "prologue",
+    "Title": "First Fare",
+    "TitleHi": "पहली सवारी",
+    "Zone": "terminus_square",
+    "Requires": [
+      "p1_platform_1"
+    ],
+    "ObjectivesJson": "[{\"id\":\"p2_o1_lesson\",\"kind\":\"drive\",\"title\":\"Drive Pinto's auto round the practice loop\",\"title_hi\":\"पिंटो का ऑटो अभ्यास के चक्कर में चलाओ\",\"target\":\"story_auto_loop\",\"count\":4,\"scene\":\"lesson\",\"checkpoint\":true,\"min_seconds\":30},{\"id\":\"p2_o2_fare\",\"kind\":\"drive\",\"title\":\"Take the passenger to the Sea Face and give way to the police chase\",\"title_hi\":\"सवारी को सी फ़ेस पहुँचाओ और पुलिस को रास्ता दो\",\"target\":\"story_seaface_drop\",\"count\":1,\"scene\":\"chase\",\"min_seconds\":45}]"
+  },
+  {
+    "Name": "p3_room_of_your_own",
+    "Number": 3,
+    "bPlayable": true,
+    "ReputationCivic": 1,
+    "ReputationStreet": 1,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "p3_room_of_your_own",
+    "Kind": "present",
+    "Act": "prologue",
+    "Title": "A Room of Your Own",
+    "TitleHi": "अपना एक कमरा",
+    "Zone": "chawl_blocks",
+    "Requires": [
+      "p2_first_fare"
+    ],
+    "ObjectivesJson": "[{\"id\":\"p3_o1_mess\",\"kind\":\"speak\",\"title\":\"Eat at Shanta Tai's mess and hear about the house\",\"title_hi\":\"शांता ताई के मेस में खाओ और घर के बारे में सुनो\",\"target\":\"story_mess\",\"count\":1,\"scene\":\"mess\",\"checkpoint\":true,\"min_seconds\":15},{\"id\":\"p3_o2_fares\",\"kind\":\"event\",\"title\":\"Finish three paid job tasks\",\"title_hi\":\"तीन काम पूरे करके पैसे कमाओ\",\"target\":\"job_task_paid\",\"count\":3,\"min_seconds\":60},{\"id\":\"p3_o3_room\",\"kind\":\"event\",\"title\":\"Rent the chawl room\",\"title_hi\":\"चॉल का कमरा किराए पर लो\",\"target\":\"room_rented\",\"count\":1,\"checkpoint\":true},{\"id\":\"p3_o4_offers\",\"kind\":\"speak\",\"title\":\"Meet the two people waiting in the courtyard\",\"title_hi\":\"आँगन में इंतज़ार कर रहे दो लोगों से मिलो\",\"target\":\"story_courtyard\",\"count\":1,\"scene\":\"offers\",\"min_seconds\":10}]"
+  },
+  {
+    "Name": "p4_city_hospital",
+    "Number": 4,
+    "bPlayable": true,
+    "ReputationCivic": 2,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "p4_city_hospital",
+    "Kind": "present",
+    "Act": "prologue",
+    "Title": "City Hospital",
+    "TitleHi": "सिटी हॉस्पिटल",
+    "Zone": "business_strip",
+    "Requires": [
+      "p3_room_of_your_own"
+    ],
+    "ObjectivesJson": "[{\"id\":\"p4_o1_ward\",\"kind\":\"reach\",\"title\":\"Find Dadi's ward\",\"title_hi\":\"दादी का वार्ड ढूँढो\",\"target\":\"story_ward\",\"count\":1,\"scene\":\"ward\",\"checkpoint\":true},{\"id\":\"p4_o2_sit\",\"kind\":\"witness\",\"title\":\"Sit with her while she hums\",\"title_hi\":\"दादी गुनगुनाएँ तो उनके पास बैठो\",\"target\":\"story_bedside\",\"count\":1,\"scene\":\"lullaby\",\"duration_s\":20,\"min_seconds\":15}]"
+  },
+  {
+    "Name": "p5_brass_key",
+    "Number": 5,
+    "bPlayable": true,
+    "ReputationCivic": 2,
+    "ReputationStreet": 0,
+    "Cosmetics": [
+      "wallpaper_story_brass_key"
+    ],
+    "Flags": [],
+    "Unlocks": [
+      "online_city"
+    ],
+    "BahiPages": [],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "p5_brass_key",
+    "Kind": "present",
+    "Act": "prologue",
+    "Title": "The Brass Key",
+    "TitleHi": "पीतल की चाबी",
+    "Zone": "business_strip",
+    "Requires": [
+      "p4_city_hospital"
+    ],
+    "ObjectivesJson": "[{\"id\":\"p5_o1_key\",\"kind\":\"interact\",\"title\":\"Take the key from Dadi's hand\",\"title_hi\":\"दादी के हाथ से चाबी लो\",\"target\":\"story_bedside\",\"count\":1,\"scene\":\"key\",\"checkpoint\":true,\"min_seconds\":10},{\"id\":\"p5_o2_street\",\"kind\":\"speak\",\"title\":\"Meet Shanta Tai outside\",\"title_hi\":\"बाहर शांता ताई से मिलो\",\"target\":\"story_hospital_gate\",\"count\":1,\"scene\":\"street\",\"min_seconds\":8}]"
+  },
+  {
+    "Name": "a1_1_sealed_house",
+    "Number": 6,
+    "bPlayable": true,
+    "ReputationCivic": 0,
+    "ReputationStreet": 2,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [],
+    "bNonviolent": true,
+    "Id": "a1_1_sealed_house",
+    "Kind": "present",
+    "Act": "act1",
+    "Title": "The Sealed House",
+    "TitleHi": "सीलबंद घर",
+    "Zone": "bazaar_lanes",
+    "Requires": [
+      "p5_brass_key"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a1_1_o1_lane\",\"kind\":\"speak\",\"title\":\"Plan with Shanta Tai at the tea stall\",\"title_hi\":\"चाय की टपरी पर शांता ताई के साथ योजना बनाओ\",\"target\":\"story_tea_stall\",\"count\":1,\"scene\":\"lane\",\"checkpoint\":true,\"min_seconds\":10},{\"id\":\"a1_1_o2_wall\",\"kind\":\"stealth_avoid\",\"title\":\"Cross the back yard without the guards seeing you\",\"title_hi\":\"चौकीदारों की नज़र से बचकर पिछवाड़ा पार करो\",\"target\":\"story_back_wall\",\"count\":1,\"checkpoint\":true,\"min_seconds\":15},{\"id\":\"a1_1_o3_search\",\"kind\":\"gather\",\"title\":\"Search the three rooms\",\"title_hi\":\"तीनों कमरे खोजो\",\"target\":\"story_house_clue\",\"count\":3,\"scene\":\"inside\",\"min_seconds\":15},{\"id\":\"a1_1_o4_leave\",\"kind\":\"stealth_avoid\",\"title\":\"Carry the trunk out to the lane\",\"title_hi\":\"संदूक गली तक ले जाओ\",\"target\":\"story_lane_exit\",\"count\":1,\"min_seconds\":10}]"
+  },
+  {
+    "Name": "a1_2_tin_trunk",
+    "Number": 7,
+    "bPlayable": true,
+    "ReputationCivic": 2,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [
+      "bahi_app"
+    ],
+    "BahiPages": [
+      "bahi_vasu_cover"
+    ],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "a1_2_tin_trunk",
+    "Kind": "present",
+    "Act": "act1",
+    "Title": "The Tin Trunk",
+    "TitleHi": "टिन का संदूक",
+    "Zone": "chawl_blocks",
+    "Requires": [
+      "a1_1_sealed_house"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a1_2_o1_open\",\"kind\":\"interact\",\"title\":\"Open the trunk with the brass key\",\"title_hi\":\"पीतल की चाबी से संदूक खोलो\",\"target\":\"story_trunk\",\"count\":1,\"scene\":\"open\",\"checkpoint\":true,\"min_seconds\":8},{\"id\":\"a1_2_o2_museum\",\"kind\":\"speak\",\"title\":\"Take the Bahi to Dr. Iyer at the City Museum\",\"title_hi\":\"बही को सिटी म्यूज़ियम में डॉ. अय्यर के पास ले जाओ\",\"target\":\"story_museum_lab\",\"count\":1,\"scene\":\"museum\",\"min_seconds\":15}]"
+  },
+  {
+    "Name": "ch_kalinga",
+    "Number": 8,
+    "bPlayable": true,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_vasu"
+    ],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "ch_kalinga",
+    "Kind": "history",
+    "Act": "act1",
+    "Title": "Kalinga",
+    "TitleHi": "कलिंग",
+    "Requires": [
+      "a1_2_tin_trunk"
+    ],
+    "HistoryMission": "flagship_01_kalinga",
+    "Ancestor": "vasu",
+    "CarryForward": "The Bahi's first page: what we saw, we wrote.",
+    "ObjectivesJson": "[{\"id\":\"ch_kalinga_play\",\"kind\":\"history\",\"title\":\"Live Kalinga\",\"title_hi\":\"कलिंग को जियो\",\"target\":\"flagship_01_kalinga\",\"count\":1}]"
+  },
+  {
+    "Name": "a1_3_forged_papers",
+    "Number": 9,
+    "bPlayable": true,
+    "ReputationCivic": 2,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [
+      "deed_photographed"
+    ],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "a1_3_forged_papers",
+    "Kind": "present",
+    "Act": "act1",
+    "Title": "Forged Papers",
+    "TitleHi": "नक़ली काग़ज़",
+    "Zone": "business_strip",
+    "Requires": [
+      "a1_2_tin_trunk"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a1_3_o1_office\",\"kind\":\"speak\",\"title\":\"Ask for the sale deed at the records office\",\"title_hi\":\"रिकॉर्ड दफ़्तर में बिक्री के काग़ज़ माँगो\",\"target\":\"story_records_office\",\"count\":1,\"scene\":\"office\",\"checkpoint\":true,\"min_seconds\":15},{\"id\":\"a1_3_o2_compare\",\"kind\":\"gather\",\"title\":\"Photograph the stamp paper, the thumbprint and the witness names\",\"title_hi\":\"स्टाम्प पेपर, अँगूठे और गवाहों के नाम की फ़ोटो लो\",\"target\":\"story_deed_clue\",\"count\":3,\"min_seconds\":10},{\"id\":\"a1_3_o3_sona\",\"kind\":\"speak\",\"title\":\"Someone is waiting on the steps\",\"title_hi\":\"सीढ़ियों पर कोई इंतज़ार कर रहा है\",\"target\":\"story_records_steps\",\"count\":1,\"scene\":\"sona\",\"min_seconds\":8}]"
+  },
+  {
+    "Name": "a1_4_advocate_shaikh",
+    "Number": 10,
+    "bPlayable": true,
+    "ReputationCivic": 3,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [
+      "case_filed"
+    ],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "a1_4_advocate_shaikh",
+    "Kind": "present",
+    "Act": "act1",
+    "Title": "Advocate Shaikh",
+    "TitleHi": "वकील शेख़",
+    "Zone": "business_strip",
+    "Requires": [
+      "a1_3_forged_papers"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a1_4_o1_chamber\",\"kind\":\"speak\",\"title\":\"Show the photographs to Advocate Shaikh\",\"title_hi\":\"वकील शेख़ को तस्वीरें दिखाओ\",\"target\":\"story_chamber\",\"count\":1,\"scene\":\"chamber\",\"checkpoint\":true,\"min_seconds\":15},{\"id\":\"a1_4_o2_statements\",\"kind\":\"gather\",\"title\":\"Collect statements from three neighbours in the lane\",\"title_hi\":\"गली के तीन पड़ोसियों के बयान लो\",\"target\":\"story_neighbour\",\"count\":3,\"min_seconds\":20},{\"id\":\"a1_4_o3_kalra\",\"kind\":\"speak\",\"title\":\"Walk into court with Shaikh\",\"title_hi\":\"शेख़ के साथ अदालत में जाओ\",\"target\":\"story_court_steps\",\"count\":1,\"scene\":\"kalra\",\"min_seconds\":12}]"
+  },
+  {
+    "Name": "a1_5_first_page",
+    "Number": 11,
+    "bPlayable": true,
+    "ReputationCivic": 4,
+    "ReputationStreet": 1,
+    "Cosmetics": [
+      "title_story_page_turner"
+    ],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "a1_5_first_page",
+    "Kind": "present",
+    "Act": "act1",
+    "Title": "The First Page",
+    "TitleHi": "पहला पन्ना",
+    "Zone": "bazaar_lanes",
+    "Requires": [
+      "a1_4_advocate_shaikh",
+      "ch_kalinga"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a1_5_o1_bedside\",\"kind\":\"speak\",\"title\":\"Tell Dadi what you saw\",\"title_hi\":\"दादी को बताओ तुमने क्या देखा\",\"target\":\"story_bedside\",\"count\":1,\"scene\":\"bedside\",\"checkpoint\":true,\"min_seconds\":12},{\"id\":\"a1_5_o2_plate\",\"kind\":\"interact\",\"title\":\"Hide the copper plate\",\"title_hi\":\"ताम्रपत्र छिपाओ\",\"target\":\"story_plate_hiding\",\"count\":1,\"min_seconds\":5},{\"id\":\"a1_5_o3_fire\",\"kind\":\"event\",\"title\":\"Pass ten buckets along the line to the burning shop\",\"title_hi\":\"जलती दुकान तक दस बाल्टियाँ आगे बढ़ाओ\",\"target\":\"story_bucket_passed\",\"count\":10,\"scene\":\"lane_night\",\"min_seconds\":20}]"
+  },
+  {
+    "Name": "a2_1_lawyers_fee",
+    "Number": 12,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "Shaikh can hold the date for a month, not longer.",
+      "Four people offer work: Rathore, Topi, Bichhoo and Zoya. Each one costs something different.",
+      "The fee is a gate on time spent in the city. No Cash is taken by the story."
+    ],
+    "bNonviolent": false,
+    "Id": "a2_1_lawyers_fee",
+    "Kind": "present",
+    "Act": "act2",
+    "Title": "The Lawyer's Fee",
+    "TitleHi": "वकील की फ़ीस",
+    "Zone": "business_strip",
+    "Requires": [
+      "a1_5_first_page"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a2_1_o1_path\",\"kind\":\"choose\",\"title\":\"Choose whose help to ask for\",\"title_hi\":\"तय करो किसकी मदद लोगे\",\"target\":\"career_path\",\"count\":1},{\"id\":\"a2_1_o2_fees\",\"kind\":\"event\",\"title\":\"Finish ten job tasks for the filing fees\",\"title_hi\":\"फ़ीस के लिए दस काम पूरे करो\",\"target\":\"job_task_paid\",\"count\":10}]"
+  },
+  {
+    "Name": "a2_2_smoke_in_the_lane",
+    "Number": 13,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "Three shops have burned, each on the night its owner refused to sell.",
+      "The lane organises a watch. The player is one pair of eyes among twenty.",
+      "The van goes back to a Sona Syndicate yard, not to Kalra's hotel. Not yet."
+    ],
+    "bNonviolent": false,
+    "Id": "a2_2_smoke_in_the_lane",
+    "Kind": "present",
+    "Act": "act2",
+    "Title": "Smoke in the Lane",
+    "TitleHi": "गली में धुआँ",
+    "Zone": "bazaar_lanes",
+    "Requires": [
+      "a2_1_lawyers_fee"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a2_2_o1_watch\",\"kind\":\"witness\",\"title\":\"Keep the night watch with the shopkeepers\",\"title_hi\":\"दुकानदारों के साथ रात का पहरा दो\",\"target\":\"story_lane_watch\",\"count\":1,\"duration_s\":120},{\"id\":\"a2_2_o2_tail\",\"kind\":\"chase\",\"title\":\"Follow the men's van without losing it\",\"title_hi\":\"उन आदमियों की वैन का पीछा करो\",\"target\":\"story_sona_van\",\"count\":1}]"
+  },
+  {
+    "Name": "ch_chola",
+    "Number": 14,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_ilango"
+    ],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "ch_chola",
+    "Kind": "history",
+    "Act": "act2",
+    "Title": "The Chola Fleet",
+    "TitleHi": "चोल बेड़ा",
+    "Requires": [
+      "a2_2_smoke_in_the_lane"
+    ],
+    "HistoryMission": "flagship_02_chola_fleet",
+    "Ancestor": "ilango",
+    "CarryForward": "The copper plate, a land grant for his service.",
+    "ObjectivesJson": "[{\"id\":\"ch_chola_play\",\"kind\":\"history\",\"title\":\"Live The Chola Fleet\",\"title_hi\":\"चोल बेड़ा को जियो\",\"target\":\"flagship_02_chola_fleet\",\"count\":1}]"
+  },
+  {
+    "Name": "a2_3_zoyas_debt",
+    "Number": 15,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "Zoya and Dadi owe the same man in two different ways.",
+      "The truck carries crates marked as hotel linen. They are too heavy for linen.",
+      "Zoya gives the player a spare key to the dock road gate."
+    ],
+    "bNonviolent": false,
+    "Id": "a2_3_zoyas_debt",
+    "Kind": "present",
+    "Act": "act2",
+    "Title": "Zoya's Debt",
+    "TitleHi": "ज़ोया का क़र्ज़",
+    "Zone": "harbour_docks",
+    "Requires": [
+      "a2_2_smoke_in_the_lane"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a2_3_o1_repair\",\"kind\":\"interact\",\"title\":\"Help Zoya finish a truck before the deadline\",\"title_hi\":\"समय से पहले ट्रक ठीक करने में ज़ोया की मदद करो\",\"target\":\"story_zoya_truck\",\"count\":4},{\"id\":\"a2_3_o2_ledger\",\"kind\":\"gather\",\"title\":\"Copy the Syndicate's page on her debt\",\"title_hi\":\"उसके क़र्ज़ वाला सिंडिकेट का पन्ना नक़ल करो\",\"target\":\"story_syndicate_ledger\",\"count\":1}]"
+  },
+  {
+    "Name": "a2_4_red_cap_run",
+    "Number": 16,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "Topi helps people who finish what they start.",
+      "The route is a closed road at night; no bystanders are put at risk.",
+      "The prize is a promise: when the player calls, Laal Topi's riders come."
+    ],
+    "bNonviolent": false,
+    "Id": "a2_4_red_cap_run",
+    "Kind": "present",
+    "Act": "act2",
+    "Title": "Red Cap Run",
+    "TitleHi": "लाल टोपी की दौड़",
+    "Zone": "sea_face",
+    "Requires": [
+      "a2_3_zoyas_debt"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a2_4_o1_race\",\"kind\":\"race\",\"title\":\"Finish Topi's night run inside the time\",\"title_hi\":\"टोपी की रात की दौड़ समय में पूरी करो\",\"target\":\"story_topi_route\",\"count\":1},{\"id\":\"a2_4_o2_word\",\"kind\":\"speak\",\"title\":\"Ask for Topi's word\",\"title_hi\":\"टोपी का वादा माँगो\",\"target\":\"story_topi_bench\",\"count\":1}]"
+  },
+  {
+    "Name": "ch_tarain",
+    "Number": 17,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_bhanu"
+    ],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "ch_tarain",
+    "Kind": "history",
+    "Act": "act2",
+    "Title": "Tarain",
+    "TitleHi": "तराइन",
+    "Requires": [
+      "a2_4_red_cap_run"
+    ],
+    "HistoryMission": "flagship_03_tarain",
+    "Ancestor": "bhanu",
+    "CarryForward": "Never think a beaten enemy is gone.",
+    "ObjectivesJson": "[{\"id\":\"ch_tarain_play\",\"kind\":\"history\",\"title\":\"Live Tarain\",\"title_hi\":\"तराइन को जियो\",\"target\":\"flagship_03_tarain\",\"count\":1}]"
+  },
+  {
+    "Name": "a2_5_scorpions_price",
+    "Number": 18,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "Bichhoo is polite. He does not sell people, and he does not sell gods; Kalra does.",
+      "The manifests show old stone leaving as garden furniture.",
+      "The price is one favour, to be named later."
+    ],
+    "bNonviolent": false,
+    "Id": "a2_5_scorpions_price",
+    "Kind": "present",
+    "Act": "act2",
+    "Title": "The Scorpion's Price",
+    "TitleHi": "बिच्छू की क़ीमत",
+    "Zone": "harbour_docks",
+    "Requires": [
+      "a2_4_red_cap_run"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a2_5_o1_meet\",\"kind\":\"speak\",\"title\":\"Take tea with Bichhoo\",\"title_hi\":\"बिच्छू के साथ चाय पियो\",\"target\":\"story_bichhoo_table\",\"count\":1},{\"id\":\"a2_5_o2_manifest\",\"kind\":\"gather\",\"title\":\"Read the three dock manifests\",\"title_hi\":\"गोदी की तीन सूचियाँ पढ़ो\",\"target\":\"story_manifest\",\"count\":3}]"
+  },
+  {
+    "Name": "a2_6_first_hearing",
+    "Number": 19,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [
+      "inquiry_ordered"
+    ],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "The stamp paper was printed after the sale. The judge orders an inquiry.",
+      "Mr. Sona resigns from the case and shakes hands. The player should remember Bhanu.",
+      "The trunk is gone."
+    ],
+    "bNonviolent": false,
+    "Id": "a2_6_first_hearing",
+    "Kind": "present",
+    "Act": "act2",
+    "Title": "The First Hearing",
+    "TitleHi": "पहली सुनवाई",
+    "Zone": "business_strip",
+    "Requires": [
+      "a2_5_scorpions_price",
+      "ch_chola",
+      "ch_tarain"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a2_6_o1_hearing\",\"kind\":\"speak\",\"title\":\"Give evidence in court\",\"title_hi\":\"अदालत में गवाही दो\",\"target\":\"story_witness_box\",\"count\":1},{\"id\":\"a2_6_o2_home\",\"kind\":\"reach\",\"title\":\"Get home: the door is open\",\"title_hi\":\"घर पहुँचो: दरवाज़ा खुला है\",\"target\":\"story_chawl_room\",\"count\":1}]"
+  },
+  {
+    "Name": "a3_1_empty_trunk",
+    "Number": 20,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "The copper plate was not in the trunk, so the thieves will be back.",
+      "Rathore can help on paper, slowly. The trail is fresh now.",
+      "Linen fibres on the window frame match the crates at the docks."
+    ],
+    "bNonviolent": false,
+    "Id": "a3_1_empty_trunk",
+    "Kind": "present",
+    "Act": "act3",
+    "Title": "The Empty Space",
+    "TitleHi": "ख़ाली जगह",
+    "Zone": "chawl_blocks",
+    "Requires": [
+      "a2_6_first_hearing"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a3_1_o1_trace\",\"kind\":\"gather\",\"title\":\"Find five traces of the thieves\",\"title_hi\":\"चोरों के पाँच निशान ढूँढो\",\"target\":\"story_theft_clue\",\"count\":5},{\"id\":\"a3_1_o2_rathore\",\"kind\":\"speak\",\"title\":\"Decide what to tell Rathore\",\"title_hi\":\"तय करो राठौर को क्या बताना है\",\"target\":\"story_station_desk\",\"count\":1}]"
+  },
+  {
+    "Name": "ch_panipat",
+    "Number": 21,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_meher"
+    ],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "ch_panipat",
+    "Kind": "history",
+    "Act": "act3",
+    "Title": "Panipat",
+    "TitleHi": "पानीपत",
+    "Requires": [
+      "a3_1_empty_trunk"
+    ],
+    "HistoryMission": "flagship_04_first_panipat",
+    "Ancestor": "meher",
+    "CarryForward": "The iron ankus hook, and a bond with an animal who trusted her.",
+    "ObjectivesJson": "[{\"id\":\"ch_panipat_play\",\"kind\":\"history\",\"title\":\"Live Panipat\",\"title_hi\":\"पानीपत को जियो\",\"target\":\"flagship_04_first_panipat\",\"count\":1}]"
+  },
+  {
+    "Name": "a3_2_linen_crates",
+    "Number": 22,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "The warehouse belongs to Kalra Hotels.",
+      "Guards change on the hour; the cameras do not cover the old crane.",
+      "One crate is addressed to a collector abroad."
+    ],
+    "bNonviolent": false,
+    "Id": "a3_2_linen_crates",
+    "Kind": "present",
+    "Act": "act3",
+    "Title": "Linen Crates",
+    "TitleHi": "चादरों की पेटियाँ",
+    "Zone": "harbour_docks",
+    "Requires": [
+      "a3_1_empty_trunk"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a3_2_o1_follow\",\"kind\":\"chase\",\"title\":\"Follow the linen truck to its warehouse\",\"title_hi\":\"चादरों वाले ट्रक का गोदाम तक पीछा करो\",\"target\":\"story_linen_truck\",\"count\":1},{\"id\":\"a3_2_o2_map\",\"kind\":\"gather\",\"title\":\"Map the four ways in\",\"title_hi\":\"अंदर जाने के चार रास्ते पहचानो\",\"target\":\"story_warehouse_entry\",\"count\":4}]"
+  },
+  {
+    "Name": "ch_haldighati",
+    "Number": 23,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_kesar"
+    ],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "ch_haldighati",
+    "Kind": "history",
+    "Act": "act3",
+    "Title": "Haldighati",
+    "TitleHi": "हल्दीघाटी",
+    "Requires": [
+      "a3_2_linen_crates"
+    ],
+    "HistoryMission": "flagship_05_haldighati",
+    "Ancestor": "kesar",
+    "CarryForward": "How to read a hill path: used on the way into the warehouse.",
+    "ObjectivesJson": "[{\"id\":\"ch_haldighati_play\",\"kind\":\"history\",\"title\":\"Live Haldighati\",\"title_hi\":\"हल्दीघाटी को जियो\",\"target\":\"flagship_05_haldighati\",\"count\":1}]"
+  },
+  {
+    "Name": "a3_3_the_crew",
+    "Number": 24,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "Who comes depends on who was helped in Act 2.",
+      "The rule from Dadi: take back what is ours, and hurt nobody."
+    ],
+    "bNonviolent": false,
+    "Id": "a3_3_the_crew",
+    "Kind": "present",
+    "Act": "act3",
+    "Title": "The Crew",
+    "TitleHi": "टोली",
+    "Zone": "bazaar_lanes",
+    "Requires": [
+      "a3_2_linen_crates"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a3_3_o1_ask\",\"kind\":\"speak\",\"title\":\"Ask three friends for help\",\"title_hi\":\"तीन दोस्तों से मदद माँगो\",\"target\":\"story_ally\",\"count\":3},{\"id\":\"a3_3_o2_rehearse\",\"kind\":\"stealth_avoid\",\"title\":\"Walk the plan once in daylight\",\"title_hi\":\"दिन में एक बार पूरी योजना पर चलकर देखो\",\"target\":\"story_rehearsal_route\",\"count\":1}]"
+  },
+  {
+    "Name": "ch_sinhagad",
+    "Number": 25,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_surya"
+    ],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "ch_sinhagad",
+    "Kind": "history",
+    "Act": "act3",
+    "Title": "Sinhagad",
+    "TitleHi": "सिंहगढ़",
+    "Requires": [
+      "a3_3_the_crew"
+    ],
+    "HistoryMission": "flagship_07_pratapgad_sinhagad",
+    "Ancestor": "surya",
+    "CarryForward": "The night climb, echoed on the wall of Kalra's hotel.",
+    "ObjectivesJson": "[{\"id\":\"ch_sinhagad_play\",\"kind\":\"history\",\"title\":\"Live Sinhagad\",\"title_hi\":\"सिंहगढ़ को जियो\",\"target\":\"flagship_07_pratapgad_sinhagad\",\"count\":1}]"
+  },
+  {
+    "Name": "ch_saraighat",
+    "Number": 26,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_lakhi"
+    ],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "ch_saraighat",
+    "Kind": "history",
+    "Act": "act3",
+    "Title": "Saraighat",
+    "TitleHi": "सराईघाट",
+    "Requires": [
+      "a3_3_the_crew"
+    ],
+    "HistoryMission": "flagship_06_saraighat",
+    "Ancestor": "lakhi",
+    "CarryForward": "The family's love of boats: the yacht chase.",
+    "ObjectivesJson": "[{\"id\":\"ch_saraighat_play\",\"kind\":\"history\",\"title\":\"Live Saraighat\",\"title_hi\":\"सराईघाट को जियो\",\"target\":\"flagship_06_saraighat\",\"count\":1}]"
+  },
+  {
+    "Name": "a3_4_warehouse_heist",
+    "Number": 27,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "It uses the warehouse heist tools, but the story version pays no Cash.",
+      "Statues stolen from many places stand wrapped in hotel linen.",
+      "Mr. Sona is waiting at the gate, and lets the player go. He has noticed whose crates these are."
+    ],
+    "bNonviolent": true,
+    "Id": "a3_4_warehouse_heist",
+    "Kind": "present",
+    "Act": "act3",
+    "Title": "The Warehouse",
+    "TitleHi": "गोदाम",
+    "Zone": "harbour_docks",
+    "Requires": [
+      "a3_3_the_crew",
+      "ch_haldighati",
+      "ch_sinhagad"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a3_4_o1_enter\",\"kind\":\"stealth_avoid\",\"title\":\"Enter by the crane path\",\"title_hi\":\"क्रेन के रास्ते अंदर जाओ\",\"target\":\"story_crane_path\",\"count\":1},{\"id\":\"a3_4_o2_trunk\",\"kind\":\"interact\",\"title\":\"Find the trunk among the crates\",\"title_hi\":\"पेटियों के बीच संदूक ढूँढो\",\"target\":\"story_warehouse_trunk\",\"count\":1},{\"id\":\"a3_4_o3_photos\",\"kind\":\"gather\",\"title\":\"Photograph the stolen statues\",\"title_hi\":\"चोरी की मूर्तियों की फ़ोटो लो\",\"target\":\"story_statue_photo\",\"count\":6,\"optional\":true,\"flag\":\"smuggling_photos\"},{\"id\":\"a3_4_o4_out\",\"kind\":\"drive\",\"title\":\"Drive out of the docks\",\"title_hi\":\"गोदी से गाड़ी निकालो\",\"target\":\"story_dock_gate\",\"count\":1}]"
+  },
+  {
+    "Name": "a3_5_the_torn_leaf",
+    "Number": 28,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "One leaf from 1858 has been cut, not torn.",
+      "Dr. Iyer asks who in the family stopped writing that year."
+    ],
+    "bNonviolent": false,
+    "Id": "a3_5_the_torn_leaf",
+    "Kind": "present",
+    "Act": "act3",
+    "Title": "The Torn Leaf",
+    "TitleHi": "फटा पन्ना",
+    "Zone": "business_strip",
+    "Requires": [
+      "a3_4_warehouse_heist",
+      "ch_panipat",
+      "ch_saraighat"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a3_5_o1_iyer\",\"kind\":\"speak\",\"title\":\"Give the Bahi back to Dr. Iyer\",\"title_hi\":\"बही डॉ. अय्यर को लौटाओ\",\"target\":\"story_museum_lab\",\"count\":1},{\"id\":\"a3_5_o2_leaf\",\"kind\":\"interact\",\"title\":\"Match the torn leaf\",\"title_hi\":\"फटे पन्ने का मिलान करो\",\"target\":\"story_torn_leaf\",\"count\":1}]"
+  },
+  {
+    "Name": "ch_plassey",
+    "Number": 29,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_gopal"
+    ],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "ch_plassey",
+    "Kind": "history",
+    "Act": "act4",
+    "Title": "Plassey",
+    "TitleHi": "प्लासी",
+    "Requires": [
+      "a3_5_the_torn_leaf"
+    ],
+    "HistoryMission": "flagship_08_plassey",
+    "Ancestor": "gopal",
+    "CarryForward": "We lost to a signature, not a sword.",
+    "ObjectivesJson": "[{\"id\":\"ch_plassey_play\",\"kind\":\"history\",\"title\":\"Live Plassey\",\"title_hi\":\"प्लासी को जियो\",\"target\":\"flagship_08_plassey\",\"count\":1}]"
+  },
+  {
+    "Name": "ch_seringapatam",
+    "Number": 30,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_fatima"
+    ],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "ch_seringapatam",
+    "Kind": "history",
+    "Act": "act4",
+    "Title": "Seringapatam",
+    "TitleHi": "श्रीरंगपट्टनम",
+    "Requires": [
+      "a3_5_the_torn_leaf"
+    ],
+    "HistoryMission": "flagship_09_seringapatam",
+    "Ancestor": "fatima",
+    "CarryForward": "Her rocket drawings, which help Dr. Iyer to date the Bahi.",
+    "ObjectivesJson": "[{\"id\":\"ch_seringapatam_play\",\"kind\":\"history\",\"title\":\"Live Seringapatam\",\"title_hi\":\"श्रीरंगपट्टनम को जियो\",\"target\":\"flagship_09_seringapatam\",\"count\":1}]"
+  },
+  {
+    "Name": "a4_1_dating_the_bahi",
+    "Number": 31,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [
+      "bahi_dated"
+    ],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "Fatima drew a casing only the Mysore corps used. The page cannot be a later fake.",
+      "The book is evidence now, not only a family treasure."
+    ],
+    "bNonviolent": false,
+    "Id": "a4_1_dating_the_bahi",
+    "Kind": "present",
+    "Act": "act4",
+    "Title": "Dating the Bahi",
+    "TitleHi": "बही की उम्र",
+    "Zone": "business_strip",
+    "Requires": [
+      "ch_plassey",
+      "ch_seringapatam"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a4_1_o1_lab\",\"kind\":\"interact\",\"title\":\"Help Dr. Iyer compare the inks\",\"title_hi\":\"स्याही मिलाने में डॉ. अय्यर की मदद करो\",\"target\":\"story_ink_sample\",\"count\":5}]"
+  },
+  {
+    "Name": "ch_jhansi",
+    "Number": 32,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_arjun"
+    ],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "ch_jhansi",
+    "Kind": "history",
+    "Act": "act4",
+    "Title": "Jhansi",
+    "TitleHi": "झाँसी",
+    "Requires": [
+      "a4_1_dating_the_bahi"
+    ],
+    "HistoryMission": "flagship_10_jhansi",
+    "Ancestor": "arjun",
+    "CarryForward": "The family splits. Kalra descends from Kunal.",
+    "ObjectivesJson": "[{\"id\":\"ch_jhansi_play\",\"kind\":\"history\",\"title\":\"Live Jhansi\",\"title_hi\":\"झाँसी को जियो\",\"target\":\"flagship_10_jhansi\",\"count\":1}]"
+  },
+  {
+    "Name": "a4_2_two_branches",
+    "Number": 33,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "Kunal's line took a new surname with the pension.",
+      "Devraj Kalra is a cousin. Dadi has always known."
+    ],
+    "bNonviolent": false,
+    "Id": "a4_2_two_branches",
+    "Kind": "present",
+    "Act": "act4",
+    "Title": "Two Branches",
+    "TitleHi": "दो शाखें",
+    "Zone": "business_strip",
+    "Requires": [
+      "ch_jhansi"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a4_2_o1_tree\",\"kind\":\"interact\",\"title\":\"Complete the family tree\",\"title_hi\":\"वंशावली पूरी करो\",\"target\":\"story_family_tree\",\"count\":4},{\"id\":\"a4_2_o2_dadi\",\"kind\":\"speak\",\"title\":\"Ask Dadi whether she knew\",\"title_hi\":\"दादी से पूछो क्या उन्हें पता था\",\"target\":\"story_bedside\",\"count\":1}]"
+  },
+  {
+    "Name": "a4_3_dinner_with_kalra",
+    "Number": 34,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "Kalra knows about the branch. He thinks the plate is his by blood.",
+      "He offers a fortune, and the house, for one sheet of copper."
+    ],
+    "bNonviolent": false,
+    "Id": "a4_3_dinner_with_kalra",
+    "Kind": "present",
+    "Act": "act4",
+    "Title": "Dinner with Kalra",
+    "TitleHi": "कालरा के साथ दावत",
+    "Zone": "sea_face",
+    "Requires": [
+      "a4_2_two_branches"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a4_3_o1_dinner\",\"kind\":\"speak\",\"title\":\"Sit at Kalra's table\",\"title_hi\":\"कालरा की मेज़ पर बैठो\",\"target\":\"story_hotel_table\",\"count\":1}]"
+  },
+  {
+    "Name": "a4_4_the_offer",
+    "Number": 35,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "The game saves before the choice and says plainly that it is permanent for this hero.",
+      "Neither answer ends the game."
+    ],
+    "bNonviolent": false,
+    "Id": "a4_4_the_offer",
+    "Kind": "present",
+    "Act": "act4",
+    "Title": "The Offer",
+    "TitleHi": "सौदा",
+    "Zone": "sea_face",
+    "Requires": [
+      "a4_3_dinner_with_kalra"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a4_4_o1_choice\",\"kind\":\"choose\",\"title\":\"Sell the copper plate, or refuse\",\"title_hi\":\"ताम्रपत्र बेचो, या मना कर दो\",\"target\":\"copper_plate\",\"count\":1}]"
+  },
+  {
+    "Name": "ch_dandi",
+    "Number": 36,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_savitri"
+    ],
+    "Beats": [],
+    "bNonviolent": true,
+    "Id": "ch_dandi",
+    "Kind": "history",
+    "Act": "act5",
+    "Title": "Dandi",
+    "TitleHi": "दांडी",
+    "Requires": [
+      "a4_4_the_offer"
+    ],
+    "HistoryMission": "flagship_11_dandi",
+    "Ancestor": "savitri",
+    "CarryForward": "Her salt packet, still in the trunk.",
+    "ObjectivesJson": "[{\"id\":\"ch_dandi_play\",\"kind\":\"history\",\"title\":\"Live Dandi\",\"title_hi\":\"दांडी को जियो\",\"target\":\"flagship_11_dandi\",\"count\":1}]"
+  },
+  {
+    "Name": "ch_kohima",
+    "Number": 37,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_jaswant_dev"
+    ],
+    "Beats": [],
+    "bNonviolent": false,
+    "Id": "ch_kohima",
+    "Kind": "history",
+    "Act": "act5",
+    "Title": "Kohima and Moirang",
+    "TitleHi": "कोहिमा और मोइरांग",
+    "Requires": [
+      "a4_4_the_offer"
+    ],
+    "HistoryMission": "flagship_12_kohima_ina",
+    "Ancestor": "jaswant_dev",
+    "CarryForward": "The family's last split, healed by Dadi's generation.",
+    "ObjectivesJson": "[{\"id\":\"ch_kohima_play\",\"kind\":\"history\",\"title\":\"Live Kohima and Moirang\",\"title_hi\":\"कोहिमा और मोइरांग को जियो\",\"target\":\"flagship_12_kohima_ina\",\"count\":1}]"
+  },
+  {
+    "Name": "ch_quit_india",
+    "Number": 38,
+    "bPlayable": true,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [
+      "bahi_kamla"
+    ],
+    "Beats": [],
+    "bNonviolent": true,
+    "Id": "ch_quit_india",
+    "Kind": "history",
+    "Act": "act5",
+    "Title": "Quit India Radio",
+    "TitleHi": "भारत छोड़ो रेडियो",
+    "Requires": [
+      "a1_5_first_page"
+    ],
+    "HistoryMission": "quit_india_radio_1942",
+    "Ancestor": "kamla",
+    "CarryForward": "The rooftop and the microphone used in the finale.",
+    "ObjectivesJson": "[{\"id\":\"ch_quit_india_play\",\"kind\":\"history\",\"title\":\"Live Quit India Radio\",\"title_hi\":\"भारत छोड़ो रेडियो को जियो\",\"target\":\"quit_india_radio_1942\",\"count\":1}]",
+    "OrderNote": "Told last in the story. Ships at launch, so it opens after Act 1 while the later acts are not out; the finale still needs it."
+  },
+  {
+    "Name": "a5_1_the_rooftop",
+    "Number": 39,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "The same roof, eighty years later.",
+      "The old microphone never worked. It does its job now by being held up."
+    ],
+    "bNonviolent": false,
+    "Id": "a5_1_the_rooftop",
+    "Kind": "present",
+    "Act": "act5",
+    "Title": "The Rooftop",
+    "TitleHi": "छत",
+    "Zone": "bazaar_lanes",
+    "Requires": [
+      "a4_4_the_offer",
+      "ch_dandi",
+      "ch_kohima",
+      "ch_quit_india"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a5_1_o1_gear\",\"kind\":\"gather\",\"title\":\"Carry the radio parts to the roof\",\"title_hi\":\"रेडियो के पुर्ज़े छत तक ले जाओ\",\"target\":\"story_roof_part\",\"count\":4},{\"id\":\"a5_1_o2_build\",\"kind\":\"interact\",\"title\":\"Build the transmitter\",\"title_hi\":\"ट्रांसमीटर बनाओ\",\"target\":\"story_roof_radio\",\"count\":4}]"
+  },
+  {
+    "Name": "a5_2_free_voice",
+    "Number": 40,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [
+      "kalra_exposed"
+    ],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "What the player can read out depends on what they photographed and wrote down.",
+      "If the plate was sold, the first page of evidence is missing, so the segments are longer."
+    ],
+    "bNonviolent": false,
+    "Id": "a5_2_free_voice",
+    "Kind": "present",
+    "Act": "act5",
+    "Title": "Free Voice",
+    "TitleHi": "आज़ाद आवाज़",
+    "Zone": "bazaar_lanes",
+    "Requires": [
+      "a5_1_the_rooftop"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a5_2_o1_air\",\"kind\":\"broadcast\",\"title\":\"Stay on air while the Syndicate searches\",\"title_hi\":\"सिंडिकेट खोजता रहे, तुम प्रसारण जारी रखो\",\"target\":\"story_roof_radio\",\"count\":4},{\"id\":\"a5_2_o2_evidence\",\"kind\":\"interact\",\"title\":\"Read out the evidence\",\"title_hi\":\"सबूत पढ़कर सुनाओ\",\"target\":\"story_evidence_page\",\"count\":3}]"
+  },
+  {
+    "Name": "a5_3_auction_yacht",
+    "Number": 41,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "Lakhi's lesson: read the current, not the boat.",
+      "The buyers are witnesses, not targets.",
+      "The original deed decides the house."
+    ],
+    "bNonviolent": false,
+    "Id": "a5_3_auction_yacht",
+    "Kind": "present",
+    "Act": "act5",
+    "Title": "The Auction Yacht",
+    "TitleHi": "नीलामी की नौका",
+    "Zone": "sea_face",
+    "Requires": [
+      "a5_2_free_voice"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a5_3_o1_chase\",\"kind\":\"chase\",\"title\":\"Catch the yacht before open water\",\"title_hi\":\"खुले समुद्र से पहले नौका तक पहुँचो\",\"target\":\"story_yacht\",\"count\":1},{\"id\":\"a5_3_o2_hold\",\"kind\":\"defend\",\"title\":\"Keep the auction room shut until Rathore arrives\",\"title_hi\":\"राठौर के आने तक नीलामी का कमरा बंद रखो\",\"target\":\"story_auction_door\",\"count\":1,\"duration_s\":120},{\"id\":\"a5_3_o3_deed\",\"kind\":\"gather\",\"title\":\"Find the original deed in Kalra's safe\",\"title_hi\":\"कालरा की तिजोरी में असली काग़ज़ ढूँढो\",\"target\":\"story_original_deed\",\"count\":1,\"optional\":true,\"flag\":\"house_case_won\"}]"
+  },
+  {
+    "Name": "a5_4_last_page",
+    "Number": 42,
+    "bPlayable": false,
+    "ReputationCivic": 1,
+    "ReputationStreet": 0,
+    "Cosmetics": [],
+    "Flags": [],
+    "Unlocks": [],
+    "BahiPages": [],
+    "Beats": [
+      "Dadi listens. The player writes one line.",
+      "The ending follows from the sale choice and the deed."
+    ],
+    "bNonviolent": false,
+    "Id": "a5_4_last_page",
+    "Kind": "present",
+    "Act": "act5",
+    "Title": "The Last Page",
+    "TitleHi": "आख़िरी पन्ना",
+    "Zone": "bazaar_lanes",
+    "Requires": [
+      "a5_3_auction_yacht"
+    ],
+    "ObjectivesJson": "[{\"id\":\"a5_4_o1_write\",\"kind\":\"interact\",\"title\":\"Write the last page\",\"title_hi\":\"आख़िरी पन्ना लिखो\",\"target\":\"story_last_page\",\"count\":1}]",
+    "bEnding": true
+  }
+]

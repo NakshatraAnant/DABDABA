@@ -4,6 +4,7 @@
 import { rpcAccountBootstrap, rpcAccountGetProfile, rpcAccountSetLimits, rpcAccountExportData, rpcAccountDeleteRequest, rpcAccountDeleteCancel, rpcAccountAgeSignal, rpcSrvPlaytimeHeartbeat, rpcSrvSetVerifiedAdult, rpcSrvProcessDeletions } from './rpc/account';
 import { rpcCharacterList, rpcCharacterCreate, rpcCharacterDelete, rpcNameCheck, rpcSrvCharacterSave, rpcSrvSessionValidate } from './rpc/characters';
 import { rpcFactionApply, rpcFactionApplications, rpcFactionReview, rpcFactionLeave, rpcFactionPromote, rpcFactionRemove, rpcFactionMembers, rpcFactionLog, rpcFactionBankDeposit, rpcFactionBankWithdraw, rpcSrvFactionDuty, rpcSrvFactionSetRank } from './rpc/factions';
+import { rpcBahiPage, rpcCampaignState, rpcSrvBahiMilestone, rpcSrvCampaignChoice, rpcSrvCampaignDebug, rpcSrvCampaignLoad, rpcSrvCampaignObjective, rpcSrvCampaignStart } from './rpc/campaign';
 import { rpcHistoryStartSession, rpcHistorySessionStatus, rpcHistoryProgress, rpcSrvHistorySessionTicket, rpcSrvHistoryComplete } from './rpc/history';
 import { rpcJobList, rpcSrvJobTask, rpcSrvPoliceBonus } from './rpc/jobs';
 import { rpcSrvChallanIssue, rpcChallanList, rpcChallanPay, rpcSrvLicenceGrant, rpcSrvLicenceCollect, rpcSrvVehicleSave, rpcSrvArrestRecord, rpcSrvBailPay, rpcSrvJailRelease, rpcSrvVehicleDocuments, rpcSrvRobberyPayout, rpcSrvHeatEvent } from './rpc/law';
@@ -61,6 +62,14 @@ function InitModule(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkrunt
 	initializer.registerRpc('history_progress', rpcHistoryProgress);
 	initializer.registerRpc('srv_history_session_ticket', rpcSrvHistorySessionTicket);
 	initializer.registerRpc('srv_history_complete', rpcSrvHistoryComplete);
+	initializer.registerRpc('campaign_state', rpcCampaignState);
+	initializer.registerRpc('bahi_page', rpcBahiPage);
+	initializer.registerRpc('srv_campaign_load', rpcSrvCampaignLoad);
+	initializer.registerRpc('srv_campaign_start', rpcSrvCampaignStart);
+	initializer.registerRpc('srv_campaign_objective', rpcSrvCampaignObjective);
+	initializer.registerRpc('srv_campaign_choice', rpcSrvCampaignChoice);
+	initializer.registerRpc('srv_bahi_milestone', rpcSrvBahiMilestone);
+	initializer.registerRpc('srv_campaign_debug', rpcSrvCampaignDebug);
 	initializer.registerRpc('job_list', rpcJobList);
 	initializer.registerRpc('srv_job_task', rpcSrvJobTask);
 	initializer.registerRpc('srv_police_bonus', rpcSrvPoliceBonus);
@@ -120,7 +129,7 @@ function InitModule(ctx: nkruntime.Context, logger: nkruntime.Logger, nk: nkrunt
 	initializer.registerRtBefore('ChannelJoin', beforeChannelJoin);
 	initializer.registerRtBefore('ChannelMessageSend', beforeChannelMessageSend);
 	initializer.registerPurchaseNotificationGoogle(purchaseNotificationGoogle);
-	logger.info('%s', JSON.stringify({ event: 'module_ready', rpcs: 90 }));
+	logger.info('%s', JSON.stringify({ event: 'module_ready', rpcs: 98 }));
 }
 
 // Keeps InitModule in the bundle: nothing in the module calls it, Nakama does.

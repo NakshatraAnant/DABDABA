@@ -1,4 +1,5 @@
 // Table registry: which array of which source file becomes which generated table (docs/dev/CONTRACTS.md, section 2).
+// `drop` leaves out fields that go into a String Table instead.
 // Tables whose source file does not exist yet are skipped with a notice, so workstreams can add files independently.
 
 export const TABLES = [
@@ -45,5 +46,15 @@ export const TABLES = [
   { id: 'DeviceTiers', file: 'device_tiers.json', path: 'tiers', key: 'id' },
   { id: 'HistoryMissions', file: 'history_missions.json', path: 'missions', key: 'id' },
   { id: 'HistoryPlaces', file: '../india_history_places.json', path: '', key: 'id' },
+  { id: 'Campaign', file: 'campaign.json', path: 'missions', key: 'id' },
+  { id: 'CampaignActs', file: 'campaign.json', path: 'acts', key: 'id' },
+  { id: 'CampaignChoices', file: 'campaign.json', path: 'choices', key: 'id' },
+  { id: 'CampaignEndings', file: 'campaign.json', path: 'endings', key: 'id' },
+  { id: 'CampaignAncestors', file: 'campaign.json', path: 'ancestors', key: 'id' },
+  { id: 'CampaignLullabies', file: 'campaign.json', path: 'lullabies', key: 'id' },
+  { id: 'CampaignLines', file: 'campaign_dialogue.json', path: 'lines', key: 'id', drop: ['en', 'hi_m', 'hi_f'] },
+  { id: 'BahiPages', file: 'bahi_pages.json', path: 'pages', key: 'id', drop: ['en', 'hi', 'hi_f'] },
+  { id: 'BahiScripts', file: 'bahi_pages.json', path: 'scripts', key: 'id' },
+  { id: 'BahiMaterials', file: 'bahi_pages.json', path: 'materials', key: 'id' },
   { id: 'Zones', file: 'zones.json', path: 'zones', key: 'id' },
 ];

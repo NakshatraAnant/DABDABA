@@ -95,6 +95,8 @@ declare namespace nkruntime {
 		accountDeleteId(userId: string, recorded?: boolean): void;
 		usersBanId(userIds: string[]): void;
 		usersUnbanId(userIds: string[]): void;
+		/** State 0 lists people who both accepted; pages of up to 100. */
+		friendsList(userId: string, limit?: number, state?: number, cursor?: string): { friends?: { user?: { userId: string }; state?: number }[]; cursor?: string };
 	}
 
 	type RpcFunction = (ctx: Context, logger: Logger, nk: Nakama, payload: string) => string | void;

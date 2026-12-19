@@ -11,6 +11,7 @@ import { filterChat } from '../domain/textfilter';
 import { istDay } from '../domain/time';
 import { makeLog } from '../log';
 import { nowMs } from '../clock';
+import { isOnlineOpen } from './campaign';
 
 export const REPORT_REASONS = ['harassment', 'hate_speech', 'cheating', 'random_killing', 'vehicle_ramming', 'griefing', 'impersonation', 'real_money_trading', 'underage', 'inappropriate_name', 'other'] as const;
 /** Reports one player may file per IST day, so the queue cannot be flooded. */
@@ -360,7 +361,7 @@ export function beforeChannelJoin(
 	const join = envelope.channelJoin;
 	if (!userId || isBanned(db, userId, nowMs())) return;
 	let allowed = true;
-	if (join.type === CHANNEL_ROOM) allowed = mayJoinRoom(db, userId, join.target);
+	if (join.type === CHANNEL_ROOM) allowed = isOnlineOpen(db, userId) && mayJoinRoom(db, userId, join.target);
 	else if (join.type === CHANNEL_DIRECT) {
 		allowed = one(db, 'SELECT 1 AS c FROM blocks WHERE (user_id = $1 AND target_user_id = $2) OR (user_id = $2 AND target_user_id = $1)', [userId, join.target]) === null;
 	}

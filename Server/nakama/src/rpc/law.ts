@@ -23,6 +23,7 @@ import { Character, hasLicence, licenceState, membership, requireCharacter, requ
 import { C, crime, firLevel, heist, offence, price, shop, shopRobberyCooldownGameDays, vehicle } from '../domain/content';
 import { gameDaysToMs } from '../domain/time';
 import { randomInt } from '../clock';
+import { writeMilestone } from './campaign';
 import { walletAfter } from './wallet';
 
 function challanView(r: { [k: string]: unknown }, now: number): { [k: string]: unknown } {
@@ -253,9 +254,11 @@ function arrestRecord(call: Call, req: Payload): { [k: string]: unknown } {
 	const lvl = firLevel(level);
 	if (!lvl) return fail('bad_payload', 'fir_level');
 	const officer = reqString(req, 'arresting_officer', 80);
+	let officerUser = '';
 	if (officer !== 'npc_police') {
 		const m = membership(call.db, officer);
 		if (!m || m.faction_id !== 'police') fail('not_police', 'arresting officer is not police');
+		officerUser = requireCharacter(call.db, officer).user_id;
 	}
 	const warrant = optId(req, 'warrant_id');
 	const bailPrice = lvl.bail_item ? price(lvl.bail_item) : undefined;
@@ -287,6 +290,7 @@ function arrestRecord(call: Call, req: Payload): { [k: string]: unknown } {
 		}),
 		(r) => r.result,
 	);
+	if (officerUser) writeMilestone(call.db, officerUser, 'first_arrest_made', call.now);
 	return out;
 }
 
@@ -416,7 +420,7 @@ function robberyPayout(call: Call, req: Payload): { [k: string]: unknown } {
 	const heistId = optId(req, 'heist_id');
 	if ((shopId ? 1 : 0) + (heistId ? 1 : 0) !== 1) fail('bad_payload', 'exactly one of shop_id or heist_id');
 	const key = scopedKey('srv', 'srv_robbery_payout', reqIdempotencyKey(req));
-	return runIdempotent(
+	const paid = runIdempotent(
 		call.db,
 		call.now,
 		key,
@@ -460,6 +464,8 @@ function robberyPayout(call: Call, req: Payload): { [k: string]: unknown } {
 		},
 		(r) => r.result,
 	);
+	if (heistId) for (const id of unique) writeMilestone(call.db, requireCharacter(call.db, id).user_id, 'first_heist', call.now);
+	return paid;
 }
 
 function heatEvent(call: Call, req: Payload): { [k: string]: unknown } {

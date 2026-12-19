@@ -32,7 +32,7 @@ namespace dabdaba::test::history_data
 			M.DurationMinutesMax = 45;
 			M.Sides = {{"radio_volunteers", "Congress Radio volunteers (Quit India movement, Bombay)", ESideKind::Movement, true, {{"Usha Mehta", true}, {"Vithalbhai Jhaveri", true}, {"Babubhai Khakhar", true}}, "With the leaders jailed and the press censored after 9 August 1942, keep the people informed of the movement through a secret radio, without violence."},
 				{"bombay_police", "Bombay Police and CID under the Government of Bombay (1942)", ESideKind::StateForce, false, {{"Lord Linlithgow", true}, {"Sir Roger Lumley", true}, {"CID officers who led the raid", false}}, "Suppress the Quit India movement under wartime emergency powers, find the unlicensed transmitter and arrest its operators."}};
-			M.Characters = {{"volunteer", "The volunteer (player)", ECharacterKind::Fictional, EDepiction::Shown, true, false},
+			M.Characters = {{"kamla", "Kamla, aged twelve (player)", ECharacterKind::Fictional, EDepiction::Shown, true, false},
 				{"madhav", "Madhav Kulkarni, student volunteer", ECharacterKind::Fictional, EDepiction::Shown, false, false},
 				{"gandhi", "Mohandas Karamchand Gandhi", ECharacterKind::Historical, EDepiction::Shown, false, false},
 				{"aruna", "Aruna Asaf Ali", ECharacterKind::Historical, EDepiction::Shown, false, false},
@@ -46,7 +46,8 @@ namespace dabdaba::test::history_data
 				{"constable", "Police constable", ECharacterKind::Fictional, EDepiction::Shown, false, false},
 				{"officer", "CID officer (composite)", ECharacterKind::Fictional, EDepiction::Shown, false, false},
 				{"guide", "Heritage guide at the maidan today", ECharacterKind::Fictional, EDepiction::Shown, false, false},
-				{"narrator", "Narrator", ECharacterKind::Fictional, EDepiction::VoiceOnly, false, false}};
+				{"narrator", "Narrator", ECharacterKind::Fictional, EDepiction::VoiceOnly, false, false},
+				{"dadi", "Kamla Dadi", ECharacterKind::Fictional, EDepiction::VoiceOnly, false, false}};
 			M.Objectives = {{"o01_reach_maidan", EObjectiveKind::Reach, ETargetKind::Location, {}, false, false},
 				{"o02_witness_resolution", EObjectiveKind::Witness, ETargetKind::Location, {"o01_reach_maidan"}, false, false},
 				{"o03_witness_arrests", EObjectiveKind::Witness, ETargetKind::Location, {"o02_witness_resolution"}, false, false},
@@ -90,13 +91,24 @@ namespace dabdaba::test::history_data
 			M.Era = EEra::Ancient;
 			M.Year = -261;
 			M.bFlagship = true;
-			M.MaxPlayers = 8;
+			M.MaxPlayers = 4;
 			M.DurationMinutesMin = 30;
 			M.DurationMinutesMax = 45;
 			M.Sides = {{"maurya", "Mauryan army", ESideKind::Army, true, {{"Ashoka", true}}, "Bring Kalinga, with its coast and trade routes, under Mauryan rule."},
 				{"kalinga", "Army of Kalinga", ESideKind::Army, true, {{"The leaders of Kalinga (their names are not recorded in the edicts)", false}}, "Defend Kalinga's independence against Mauryan conquest."}};
-			M.Characters = {{"ashoka", "Ashoka", ECharacterKind::Historical, EDepiction::Shown, false, false}};
-			M.Objectives = {{"k1_muster", EObjectiveKind::Reach, ETargetKind::Location, {}, false, false},
+			M.Characters = {{"ashoka", "Ashoka", ECharacterKind::Historical, EDepiction::Shown, false, false},
+				{"vasu", "Vasu, army scribe (player)", ECharacterKind::Fictional, EDepiction::Shown, true, true},
+				{"hero", "You, at Dhauli today", ECharacterKind::Fictional, EDepiction::Shown, false, false},
+				{"dadi", "Kamla Dadi", ECharacterKind::Fictional, EDepiction::VoiceOnly, false, false},
+				{"gulma", "Commander of the company", ECharacterKind::Fictional, EDepiction::Shown, false, true},
+				{"naga", "Naga, spearman", ECharacterKind::Fictional, EDepiction::Shown, false, true},
+				{"kalinga_captain", "Captain of the Kalinga line (composite)", ECharacterKind::Fictional, EDepiction::Shown, false, true},
+				{"kalinga_woman", "A woman of Kalinga", ECharacterKind::Fictional, EDepiction::Shown, false, false},
+				{"edict", "Rock Edict XIII (read aloud)", ECharacterKind::Historical, EDepiction::VoiceOnly, false, false},
+				{"guide", "Heritage guide at Dhauli today", ECharacterKind::Fictional, EDepiction::Shown, false, false},
+				{"narrator", "Narrator", ECharacterKind::Fictional, EDepiction::VoiceOnly, false, false}};
+			M.Objectives = {{"k0_dhauli_morning", EObjectiveKind::Reach, ETargetKind::Location, {}, false, false},
+				{"k1_muster", EObjectiveKind::Reach, ETargetKind::Location, {"k0_dhauli_morning"}, false, false},
 				{"k2_hold_line", EObjectiveKind::Defend, ETargetKind::Location, {"k1_muster"}, false, false},
 				{"k3_defeat_wing", EObjectiveKind::Defeat, ETargetKind::EnemyArmy, {"k2_hold_line"}, false, false},
 				{"k4_escort_wounded", EObjectiveKind::Escort, ETargetKind::Ally, {"k2_hold_line"}, false, true},

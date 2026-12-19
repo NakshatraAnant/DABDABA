@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "note": "Sign-offs for every history script. A chapter cannot ship until its state is approved, with sign_offs_required entries in sign_offs ({\"reviewer\", \"role\", \"date\", \"script_hash\"}) whose script_hash matches the current script. node Tools/DataBuild/story_reviews.mjs prints the hashes.",
+  "reviews": [
+    {"id":"ch_kalinga","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"},
+    {"id":"ch_chola","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"},
+    {"id":"ch_tarain","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"},
+    {"id":"ch_panipat","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"},
+    {"id":"ch_haldighati","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"},
+    {"id":"ch_sinhagad","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"},
+    {"id":"ch_saraighat","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"},
+    {"id":"ch_plassey","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"},
+    {"id":"ch_seringapatam","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"},
+    {"id":"ch_jhansi","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"},
+    {"id":"ch_dandi","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"},
+    {"id":"ch_kohima","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"},
+    {"id":"ch_quit_india","kind":"chapter","state":"needs_historian_review","sign_offs":[],"sign_offs_required":2,"community_reading":"needed","legal_check":"needed"}
+  ]
+}

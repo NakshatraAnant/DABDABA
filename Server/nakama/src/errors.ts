@@ -157,6 +157,16 @@ export const Reasons = {
 	// history
 	mission_not_found: Code.NOT_FOUND,
 	mission_not_playable: Code.FAILED_PRECONDITION,
+	mission_in_review: Code.FAILED_PRECONDITION,
+	// story campaign
+	online_locked: Code.FAILED_PRECONDITION,
+	story_locked: Code.FAILED_PRECONDITION,
+	story_out_of_order: Code.FAILED_PRECONDITION,
+	story_too_fast: Code.FAILED_PRECONDITION,
+	not_story_hero: Code.FAILED_PRECONDITION,
+	objective_not_found: Code.NOT_FOUND,
+	choice_not_found: Code.NOT_FOUND,
+	choice_made: Code.FAILED_PRECONDITION,
 	party_too_large: Code.INVALID_ARGUMENT,
 	session_not_found: Code.NOT_FOUND,
 	not_in_session: Code.PERMISSION_DENIED,

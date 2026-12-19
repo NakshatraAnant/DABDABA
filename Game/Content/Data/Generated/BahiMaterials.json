@@ -1,0 +1,37 @@
+[
+  {
+    "Name": "palm_leaf",
+    "Id": "palm_leaf",
+    "Asset": "/Game/UI/Bahi/MI_Page_palm_leaf.MI_Page_palm_leaf"
+  },
+  {
+    "Name": "birch_bark",
+    "Id": "birch_bark",
+    "Asset": "/Game/UI/Bahi/MI_Page_birch_bark.MI_Page_birch_bark"
+  },
+  {
+    "Name": "rag_paper",
+    "Id": "rag_paper",
+    "Asset": "/Game/UI/Bahi/MI_Page_rag_paper.MI_Page_rag_paper"
+  },
+  {
+    "Name": "bark_sanchi",
+    "Id": "bark_sanchi",
+    "Asset": "/Game/UI/Bahi/MI_Page_bark_sanchi.MI_Page_bark_sanchi"
+  },
+  {
+    "Name": "ledger_paper",
+    "Id": "ledger_paper",
+    "Asset": "/Game/UI/Bahi/MI_Page_ledger_paper.MI_Page_ledger_paper"
+  },
+  {
+    "Name": "school_notebook",
+    "Id": "school_notebook",
+    "Asset": "/Game/UI/Bahi/MI_Page_school_notebook.MI_Page_school_notebook"
+  },
+  {
+    "Name": "army_form",
+    "Id": "army_form",
+    "Asset": "/Game/UI/Bahi/MI_Page_army_form.MI_Page_army_form"
+  }
+]

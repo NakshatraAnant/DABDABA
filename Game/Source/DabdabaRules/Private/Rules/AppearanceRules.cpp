@@ -85,6 +85,10 @@ namespace dabdaba::rules
 		Check(!Appearance.Hair.empty() && Catalog.Hair.count(Appearance.Hair) > 0, "unknown_hair");
 		Check(Appearance.HairColour.empty() || Catalog.HairColours.count(Appearance.HairColour) > 0, "unknown_hair_colour");
 		Check(Appearance.FacialHair.empty() || Catalog.FacialHair.count(Appearance.FacialHair) > 0, "unknown_facial_hair");
+		// Characters made before the story campaign have no mark or voice; SanitizeAppearance gives them the first ones.
+		Check(Appearance.MarkShape.empty() || Catalog.MarkShapes.count(Appearance.MarkShape) > 0, "unknown_family_mark");
+		Check(Appearance.MarkSite.empty() || Catalog.MarkSites.count(Appearance.MarkSite) > 0, "unknown_family_mark");
+		Check(Appearance.Voice.empty() || Catalog.Voices.count(Appearance.Voice) > 0, "unknown_voice");
 		Check(static_cast<int>(Appearance.Tattoos.size()) <= Limits.MaxTattoos, "too_many_tattoos");
 		std::set<std::string> SeenTattoos;
 		for (const std::string& Tattoo : Appearance.Tattoos)
@@ -145,6 +149,16 @@ namespace dabdaba::rules
 		{
 			Out.FacialHair.clear();
 		}
+		const auto OrFirst = [](std::string& Id, const std::set<std::string>& Known)
+		{
+			if (Known.count(Id) == 0)
+			{
+				Id = Known.empty() ? std::string() : *Known.begin();
+			}
+		};
+		OrFirst(Out.MarkShape, Catalog.MarkShapes);
+		OrFirst(Out.MarkSite, Catalog.MarkSites);
+		OrFirst(Out.Voice, Catalog.Voices);
 		std::vector<std::string> Tattoos;
 		std::set<std::string> Seen;
 		for (const std::string& Tattoo : Out.Tattoos)

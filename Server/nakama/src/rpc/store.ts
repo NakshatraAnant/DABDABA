@@ -16,6 +16,7 @@ import { base64UrlDecode, utf8Decode } from '../domain/crypto';
 import { makeLog } from '../log';
 import { nkDb } from '../db';
 import { nowMs } from '../clock';
+import { ownPageAction } from './campaign';
 import { walletAfter } from './wallet';
 
 function goldOf(db: Db, userId: string): number {
@@ -392,6 +393,8 @@ function passClaim(call: Call, req: Payload): { [k: string]: unknown } {
 				},
 			] as Action[]).concat(g.actions);
 			if (reward.cosmetic && cosmetic(reward.cosmetic)) actions.push(cosmeticGrantAction(call.userId, reward.cosmetic, 'season_pass', call.now));
+			// The last tier is the season title.
+			if (tier === C.store.season_pass.tiers) actions.push(ownPageAction(call.userId, 'first_season_title', call.now));
 			return { reason: 'pass_claim', ref: { user_id: call.userId, season: p.season, tier, track }, entries: g.entries, actions };
 		},
 		() => ({}),

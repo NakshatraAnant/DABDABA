@@ -7,6 +7,7 @@ import { Payload, optInt, reqBool, reqId, reqIdempotencyKey, reqInt } from '../v
 import { Entry, runIdempotent, scopedKey, charEntry } from '../ledger';
 import { Character, membership, requireCharacter, requireOwnCharacter } from '../repo';
 import { C } from '../domain/content';
+import { requireOnlineCity } from './campaign';
 import { walletAfter } from './wallet';
 
 export const REVIEW_RANK = 8;
@@ -49,6 +50,7 @@ function memberView(call: Call, characterId: string): { [k: string]: unknown } |
 
 function apply(call: Call, req: Payload): { [k: string]: unknown } {
 	const c = requireOwnCharacter(call.db, call.userId, reqId(req, 'character_id'));
+	requireOnlineCity(call.db, call.userId);
 	const f = faction(call, reqId(req, 'faction_id'));
 	if (membership(call.db, c.id)) fail('already_in_faction');
 	const problem = requirementsProblem(call, c, f);

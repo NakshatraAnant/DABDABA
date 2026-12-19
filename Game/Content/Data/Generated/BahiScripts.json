@@ -1,0 +1,51 @@
+[
+  {
+    "Name": "brahmi",
+    "Id": "brahmi",
+    "Font": "NotoSansBrahmi-Regular",
+    "Asset": "/Game/UI/Fonts/Bahi/NotoSansBrahmi-Regular_Font.NotoSansBrahmi-Regular_Font",
+    "Licence": "OFL-1.1"
+  },
+  {
+    "Name": "tamil",
+    "Id": "tamil",
+    "Font": "NotoSerifTamil-Regular",
+    "Asset": "/Game/UI/Fonts/Bahi/NotoSerifTamil-Regular_Font.NotoSerifTamil-Regular_Font",
+    "Licence": "OFL-1.1"
+  },
+  {
+    "Name": "devanagari",
+    "Id": "devanagari",
+    "Font": "NotoSerifDevanagari-Regular",
+    "Asset": "/Game/UI/Fonts/Bahi/NotoSerifDevanagari-Regular_Font.NotoSerifDevanagari-Regular_Font",
+    "Licence": "OFL-1.1"
+  },
+  {
+    "Name": "nastaliq",
+    "Id": "nastaliq",
+    "Font": "NotoNastaliqUrdu-Regular",
+    "Asset": "/Game/UI/Fonts/Bahi/NotoNastaliqUrdu-Regular_Font.NotoNastaliqUrdu-Regular_Font",
+    "Licence": "OFL-1.1"
+  },
+  {
+    "Name": "modi",
+    "Id": "modi",
+    "Font": "NotoSansModi-Regular",
+    "Asset": "/Game/UI/Fonts/Bahi/NotoSansModi-Regular_Font.NotoSansModi-Regular_Font",
+    "Licence": "OFL-1.1"
+  },
+  {
+    "Name": "bengali",
+    "Id": "bengali",
+    "Font": "NotoSerifBengali-Regular",
+    "Asset": "/Game/UI/Fonts/Bahi/NotoSerifBengali-Regular_Font.NotoSerifBengali-Regular_Font",
+    "Licence": "OFL-1.1"
+  },
+  {
+    "Name": "kannada",
+    "Id": "kannada",
+    "Font": "NotoSerifKannada-Regular",
+    "Asset": "/Game/UI/Fonts/Bahi/NotoSerifKannada-Regular_Font.NotoSerifKannada-Regular_Font",
+    "Licence": "OFL-1.1"
+  }
+]

@@ -3,6 +3,7 @@
 import { rpcAccountBootstrap, rpcAccountGetProfile, rpcAccountSetLimits, rpcAccountExportData, rpcAccountDeleteRequest, rpcAccountDeleteCancel, rpcAccountAgeSignal, rpcSrvPlaytimeHeartbeat, rpcSrvSetVerifiedAdult, rpcSrvProcessDeletions } from './rpc/account';
 import { rpcCharacterList, rpcCharacterCreate, rpcCharacterDelete, rpcNameCheck, rpcSrvCharacterSave, rpcSrvSessionValidate } from './rpc/characters';
 import { rpcFactionApply, rpcFactionApplications, rpcFactionReview, rpcFactionLeave, rpcFactionPromote, rpcFactionRemove, rpcFactionMembers, rpcFactionLog, rpcFactionBankDeposit, rpcFactionBankWithdraw, rpcSrvFactionDuty, rpcSrvFactionSetRank } from './rpc/factions';
+import { rpcBahiPage, rpcCampaignState, rpcSrvBahiMilestone, rpcSrvCampaignChoice, rpcSrvCampaignDebug, rpcSrvCampaignLoad, rpcSrvCampaignObjective, rpcSrvCampaignStart } from './rpc/campaign';
 import { rpcHistoryStartSession, rpcHistorySessionStatus, rpcHistoryProgress, rpcSrvHistorySessionTicket, rpcSrvHistoryComplete } from './rpc/history';
 import { rpcJobList, rpcSrvJobTask, rpcSrvPoliceBonus } from './rpc/jobs';
 import { rpcSrvChallanIssue, rpcChallanList, rpcChallanPay, rpcSrvLicenceGrant, rpcSrvLicenceCollect, rpcSrvVehicleSave, rpcSrvArrestRecord, rpcSrvBailPay, rpcSrvJailRelease, rpcSrvVehicleDocuments, rpcSrvRobberyPayout, rpcSrvHeatEvent } from './rpc/law';
@@ -51,6 +52,14 @@ export const RPC_TABLE: { [id: string]: nkruntime.RpcFunction } = {
 	history_progress: rpcHistoryProgress,
 	srv_history_session_ticket: rpcSrvHistorySessionTicket,
 	srv_history_complete: rpcSrvHistoryComplete,
+	campaign_state: rpcCampaignState,
+	bahi_page: rpcBahiPage,
+	srv_campaign_load: rpcSrvCampaignLoad,
+	srv_campaign_start: rpcSrvCampaignStart,
+	srv_campaign_objective: rpcSrvCampaignObjective,
+	srv_campaign_choice: rpcSrvCampaignChoice,
+	srv_bahi_milestone: rpcSrvBahiMilestone,
+	srv_campaign_debug: rpcSrvCampaignDebug,
 	job_list: rpcJobList,
 	srv_job_task: rpcSrvJobTask,
 	srv_police_bonus: rpcSrvPoliceBonus,

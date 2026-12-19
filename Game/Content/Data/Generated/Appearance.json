@@ -1515,5 +1515,168 @@
     "Min": 0,
     "Max": 6,
     "DefaultValue": 0
+  },
+  {
+    "Name": "mark_crescent",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "mark_crescent",
+    "Kind": "mark_shape",
+    "Index": 0,
+    "DisplayName": "Crescent"
+  },
+  {
+    "Name": "mark_teardrop",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "mark_teardrop",
+    "Kind": "mark_shape",
+    "Index": 1,
+    "DisplayName": "Teardrop"
+  },
+  {
+    "Name": "mark_seed",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "mark_seed",
+    "Kind": "mark_shape",
+    "Index": 2,
+    "DisplayName": "Seed"
+  },
+  {
+    "Name": "mark_three_dots",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "mark_three_dots",
+    "Kind": "mark_shape",
+    "Index": 3,
+    "DisplayName": "Three dots"
+  },
+  {
+    "Name": "mark_leaf",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "mark_leaf",
+    "Kind": "mark_shape",
+    "Index": 4,
+    "DisplayName": "Leaf"
+  },
+  {
+    "Name": "mark_site_temple",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "mark_site_temple",
+    "Kind": "mark_site",
+    "Index": 0,
+    "DisplayName": "Left temple",
+    "Slot": "face",
+    "MarkU": 0.34,
+    "MarkV": 0.3,
+    "MarkSize": 0.022
+  },
+  {
+    "Name": "mark_site_cheek",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "mark_site_cheek",
+    "Kind": "mark_site",
+    "Index": 1,
+    "DisplayName": "Right cheek",
+    "Slot": "face",
+    "MarkU": 0.62,
+    "MarkV": 0.52,
+    "MarkSize": 0.024
+  },
+  {
+    "Name": "mark_site_jaw",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "mark_site_jaw",
+    "Kind": "mark_site",
+    "Index": 2,
+    "DisplayName": "Left jaw",
+    "Slot": "face",
+    "MarkU": 0.36,
+    "MarkV": 0.68,
+    "MarkSize": 0.022
+  },
+  {
+    "Name": "mark_site_neck",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "mark_site_neck",
+    "Kind": "mark_site",
+    "Index": 3,
+    "DisplayName": "Side of the neck",
+    "Slot": "body",
+    "MarkU": 0.44,
+    "MarkV": 0.12,
+    "MarkSize": 0.02
+  },
+  {
+    "Name": "mark_site_collarbone",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "mark_site_collarbone",
+    "Kind": "mark_site",
+    "Index": 4,
+    "DisplayName": "Collarbone",
+    "Slot": "body",
+    "MarkU": 0.47,
+    "MarkV": 0.17,
+    "MarkSize": 0.024
+  },
+  {
+    "Name": "mark_site_wrist",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "mark_site_wrist",
+    "Kind": "mark_site",
+    "Index": 5,
+    "DisplayName": "Inside of the right wrist",
+    "Slot": "body",
+    "MarkU": 0.81,
+    "MarkV": 0.46,
+    "MarkSize": 0.02
+  },
+  {
+    "Name": "voice_f1",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "voice_f1",
+    "Kind": "voice",
+    "Index": 0,
+    "DisplayName": "Voice 1: warm, low",
+    "Slot": "feminine"
+  },
+  {
+    "Name": "voice_f2",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "voice_f2",
+    "Kind": "voice",
+    "Index": 1,
+    "DisplayName": "Voice 2: bright, quick",
+    "Slot": "feminine"
+  },
+  {
+    "Name": "voice_m1",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "voice_m1",
+    "Kind": "voice",
+    "Index": 2,
+    "DisplayName": "Voice 3: calm, deep",
+    "Slot": "masculine"
+  },
+  {
+    "Name": "voice_m2",
+    "Asset": "",
+    "Morphs": [],
+    "Id": "voice_m2",
+    "Kind": "voice",
+    "Index": 3,
+    "DisplayName": "Voice 4: light, dry",
+    "Slot": "masculine"
   }
 ]

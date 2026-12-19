@@ -234,7 +234,7 @@ function dialogueBlock(mission) {
   const esc = (s) => String(s).replaceAll('|', '\\|');
   const lines = ['| Id | Objective | Speaker | Spoken in | Words | English | Hindi subtitle |', '| --- | --- | --- | --- | --- | --- | --- |'];
   for (const d of mission.dialogue) {
-    lines.push(`| ${d.id} | ${d.objective} | ${esc(name(d.speaker))} | ${d.language} | ${d.attested ? 'Recorded' : 'Dramatised'} | ${esc(d.en)} | ${esc(d.hi)} |`);
+    lines.push(`| ${d.id} | ${d.objective} | ${esc(name(d.speaker))} | ${d.language} | ${d.attested ? 'Recorded' : 'Dramatised'} | ${esc(d.en)} | ${esc(d.hi)}${d.hi_f ? ` / feminine hero: ${esc(d.hi_f)}` : ''} |`);
   }
   return lines.join('\n');
 }

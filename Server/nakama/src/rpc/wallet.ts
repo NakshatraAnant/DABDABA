@@ -23,6 +23,7 @@ import { Character, getProfile, isNewPlayer, requireCharacter, requireOwnCharact
 import { C, price } from '../domain/content';
 import { quoteItem, transferFee } from '../domain/money';
 import { istDay } from '../domain/time';
+import { requireOnlineCity } from './campaign';
 
 const MAX_AMOUNT = 1000000000;
 
@@ -96,6 +97,7 @@ export function dailyCapAction(characterId: string, day: string, direction: 'out
 
 function transfer(call: Call, req: Payload): { [k: string]: unknown } {
 	const from = requireOwnCharacter(call.db, call.userId, reqId(req, 'character_id'));
+	requireOnlineCity(call.db, call.userId);
 	const toId = reqId(req, 'to_character_id');
 	const amount = reqInt(req, 'amount', 1, MAX_AMOUNT);
 	const key = scopedKey(call.userId, 'bank_transfer', reqIdempotencyKey(req));

@@ -22,6 +22,7 @@ import {
 } from '../repo';
 import { C } from '../domain/content';
 import { checkName, cleanName, nameKey } from '../domain/textfilter';
+import { isOnlineOpen } from './campaign';
 import { verifySessionToken } from '../domain/jwt';
 
 const MAX_APPEARANCE_BYTES = 8 * 1024;
@@ -183,6 +184,8 @@ function sessionValidate(call: Call, req: Payload): { [k: string]: unknown } {
 			verified_adult: p.verified_adult,
 			voice_eligible: p.verified_adult,
 			banned: false,
+			// Until the prologue is finished the player is alone in the story and the server keeps others away from them.
+			online_city: isOnlineOpen(call.db, userId),
 			muted: p.chat_muted_until_ms > call.now,
 			muted_until: p.chat_muted_until_ms > call.now ? p.chat_muted_until_ms : null,
 			shadow_muted: p.shadow_muted,

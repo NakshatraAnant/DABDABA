@@ -61,6 +61,10 @@ namespace dabdaba::rules
 		std::set<std::string> HairColours;
 		std::set<std::string> FacialHair;
 		std::set<std::string> Tattoos;
+		/** The family birthmark (docs/06): its shape, and its place on the skin. */
+		std::set<std::string> MarkShapes;
+		std::set<std::string> MarkSites;
+		std::set<std::string> Voices;
 		/** Clothing item id to the slot it fits. */
 		std::vector<std::pair<std::string, EClothingSlot>> Clothing;
 
@@ -79,6 +83,11 @@ namespace dabdaba::rules
 		/** Empty means clean-shaven. */
 		std::string FacialHair;
 		std::vector<std::string> Tattoos;
+		/** Every ancestor in the story carries this mark in the same place. */
+		std::string MarkShape;
+		std::string MarkSite;
+		/** One of the four performed voice sets. It also decides the hero's grammatical gender in Hindi. */
+		std::string Voice;
 		/** 0 = none, 1 = deep age lines. */
 		double AgeLines = 0.0;
 		std::vector<double> FaceSliders;
