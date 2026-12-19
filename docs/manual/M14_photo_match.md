@@ -8,7 +8,7 @@ Put 12 real photos in `References/photomatch/`. The [README there](../../Referen
 
 ## 2. Place the cameras
 
-1. Open `Mumbai_WP` and run **Tools > Dabdaba > Build look materials and lights**. It places one camera for each shot of the open map, in the middle of its zone.
+1. Open `Mumbai_WP` and run **Tools > Dabdaba > Build Look Assets**. It places one camera for each shot of the open map, in the middle of its zone.
 2. In the Outliner, open the folder **Look/Photo match**. Select a camera and press Ctrl+Shift+P to look through it.
 3. Move it until the view matches your photo: same eye height, same horizon, same distance. Running the menu again never moves a camera.
 4. Do the same in `Frontend` (the face) and `Kalinga` (both Kalinga shots). For the face, put a finished MetaHuman in front of the camera.

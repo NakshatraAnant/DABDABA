@@ -4,6 +4,7 @@
 //   Server/nakama/src/generated/data.ts          (backend copy of the same numbers)
 //   Game/Content/Localization/StringTables/<language>/DabdabaStory.csv   (subtitles, story titles and Bahi pages)
 //   docs/story/*.md                              (the full scripts, readable)
+//   ART_PRODUCTION.md                            (the art plan, from data/art_plan.json)
 // Usage: node build.mjs [--check] [--release]   (--check validates and verifies generated files are up to date,
 // writes nothing; --release also refuses while a playable history chapter is missing its reviews, a photo-match shot
 // has no passing score, or RELEASE_CHECKLIST.md is not finished)
@@ -12,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TABLES } from './tables.mjs';
+import { artPlanErrors, renderArtPlan } from './art_plan.mjs';
 import { flattenRow } from './flatten.mjs';
 import { fingerprintsOnDisk, paths, photoMatchProblems, readScores, validateScores } from './photo_match.mjs';
 import { checklistErrors, checklistItems } from './release_checklist.mjs';
@@ -103,7 +105,9 @@ function main() {
   const answers = readScores(paths(ROOT).scores);
   const problems = { history: unapprovedChapters(sources), photoMatch: photoMatchProblems(shots, answers, fingerprintsOnDisk(ROOT)) };
   const checklist = fs.readFileSync(path.join(ROOT, 'RELEASE_CHECKLIST.md'), 'utf8');
-  const errors = [...validate(sources), ...validateScores(answers, shots), ...checklistErrors(checklist, problems)];
+  const artPlan = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art_plan.json'), 'utf8'));
+  const assetLimits = JSON.parse(fs.readFileSync(path.join(ROOT, 'Tools/Perf/budgets.json'), 'utf8')).assets;
+  const errors = [...validate(sources), ...artPlanErrors(artPlan, assetLimits), ...validateScores(answers, shots), ...checklistErrors(checklist, problems)];
   if (errors.length) {
     console.error(`Data validation failed (${errors.length}):`);
     for (const e of errors) console.error(`  - ${e}`);
@@ -133,6 +137,7 @@ function main() {
   };
   for (const [name, text] of Object.entries(ue)) write(path.join(UE_OUT, name), text);
   write(TS_OUT, ts);
+  write(path.join(ROOT, 'ART_PRODUCTION.md'), renderArtPlan(artPlan, assetLimits));
   for (const [name, text] of Object.entries(storyDocs(sources))) write(path.join(ROOT, 'docs', 'story', name), text);
   for (const [language, text] of Object.entries(storyStrings(sources))) write(path.join(STRINGS_OUT, language, 'DabdabaStory.csv'), text);
 

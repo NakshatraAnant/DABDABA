@@ -156,5 +156,5 @@ Work is split into workstreams that write to disjoint folders so they can run in
 
 ## M15 Art plan and handover
 
-- [ ] M15.1 `ART_PRODUCTION.md`, `SCAN_PLAN.md`.
-- [ ] M15.2 Final `HANDOVER.md` and `MANUAL_STEPS.md`.
+- [x] M15.1 `ART_PRODUCTION.md`, `SCAN_PLAN.md`.
+- [x] M15.2 Final `HANDOVER.md` and `MANUAL_STEPS.md`.

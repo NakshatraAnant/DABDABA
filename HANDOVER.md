@@ -1,8 +1,19 @@
 # Handover
 
-All planned code for milestones M0 to M10 is written. **None of the Unreal code has ever been compiled**, because this PC has no Unreal Engine. The backend has only run against a test database, never a real Nakama server. Treat this as a first full draft that needs a compile, art and play testing, not as a game ready to release.
+All planned code for milestones M0 to M15 is written. **None of the Unreal code has ever been compiled**, because this PC has no Unreal Engine. The backend has only run against a test database, never a real Nakama server. Treat this as a first full draft that needs a compile, art and play testing, not as a game ready to release.
 
-Start with [MANUAL_STEPS.md](MANUAL_STEPS.md). It lists everything you need to do, in order.
+Start with [MANUAL_STEPS.md](MANUAL_STEPS.md). It lists everything you need to do, in order. [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) says what must be true before launch.
+
+## Where it stands
+
+| Question | Answer |
+| --- | --- |
+| What can be played today? | **Nothing yet.** The Prologue, Act 1, Kalinga and Quit India are written from start to end: 12 missions. They need a compiled game, maps and art. 30 more missions are outlines |
+| What is checked? | Rules, data, backend logic, map tools and the Dev Portal, by automatic tests on this PC |
+| What needs Unreal? | Compiling, 96 automation tests, maps, materials, screens and packaging |
+| What needs artists? | Every model, animation, sound and voice: [ART_PRODUCTION.md](ART_PRODUCTION.md) and [SCAN_PLAN.md](SCAN_PLAN.md) |
+| What needs phones? | Frame rate, the choice of lighting method and the photo-match test |
+| What needs reviewers? | Two historians and a community reading for each chapter, a lawyer, native speakers and five people from Mumbai |
 
 ## What was built
 
@@ -15,7 +26,11 @@ Start with [MANUAL_STEPS.md](MANUAL_STEPS.md). It lists everything you need to d
 | Law and crime | Fines, wanted levels, arrest, jail, police, robbery, heist, weapons |
 | Jobs | Auto driver, delivery, vendor, mechanic, police, courier, tourist guide |
 | Phone and interface | 16 phone apps, HUD, store, reporting, moderation panel, English, Hindi and Hinglish |
-| History | The Quit India mission in full, and outlines for 12 more |
+| History | Kalinga and Quit India in full, and outlines for 11 more chapters |
+| Story | 42 missions in data, 12 of them playable, with choices, endings, the Bahi app and the ancestor's face |
+| Look | Real sun, seven kinds of light, rain, floods, wet people, worn vehicles, street clutter, crowds, 13 era looks, a material checker |
+| Photo-match | Capture tool for 12 shots, the Look page with a blind test, and a release gate |
+| Dev Portal | Local pages for progress, documents, story, look, data and backend: `Scripts/dev_up` |
 | Release | Build scripts, CI, Edgegap files, privacy and store documents |
 
 ## Test results
@@ -24,12 +39,14 @@ Last run on 19 December 2026 with `bash Scripts/test_all.sh`.
 
 | Suite | Result |
 | --- | --- |
-| Backend | 125 of 125 pass |
-| Game rules | 187 of 187 pass |
-| Map tools | 88 of 88 pass |
+| Backend | 142 of 142 pass |
+| Game rules | 209 of 209 pass |
+| Map and editor scripts | 95 of 95 pass |
 | History tools | 9 of 9 pass |
-| Data tables, static Unreal check, performance tools | Pass |
-| Unreal compile and 84 Unreal tests | **Not run** |
+| Data build | 26 of 26 pass |
+| Dev Portal | 11 of 11 pass |
+| Material checker, static Unreal check, performance tools | Pass |
+| Unreal compile, shaders and 96 Unreal tests | **Not run** |
 | Live Nakama tests | **Not run** |
 | Phones, Google Play, Firebase, Edgegap, real map data | **Not tried** |
 
@@ -49,13 +66,18 @@ Last run on 19 December 2026 with `bash Scripts/test_all.sh`.
 - **Voice chat** is written and opens only for players verified as 18 or over. It needs an Epic account, which you have to set up ([WS-G](docs/manual/WS-G.md), part 8).
 - **Chirp** posts are text only. Pictures need paid storage and people to check them (D-817).
 - **Phone use while driving** is reported by the phone itself, so a modified app could hide it (D-817).
-- **Art, sound, fonts and animation** do not exist yet. Traffic shows as plain boxes.
+- **Art, sound, fonts and animation** do not exist yet. Traffic shows as plain boxes. The plan for it is in ART_PRODUCTION.md.
+- **The lighting method** is a first choice. It must be measured on three phones (D-831).
+- **Taxis, buses and lorries** are not in the vehicle table yet (D-838).
 
 ## Decisions for you
 
 Reasons for every choice are in [DECISIONS.md](DECISIONS.md).
 
-1. **Starting values I chose:** flat prices and season dates (first season 25 October 2027).
-2. **Seven history places** marked High sensitivity name a mission type (H026, H045, H059, H080, H095, H104, H114). They stay as data only until you approve each one.
-3. **Costs.** Nakama hosting, Edgegap and Google Play all need your approval. Nothing has been bought, published or uploaded.
-4. **The package name.** `com.dabdaba.game` is my choice (D-801). Change it before the first Play upload if you want your own domain in it.
+1. **The art budget.** All launch art comes to about ₹58.6 lakh by my estimate, over the ₹50 lakh budget, and servers, lawyers and reviewers are extra. I suggest launching with Kalinga only and ordering the Second set after the closed test. Get quotes first.
+2. **Real people in Quit India.** Usha Mehta, Gandhi and others are shown. Ask a lawyer before paying for those characters.
+3. **Starting values I chose:** flat prices and season dates (first season 25 October 2027).
+4. **Seven history places** marked High sensitivity name a mission type (H026, H045, H059, H080, H095, H104, H114). They stay as data only until you approve each one.
+5. **Costs.** Nakama hosting, Edgegap, Google Play and any Fab purchase need your approval. Nothing has been bought.
+6. **The package name.** `com.dabdaba.game` is my choice (D-801). Change it before the first Play upload if you want your own domain in it.
+7. **The GitHub repository is public.** Make it private if the story and code should not be read by others.

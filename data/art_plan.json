@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "note": "Every asset the launch needs. ART_PRODUCTION.md is written from this file by Tools/DataBuild. unit is an estimate in rupees for one asset, finished in all three tiers. refs are the asset paths the game already uses; a test fails if the game uses a path that no row covers.",
+  "budget_rupees": 5000000,
+  "reserve_percent": 15,
+  "sections": [
+    { "id": "shared", "title": "Every street", "rows": [
+      {"p":1,"name":"City surfaces: roads, stone, plaster, tin, iron, wood, cloth, tiles, glass, car paint","n":39,"src":"fab","how":"Megascans: asphalt cracked, concrete stained, plaster damaged, corrugated metal, rusted steel. Scan black basalt, Kota stone, mosaic tile, damp chawl plaster and hand-painted walls","tier":"surface","unit":1800,"refs":["/Game/World/Look/Surfaces","/Game/World/Materials","/Game/World/Kits/Mumbai/Shared"]},
+      {"p":1,"name":"Street lamp, electric pole, traffic signal, bollard","n":4,"src":"scan","how":"Street scan; leave out any municipal mark","tier":"street_prop","unit":3500,"refs":["/Game/World/Props/Street/SM_Bollard","/Game/World/Props/Street/SM_ElectricPole","/Game/World/Props/Street/SM_StreetLamp","/Game/World/Props/Street/SM_TrafficSignal"]},
+      {"p":1,"name":"Decals: potholes, patches, stains, posters, rain streaks, road wear","n":24,"src":"fab","how":"Fab: road damage decals, leak stain decals. Posters painted with fictional text","tier":"decal","unit":700,"refs":[]},
+      {"p":1,"name":"Trees and low plants: gulmohar, peepal, palm, shrub, grass","n":5,"src":"fab","how":"Fab: royal poinciana, sacred fig, fan palm, tropical shrub, grass tuft","tier":"street_prop","unit":4000,"refs":["/Game/World/Props/Nature"]},
+      {"p":2,"name":"Litter: leaves, paper, stones","n":3,"src":"fab","how":"Megascans: dry leaves, crumpled paper, gravel","tier":"street_prop","unit":800,"refs":["/Game/World/Props/Litter"]},
+      {"p":1,"name":"Roof water tank, blue tarpaulin, wall signboard frame","n":3,"src":"scan","how":"Street scan of a black tank and a tied tarpaulin; plain frame for signs","tier":"street_prop","unit":3000,"refs":["/Game/World/Props/Roof","/Game/World/Props/Signs"]},
+      {"p":1,"name":"Painted shop signs in Devanagari, Latin and Urdu","n":24,"src":"artist","how":"A sign painter's own lettering of the fictional names in clutter.json","tier":"decal","unit":1200,"refs":[]},
+      {"p":2,"name":"Rooftop hoarding and eight fictional advertisements","n":9,"src":"artist","how":"Illustrator; names from fictional_brands.json, never close to a real brand","tier":"decal","unit":2500,"refs":["/Game/World/Props/Hoardings"]}
+    ] },
+    { "id": "terminus_square", "title": "Terminus Square", "rows": [
+      {"p":1,"name":"Landmark: the Grand Terminus, with concourse and Platform 1","n":1,"src":"artist","how":"Original design in the Victorian Gothic style. Do not copy or scan the real station","tier":"landmark","unit":180000,"refs":["/Game/World/Landmarks/Mumbai/BP_LM_GrandTerminus"]},
+      {"p":1,"name":"Colonial building kit: arcade, window, corner, carved trim","n":4,"src":"scan","how":"Scan plain basalt blocks and cornices on private buildings with consent; Fab: gothic arch window","tier":"building_facade","unit":9000,"refs":["/Game/World/Kits/Mumbai/Colonial"]},
+      {"p":1,"name":"Station props: trunk, news stand, bench, porter trolley, ticket window, departure board","n":6,"src":"scan","how":"Scan a trunk and a news stand; Fab: railway bench, luggage trolley","tier":"street_prop","unit":3000,"refs":["/Game/World/Props/Station"]},
+      {"p":1,"name":"Local train, standing at the platform, with doorway interior","n":1,"src":"artist","how":"Fictional livery and numbers","tier":"landmark","unit":70000,"refs":[]}
+    ] },
+    { "id": "bazaar_lanes", "title": "Bazaar Lanes", "rows": [
+      {"p":1,"name":"Market building kit: shopfront, upper floor, corner","n":3,"src":"scan","how":"Scan shutters, plinths and wooden shopfronts","tier":"building_facade","unit":9000,"refs":["/Game/World/Kits/Mumbai/Market"]},
+      {"p":1,"name":"Stalls and loads: cart, tarpaulin stall, handcart, sacks, bale, basket, crate, stool","n":9,"src":"scan","how":"Street scan of a chai cart, handcart and gunny sacks","tier":"street_prop","unit":3500,"refs":["/Game/World/Props/Market"]},
+      {"p":1,"name":"Goods on stalls: fruit, spices, cloth, brass, toys, bangles","n":20,"src":"scan","how":"Scan heaps at a market; Fab: fruit pile, spice, fabric roll","tier":"street_prop","unit":1500,"refs":[]},
+      {"p":1,"name":"Tea stall and lane of the sealed house, with its back wall","n":1,"src":"artist","how":"Story set for Act 1, built from the market kit","tier":"set","unit":25000,"refs":[]}
+    ] },
+    { "id": "chawl_blocks", "title": "Chawl Blocks", "rows": [
+      {"p":1,"name":"Chawl building kit: ground floor, shared gallery, corner, railings, stairs","n":5,"src":"scan","how":"Scan railings, doors and damp walls with the residents' consent","tier":"building_facade","unit":9000,"refs":["/Game/World/Kits/Mumbai/Chawl"]},
+      {"p":1,"name":"Courtyard props: laundry line, clothes line, bucket, water drum, gas cylinder, bicycle, broom, pot plant, brick wicket","n":9,"src":"scan","how":"Street scan; cover any maker's name","tier":"street_prop","unit":2800,"refs":["/Game/World/Props/Chawl"]},
+      {"p":1,"name":"Shanta Tai's mess and the hero's upstairs room, with the tin trunk","n":2,"src":"scan","how":"Scan steel plates, stove, cot and trunk; assemble as story sets","tier":"set","unit":22000,"refs":[]},
+      {"p":2,"name":"Rented room and flat: one layout each, with furniture","n":2,"src":"fab","how":"Fab: Indian interior, steel cupboard, ceiling fan, cot","tier":"set","unit":18000,"refs":[]}
+    ] },
+    { "id": "sea_face", "title": "Sea Face", "rows": [
+      {"p":1,"name":"Landmark: the Art Deco row","n":1,"src":"artist","how":"Put together from the Deco kit, with original details","tier":"landmark","unit":45000,"refs":["/Game/World/Landmarks/Mumbai/BP_LM_SeaFaceDecoRow"]},
+      {"p":1,"name":"Art Deco building kit: ground, balcony, curved corner","n":3,"src":"artist","how":"Modelled from photos; plaster from the shared surfaces","tier":"building_facade","unit":9000,"refs":["/Game/World/Kits/Mumbai/ArtDeco"]},
+      {"p":1,"name":"Promenade: tetrapod, bench, bin, sea wall, balloon seller's stand","n":5,"src":"scan","how":"Scan one tetrapod from land at low tide, and a bench","tier":"street_prop","unit":3000,"refs":["/Game/World/Props/SeaFace","/Game/World/Props/Street/SM_SeaFaceBench"]},
+      {"p":1,"name":"Sea: surface, foam line and distant skyline cards","n":1,"src":"artist","how":"Unreal Water for High and Ultra, a simple animated plane for Standard","tier":"effect","unit":30000,"refs":[]}
+    ] },
+    { "id": "harbour_docks", "title": "Harbour Docks", "rows": [
+      {"p":1,"name":"Warehouse kit: wall, door, corner","n":3,"src":"fab","how":"Fab: old warehouse modular, corrugated wall, sliding door","tier":"building_facade","unit":6000,"refs":["/Game/World/Kits/Mumbai/Docks"]},
+      {"p":1,"name":"Dock props: container, fish crate, float, ice box, net pile, oil drum, pallets, rope","n":8,"src":"fab","how":"Fab: shipping container, fishing net, oil drum, pallet stack, rope coil","tier":"street_prop","unit":1800,"refs":["/Game/World/Props/Docks"]},
+      {"p":1,"name":"Two fishing boats and one rusted crane","n":3,"src":"artist","how":"Fictional boat names; plain flags, never a national flag used as decoration","tier":"car_or_auto","unit":22000,"refs":[]}
+    ] },
+    { "id": "business_strip", "title": "Business Strip", "rows": [
+      {"p":1,"name":"Office kit: glass floor, lobby, corner","n":3,"src":"fab","how":"Fab: modular glass office, lobby entrance","tier":"building_facade","unit":6000,"refs":["/Game/World/Kits/Mumbai/Office"]},
+      {"p":2,"name":"Planter, cash machine kiosk, road divider, security cabin","n":4,"src":"fab","how":"Fab: concrete planter, ATM kiosk. Use fictional bank names only","tier":"street_prop","unit":1800,"refs":["/Game/World/Props/Business"]},
+      {"p":1,"name":"Story rooms: hospital ward, records office, advocate's chamber, museum laboratory","n":4,"src":"fab","how":"Fab: hospital ward, old office, archive shelves, law books","tier":"set","unit":22000,"refs":[]},
+      {"p":2,"name":"Service rooms: police station, jail, bank, RTO office with test yard, garage","n":5,"src":"fab","how":"Fab: office interior, workshop, jail cell. Fictional crests only","tier":"set","unit":18000,"refs":[]}
+    ] },
+    { "id": "family_house", "title": "Family house and safe places", "rows": [
+      {"p":1,"name":"The family house: veranda, carved brackets, tiled roof, rooms, tulsi planter","n":1,"src":"scan","how":"Scan a wooden house with the owner's written consent, then change its plan and details","tier":"landmark","unit":110000,"refs":[]},
+      {"p":1,"name":"The Bahi, brass key, copper plate and letters","n":4,"src":"artist","how":"Close-up props; the writing comes from the game's own fonts","tier":"weapon","unit":8000,"refs":[]},
+      {"p":2,"name":"Places of worship kit, plain and shared by every faith","n":2,"src":"artist","how":"Simple lime-washed walls. No figure of worship and no copied building. Always a safe zone","tier":"building_facade","unit":9000,"refs":["/Game/World/Kits/Mumbai/Worship"]}
+    ] },
+    { "id": "characters", "title": "Characters", "rows": [
+      {"p":1,"name":"Player base: 4 body types, 24 face presets, 12 skin tones, skin with sweat and rain","n":1,"src":"metahuman","how":"MetaHuman Creator, then an artist sets the sliders in appearance.json","tier":"player_character","unit":90000,"refs":[]},
+      {"p":1,"name":"Crowd faces","n":40,"src":"metahuman","how":"MetaHuman Creator: Indian faces aged 18 to 80, mostly medium to deep brown skin. Never the face of a real person","tier":"npc","unit":2000,"refs":["/Game/World/Traffic"]},
+      {"p":1,"name":"Story cast of the Prologue and Act 1","n":14,"src":"metahuman","how":"Dadi, Shanta Tai, Pinto, Rathore, Topi, Dr. Iyer, Shaikh, Sona, Kalra, nurse, clerk, guard, hawker, passenger","tier":"npc","unit":7000,"refs":[]},
+      {"p":1,"name":"Hair, beards and moustaches","n":14,"src":"fab","how":"Fab: MetaHuman hair cards; a long braid and low bun made by an artist","tier":"npc","unit":4000,"refs":[]},
+      {"p":2,"name":"Tattoos and the family mark atlas","n":9,"src":"artist","how":"Original drawings","tier":"decal","unit":1500,"refs":[]},
+      {"p":1,"name":"Far crowd: simple walkers and flat cards","n":8,"src":"artist","how":"Made from finished crowd people","tier":"far_crowd","unit":3000,"refs":[]}
+    ] },
+    { "id": "clothing", "title": "Clothing", "rows": [
+      {"p":1,"name":"Everyday wear: T-shirt, kurta, office shirt, saree, salwar set, jeans, pyjama, chappals, sneakers, cap, helmet, umbrella","n":12,"src":"artist","how":"Cloth tool, with cotton and denim scans. Colours and prints are variants","tier":"garment","unit":8000,"refs":[]},
+      {"p":1,"name":"Uniforms: police, traffic police, ambulance, nurse, porter, guard, dabba carrier, fisher","n":8,"src":"artist","how":"Fictional badges. Must not match any real force","tier":"garment","unit":7000,"refs":[]},
+      {"p":2,"name":"Store outfits for the opening season","n":6,"src":"artist","how":"Raincoat, hoodie, office, saree, kurta, cricket whites. The rest come with the season that sells them","tier":"garment","unit":7000,"refs":[]}
+    ] },
+    { "id": "vehicles", "title": "Vehicles", "rows": [
+      {"p":1,"name":"Autorickshaw with interior and fare meter","n":1,"src":"artist","how":"Scan a seat and dashboard for detail; the body is an original design","tier":"car_or_auto","unit":80000,"refs":[]},
+      {"p":1,"name":"Commuter bike and scooter","n":2,"src":"artist","how":"Original designs, with dent shapes","tier":"two_wheeler","unit":45000,"refs":[]},
+      {"p":2,"name":"Cruiser and sports bike","n":2,"src":"artist","how":"Original designs, sharing wheels, engine and controls with the commuter bike","tier":"two_wheeler","unit":28000,"refs":[]},
+      {"p":1,"name":"Hatchback, with interior","n":1,"src":"artist","how":"Original design","tier":"car_or_auto","unit":70000,"refs":[]},
+      {"p":2,"name":"Ambulance, on a shared van base","n":1,"src":"artist","how":"Original design; interior at the back only","tier":"car_or_auto","unit":40000,"refs":[]},
+      {"p":2,"name":"Sedan and SUV, with interiors","n":2,"src":"artist","how":"Original designs, sharing interiors with the hatchback and the jeep","tier":"car_or_auto","unit":40000,"refs":[]},
+      {"p":2,"name":"Traffic only: taxi, city bus, painted lorry","n":3,"src":"artist","how":"No interior. Each needs a row in vehicles.json first","tier":"car_or_auto","unit":30000,"refs":[]},
+      {"p":1,"name":"Stickers, garland, lemon-and-chilli charm, roof fringe","n":10,"src":"artist","how":"Original sticker art; scan a garland and the charm","tier":"decal","unit":1800,"refs":["/Game/World/Vehicles/Accessories"]},
+      {"p":2,"name":"Police jeep, with interior","n":1,"src":"artist","how":"Original design; fictional police marks","tier":"car_or_auto","unit":70000,"refs":[]}
+    ] },
+    { "id": "weapons", "title": "Weapons", "rows": [
+      {"p":1,"name":"Police set: lathi, service pistol, service carbine","n":3,"src":"artist","how":"Fictional designs","tier":"weapon","unit":10000,"refs":[]},
+      {"p":2,"name":"Cricket bat, compact pistol, revolver, shotgun, SMG, armour vest","n":6,"src":"artist","how":"Fictional designs","tier":"weapon","unit":10000,"refs":[]}
+    ] },
+    { "id": "animation", "title": "Animation", "rows": [
+      {"p":1,"name":"Walking, running, climbing, driving and riding base set","n":1,"src":"fab","how":"Unreal Game Animation Sample; Fab: motorcycle riding, car driving","tier":"animation","unit":40000,"refs":[]},
+      {"p":1,"name":"Motion capture, two days: daily life, auto posture, head loads, bargaining, jobs, police work, crowd idles and emotes","n":2,"src":"record","how":"Studio in Mumbai or Hyderabad; actors sign a release","tier":"animation","unit":75000,"refs":["/Game/Characters/Animations/Emotes"]},
+      {"p":1,"name":"Clean-up of captured clips, 40 emotes included","n":90,"src":"artist","how":"Animator; the emote names are in emotes.json","tier":"animation","unit":1200,"refs":[]},
+      {"p":2,"name":"Faces for the spoken lines of the story","n":94,"src":"record","how":"MetaHuman Animator with an iPhone, filmed in the voice sessions","tier":"animation","unit":500,"refs":[]},
+      {"p":2,"name":"Combat, injury, arrest and weapon handling","n":30,"src":"fab","how":"Fab: pistol and rifle pack, melee pack, injured walk","tier":"animation","unit":800,"refs":[]}
+    ] },
+    { "id": "effects", "title": "Effects and colour", "rows": [
+      {"p":1,"name":"Rain, ground splashes, spray behind wheels, roof drips","n":4,"src":"artist","how":"Niagara; parameters are in docs/manual/M13_look.md","tier":"effect","unit":8000,"refs":["/Game/World/Weather/NS_Rain"]},
+      {"p":1,"name":"Colour tables: seven kinds of light and two launch chapters","n":9,"src":"artist","how":"Graded against the photo-match photos","tier":"lut","unit":2000,"refs":["/Game/World/Look/LUT/LUT_dawn","/Game/World/Look/LUT/LUT_noon","/Game/World/Look/LUT/LUT_golden","/Game/World/Look/LUT/LUT_blue_hour","/Game/World/Look/LUT/LUT_night","/Game/World/Look/LUT/LUT_monsoon","/Game/World/Look/LUT/LUT_haze","/Game/World/Look/LUT/LUT_era_maurya","/Game/World/Look/LUT/LUT_era_bombay_1942"]},
+      {"p":1,"name":"Muzzle flash, bullet marks, tyre smoke, exhaust, dust, sparks, kitchen steam, fire and smoke","n":8,"src":"fab","how":"Fab: realistic muzzle flash Niagara, tyre smoke, fire and smoke","tier":"effect","unit":3500,"refs":[]}
+    ] },
+    { "id": "audio", "title": "Sound and music", "rows": [
+      {"p":1,"name":"City background for six zones, by day, night and rain","n":18,"src":"record","how":"Record on the scan walks with a field recorder. No private talk that can be understood","tier":"audio","unit":2000,"refs":[]},
+      {"p":1,"name":"Engines and horns: 100 cc, scooter, 350 cc, CNG auto, petrol car, diesel","n":6,"src":"record","how":"Hire each vehicle for an hour; idle, pull, high speed, horn","tier":"audio","unit":7000,"refs":[]},
+      {"p":1,"name":"Footsteps, doors, cloth, weapons, rain, phone and interface sounds","n":120,"src":"fab","how":"Fab or Freesound (CC0 only): footsteps concrete, shutter door, rain on tin","tier":"audio","unit":250,"refs":[]},
+      {"p":1,"name":"Crowd voices in Hindi, Marathi, Gujarati and Urdu, and train announcements","n":8,"src":"record","how":"Voice group in a studio; general talk with no names","tier":"audio","unit":5000,"refs":[]},
+      {"p":1,"name":"The family lullaby: tune and the three launch versions","n":3,"src":"artist","how":"A composer's original tune, with written rights","tier":"audio","unit":20000,"refs":["/Game/Audio/Story/Lullaby/SW_Lullaby_Present","/Game/Audio/Story/Lullaby/SW_lullaby_maurya","/Game/Audio/Story/Lullaby/SW_lullaby_radio"]},
+      {"p":1,"name":"Music: title, tension, chase, city and one theme for each chapter","n":6,"src":"artist","how":"Original music, all rights bought","tier":"audio","unit":12000,"refs":[]}
+    ] },
+    { "id": "voice", "title": "Voice", "rows": [
+      {"p":1,"name":"The hero in four voices, 35 lines each","n":4,"src":"record","how":"Two women and two men, in Hindi","tier":"audio","unit":12000,"refs":["/Game/Audio/Story/Voice"]},
+      {"p":1,"name":"The other 15 speakers of the Prologue and Act 1, 59 lines","n":15,"src":"record","how":"Eight to ten actors can cover all of them","tier":"audio","unit":4000,"refs":[]},
+      {"p":1,"name":"Kalinga and Quit India, 74 lines","n":14,"src":"record","how":"Record only after the historians have signed the scripts","tier":"audio","unit":4000,"refs":[]},
+      {"p":1,"name":"Studio, director and editing","n":6,"src":"record","how":"Six studio days","tier":"audio","unit":12000,"refs":[]}
+    ] },
+    { "id": "interface", "title": "Interface art", "rows": [
+      {"p":1,"name":"Title picture","n":1,"src":"artist","how":"Rendered from the finished game, then graded","tier":"ui","unit":12000,"refs":["/Game/UI/Art"]},
+      {"p":1,"name":"Bahi page papers","n":7,"src":"scan","how":"Scan blank old paper, palm leaf and birch bark, or paint them. No writing","tier":"ui","unit":2500,"refs":["/Game/UI/Bahi"]},
+      {"p":1,"name":"Icons for the HUD, the phone apps and items","n":90,"src":"artist","how":"One set, following docs/04_Art_and_UI.md","tier":"ui","unit":500,"refs":[]},
+      {"p":2,"name":"Phone wallpapers and home decorations","n":14,"src":"artist","how":"The names are in store.json and campaign.json","tier":"ui","unit":2000,"refs":["/Game/UI/Wallpapers"]},
+      {"p":1,"name":"Fonts for interface and Bahi","n":7,"src":"fab","how":"Google Fonts, Noto family, free under the Open Font Licence","tier":"ui","unit":0,"refs":["/Game/UI/Fonts"]}
+    ] },
+    { "id": "ch_kalinga", "title": "Chapter: Kalinga (261 BCE) and Dhauli today", "rows": [
+      {"p":1,"name":"The plain by the Daya river, with the rock at Dhauli as it is today","n":1,"src":"artist","how":"Elevation data and photos. Scan the rock only with ASI permission; until then model it","tier":"set","unit":90000,"refs":["/Game/History"]},
+      {"p":1,"name":"Camp, palisade, carts, banners, cooking fires","n":10,"src":"artist","how":"Fab: wooden palisade, ox cart, clay pots. Historians approve each","tier":"street_prop","unit":4000,"refs":[]},
+      {"p":1,"name":"Armies: Mauryan and Kalinga soldiers' clothing and two kinds of shield","n":6,"src":"artist","how":"From Bharhut and Sanchi reliefs, with a historian","tier":"garment","unit":9000,"refs":[]},
+      {"p":1,"name":"Spear, bamboo bow, broad sword","n":3,"src":"artist","how":"Checked by a historian","tier":"weapon","unit":8000,"refs":[]},
+      {"p":1,"name":"People: Ashoka, commander, Naga, captain, a woman of Kalinga, guide","n":6,"src":"metahuman","how":"The player's ancestor is made from the player's own face","tier":"npc","unit":7000,"refs":[]},
+      {"p":1,"name":"Elephant and horse, with riders' gear","n":2,"src":"fab","how":"Fab: Asian elephant animated, horse animated","tier":"car_or_auto","unit":20000,"refs":[]},
+      {"p":1,"name":"Ancient fighting, marching, carrying the wounded, grieving","n":20,"src":"fab","how":"Fab: spear and shield animations; grief is captured on the mocap days","tier":"animation","unit":1500,"refs":[]}
+    ] },
+    { "id": "ch_quit_india", "title": "Chapter: Quit India Radio (Bombay, 1942)", "rows": [
+      {"p":1,"name":"1942 streets: period shopfronts, gas lamps, posters, tram, the maidan","n":1,"src":"artist","how":"Built from the colonial, Deco and chawl kits. Posters use text checked by historians","tier":"set","unit":90000,"refs":[]},
+      {"p":1,"name":"Two secret radio rooms and the repair shop","n":3,"src":"artist","how":"Fab: 1940s radio, valve, morse key, wooden desk","tier":"set","unit":20000,"refs":[]},
+      {"p":1,"name":"Transmitter, gramophone, tiffin carrier, vegetable basket, newspapers, whistle","n":6,"src":"scan","how":"Scan real old pieces from a collector, with consent","tier":"street_prop","unit":4500,"refs":[]},
+      {"p":1,"name":"Period clothing: khadi kurta, khadi saree, school frock, police khaki","n":4,"src":"artist","how":"From dated photos","tier":"garment","unit":8000,"refs":[]},
+      {"p":1,"name":"People: Usha Mehta, Aruna Asaf Ali, Gandhi, Jhaveri, Khakhar, Printer, Madhav, shopkeeper, lookout, constable, officer","n":11,"src":"artist","how":"MetaHuman base shaped from archive photos. A lawyer checks the use of each real person first","tier":"npc","unit":9000,"refs":[]},
+      {"p":1,"name":"Kamla, aged twelve","n":1,"src":"artist","how":"MetaHuman Creator makes adults, so this body is a commission. She is never shown hurt","tier":"player_character","unit":45000,"refs":[]},
+      {"p":2,"name":"Period cars: police van and tram traffic","n":2,"src":"fab","how":"Fab: 1940s van, vintage tram, with marks removed","tier":"car_or_auto","unit":12000,"refs":[]}
+    ] },
+    { "id": "people", "title": "People and tools for the whole production", "rows": [
+      {"p":1,"name":"Technical artist, part time: tiers, materials, import, checks on phones","n":8,"src":"artist","how":"Eight months","tier":"none","unit":45000,"refs":[]},
+      {"p":1,"name":"Level dressing of the six zones","n":6,"src":"artist","how":"Environment artist, about three weeks a zone","tier":"none","unit":35000,"refs":[]},
+      {"p":1,"name":"Fab purchases","n":1,"src":"fab","how":"An upper limit for paid assets. Each purchase needs the founder's yes","tier":"none","unit":150000,"refs":[]},
+      {"p":1,"name":"Scan kit and permissions","n":1,"src":"scan","how":"See SCAN_PLAN.md. Fees for protected monuments are not included","tier":"none","unit":45000,"refs":[]}
+    ] },
+    { "id": "later", "title": "After launch", "rows": [
+      {"p":3,"name":"Colour tables of 11 eras","n":11,"src":"artist","how":"One with each chapter","tier":"lut","unit":2000,"refs":["/Game/World/Look/LUT/LUT_era_"]},
+      {"p":3,"name":"Lullaby in 11 more versions","n":11,"src":"artist","how":"One with each chapter","tier":"audio","unit":12000,"refs":["/Game/Audio/Story/Lullaby"]},
+      {"p":3,"name":"Period clothing","n":11,"src":"artist","how":"The cos_period rows in appearance.json","tier":"garment","unit":8000,"refs":[]},
+      {"p":3,"name":"Surfaces of the other eras","n":19,"src":"fab","how":"Megascans: red sandstone, laterite, river mud, salt flat, hill grass","tier":"surface","unit":1200,"refs":[]},
+      {"p":3,"name":"Store outfits for later seasons","n":8,"src":"artist","how":"Each is finished before its season in store.json","tier":"garment","unit":7000,"refs":[]},
+      {"p":3,"name":"Festivals: fireworks, diyas, gulal","n":3,"src":"artist","how":"Niagara","tier":"effect","unit":6000,"refs":[]},
+      {"p":3,"name":"Landmark: the Municipal Headquarters","n":1,"src":"artist","how":"Original design, outside only. Until then the colonial kit stands here","tier":"landmark","unit":90000,"refs":["/Game/World/Landmarks/Mumbai/BP_LM_MunicipalHQ"]},
+      {"p":3,"name":"Street animals: dog, cow, cat, crow, gull","n":5,"src":"fab","how":"Fab: Indian street dog, zebu cow, crow, with animation","tier":"npc","unit":6000,"refs":[]}
+    ] }
+  ]
+}

@@ -40,7 +40,9 @@ bash Scripts/test_all.sh
    .\Scripts\run_automation_tests.bat
    ```
 
-Do not start on art or maps until both succeed.
+3. Run **Tools > Dabdaba > Build Look Assets**. This is the first time the shaders are compiled, so expect errors here too.
+
+Do not order art or build maps until these succeed.
 
 ## Part 3. Backend on your PC
 
@@ -58,6 +60,8 @@ Guide: [WS-B](docs/manual/WS-B.md).
 3. Build the 1942 map: [WS-H](docs/manual/WS-H.md), steps 2 and 3.
 
 ## Part 5. Editor setup and art
+
+**The art itself:** [ART_PRODUCTION.md](ART_PRODUCTION.md) lists every asset, its source, limits, order and cost. [SCAN_PLAN.md](SCAN_PLAN.md) is the plan for ten days of street scans. Finish one corner of Bazaar Lanes on three phones before you order the rest **(cost)**.
 
 Do these in order. Designs must be fictional: no real brands, car designs, police insignia or State Emblem.
 
@@ -85,6 +89,9 @@ You need at least one phone per graphics tier: 4–6 GB, 6–8 GB and 8 GB or mo
 1. Build the Android package with `Scripts\build_android.bat`. Keep the signing key outside the repository, with a backup.
 2. Play for 20 minutes in the evening rush with rain on each phone. Record it with `Scripts\perf_capture.bat`. The target is a steady 30 fps.
 3. If the 4–6 GB phone is slower, lower `cars_per_tile` and `pedestrians_per_tile` in `data/tables/traffic.json`.
+4. **Choose the lighting method.** Measure both on each phone: [M13](docs/manual/M13_look.md), step 4. Write the result in D-831 of `DECISIONS.md`.
+5. Check each tier's look switches: [M13](docs/manual/M13_look.md), step 10.
+6. Take the photo-match pictures on a High and an Ultra phone: [M14](docs/manual/M14_photo_match.md), step 3.
 
 ## Part 8. Reviews by people
 
@@ -97,7 +104,9 @@ Start these early, because they take weeks.
 2. **Two historians** for each of the Kalinga and Quit India scripts, plus a community reading: [M12](docs/manual/M12_story.md), step 7. A release build fails without them.
 3. **Native speakers** for Hindi text, dialogue, and the blocked-word lists in `Server/nakama/src/domain/wordlists.ts`.
 4. **An RTO expert** for the 34 questions in `data/tables/rto_questions.json`.
-5. **A trademark search** for every fictional brand and the game's name.
+5. **Five people who live in Mumbai** for the photo-match test: [M14](docs/manual/M14_photo_match.md), step 4.
+6. **Permission from ASI** before anyone scans a protected monument: [SCAN_PLAN.md](SCAN_PLAN.md).
+7. **A trademark search** for every fictional brand and the game's name.
 
 ## Part 9. Online accounts
 
@@ -115,6 +124,8 @@ Start these early, because they take weeks.
 
 ## Part 11. Release (public)
 
+Work through [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) first. A Shipping build refuses to start until it is complete.
+
 1. Upload to the Play **internal test** track first. Buy and refund one Gold pack with a tester account.
 2. Run a closed test with real players and moderators on duty. Reports, mutes, bans and the block list must all work.
 3. Check that the map credit appears on the map screen and in the credits.
@@ -124,4 +135,4 @@ Start these early, because they take weeks.
 
 1. **Chirp pictures.** They need image storage in India (cost) and people to check every picture before others see it. Decide whether you want them, then approve the storage cost. Until then posts are text only.
 2. **Phone use while driving.** The server cannot see a phone screen, so it trusts the phone's own report. In the closed test, compare fines given with what officers see. If cheating is common, drop the automatic fine and let police players give it.
-3. **Art, sound, fonts and animation.** They need artists and the Unreal Editor. `ART_PRODUCTION.md` will hold the plan (milestone M15).
+3. **Art, sound, fonts and animation.** They need artists and the Unreal Editor. The plan is in [ART_PRODUCTION.md](ART_PRODUCTION.md).

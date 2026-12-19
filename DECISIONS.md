@@ -447,3 +447,9 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-841 The gate.** The data build refuses a tick beside Photo match or History chapters in `RELEASE_CHECKLIST.md` before their checks pass. `Scripts\build_android.bat -clientconfig=Shipping` also refuses. Development builds for testers are not blocked.
 
 **D-842 The capture tool starts the real game.** A commandlet cannot draw game frames, so it runs the game once per tier with the phone renderer. The same switch works on a phone, whose pictures are the ones to judge.
+
+**D-843 The art plan is data.** `data/art_plan.json` holds the assets and prices, and the data build writes `ART_PRODUCTION.md`. A test fails when the game uses an asset path that the plan does not cover.
+
+**D-844 The launch art does not fit the budget.** I estimate ₹58.6 lakh against ₹50 lakh, and the prices are estimates. I left the numbers as they are and marked a First set that fits with its reserve. Some items moved to after launch, such as the second landmark, street animals and festival effects.
+
+**D-845 Landmarks are designed, not scanned.** The station, the docks and places of worship are left out of the scan plan, because they need permission or must stay fictional.
