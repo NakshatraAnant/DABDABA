@@ -80,7 +80,7 @@ In later seasons, on-device AI lets players talk to background NPCs in Hinglish 
 
 ## Onboarding story, career arcs and season stories
 
-**Story is a seasoning, not the meal: a 20-minute arrival story, a 5-mission arc per career, and one 10-week story arc per season.**
+**The main story is the Vanshavali campaign (see the Story campaign tab). Inside the online city, story comes from a 20-minute arrival story (the campaign’s prologue), a 5-mission arc per career, and one 10-week story arc per season.**
 
 **Arrival (all players):**
 
@@ -138,7 +138,7 @@ Each arc ends with a choice that changes the player's reputation and an NPC's at
 
 **Rules:**
 
-- All strings live in Unity Localization tables from day one; nothing is hard-coded.
+- All strings live in Unreal String Tables from day one; nothing is hard-coded.
 - Fonts cover Latin and Devanagari (see the Art and UI tab).
 - UI layouts allow 40% text growth.
 - Native speakers review every language before release. AI drafts the translation; a person signs it off.
