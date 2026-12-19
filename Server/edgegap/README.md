@@ -12,15 +12,15 @@ One image runs both kinds of server. Nakama starts history sessions on demand; a
 
 ## Environment
 
-For `deploy.sh`: `EDGEGAP_APP_NAME`, `EDGEGAP_APP_VERSION`, `EDGEGAP_IMAGE` (the project path in the registry, such as `my-org/bharat-server`), `EDGEGAP_API_TOKEN`, `EDGEGAP_REGISTRY_USERNAME`, `EDGEGAP_REGISTRY_TOKEN`. Optional: `EDGEGAP_REGISTRY`, `EDGEGAP_API_URL`, `EDGEGAP_MAX_DURATION` (minutes, 90), `BHARAT_MAX_PLAYERS`, `BHARAT_SERVER_BUILD`.
+For `deploy.sh`: `EDGEGAP_APP_NAME`, `EDGEGAP_APP_VERSION`, `EDGEGAP_IMAGE` (the project path in the registry, such as `my-org/dabdaba-server`), `EDGEGAP_API_TOKEN`, `EDGEGAP_REGISTRY_USERNAME`, `EDGEGAP_REGISTRY_TOKEN`. Optional: `EDGEGAP_REGISTRY`, `EDGEGAP_API_URL`, `EDGEGAP_MAX_DURATION` (minutes, 90), `DABDABA_MAX_PLAYERS`, `DABDABA_SERVER_BUILD`.
 
-For the server: `BHARAT_NAKAMA_URL`, `BHARAT_NAKAMA_HTTP_KEY`, `BHARAT_SERVER_ID`. `deploy.sh` stores them in the app version, the key as a secret. Keep all of them out of the repository.
+For the server: `DABDABA_NAKAMA_URL`, `DABDABA_NAKAMA_HTTP_KEY`, `DABDABA_SERVER_ID`. `deploy.sh` stores them in the app version, the key as a secret. Keep all of them out of the repository.
 
 ## Steps
 
 1. `Scripts\build_server_linux.bat` (needs the Linux cross-compile toolchain). The result is `Build/LinuxServer/LinuxServer`.
 2. In Git Bash: `Server/edgegap/deploy.sh`. It builds the image and prints what it would send. Nothing leaves the PC.
-3. Try the image locally: `docker run --rm -p 7777:7777/udp -e BHARAT_NAKAMA_URL=... -e BHARAT_NAKAMA_HTTP_KEY=... -e BHARAT_SERVER_ID=mumbai-1 <image>`.
+3. Try the image locally: `docker run --rm -p 7777:7777/udp -e DABDABA_NAKAMA_URL=... -e DABDABA_NAKAMA_HTTP_KEY=... -e DABDABA_SERVER_ID=mumbai-1 <image>`.
 4. With the founder's approval: `Server/edgegap/deploy.sh --yes`.
 5. Put the new `EDGEGAP_APP_VERSION` in Nakama's environment.
 

@@ -1,4 +1,4 @@
-# Bharat backend (Nakama 3, TypeScript)
+# Dabdaba backend (Nakama 3, TypeScript)
 
 The only authority for money, items, purchases, licences, moderation and history rewards. The RPC contract is in `docs/dev/CONTRACTS.md`; gameplay numbers come from `data/tables` through `src/generated/data.ts` (generated, never edited).
 
@@ -14,17 +14,17 @@ The only authority for money, items, purchases, licences, moderation and history
 | `npm test` | Unit tests, and integration tests on real PostgreSQL in WebAssembly (PGlite) |
 | `npm run verify` | All of the above except `data` |
 | `npm run dev-env` | Write `.env` with random development keys |
-| `npm run test:live` | Tests against a running Nakama; skipped unless `BHARAT_NAKAMA_URL` is set |
+| `npm run test:live` | Tests against a running Nakama; skipped unless `DABDABA_NAKAMA_URL` is set |
 
 Run it locally: `npm ci && npm run build && npm run dev-env && docker compose up --build`. The client API is on port 7350 and the console on http://127.0.0.1:7351. After a code change, run `npm run build` and `docker compose restart nakama`.
 
-Set `BHARAT_TEST_LOG=1` with `npm test` to print why calls were rejected.
+Set `DABDABA_TEST_LOG=1` with `npm test` to print why calls were rejected.
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
-| `migrations/` | SQL, run in order when Nakama starts and recorded in `bharat_schema_migrations`. Never edit one that has run on a shared server; add the next number and list it in `src/migrate.ts` |
+| `migrations/` | SQL, run in order when Nakama starts and recorded in `dabdaba_schema_migrations`. Never edit one that has run on a shared server; add the next number and list it in `src/migrate.ts` |
 | `src/main.ts` | `InitModule`: migrations, content check, registrations |
 | `src/registry.ts` | The same RPC table for the tests |
 | `src/rpc/` | One file per area, each RPC a top-level `rpcXxx` function |

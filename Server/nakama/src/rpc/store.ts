@@ -4,7 +4,7 @@
 // Google Play receipt validation and refunds that revoke. Gold never converts to Cash.
 import { Call, clientRpc, serverRpc } from '../handler';
 import { Db, json, num, one, str } from '../db';
-import { BharatError, fail } from '../errors';
+import { DabdabaError, fail } from '../errors';
 import { Payload, optId, reqEnum, reqId, reqIdempotencyKey, reqInt, reqString, reqUuid } from '../validate';
 import { Action, Entry, SYS, balanceOf, post, goldEntry, mintCash, runIdempotent, scopedKey, sysEntry } from '../ledger';
 import { getProfile, requireOwnCharacter, requireProfile } from '../repo';
@@ -337,7 +337,7 @@ export function revokePurchase(db: Db, tokenOrTx: string, now: number): { revoke
 	try {
 		post(db, now, `refund:${id}`, { reason: `refund:${sku}`, ref: { purchase_id: id, user_id: userId }, entries, actions });
 	} catch (err) {
-		if (err instanceof BharatError && err.reason === 'purchase_refunded') return { revoked: false };
+		if (err instanceof DabdabaError && err.reason === 'purchase_refunded') return { revoked: false };
 		throw err;
 	}
 	return { revoked: true, purchase_id: id };

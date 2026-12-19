@@ -67,14 +67,14 @@ CREATE TABLE IF NOT EXISTS inventory (
 );
 
 -- Append-only guards. A ledger row is never changed or removed; corrections are new groups.
-CREATE OR REPLACE FUNCTION bharat_reject_change() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION dabdaba_reject_change() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-	RAISE EXCEPTION 'BHARAT:ledger_append_only (% on %)', TG_OP, TG_TABLE_NAME;
+	RAISE EXCEPTION 'DABDABA:ledger_append_only (% on %)', TG_OP, TG_TABLE_NAME;
 END
 $$;
 
 -- ledger_groups may only gain its stored response once; nothing else in it ever changes.
-CREATE OR REPLACE FUNCTION bharat_group_guard() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION dabdaba_group_guard() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
 	IF TG_OP = 'UPDATE' AND OLD.response IS NULL AND NEW.response IS NOT NULL
 		AND NEW.entry_group = OLD.entry_group AND NEW.idempotency_key = OLD.idempotency_key
@@ -82,28 +82,28 @@ BEGIN
 		AND NEW.created_ms = OLD.created_ms THEN
 		RETURN NEW;
 	END IF;
-	RAISE EXCEPTION 'BHARAT:ledger_append_only (% on %)', TG_OP, TG_TABLE_NAME;
+	RAISE EXCEPTION 'DABDABA:ledger_append_only (% on %)', TG_OP, TG_TABLE_NAME;
 END
 $$;
 
 DROP TRIGGER IF EXISTS ledger_entries_append_only ON ledger_entries;
 CREATE TRIGGER ledger_entries_append_only BEFORE UPDATE OR DELETE ON ledger_entries
-	FOR EACH ROW EXECUTE FUNCTION bharat_reject_change();
+	FOR EACH ROW EXECUTE FUNCTION dabdaba_reject_change();
 DROP TRIGGER IF EXISTS ledger_entries_no_truncate ON ledger_entries;
 CREATE TRIGGER ledger_entries_no_truncate BEFORE TRUNCATE ON ledger_entries
-	FOR EACH STATEMENT EXECUTE FUNCTION bharat_reject_change();
+	FOR EACH STATEMENT EXECUTE FUNCTION dabdaba_reject_change();
 DROP TRIGGER IF EXISTS item_ledger_append_only ON item_ledger;
 CREATE TRIGGER item_ledger_append_only BEFORE UPDATE OR DELETE ON item_ledger
-	FOR EACH ROW EXECUTE FUNCTION bharat_reject_change();
+	FOR EACH ROW EXECUTE FUNCTION dabdaba_reject_change();
 DROP TRIGGER IF EXISTS item_ledger_no_truncate ON item_ledger;
 CREATE TRIGGER item_ledger_no_truncate BEFORE TRUNCATE ON item_ledger
-	FOR EACH STATEMENT EXECUTE FUNCTION bharat_reject_change();
+	FOR EACH STATEMENT EXECUTE FUNCTION dabdaba_reject_change();
 DROP TRIGGER IF EXISTS ledger_groups_guard ON ledger_groups;
 CREATE TRIGGER ledger_groups_guard BEFORE UPDATE OR DELETE ON ledger_groups
-	FOR EACH ROW EXECUTE FUNCTION bharat_group_guard();
+	FOR EACH ROW EXECUTE FUNCTION dabdaba_group_guard();
 DROP TRIGGER IF EXISTS ledger_groups_no_truncate ON ledger_groups;
 CREATE TRIGGER ledger_groups_no_truncate BEFORE TRUNCATE ON ledger_groups
-	FOR EACH STATEMENT EXECUTE FUNCTION bharat_reject_change();
+	FOR EACH STATEMENT EXECUTE FUNCTION dabdaba_reject_change();
 
 -- Final balance per owner and currency touched by a group, as the group left them.
 CREATE OR REPLACE FUNCTION ledger_group_balances(p_group uuid) RETURNS jsonb LANGUAGE sql STABLE AS $$
@@ -143,11 +143,11 @@ DECLARE
 	r         record;
 BEGIN
 	IF p_idem IS NULL OR length(p_idem) < 8 THEN
-		RAISE EXCEPTION 'BHARAT:bad_idempotency_key';
+		RAISE EXCEPTION 'DABDABA:bad_idempotency_key';
 	END IF;
 	IF jsonb_typeof(coalesce(p_entries, '[]'::jsonb)) <> 'array' OR jsonb_typeof(coalesce(p_items, '[]'::jsonb)) <> 'array'
 		OR jsonb_typeof(coalesce(p_actions, '[]'::jsonb)) <> 'array' THEN
-		RAISE EXCEPTION 'BHARAT:bad_payload (entries, items and actions must be arrays)';
+		RAISE EXCEPTION 'DABDABA:bad_payload (entries, items and actions must be arrays)';
 	END IF;
 
 	INSERT INTO ledger_groups (entry_group, idempotency_key, reason, ref, result, created_ms)
@@ -168,12 +168,12 @@ BEGIN
 			-- With a declared reason the race reads as that reason; otherwise the constraint name
 			-- travels up and the module maps it (errors.ts).
 			IF a ? 'conflict' THEN
-				RAISE EXCEPTION 'BHARAT:%', a->>'conflict';
+				RAISE EXCEPTION 'DABDABA:%', a->>'conflict';
 			END IF;
 			RAISE;
 		END;
 		IF a ? 'min_rows' AND v_rows < (a->>'min_rows')::integer THEN
-			RAISE EXCEPTION 'BHARAT:%', coalesce(a->>'reason', 'conflict');
+			RAISE EXCEPTION 'DABDABA:%', coalesce(a->>'reason', 'conflict');
 		END IF;
 	END LOOP;
 
@@ -187,10 +187,10 @@ BEGIN
 		GROUP BY 1
 	LOOP
 		IF r.bad OR r.bad_kind THEN
-			RAISE EXCEPTION 'BHARAT:bad_amount (malformed ledger entry)';
+			RAISE EXCEPTION 'DABDABA:bad_amount (malformed ledger entry)';
 		END IF;
 		IF r.total <> 0 THEN
-			RAISE EXCEPTION 'BHARAT:ledger_unbalanced (% sums to %)', r.currency, r.total;
+			RAISE EXCEPTION 'DABDABA:ledger_unbalanced (% sums to %)', r.currency, r.total;
 		END IF;
 	END LOOP;
 
@@ -207,7 +207,7 @@ BEGIN
 		SELECT balance INTO v_bal FROM wallet_balances
 		WHERE owner_kind = r.owner_kind AND owner_id = r.owner_id AND currency = r.currency FOR UPDATE;
 		IF r.owner_kind <> 'system' AND v_bal + r.net < 0 THEN
-			RAISE EXCEPTION 'BHARAT:insufficient_funds (%:% % has %, needs %)', r.owner_kind, r.owner_id, r.currency, v_bal, -r.net;
+			RAISE EXCEPTION 'DABDABA:insufficient_funds (%:% % has %, needs %)', r.owner_kind, r.owner_id, r.currency, v_bal, -r.net;
 		END IF;
 	END LOOP;
 
@@ -233,13 +233,13 @@ BEGIN
 		ORDER BY x.character_id, x.item_id, t.n
 	LOOP
 		IF r.delta IS NULL OR r.delta = 0 OR r.character_id IS NULL OR r.item_id IS NULL THEN
-			RAISE EXCEPTION 'BHARAT:bad_amount (malformed item entry)';
+			RAISE EXCEPTION 'DABDABA:bad_amount (malformed item entry)';
 		END IF;
 		INSERT INTO inventory (character_id, item_id, quantity, updated_ms) VALUES (r.character_id, r.item_id, 0, v_now)
 		ON CONFLICT (character_id, item_id) DO NOTHING;
 		SELECT quantity INTO v_net FROM inventory WHERE character_id = r.character_id AND item_id = r.item_id FOR UPDATE;
 		IF v_net + r.delta < 0 THEN
-			RAISE EXCEPTION 'BHARAT:insufficient_items (% has % of %)', r.character_id, v_net, r.item_id;
+			RAISE EXCEPTION 'DABDABA:insufficient_items (% has % of %)', r.character_id, v_net, r.item_id;
 		END IF;
 		UPDATE inventory SET quantity = quantity + r.delta, updated_ms = v_now
 		WHERE character_id = r.character_id AND item_id = r.item_id RETURNING quantity INTO v_net;

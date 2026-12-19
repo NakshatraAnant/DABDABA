@@ -4,19 +4,19 @@ Do them in order. Nothing here costs money. Steps 1 to 3 come first because late
 
 ## 1. Before you compile
 
-The shared-file edits are done. The jobs and law code includes `Vehicles/BharatVehiclePawn.h` from the vehicles workstream, so it compiles only once that is merged.
+The shared-file edits are done. The jobs and law code includes `Vehicles/DabdabaVehiclePawn.h` from the vehicles workstream, so it compiles only once that is merged.
 
 ## 2. Compile and run the tests
 
 1. Build the editor target.
-2. **Tools > Session Frontend > Automation**: tick `Bharat.Law`, `Bharat.Combat`, `Bharat.Jobs`, `Bharat.Heist`, then **Start Tests**.
+2. **Tools > Session Frontend > Automation**: tick `Dabdaba.Law`, `Dabdaba.Combat`, `Dabdaba.Jobs`, `Dabdaba.Heist`, then **Start Tests**.
 
 ## 3. Input and interaction
 
 1. Add input actions `IA_Fire`, `IA_Aim`, `IA_Reload`, `IA_Interact`, `IA_HandsUp` in `/Game/Input` and map them in `IMC_OnFoot`.
-2. In the player Blueprint: `IA_Fire` held calls `Pull Trigger` on **Bharat Combat Component**; `IA_Aim` calls `Server Set Aiming`; `IA_Reload` calls `Server Reload`; `IA_HandsUp` calls `Server Set Hands Up` on **Bharat Arrest Component**.
-3. `IA_Interact`: the HUD traces the **Interaction** channel and calls `GetInteractionLabel` and `Interact` of `IBharatInteractable` (C++).
-4. Aim assist, auto-fire and cover snap are on the combat component (`Compute Aim Assist`, `Should Auto Fire`, `Find Cover Snap Point`); player settings are in `UBharatCombatPreferences`.
+2. In the player Blueprint: `IA_Fire` held calls `Pull Trigger` on **Dabdaba Combat Component**; `IA_Aim` calls `Server Set Aiming`; `IA_Reload` calls `Server Reload`; `IA_HandsUp` calls `Server Set Hands Up` on **Dabdaba Arrest Component**.
+3. `IA_Interact`: the HUD traces the **Interaction** channel and calls `GetInteractionLabel` and `Interact` of `IDabdabaInteractable` (C++).
+4. Aim assist, auto-fire and cover snap are on the combat component (`Compute Aim Assist`, `Should Auto Fire`, `Find Cover Snap Point`); player settings are in `UDabdabaCombatPreferences`.
 
 ## 4. Surfaces that bullets can go through
 
@@ -31,13 +31,13 @@ Surfaces without either stop every bullet.
 
 | Actor | Where | Settings |
 |---|---|---|
-| `BharatSafeZoneVolume` | Spawn station, hospital, job centre, player homes and **every place of worship of every faith** | `Kind`, `Display Name`, box size. Player homes take their radius from economy.json. |
-| `BharatShopActor` (Blueprint child per shop look) | One counter per Shops row | `Shop Id` |
-| `BharatCctvCamera` | Over shop counters, junctions, the jeweller | `Range M`, `Half Fov Deg`, `Shop Id` |
-| `BharatJailPoint` | Police headquarters | At least one each of `Lockup`, `JailYard`, `Release` |
-| `BharatJobPoint` | Kerbs on drivable roads | `Kind`, `Display Name`. At least 20 `Fare`, 10 `DeliveryPickup`, 20 `DeliveryDrop`, 5 `CourierPickup`, 10 `CourierDrop`, 3 `RepairBay`, with gaps of 250 to 2,500 m |
-| `BharatPatrolRoute` | Busy streets | Drag the point handles into a loop |
-| `BharatHeistStageTrigger` | Five per heist | `Heist Id` = `heist_jeweller`, `Stage` = `scout` (across the road), `gear` (safe house), `entry` (back door), `vault`, `getaway` (at least 1 km away) |
+| `DabdabaSafeZoneVolume` | Spawn station, hospital, job centre, player homes and **every place of worship of every faith** | `Kind`, `Display Name`, box size. Player homes take their radius from economy.json. |
+| `DabdabaShopActor` (Blueprint child per shop look) | One counter per Shops row | `Shop Id` |
+| `DabdabaCctvCamera` | Over shop counters, junctions, the jeweller | `Range M`, `Half Fov Deg`, `Shop Id` |
+| `DabdabaJailPoint` | Police headquarters | At least one each of `Lockup`, `JailYard`, `Release` |
+| `DabdabaJobPoint` | Kerbs on drivable roads | `Kind`, `Display Name`. At least 20 `Fare`, 10 `DeliveryPickup`, 20 `DeliveryDrop`, 5 `CourierPickup`, 10 `CourierDrop`, 3 `RepairBay`, with gaps of 250 to 2,500 m |
+| `DabdabaPatrolRoute` | Busy streets | Drag the point handles into a loop |
+| `DabdabaHeistStageTrigger` | Five per heist | `Heist Id` = `heist_jeweller`, `Stage` = `scout` (across the road), `gear` (safe house), `entry` (back door), `vault`, `getaway` (at least 1 km away) |
 
 A heist stage without its trigger ends the heist and writes an error to the log.
 
@@ -45,20 +45,20 @@ A heist stage without its trigger ends the heist and writes an error to the log.
 
 ## 6. Police Blueprints
 
-1. `BP_PoliceAI`: child of `BharatPoliceAIController`.
-2. `BP_NpcConstable`: child of `BP_BharatCharacter`. **AI Controller Class** = `BP_PoliceAI`, **Auto Possess AI** = `Disabled`. Use a generic khaki uniform without real insignia or the State Emblem.
+1. `BP_PoliceAI`: child of `DabdabaPoliceAIController`.
+2. `BP_NpcConstable`: child of `BP_DabdabaCharacter`. **AI Controller Class** = `BP_PoliceAI`, **Auto Possess AI** = `Disabled`. Use a generic khaki uniform without real insignia or the State Emblem.
 3. `BP_NpcSpecialUnit`: child of `BP_NpcConstable` with a vest.
 4. `BP_PoliceJeep`: child of the vehicle pawn, **Auto Possess AI** = `Disabled`.
-5. `BP_Roadblock`: child of `BharatRoadblock`. Set the `Barrier` mesh. The actor's X axis points along the road, so barriers stand along Y.
-6. `BP_Casing`: child of `BharatEvidenceActor`. `BP_VendorCart`: child of `BharatVendorCart` with a mesh.
-7. **Project Settings > Game > Bharat Law**: set the classes above.
+5. `BP_Roadblock`: child of `DabdabaRoadblock`. Set the `Barrier` mesh. The actor's X axis points along the road, so barriers stand along Y.
+6. `BP_Casing`: child of `DabdabaEvidenceActor`. `BP_VendorCart`: child of `DabdabaVendorCart` with a mesh.
+7. **Project Settings > Game > Dabdaba Law**: set the classes above.
 
 Without `Npc Police Class` the game runs with player police only and logs one warning.
 
 ## 7. State Tree for NPC police
 
 1. **Add > Artificial Intelligence > State Tree**, schema **StateTree AI Component**, name `/Game/AI/ST_Police`.
-2. Schema settings: **AI Controller Class** = `BharatPoliceAIController`, **Context Actor Class** = `Pawn`. It must be Pawn, because the controller drives a jeep first and an officer afterwards.
+2. Schema settings: **AI Controller Class** = `DabdabaPoliceAIController`, **Context Actor Class** = `Pawn`. It must be Pawn, because the controller drives a jeep first and an officer afterwards.
 3. Evaluators: add **Police Knowledge**.
 4. Build exactly this tree. States are tried from top to bottom.
 
@@ -97,13 +97,13 @@ Root
 The level condition has no invert switch; use the engine's **Operand** "NOT" on it in the transition.
 
 5. In `BP_PoliceAI`, component **StateTree**: set **State Tree** to `ST_Police`. Leave **Start Logic Automatically** off; the controller starts it on possession.
-6. Test with two players on a local server: `Bharat.Law.SetFir 3` on the suspect, then `Bharat.Police.Dispatch`.
+6. Test with two players on a local server: `Dabdaba.Law.SetFir 3` on the suspect, then `Dabdaba.Police.Dispatch`.
 
 ## 8. Jobs
 
 Content goes in `Content/Blueprints/Jobs/<Job>/`, one folder each for `AutoDriver`, `Delivery`, `Vendor`, `Mechanic`, `Police`, `Courier`. Each holds the job's widget, sounds and props only. The logic is C++.
 
-All screens read `Get Task State` and `On Task State Changed` on **Bharat Job Component** and send `Server Job Action`:
+All screens read `Get Task State` and `On Task State Changed` on **Dabdaba Job Component** and send `Server Job Action`:
 
 | Job | Actions |
 |---|---|
@@ -115,17 +115,17 @@ All screens read `Get Task State` and `On Task State Changed` on **Bharat Job Co
 
 Tourist guides: the job board calls `Can Work As Guide` on the job subsystem with the site's place id.
 
-Bind the shop screen to `On Shop Open Requested` on **Bharat Economy Subsystem**, and the heist board to `Get Heist View` on **Bharat Crime Component**.
+Bind the shop screen to `On Shop Open Requested` on **Dabdaba Economy Subsystem**, and the heist board to `Get Heist View` on **Dabdaba Crime Component**.
 
 ## 9. Test on a device
 
 - Two-client test at 150 ms lag: `NetEmulation.PktLag 150`, shoot a running player, check that hits register and a shot at someone behind a wall does not.
-- `Bharat.Combat.Ttk`: note the printed times to down per weapon and distance, and compare them with how fights feel on a phone.
+- `Dabdaba.Combat.Ttk`: note the printed times to down per weapon and distance, and compare them with how fights feel on a phone.
 - One full arrest, jail, bail and rejoin with the local Nakama stack.
 
 ## Debug commands
 
-`Bharat.Combat.Give`, `Bharat.Combat.Ttk`, `Bharat.Economy.Buy`, `Bharat.Economy.Wallet`, `Bharat.Evidence.Dump`, `Bharat.Heist.Status`, `Bharat.Jobs.Start`, `Bharat.Law.Crime`, `Bharat.Law.ReleaseAll`, `Bharat.Law.SetFir`, `Bharat.Law.Status`, `Bharat.Police.Dispatch`. They do not exist in Shipping builds.
+`Dabdaba.Combat.Give`, `Dabdaba.Combat.Ttk`, `Dabdaba.Economy.Buy`, `Dabdaba.Economy.Wallet`, `Dabdaba.Evidence.Dump`, `Dabdaba.Heist.Status`, `Dabdaba.Jobs.Start`, `Dabdaba.Law.Crime`, `Dabdaba.Law.ReleaseAll`, `Dabdaba.Law.SetFir`, `Dabdaba.Law.Status`, `Dabdaba.Police.Dispatch`. They do not exist in Shipping builds.
 
 ## Tunables
 

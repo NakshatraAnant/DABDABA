@@ -67,11 +67,11 @@ function pollEdgegap(call: Call, requestId: string, attempts: number): { ready: 
 }
 
 function allocate(call: Call, sessionId: string, missionId: string): Allocation {
-	const local = call.env['BHARAT_HISTORY_LOCAL_SERVER'];
+	const local = call.env['DABDABA_HISTORY_LOCAL_SERVER'];
 	if (local) {
 		const i = local.lastIndexOf(':');
 		const port = i > 0 ? parseInt(local.slice(i + 1), 10) : NaN;
-		if (i <= 0 || !isFinite(port)) fail('session_unavailable', 'BHARAT_HISTORY_LOCAL_SERVER must be host:port');
+		if (i <= 0 || !isFinite(port)) fail('session_unavailable', 'DABDABA_HISTORY_LOCAL_SERVER must be host:port');
 		return { provider: 'local', ref: null, host: local.slice(0, i), port, status: 'ready' };
 	}
 	if (!call.env['EDGEGAP_API_TOKEN'] || !call.env['EDGEGAP_APP_NAME'] || !call.env['EDGEGAP_APP_VERSION']) {
@@ -82,9 +82,9 @@ function allocate(call: Call, sessionId: string, missionId: string): Allocation 
 		version_name: call.env['EDGEGAP_APP_VERSION'],
 		ip_list: call.ctx.clientIp ? [call.ctx.clientIp] : [],
 		env_vars: [
-			{ key: 'BHARAT_SESSION_KIND', value: 'history', is_hidden: false },
-			{ key: 'BHARAT_HISTORY_SESSION_ID', value: sessionId, is_hidden: false },
-			{ key: 'BHARAT_HISTORY_MISSION_ID', value: missionId, is_hidden: false },
+			{ key: 'DABDABA_SESSION_KIND', value: 'history', is_hidden: false },
+			{ key: 'DABDABA_HISTORY_SESSION_ID', value: sessionId, is_hidden: false },
+			{ key: 'DABDABA_HISTORY_MISSION_ID', value: missionId, is_hidden: false },
 		],
 	};
 	const res = call.nk.httpRequest(`${edgegapBase(call.env)}/v1/deploy`, 'post', edgegapHeaders(call.env), JSON.stringify(body), 10000);
@@ -139,7 +139,7 @@ function startSession(call: Call, req: Payload): { [k: string]: unknown } {
 	call.db.exec(
 		`INSERT INTO history_sessions (id, mission_id, leader_user_id, party, return_to, provider, status, created_ms)
 		 VALUES ($1, $2, $3, $4::jsonb, $5::jsonb, $6, 'starting', $7)`,
-		[sessionId, mission.id, call.userId, JSON.stringify(party), JSON.stringify(back), call.env['BHARAT_HISTORY_LOCAL_SERVER'] ? 'local' : 'edgegap', call.now],
+		[sessionId, mission.id, call.userId, JSON.stringify(party), JSON.stringify(back), call.env['DABDABA_HISTORY_LOCAL_SERVER'] ? 'local' : 'edgegap', call.now],
 	);
 	let alloc: Allocation;
 	try {

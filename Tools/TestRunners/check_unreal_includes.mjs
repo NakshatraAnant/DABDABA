@@ -18,7 +18,7 @@ if (fs.existsSync(path.join(game, 'Plugins'))) walk(path.join(game, 'Plugins'));
 
 const ours = new Set(files.map((f) => f.replaceAll('\\', '/')));
 const has = (suffix) => [...ours].some((f) => f.endsWith('/' + suffix));
-const projectDirs = new Set(fs.readdirSync(path.join(game, 'Source/Bharat'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name));
+const projectDirs = new Set(fs.readdirSync(path.join(game, 'Source/Dabdaba'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name));
 const texts = new Map(files.map((f) => [f, fs.readFileSync(f, 'utf8')]));
 const allCpp = files.filter((f) => f.endsWith('.cpp')).map((f) => texts.get(f)).join('\n');
 const problems = [];
@@ -29,7 +29,7 @@ for (const file of files) {
   for (const inc of includes) {
     if (inc.endsWith('.generated.h') || inc.endsWith('.gen.cpp')) continue;
     const base = path.basename(inc);
-    const looksOurs = base.startsWith('Bharat') || inc.startsWith('Rules/');
+    const looksOurs = base.startsWith('Dabdaba') || inc.startsWith('Rules/');
     if (looksOurs && !has(inc)) problems.push(`${name}: missing include "${inc}"`);
     else if (!looksOurs && projectDirs.has(inc.split('/')[0]) && has(base) && !has(inc)) problems.push(`${name}: wrong folder for "${inc}"`);
   }

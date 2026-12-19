@@ -149,10 +149,10 @@ function sessionValidate(call: Call, req: Payload): { [k: string]: unknown } {
 	const token = reqString(req, 'token', 4096);
 	const characterId = reqId(req, 'character_id');
 	const serverId = reqId(req, 'server_id');
-	const key = call.env['BHARAT_SESSION_ENCRYPTION_KEY'] || '';
+	const key = call.env['DABDABA_SESSION_ENCRYPTION_KEY'] || '';
 	if (!key) {
 		call.log.error('session_key_missing', {});
-		fail('internal', 'BHARAT_SESSION_ENCRYPTION_KEY is not set in runtime.env');
+		fail('internal', 'DABDABA_SESSION_ENCRYPTION_KEY is not set in runtime.env');
 	}
 	const v = verifySessionToken(token, key, call.now);
 	if (!v.claims) fail('invalid_token', v.problem);

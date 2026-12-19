@@ -1,8 +1,8 @@
 // RPC wrappers. Client RPCs need a user session (ctx.userId); server RPCs (srv_*) are called by the
 // dedicated server with the runtime http_key and refuse any call that carries a session (D-006).
-// Both parse the payload, time the call, log one structured line, and turn BharatError into a
+// Both parse the payload, time the call, log one structured line, and turn DabdabaError into a
 // Nakama error whose message is the stable reason string.
-import { BharatError, Code, fromDbError } from './errors';
+import { DabdabaError, Code, fromDbError } from './errors';
 import { Db, nkDb, one } from './db';
 import { Log, makeLog } from './log';
 import { Payload, parsePayload } from './validate';
@@ -28,7 +28,7 @@ interface NakamaError {
 }
 
 function toNakamaError(err: unknown, log: Log): NakamaError {
-	const be = err instanceof BharatError ? err : fromDbError(err);
+	const be = err instanceof DabdabaError ? err : fromDbError(err);
 	if (be) {
 		log.warn('rpc_rejected', { reason: be.reason, detail: be.detail || null });
 		return { message: be.reason, code: be.code };
@@ -52,10 +52,10 @@ function run(
 	const userId = ctx.userId || '';
 	const log = makeLog(logger, { rpc, kind, user: userId || null });
 	try {
-		if (kind === 'client' && !userId) throw new BharatError('session_required');
-		if (kind === 'server' && userId) throw new BharatError('server_only');
+		if (kind === 'client' && !userId) throw new DabdabaError('session_required');
+		if (kind === 'server' && userId) throw new DabdabaError('server_only');
 		const db = nkDb(nk);
-		if (kind === 'client' && !options.allowBanned && isBanned(db, userId, started)) throw new BharatError('banned');
+		if (kind === 'client' && !options.allowBanned && isBanned(db, userId, started)) throw new DabdabaError('banned');
 		const req = parsePayload(payload);
 		const call: Call = { ctx, nk, db, log, now: started, env: ctx.env || {}, userId, rpc };
 		const res = handler(call, req);

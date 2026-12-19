@@ -1,6 +1,6 @@
-"""Runtime road graph: one `tile_<x>_<y>.json` per 256 m tile, schema "bharat.roadgraph/1".
+"""Runtime road graph: one `tile_<x>_<y>.json` per 256 m tile, schema "dabdaba.roadgraph/1".
 
-Read by Game/Source/Bharat/World/BharatRoadGraph (traffic, crowds and traffic law). Points are metres in Unreal axes
+Read by Game/Source/Dabdaba/World/DabdabaRoadGraph (traffic, crowds and traffic law). Points are metres in Unreal axes
 (X east, Y south, Z up) and tiles count from floor(position / 256 m) in those axes, so `y` here is -(iy + 1).
 
 The reader resolves `next` and `signal_id` inside one file only, so lanes are cut at tile borders, a signal is written to
@@ -15,7 +15,7 @@ from .config import REPO_ROOT, load_json
 from .roads import edge_layout
 from .tile import zone_at, zone_polygons
 
-SCHEMA = "bharat.roadgraph/1"
+SCHEMA = "dabdaba.roadgraph/1"
 MIN_PIECE_M = 1.0
 NO_PARKING_MARGIN_M = 5.0
 PLAN_BY_PHASES = {1: "pedestrian_crossing", 2: "two_phase", 3: "three_phase", 4: "four_phase"}

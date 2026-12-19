@@ -164,7 +164,7 @@ export const Reasons = {
 
 export type Reason = keyof typeof Reasons;
 
-export class BharatError extends Error {
+export class DabdabaError extends Error {
 	readonly reason: Reason;
 	readonly code: CodeValue;
 	readonly detail?: string;
@@ -178,14 +178,14 @@ export class BharatError extends Error {
 }
 
 export function fail(reason: Reason, detail?: string): never {
-	throw new BharatError(reason, detail);
+	throw new DabdabaError(reason, detail);
 }
 
 export function isReason(value: string): value is Reason {
 	return Object.prototype.hasOwnProperty.call(Reasons, value);
 }
 
-// SQL functions raise `BHARAT:<reason>`; this turns a database error back into a BharatError.
+// SQL functions raise `DABDABA:<reason>`; this turns a database error back into a DabdabaError.
 // Unique-index violations are mapped by constraint name so a race lost to another request reads
 // the same as the check that would have caught it.
 const CONSTRAINT_REASONS: { [constraint: string]: Reason } = {
@@ -211,17 +211,17 @@ const CONSTRAINT_REASONS: { [constraint: string]: Reason } = {
 	history_completions_pkey: 'already_completed',
 };
 
-export function fromDbError(err: unknown): BharatError | null {
+export function fromDbError(err: unknown): DabdabaError | null {
 	const msg = err instanceof Error ? err.message : String(err);
-	const m = /BHARAT:([a-z_]+)/.exec(msg);
-	if (m && isReason(m[1])) return new BharatError(m[1], msg);
+	const m = /DABDABA:([a-z_]+)/.exec(msg);
+	if (m && isReason(m[1])) return new DabdabaError(m[1], msg);
 	if (msg.indexOf('duplicate key') >= 0 || msg.indexOf('unique constraint') >= 0 || msg.indexOf('23505') >= 0) {
 		for (const name of Object.keys(CONSTRAINT_REASONS)) {
-			if (msg.indexOf(name) >= 0) return new BharatError(CONSTRAINT_REASONS[name], msg);
+			if (msg.indexOf(name) >= 0) return new DabdabaError(CONSTRAINT_REASONS[name], msg);
 		}
-		return new BharatError('conflict', msg);
+		return new DabdabaError('conflict', msg);
 	}
-	if (msg.indexOf('wallet_balances_non_negative') >= 0) return new BharatError('insufficient_funds', msg);
-	if (msg.indexOf('inventory_non_negative') >= 0) return new BharatError('insufficient_items', msg);
+	if (msg.indexOf('wallet_balances_non_negative') >= 0) return new DabdabaError('insufficient_funds', msg);
+	if (msg.indexOf('inventory_non_negative') >= 0) return new DabdabaError('insufficient_items', msg);
 	return null;
 }

@@ -29,7 +29,7 @@ Exit codes: 0 success, 1 a stage failed, 2 bad configuration or arguments, 3 the
 | props | Poles, wires, lamps, trees, stalls, fictional hoardings |
 | navigation | Lanes, turns, pavements, crossings, parking |
 | history | Places `data/india_history_places.json` sites and heritage boards under the rules in `docs/05_History_and_heritage.md` |
-| export | Tile manifests, region manifest and the runtime road graph (`export/roads/tile_<x>_<y>.json`, schema `bharat.roadgraph/1`) |
+| export | Tile manifests, region manifest and the runtime road graph (`export/roads/tile_<x>_<y>.json`, schema `dabdaba.roadgraph/1`) |
 | attribution | Credits, licence text, strings and the ODbL derivative database |
 
 `python -m mappipeline guard --region <region>` checks an export again for anything that could draw a national or state boundary. `export` always runs it.

@@ -1,5 +1,5 @@
 {
-  "name": "bharat-nakama",
+  "name": "dabdaba-nakama",
   "version": "1.0.0",
   "private": true,
   "description": "Nakama TypeScript runtime module: economy ledger, accounts, jobs, store, moderation and history backend.",

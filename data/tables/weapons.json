@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Fictional designs. Damage is per hit on an unarmoured torso before body-part multipliers. Time-to-kill rule: a handgun downs an unarmoured player in 2-3 torso hits or 1 head hit (docs/01_Game_design.md). Values are validated by tests in Source/BharatRules.",
+  "note": "Fictional designs. Damage is per hit on an unarmoured torso before body-part multipliers. Time-to-kill rule: a handgun downs an unarmoured player in 2-3 torso hits or 1 head hit (docs/01_Game_design.md). Values are validated by tests in Source/DabdabaRules.",
   "health_max": 100,
   "body_part_multipliers": { "head": 3.0, "torso": 1.0, "arm": 0.6, "leg": 0.7 },
   "armour": {

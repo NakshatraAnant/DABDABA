@@ -28,7 +28,7 @@ __pycache__/
 Tools/MapPipeline/cache/
 Tools/MapPipeline/out/
 # Native rule tests
-Game/Source/BharatRules/Tests/bin/
+Game/Source/DabdabaRules/Tests/bin/
 # Secrets and local env
 .env
 *.env.local

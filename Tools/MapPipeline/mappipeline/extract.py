@@ -55,7 +55,7 @@ def dem_plan(bbox, sources, have_rasterio):
     return plan
 
 
-def urllib_fetch(url, dest, data=None, user_agent="BharatMapPipeline/1"):
+def urllib_fetch(url, dest, data=None, user_agent="DabdabaMapPipeline/1"):
     req = urllib.request.Request(url, data=data, headers={"User-Agent": user_agent})
     tmp = dest + ".part"
     with urllib.request.urlopen(req, timeout=600) as resp, open(tmp, "wb") as out:

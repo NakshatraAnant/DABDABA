@@ -16,18 +16,18 @@ Expect exit code 0 and 15 tiles. Then open `build/mumbai_slice/export/region_man
 ## 2. Import in the editor
 
 1. Build the editor target.
-2. Open the project and use **Tools > Bharat**, in this order: Create Bharat Maps, Import Mumbai Slice, Place Heritage Sites, Bake Content DataTables. Save before each one, since the scripts change the open level.
-3. Read the Output Log (filter `Bharat`). Each step ends with a "finished" line. A warning lists art that has not been made yet and was skipped.
+2. Open the project and use **Tools > Dabdaba**, in this order: Create Dabdaba Maps, Import Mumbai Slice, Place Heritage Sites, Bake Content DataTables. Save before each one, since the scripts change the open level.
+3. Read the Output Log (filter `Dabdaba`). Each step ends with a "finished" line. A warning lists art that has not been made yet and was skipped.
 
 Without the editor window:
 
 ```
-UnrealEditor-Cmd.exe <repo>\Game\Bharat.uproject -run=BharatImportMap -Region=mumbai_slice -unattended -nopause
+UnrealEditor-Cmd.exe <repo>\Game\Dabdaba.uproject -run=DabdabaImportMap -Region=mumbai_slice -unattended -nopause
 ```
 
-`-Steps=maps,map,history,data` picks steps. If level tools refuse to run in a commandlet, run one script at a time in the full editor: `UnrealEditor.exe <repo>\Game\Bharat.uproject -ExecutePythonScript="<repo>\Game\Content\Python\bharat_map_import.py --region mumbai_slice"`.
+`-Steps=maps,map,history,data` picks steps. If level tools refuse to run in a commandlet, run one script at a time in the full editor: `UnrealEditor.exe <repo>\Game\Dabdaba.uproject -ExecutePythonScript="<repo>\Game\Content\Python\dabdaba_map_import.py --region mumbai_slice"`.
 
-Running a step again replaces only actors tagged `BharatGenerated.<step>`. Hand-placed actors stay.
+Running a step again replaces only actors tagged `DabdabaGenerated.<step>`. Hand-placed actors stay.
 
 ## 3. Check in `Mumbai_WP`
 

@@ -27,16 +27,16 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 ## Done
 
 - M0.1 repo hygiene (`.gitignore`, `.gitattributes` with LFS, `.editorconfig`).
-- M0.2–M0.4 Unreal project, targets, three modules (`Bharat`, `BharatRules`, `BharatEditor`), shared types.
+- M0.2–M0.4 Unreal project, targets, three modules (`Dabdaba`, `DabdabaRules`, `DabdabaEditor`), shared types.
 - M0.5 config: engine, game, input, gameplay tags, device profiles (Standard/High/Ultra), Android.
 - M0.6 Core: content subsystem, component injection, settings, game instance, IST game clock, collision channels, Core automation tests.
 - M0.7 `Tools/DataBuild` (validate + generate) with tests; shared economy tables in `data/tables`.
-- M0.8 rules harness (`BharatRules`, native test framework, wasm clang runner). 6 rule tests pass.
+- M0.8 rules harness (`DabdabaRules`, native test framework, wasm clang runner). 6 rule tests pass.
 - M0.9 build scripts (`Scripts/`).
 - M0.10 CI workflows; M10 perf budget gate, server cost estimator, compliance and store documents.
 - M0.11 and M2.1–M2.4, M2.6 (WS-B) map pipeline, history importer, editor import tools, zones table. Written but never compiled or run in Unreal, and no real map data downloaded yet: see `docs/manual/WS-B.md`. M2.5 waits for the map credit on the map screen (WS-G).
 - WS-C Nakama backend (`Server/nakama`): ledger, accounts, jobs, law, property, store, moderation, history sessions. Offline tests only; it has never run on a real Nakama server. Do steps 1 and 2 of `docs/manual/WS-C.md` before relying on it. Open gap: voice stays off until the backend can verify adults itself (D-223).
-- WS-H history missions: framework, rules (44 tests), Quit India mission in full, 12 flagship outlines. Not compiled in Unreal; `BharatHeritageSite.cpp` needs the Phone headers from WS-G. See `docs/manual/WS-H.md`.
+- WS-H history missions: framework, rules (44 tests), Quit India mission in full, 12 flagship outlines. Not compiled in Unreal; `DabdabaHeritageSite.cpp` needs the Phone headers from WS-G. See `docs/manual/WS-H.md`.
 - WS-D online core, character, needs, injuries, progression, appearance, Edgegap files. Not compiled in Unreal, no image built, nothing deployed. See `docs/manual/WS-D.md`. The sign-in screens for M1.3 come with WS-G.
 - WS-F jobs, economy client, crime, police and combat. Not compiled in Unreal. See `docs/manual/WS-F.md`.
 - WS-E vehicles, garages, traffic, traffic law, RTO tests, time and weather. Rules and backend tests pass. Not compiled in Unreal. See `docs/manual/WS-E.md`.

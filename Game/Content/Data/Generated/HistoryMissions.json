@@ -50,7 +50,7 @@
     "EndingLon": 72.81,
     "EndingDescription": "The player stands at the maidan as it is today, where 9 August is remembered every year as August Kranti Din.",
     "ProtectedSites": [
-      "Any temple, mosque, church, agiary or gurdwara inside the mission area (tagged Bharat.History.PlaceOfWorship by the level script)"
+      "Any temple, mosque, church, agiary or gurdwara inside the mission area (tagged Dabdaba.History.PlaceOfWorship by the level script)"
     ],
     "RewardsJson": "[{\"kind\":\"badge\",\"id\":\"badge_quit_india_radio_1942\",\"name\":\"Somewhere in India\"},{\"kind\":\"guide_knowledge\",\"id\":\"guide_h122\",\"name\":\"Guide knowledge: August Kranti Maidan\"},{\"kind\":\"period_cosmetic\",\"id\":\"cos_period_1942_khadi_kurta\",\"name\":\"Khadi kurta, dhoti and cap (Bombay, 1942)\"},{\"kind\":\"period_cosmetic\",\"id\":\"cos_period_1942_khadi_saree\",\"name\":\"Hand-spun khadi saree (Bombay, 1942)\"}]",
     "QuizPassPercent": 75,

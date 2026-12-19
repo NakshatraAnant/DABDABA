@@ -1,5 +1,5 @@
 {
-  "name": "bharat-test-runners",
+  "name": "dabdaba-test-runners",
   "private": true,
   "type": "module",
   "description": "Runs the native C++ rule tests (clang compiled to WebAssembly) and the Python tests (Pyodide) on machines without a C++ compiler or Python (DECISIONS.md D-047).",

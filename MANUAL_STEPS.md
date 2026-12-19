@@ -54,7 +54,7 @@ Guide: [WS-C](docs/manual/WS-C.md), steps 1 and 2.
 Guide: [WS-B](docs/manual/WS-B.md).
 
 1. Download and build the Mumbai slice (public OpenStreetMap and elevation data, no account).
-2. Import it with **Tools > Bharat**, then go through the checks in step 3 of the guide. No national or state boundary may appear anywhere.
+2. Import it with **Tools > Dabdaba**, then go through the checks in step 3 of the guide. No national or state boundary may appear anywhere.
 3. Build the 1942 map: [WS-H](docs/manual/WS-H.md), steps 2 and 3.
 
 ## Part 5. Editor setup and art

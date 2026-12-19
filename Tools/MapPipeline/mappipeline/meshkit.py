@@ -1,7 +1,7 @@
 """Triangle mesh builder for road, sidewalk, marking and building massing meshes.
 
 Meshes are written in Unreal space: centimetres, X = east, Y = south (-north), Z = up, relative to the city centre.
-Every vertex carries a normal; the editor's mesh builder (UBharatEditorLibrary::BuildStaticMeshFromJson) orients each
+Every vertex carries a normal; the editor's mesh builder (UDabdabaEditorLibrary::BuildStaticMeshFromJson) orients each
 triangle to its vertex normals, so winding here only has to be consistent within a triangle.
 """
 

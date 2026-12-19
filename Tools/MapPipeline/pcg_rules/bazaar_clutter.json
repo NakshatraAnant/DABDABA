@@ -5,7 +5,7 @@
   "zones": ["bazaar_lanes"],
   "points_per_m2": 0.12,
   "point_extents_m": 0.5,
-  "exclude_actor_tags": ["BharatRoad", "BharatBuilding", "BharatSafeZoneWorship"],
+  "exclude_actor_tags": ["DabdabaRoad", "DabdabaBuilding", "DabdabaSafeZoneWorship"],
   "exclude_radius_m": 0.8,
   "seed_offset": 23,
   "spawn": [

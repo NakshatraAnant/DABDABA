@@ -32,10 +32,10 @@ jobs:
           lfs: true
       - name: Regenerate content data
         run: node Tools/DataBuild/build.mjs
-      - name: Compile BharatEditor (Win64 Development)
+      - name: Compile DabdabaEditor (Win64 Development)
         shell: cmd
         run: Scripts\build_editor_win64.bat
-      - name: Run Bharat.* automation tests headless
+      - name: Run Dabdaba.* automation tests headless
         shell: cmd
         run: Scripts\run_automation_tests.bat
       - name: Upload test report

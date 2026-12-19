@@ -1,5 +1,5 @@
 {
-  "name": "bharat-perf-tools",
+  "name": "dabdaba-perf-tools",
   "private": true,
   "type": "module",
   "description": "Performance budget gate for CSV profiler captures and the server cost estimator (PLAN.md M10).",

@@ -7,20 +7,20 @@ You are one of several engineers building this game in parallel in the same fold
 3. `DECISIONS.md`: choices already made. Do not contradict them.
 4. `PLAN.md`: your milestone tasks (find your workstream letter).
 5. The design documents your scope needs (`docs/01`–`05`), the mockups in `design/mockups/` if you build UI, and the `data/tables/*.json` your system reads.
-6. The existing code in `Game/Source/Bharat/Core/` (content subsystem, component injection, settings, time, collision) and `Game/Source/BharatRules/` (rules style, test framework).
+6. The existing code in `Game/Source/Dabdaba/Core/` (content subsystem, component injection, settings, time, collision) and `Game/Source/DabdabaRules/` (rules style, test framework).
 
 ## Hard rules
 
-- **Write only inside your own folders** (listed in your task). Never edit `Config/*.ini`, `*.Build.cs`, `*.Target.cs`, `Bharat.uproject`, `Core/`, root documents, or another workstream's folders. If you need a change there (a module dependency, an ini key, a shared type), put the exact change in your report under "Shared-file requests".
+- **Write only inside your own folders** (listed in your task). Never edit `Config/*.ini`, `*.Build.cs`, `*.Target.cs`, `Dabdaba.uproject`, `Core/`, root documents, or another workstream's folders. If you need a change there (a module dependency, an ini key, a shared type), put the exact change in your report under "Shared-file requests".
 - **Do not run git** (no add, commit, stash, checkout, reset). The lead commits.
 - **No stubs.** No `TODO`, `FIXME`, "implement later", empty function bodies standing in for logic, or placeholder returns. Every function does its real job. If something truly needs the Unreal Editor, a phone or an online console, build everything around it and write the exact steps in your manual-steps file.
 - **Server authority.** The client never decides money, items, damage, arrests or evidence. Validate every server RPC input.
-- **Content is data.** Numbers that designers tune come from `data/tables` (through `UBharatContentSubsystem`) or remote config, never hard-coded in gameplay code. You may add a new data table file that your task names; register it in `Tools/DataBuild/tables.mjs` only if your task says so (otherwise list it in Shared-file requests).
-- **Tests for every rule.** Rule logic that needs no engine types goes into `Game/Source/BharatRules` (`Public/Rules/<Area>*.h`, `Private/Rules/<Area>*.cpp`, `Tests/<Area>*Test.cpp`) and is tested natively. Unreal code gets automation tests in a `Tests/` sub-folder (`Bharat.<System>.<Test>`), guarded by `WITH_DEV_AUTOMATION_TESTS`.
-- **Debug commands.** Every system registers console commands `Bharat.<System>.<Command>` inside `#if BHARAT_WITH_DEBUG_COMMANDS`.
+- **Content is data.** Numbers that designers tune come from `data/tables` (through `UDabdabaContentSubsystem`) or remote config, never hard-coded in gameplay code. You may add a new data table file that your task names; register it in `Tools/DataBuild/tables.mjs` only if your task says so (otherwise list it in Shared-file requests).
+- **Tests for every rule.** Rule logic that needs no engine types goes into `Game/Source/DabdabaRules` (`Public/Rules/<Area>*.h`, `Private/Rules/<Area>*.cpp`, `Tests/<Area>*Test.cpp`) and is tested natively. Unreal code gets automation tests in a `Tests/` sub-folder (`Dabdaba.<System>.<Test>`), guarded by `WITH_DEV_AUTOMATION_TESTS`.
+- **Debug commands.** Every system registers console commands `Dabdaba.<System>.<Command>` inside `#if DABDABA_WITH_DEBUG_COMMANDS`.
 - **Blueprint wrappers.** Components and subsystems expose `BlueprintCallable`/`BlueprintPure` functions and `BlueprintAssignable` events.
-- **Unreal coding standard.** Tabs, `F`/`U`/`A`/`E`/`I`/`T` prefixes, `TObjectPtr` for UPROPERTY object pointers, `UE_LOG(LogBharat<System>, ...)`, comments that explain *why*. Code must compile on UE 5.7 without warnings; prefer APIs stable since 5.3. Each system declares its own log category.
-- **Attach, don't edit.** Add your components to shared actors with `BHARAT_INJECT_COMPONENT` (see `Core/BharatComponentInjection.h`), not by editing another workstream's class.
+- **Unreal coding standard.** Tabs, `F`/`U`/`A`/`E`/`I`/`T` prefixes, `TObjectPtr` for UPROPERTY object pointers, `UE_LOG(LogDabdaba<System>, ...)`, comments that explain *why*. Code must compile on UE 5.7 without warnings; prefer APIs stable since 5.3. Each system declares its own log category.
+- **Attach, don't edit.** Add your components to shared actors with `DABDABA_INJECT_COMPONENT` (see `Core/DabdabaComponentInjection.h`), not by editing another workstream's class.
 - **No secrets, no network calls to real services, nothing that spends money or publishes anything.** Package installs from the npm registry for your own tooling are fine.
 - Legal and history rules in `CLAUDE.md` apply to every string, name and mechanic you write. Use fictional names for brands, gangs, vehicles, weapons and institutions.
 

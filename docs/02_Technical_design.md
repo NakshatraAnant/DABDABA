@@ -164,7 +164,7 @@ All figures are targets to confirm on real phones in month 3.
 
 ```
 Game/
-  Source/Bharat/            C++ modules (name to change with the game)
+  Source/Dabdaba/            C++ modules (name to change with the game)
     Core/                   game instance, subsystems, save, config
     Net/                    replication helpers, relevancy, server travel
     Backend/                Nakama client, economy calls, auth

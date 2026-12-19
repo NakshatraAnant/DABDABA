@@ -5,7 +5,7 @@
   "zones": ["chawl_blocks"],
   "points_per_m2": 0.08,
   "point_extents_m": 0.5,
-  "exclude_actor_tags": ["BharatRoad", "BharatBuilding"],
+  "exclude_actor_tags": ["DabdabaRoad", "DabdabaBuilding"],
   "exclude_radius_m": 0.8,
   "seed_offset": 37,
   "spawn": [

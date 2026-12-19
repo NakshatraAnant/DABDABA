@@ -10,8 +10,8 @@ if "%TIER%"=="" (
 )
 set "FRAMES=%~2"
 if "%FRAMES%"=="" set "FRAMES=1800"
-set "PKG=com.workingtitle.bharat"
-set "DEVICE_DIR=/sdcard/Android/data/%PKG%/files/UnrealGame/Bharat"
+set "PKG=com.dabdaba.game"
+set "DEVICE_DIR=/sdcard/Android/data/%PKG%/files/UnrealGame/Dabdaba"
 set "OUT=%~dp0..\Build\Perf"
 if not exist "%OUT%" mkdir "%OUT%"
 
@@ -24,7 +24,7 @@ if "%PROFILE%"=="" (
   exit /b 2
 )
 
-echo ../../../Bharat/Bharat.uproject /Game/Maps/Mumbai/Mumbai_WP -DeviceProfile=%PROFILE% -csvCaptureFrames=%FRAMES% -csvExitOnCompletion -nosound > "%OUT%\UECommandLine.txt"
+echo ../../../Dabdaba/Dabdaba.uproject /Game/Maps/Mumbai/Mumbai_WP -DeviceProfile=%PROFILE% -csvCaptureFrames=%FRAMES% -csvExitOnCompletion -nosound > "%OUT%\UECommandLine.txt"
 adb shell rm -rf "%DEVICE_DIR%/Saved/Profiling/CSV"
 adb push "%OUT%\UECommandLine.txt" "%DEVICE_DIR%/UECommandLine.txt" || exit /b 1
 adb shell am force-stop %PKG%

@@ -1,5 +1,5 @@
 {
-  "name": "bharat-databuild",
+  "name": "dabdaba-databuild",
   "private": true,
   "type": "module",
   "description": "Validates data/tables and generates Unreal DataTable JSON and Nakama TypeScript data (docs/dev/CONTRACTS.md, section 2).",

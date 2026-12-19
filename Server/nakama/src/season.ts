@@ -1,8 +1,8 @@
-// The current season, from BHARAT_SEASON1_START (runtime env, ISO date-time) or the default.
+// The current season, from DABDABA_SEASON1_START (runtime env, ISO date-time) or the default.
 import { DEFAULT_SEASON1_START, seasonEndsMs, seasonNumber } from './domain/time';
 
 export function seasonOneStartMs(env: { [key: string]: string }): number {
-	const raw = env['BHARAT_SEASON1_START'];
+	const raw = env['DABDABA_SEASON1_START'];
 	const parsed = raw ? Date.parse(raw) : NaN;
 	return isFinite(parsed) ? parsed : Date.parse(DEFAULT_SEASON1_START);
 }

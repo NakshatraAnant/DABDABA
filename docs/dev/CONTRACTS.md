@@ -5,14 +5,14 @@ This file fixes the interfaces between the parts of the codebase so they can be 
 ## 1. Repository layout and ownership
 
 ```
-Game/                         Unreal project (Bharat.uproject)
-  Source/Bharat/              runtime game module (folders below, one per system)
+Game/                         Unreal project (Dabdaba.uproject)
+  Source/Dabdaba/              runtime game module (folders below, one per system)
     Core/  Net/  Backend/  Character/  Vehicles/  Combat/  Law/  World/
     Jobs/  Economy/  Social/  Phone/  UI/  Platform/  LiveOps/  History/
-  Source/BharatRules/         engine-free C++17 rules (pure functions, no UObject), unit-tested natively
-  Source/BharatEditor/        editor-only module: data import, map import commandlets
+  Source/DabdabaRules/         engine-free C++17 rules (pure functions, no UObject), unit-tested natively
+  Source/DabdabaEditor/        editor-only module: data import, map import commandlets
   Source/*.Target.cs          Game, Client, Server, Editor targets
-  Plugins/BharatPlatform/     Android UPL bridge: Firebase, Play Integrity, Age Signals, rewarded ads
+  Plugins/DabdabaPlatform/     Android UPL bridge: Firebase, Play Integrity, Age Signals, rewarded ads
   Config/                     ini files, device profiles for Standard/High/Ultra
   Content/Data/Generated/     UE-format JSON built from data/tables (do not edit by hand)
   Content/Python/             editor Python scripts (map import, history placement, asset setup)
@@ -25,7 +25,7 @@ data/tables/                  content source of truth (prices, fines, jobs, vehi
 data/india_history_places.json  history dataset (H001-H128), read-only input
 ```
 
-Every C++ file lives in the folder of the system it belongs to. Tests live next to the code in a `Tests/` sub-folder and compile only with `WITH_DEV_AUTOMATION_TESTS`. Automation test names start with `Bharat.<System>.`.
+Every C++ file lives in the folder of the system it belongs to. Tests live next to the code in a `Tests/` sub-folder and compile only with `WITH_DEV_AUTOMATION_TESTS`. Automation test names start with `Dabdaba.<System>.`.
 
 ## 2. Content is data
 
@@ -34,36 +34,36 @@ Every C++ file lives in the folder of the system it belongs to. Tests live next 
 `data/tables/*.json` is the only place a price, fine, pay band, vehicle stat, weapon stat or FIR rule is written. `Tools/DataBuild` (run by `Scripts/build_data.*` and CI):
 
 1. Validates every table (required fields, types, ranges, unique ids) and cross-references ids (a shop item must exist, a job vehicle must exist, a fine's vehicle class must exist, ...). The checks live in `Tools/DataBuild/validate.mjs`.
-2. Writes `Game/Content/Data/Generated/<Table>.json` in Unreal DataTable JSON format (array of rows with a `Name` key). `UBharatContentSubsystem` turns these into `UDataTable`s at start-up with the registered row struct, then applies remote-config overrides. The editor script `Content/Python/bharat_import_data.py` also bakes them into `.uasset` DataTables for designers.
+2. Writes `Game/Content/Data/Generated/<Table>.json` in Unreal DataTable JSON format (array of rows with a `Name` key). `UDabdabaContentSubsystem` turns these into `UDataTable`s at start-up with the registered row struct, then applies remote-config overrides. The editor script `Content/Python/dabdaba_import_data.py` also bakes them into `.uasset` DataTables for designers.
 3. Writes `Server/nakama/src/generated/data.ts` so the backend prices things from the same numbers.
 
-`Tools/MapPipeline` export writes `roads/tile_<x>_<y>.json` (schema `bharat.roadgraph/1`, metres, X east, Y south); the map import copies it to `Content/Data/Roads/<Map>/`. Zone speed limits in `zones.json` must equal `speed_limits_kmh` in `fines.json`.
+`Tools/MapPipeline` export writes `roads/tile_<x>_<y>.json` (schema `dabdaba.roadgraph/1`, metres, X east, Y south); the map import copies it to `Content/Data/Roads/<Map>/`. Zone speed limits in `zones.json` must equal `speed_limits_kmh` in `fines.json`.
 
-Row structs are declared by the system that owns the table (for example `FBharatVehicleRow` in `Vehicles/BharatVehicleTypes.h`) and registered with `UBharatContentSubsystem::RegisterTable(TableId, RowStruct, FileName)` in the module start-up list in `Core/BharatContentRegistry.cpp`.
+Row structs are declared by the system that owns the table (for example `FDabdabaVehicleRow` in `Vehicles/DabdabaVehicleTypes.h`) and registered with `UDabdabaContentSubsystem::RegisterTable(TableId, RowStruct, FileName)` in the module start-up list in `Core/DabdabaContentRegistry.cpp`.
 
 | Table id | Source file → array | Key | Owner (C++ row struct) |
 | --- | --- | --- | --- |
-| Prices | prices.json → items | id | Economy/BharatEconomyTypes.h `FBharatPriceRow` |
-| Shops | shops.json → shops | id | Economy `FBharatShopRow` |
-| Heists | shops.json → heists | id | Law `FBharatHeistRow` |
-| Fines | fines.json → offences | id | Law `FBharatOffenceRow` |
-| Vehicles | vehicles.json → vehicles | id | Vehicles `FBharatVehicleRow` |
-| Jobs | jobs.json → jobs | id | Jobs `FBharatJobRow` |
-| Firearms | weapons.json → firearms | id | Combat `FBharatFirearmRow` |
-| Melee | weapons.json → melee | id | Combat `FBharatMeleeRow` |
-| FirLevels | wanted.json → levels | level | Law `FBharatFirLevelRow` |
-| Crimes | wanted.json → crimes | id | Law `FBharatCrimeRow` |
-| Flats / Rooms | properties.json → flats / rooms | id | Economy `FBharatPropertyRow` |
-| Cosmetics | store.json → cosmetics | id | LiveOps `FBharatCosmeticRow` |
-| GoldPacks | store.json → gold_packs | sku | LiveOps `FBharatStoreProductRow` |
-| Needs | needs.json → needs | id | Character `FBharatNeedRow` |
-| Injuries | injuries.json → injuries | id | Character `FBharatInjuryRow` |
-| Emotes | emotes.json → emotes | id | Social `FBharatEmoteRow` |
-| Events | events.json → events | id | LiveOps `FBharatLiveEventRow` |
-| DeviceTiers | device_tiers.json → tiers | id | Platform `FBharatDeviceTierRow` |
-| HistoryMissions | history_missions.json → missions | id | History `FBharatHistoryMissionRow` |
-| HistoryPlaces | ../india_history_places.json (root array) | id | History `FBharatHistoryPlaceRow` |
-| Zones | zones.json → zones | id | World `FBharatZoneRow` |
+| Prices | prices.json → items | id | Economy/DabdabaEconomyTypes.h `FDabdabaPriceRow` |
+| Shops | shops.json → shops | id | Economy `FDabdabaShopRow` |
+| Heists | shops.json → heists | id | Law `FDabdabaHeistRow` |
+| Fines | fines.json → offences | id | Law `FDabdabaOffenceRow` |
+| Vehicles | vehicles.json → vehicles | id | Vehicles `FDabdabaVehicleRow` |
+| Jobs | jobs.json → jobs | id | Jobs `FDabdabaJobRow` |
+| Firearms | weapons.json → firearms | id | Combat `FDabdabaFirearmRow` |
+| Melee | weapons.json → melee | id | Combat `FDabdabaMeleeRow` |
+| FirLevels | wanted.json → levels | level | Law `FDabdabaFirLevelRow` |
+| Crimes | wanted.json → crimes | id | Law `FDabdabaCrimeRow` |
+| Flats / Rooms | properties.json → flats / rooms | id | Economy `FDabdabaPropertyRow` |
+| Cosmetics | store.json → cosmetics | id | LiveOps `FDabdabaCosmeticRow` |
+| GoldPacks | store.json → gold_packs | sku | LiveOps `FDabdabaStoreProductRow` |
+| Needs | needs.json → needs | id | Character `FDabdabaNeedRow` |
+| Injuries | injuries.json → injuries | id | Character `FDabdabaInjuryRow` |
+| Emotes | emotes.json → emotes | id | Social `FDabdabaEmoteRow` |
+| Events | events.json → events | id | LiveOps `FDabdabaLiveEventRow` |
+| DeviceTiers | device_tiers.json → tiers | id | Platform `FDabdabaDeviceTierRow` |
+| HistoryMissions | history_missions.json → missions | id | History `FDabdabaHistoryMissionRow` |
+| HistoryPlaces | ../india_history_places.json (root array) | id | History `FDabdabaHistoryPlaceRow` |
+| Zones | zones.json → zones | id | World `FDabdabaZoneRow` |
 
 Generated row format: the row key is `Name` (the source `id`, or `level`/`sku` where noted). Object-valued fields are flattened with `_` (`task.meter.base_fare` → `task_meter_base_fare`) and then written in PascalCase (`TaskMeterBaseFare`). Lists of numbers or strings become `TArray`; lists of objects are written as JSON strings in a `<Field>Json` column. Boolean fields get the Unreal `b` prefix (`serious` → `bSerious`). The source field `name` is written as `DisplayName` (because `Name` is the row key) and `id` is also kept as `Id`. `null` values are omitted so the struct default applies. A UE row struct declares exactly the columns it reads; extra columns are ignored by the importer.
 
@@ -82,7 +82,7 @@ The client never calls an RPC that moves money on its own say-so except where th
 
 ## 4. Nakama RPCs
 
-Transport: Nakama HTTP RPC. **Client RPCs** need a user session (`ctx.userId` set). **Server RPCs** (`srv_` prefix) are called by the dedicated server with the runtime `http_key` (env `BHARAT_NAKAMA_HTTP_KEY`) and reject any call that carries a user session. Every money-moving RPC takes an `idempotency_key` (UUID); a repeat returns the first result without a second ledger row.
+Transport: Nakama HTTP RPC. **Client RPCs** need a user session (`ctx.userId` set). **Server RPCs** (`srv_` prefix) are called by the dedicated server with the runtime `http_key` (env `DABDABA_NAKAMA_HTTP_KEY`) and reject any call that carries a user session. Every money-moving RPC takes an `idempotency_key` (UUID); a repeat returns the first result without a second ledger row.
 
 All payloads are JSON objects; all money is integer rupees, all Gold integer. Errors use Nakama error codes with a stable `reason` string from `Server/nakama/src/errors.ts`.
 
@@ -172,33 +172,33 @@ Details: `srv_heat_event` kinds are `crime` (with `crime_id`), `random_killing` 
 
 ## 6. Unreal conventions
 
-* Prefix everything `Bharat`: `UBharatNeedsComponent`, `FBharatVehicleRow`, `EBharatBodyPart`.
+* Prefix everything `Dabdaba`: `UDabdabaNeedsComponent`, `FDabdabaVehicleRow`, `EDabdabaBodyPart`.
 * Subsystems, not singletons. Game-instance subsystems for client services (backend, content, platform); world subsystems for server systems (law, traffic, evidence).
 * Server RPCs validate inputs and never trust a client-sent value for money, damage, arrest or evidence.
-* Every system adds a console command under `Bharat.<System>.` in test builds (`#if !UE_BUILD_SHIPPING`).
-* Rule logic that can be written without engine types goes into `BharatRules` and is called from the UE component, so the same code is tested natively and in the engine.
+* Every system adds a console command under `Dabdaba.<System>.` in test builds (`#if !UE_BUILD_SHIPPING`).
+* Rule logic that can be written without engine types goes into `DabdabaRules` and is called from the UE component, so the same code is tested natively and in the engine.
 * Blueprint wrappers: every component and subsystem exposes `BlueprintCallable`/`BlueprintPure` functions and `BlueprintAssignable` events for designers.
-* Logging categories: `LogBharat<System>`.
+* Logging categories: `LogDabdaba<System>`.
 
 ## 7. Dedicated server ↔ client join
 
-The client opens `<host>:<port>?nk=<session token>?char=<character id>`, plus `?returning=1` after a history mission. `ABharatGameMode::PreLoginAsync` calls `srv_session_validate`; banned or invalid sessions are rejected with a readable reason. The server keeps the validated profile in `ABharatPlayerState`.
+The client opens `<host>:<port>?nk=<session token>?char=<character id>`, plus `?returning=1` after a history mission. `ADabdabaGameMode::PreLoginAsync` calls `srv_session_validate`; banned or invalid sessions are rejected with a readable reason. The server keeps the validated profile in `ADabdabaPlayerState`.
 
 ## 8. Environment variables
 
 | Name | Used by |
 | --- | --- |
-| `BHARAT_NAKAMA_URL` | dedicated server, tools |
-| `BHARAT_NAKAMA_HTTP_KEY` | dedicated server (server RPCs) |
-| `BHARAT_NAKAMA_SERVER_KEY` | client builds (public socket key; not a secret) |
-| `BHARAT_SERVER_ID` | dedicated server (e.g. `mumbai-1`) |
-| `BHARAT_CLIP_STORAGE_DIR` / `BHARAT_CLIP_STORAGE_URL` | dedicated server report clips |
+| `DABDABA_NAKAMA_URL` | dedicated server, tools |
+| `DABDABA_NAKAMA_HTTP_KEY` | dedicated server (server RPCs) |
+| `DABDABA_NAKAMA_SERVER_KEY` | client builds (public socket key; not a secret) |
+| `DABDABA_SERVER_ID` | dedicated server (e.g. `mumbai-1`) |
+| `DABDABA_CLIP_STORAGE_DIR` / `DABDABA_CLIP_STORAGE_URL` | dedicated server report clips |
 | `NAKAMA_*`, `POSTGRES_*` | docker compose (see `Server/nakama/.env.example`) |
 | `EDGEGAP_API_TOKEN`, `EDGEGAP_APP_NAME`, `EDGEGAP_APP_VERSION`, `EDGEGAP_REGISTRY` | deploy scripts |
 | `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | Nakama IAP validation |
 | `GOOGLE_IAP_CLIENT_EMAIL`, `GOOGLE_IAP_PRIVATE_KEY` | Nakama refunds and Play Integrity |
-| `BHARAT_FACTION_RADIO_KEY` | dedicated server (secret, 16+ characters); without it faction radio is off |
-| `BHARAT_REMOTE_CONFIG_FILE` | dedicated server; JSON file with the same keys as Firebase Remote Config |
+| `DABDABA_FACTION_RADIO_KEY` | dedicated server (secret, 16+ characters); without it faction radio is off |
+| `DABDABA_REMOTE_CONFIG_FILE` | dedicated server; JSON file with the same keys as Firebase Remote Config |
 
 ## 9. Shared classes and cross-system APIs
 
@@ -208,54 +208,54 @@ These names and signatures are fixed so workstreams can call each other before t
 
 | Class (header) | Must provide |
 | --- | --- |
-| `ABharatGameMode : AGameModeBase` (`Net/BharatGameMode.h`) | `PreLoginAsync` validation through `srv_session_validate`; spawn at the station for new characters, hospital after collapse, home if owned. `RespawnAtHospital(AController*)`. Event `OnPlayerReady(ABharatCharacter*, Payload)` passes the validate reply, including `jail`. |
-| `ABharatGameState : AGameStateBase` (`Net/BharatGameState.h`) | Replicated `int64 ServerUnixSeconds` (1 Hz) that sets `UBharatTimeSubsystem::SetServerClockOffsetSeconds` on clients. |
-| `ABharatPlayerState : APlayerState` (`Net/BharatPlayerState.h`) | `const FBharatPlayerProfile& GetProfile() const` (owner-only replication), `const FString& GetCharacterId() const`, `bool IsNewPlayerProtected() const`, `FText GetPublicName() const`, `EBharatFaction GetPublicFaction() const` (replicated to all). Server-only `void SetProfile(const FBharatPlayerProfile&)`. `UBharatProgressionComponent* GetProgression() const`. |
-| `ABharatPlayerController : APlayerController` (`Net/BharatPlayerController.h`) | Modular receiver (`AddGameFrameworkComponentReceiver`). `ABharatCharacter* GetBharatCharacter() const` (also while driving). |
-| `ABharatCharacter : ACharacter, IAbilitySystemInterface` (`Character/BharatCharacter.h`) | Modular receiver. `UBharatAbilitySystemComponent* GetBharatAbilitySystem() const`, `UBharatInjuryComponent* GetInjuries() const`, `UBharatNeedsComponent* GetNeeds() const`, `ABharatPlayerState* GetBharatPlayerState() const`, `bool IsDowned() const`, `AActor* GetCurrentVehicle() const`, server `void SetCurrentVehicle(AActor*)`, `bool IsWearingHelmet() const`, `bool IsWearingSeatbelt() const`, server `void ApplyBodyDamage(const FBharatDamageEvent&)`, event `OnDowned`, `OnRevived`, `OnVehicleChanged`. `UBharatAppearanceComponent* GetAppearance() const`, `AController* GetOwningController() const` (also while driving). |
-| `UBharatBackendSubsystem` (`Backend/BharatBackendSubsystem.h`, game instance, clients) | `void CallRpc(const FString& RpcId, const TSharedRef<FJsonObject>& Payload, FBharatRpcComplete OnComplete)`; session state; `OnSessionChanged`. |
-| `UBharatServerBackendSubsystem` (`Backend/BharatServerBackendSubsystem.h`, game instance, dedicated server) | `void CallServerRpc(const FString& RpcId, const TSharedRef<FJsonObject>& Payload, FBharatRpcComplete OnComplete)`; retries with the same idempotency key. |
-| `FBharatRpcResult`, `FBharatRpcComplete` (`Backend/BharatBackendTypes.h`) | `struct FBharatRpcResult { bool bOk; int32 HttpStatus; FString Reason; TSharedPtr<FJsonObject> Payload; }`, `DECLARE_DELEGATE_OneParam(FBharatRpcComplete, const FBharatRpcResult&)`, `FString BharatNewIdempotencyKey()`. |
-| `UBharatServerTravelSubsystem` (`Net/BharatServerTravelSubsystem.h`, game instance, clients) | `void TravelToSession(const FString& Host, int32 Port, const FString& Ticket, const FTransform& ReturnTransform)`, `void ReturnToCity()`; remembers the return spot. |
+| `ADabdabaGameMode : AGameModeBase` (`Net/DabdabaGameMode.h`) | `PreLoginAsync` validation through `srv_session_validate`; spawn at the station for new characters, hospital after collapse, home if owned. `RespawnAtHospital(AController*)`. Event `OnPlayerReady(ADabdabaCharacter*, Payload)` passes the validate reply, including `jail`. |
+| `ADabdabaGameState : AGameStateBase` (`Net/DabdabaGameState.h`) | Replicated `int64 ServerUnixSeconds` (1 Hz) that sets `UDabdabaTimeSubsystem::SetServerClockOffsetSeconds` on clients. |
+| `ADabdabaPlayerState : APlayerState` (`Net/DabdabaPlayerState.h`) | `const FDabdabaPlayerProfile& GetProfile() const` (owner-only replication), `const FString& GetCharacterId() const`, `bool IsNewPlayerProtected() const`, `FText GetPublicName() const`, `EDabdabaFaction GetPublicFaction() const` (replicated to all). Server-only `void SetProfile(const FDabdabaPlayerProfile&)`. `UDabdabaProgressionComponent* GetProgression() const`. |
+| `ADabdabaPlayerController : APlayerController` (`Net/DabdabaPlayerController.h`) | Modular receiver (`AddGameFrameworkComponentReceiver`). `ADabdabaCharacter* GetDabdabaCharacter() const` (also while driving). |
+| `ADabdabaCharacter : ACharacter, IAbilitySystemInterface` (`Character/DabdabaCharacter.h`) | Modular receiver. `UDabdabaAbilitySystemComponent* GetDabdabaAbilitySystem() const`, `UDabdabaInjuryComponent* GetInjuries() const`, `UDabdabaNeedsComponent* GetNeeds() const`, `ADabdabaPlayerState* GetDabdabaPlayerState() const`, `bool IsDowned() const`, `AActor* GetCurrentVehicle() const`, server `void SetCurrentVehicle(AActor*)`, `bool IsWearingHelmet() const`, `bool IsWearingSeatbelt() const`, server `void ApplyBodyDamage(const FDabdabaDamageEvent&)`, event `OnDowned`, `OnRevived`, `OnVehicleChanged`. `UDabdabaAppearanceComponent* GetAppearance() const`, `AController* GetOwningController() const` (also while driving). |
+| `UDabdabaBackendSubsystem` (`Backend/DabdabaBackendSubsystem.h`, game instance, clients) | `void CallRpc(const FString& RpcId, const TSharedRef<FJsonObject>& Payload, FDabdabaRpcComplete OnComplete)`; session state; `OnSessionChanged`. |
+| `UDabdabaServerBackendSubsystem` (`Backend/DabdabaServerBackendSubsystem.h`, game instance, dedicated server) | `void CallServerRpc(const FString& RpcId, const TSharedRef<FJsonObject>& Payload, FDabdabaRpcComplete OnComplete)`; retries with the same idempotency key. |
+| `FDabdabaRpcResult`, `FDabdabaRpcComplete` (`Backend/DabdabaBackendTypes.h`) | `struct FDabdabaRpcResult { bool bOk; int32 HttpStatus; FString Reason; TSharedPtr<FJsonObject> Payload; }`, `DECLARE_DELEGATE_OneParam(FDabdabaRpcComplete, const FDabdabaRpcResult&)`, `FString DabdabaNewIdempotencyKey()`. |
+| `UDabdabaServerTravelSubsystem` (`Net/DabdabaServerTravelSubsystem.h`, game instance, clients) | `void TravelToSession(const FString& Host, int32 Port, const FString& Ticket, const FTransform& ReturnTransform)`, `void ReturnToCity()`; remembers the return spot. |
 
 ### Vehicles and World (WS-E)
 
 | Class | Must provide |
 | --- | --- |
-| `ABharatVehiclePawn : AWheeledVehiclePawn` (`Vehicles/BharatVehiclePawn.h`) | `FName GetVehicleRowId() const`, `const FString& GetOwnedVehicleId() const`, `EBharatVehicleClass GetVehicleClass() const`, `ABharatCharacter* GetDriver() const`, `TArray<ABharatCharacter*> GetPassengers() const`, `float GetSpeedKmh() const`, `int32 GetGear() const`, `float GetFuelLitres() const`, `bool IsBrokenDown() const`, events `OnCrash(const FBharatCrashInfo&)`, `OnDriverChanged`. |
-| `UBharatTrafficLawSubsystem` (`Law/BharatTrafficLawSubsystem.h`, world, server) | `void IssueChallan(ABharatCharacter* Offender, FName OffenceId, AActor* IssuedBy, FName EvidenceKind)` (calls `srv_challan_issue`, notifies the phone). |
-| `UBharatZoneSubsystem` (`World/BharatZoneSubsystem.h`, world) | `EBharatZone GetZoneAt(const FVector&) const`, `FText GetZoneDisplayName(EBharatZone) const`. |
-| `UBharatWeatherSubsystem` (`World/BharatWeatherSubsystem.h`, world) | `bool IsRaining() const`, `float GetRainIntensity() const`, `float GetTemperatureC() const`. |
+| `ADabdabaVehiclePawn : AWheeledVehiclePawn` (`Vehicles/DabdabaVehiclePawn.h`) | `FName GetVehicleRowId() const`, `const FString& GetOwnedVehicleId() const`, `EDabdabaVehicleClass GetVehicleClass() const`, `ADabdabaCharacter* GetDriver() const`, `TArray<ADabdabaCharacter*> GetPassengers() const`, `float GetSpeedKmh() const`, `int32 GetGear() const`, `float GetFuelLitres() const`, `bool IsBrokenDown() const`, events `OnCrash(const FDabdabaCrashInfo&)`, `OnDriverChanged`. |
+| `UDabdabaTrafficLawSubsystem` (`Law/DabdabaTrafficLawSubsystem.h`, world, server) | `void IssueChallan(ADabdabaCharacter* Offender, FName OffenceId, AActor* IssuedBy, FName EvidenceKind)` (calls `srv_challan_issue`, notifies the phone). |
+| `UDabdabaZoneSubsystem` (`World/DabdabaZoneSubsystem.h`, world) | `EDabdabaZone GetZoneAt(const FVector&) const`, `FText GetZoneDisplayName(EDabdabaZone) const`. |
+| `UDabdabaWeatherSubsystem` (`World/DabdabaWeatherSubsystem.h`, world) | `bool IsRaining() const`, `float GetRainIntensity() const`, `float GetTemperatureC() const`. |
 
-- `UBharatTrafficLawSubsystem`: `IssueChallan`, `CheckDocuments`, `FineSeenOffence`, `GetSeenOffences`, `ReportPhoneUse`, `OnChallanIssued`.
-- `UBharatVehicleInteractionComponent` (player controller): `ServerFineDriver`, `ServerSetPhoneInUse(bool)`, `ServerCollectFuelReward()`, `ServerTakeOutVehicle(Garage, VehicleId)`, `ServerStoreVehicle(Garage, Vehicle)`.
-- `UBharatRtoTestComponent` (player controller): quiz and driving-test RPCs and events, `ServerCollectLicence(Desk)`.
-- `ABharatVehiclePawn::FindOwned`, `SaveCondition`, `RestoreCondition`: owned vehicles enter the world only through a garage.
+- `UDabdabaTrafficLawSubsystem`: `IssueChallan`, `CheckDocuments`, `FineSeenOffence`, `GetSeenOffences`, `ReportPhoneUse`, `OnChallanIssued`.
+- `UDabdabaVehicleInteractionComponent` (player controller): `ServerFineDriver`, `ServerSetPhoneInUse(bool)`, `ServerCollectFuelReward()`, `ServerTakeOutVehicle(Garage, VehicleId)`, `ServerStoreVehicle(Garage, Vehicle)`.
+- `UDabdabaRtoTestComponent` (player controller): quiz and driving-test RPCs and events, `ServerCollectLicence(Desk)`.
+- `ADabdabaVehiclePawn::FindOwned`, `SaveCondition`, `RestoreCondition`: owned vehicles enter the world only through a garage.
 
 ### Law, Combat, Jobs, Economy (WS-F)
 
 | Class | Must provide |
 | --- | --- |
-| `UBharatLawSubsystem` (`Law/BharatLawSubsystem.h`, world, server) | `void ReportCrime(APawn* Offender, FName CrimeId, const FVector& Location, AActor* Victim = nullptr)`, `int32 GetFirLevel(const APawn*) const`, `bool IsInSafeZone(const FVector&) const`, event `OnFirLevelChanged(APawn*, int32 NewLevel)`. |
-| `UBharatWantedComponent` (`Law/BharatWantedComponent.h`, on `ABharatCharacter`) | replicated `int32 FirLevel`, `bool bPoliceNearby`. |
-| `UBharatEconomySubsystem` (`Economy/BharatEconomySubsystem.h`, game instance, clients) | `const FBharatWallet& GetWallet() const`, `void RefreshWallet()`, `void BuyItem(FName ShopId, FName ItemId, int32 Quantity, EBharatCurrency PayFrom, FBharatRpcComplete OnComplete)`, event `OnWalletChanged(const FBharatWallet&)`. |
-| `UBharatJobSubsystem` (`Jobs/BharatJobSubsystem.h`, world, server) | `bool StartShift(ABharatCharacter*, FName JobId, FText& OutReason)`, `void EndShift(ABharatCharacter*)`, `FName GetActiveJob(const ABharatCharacter*) const`. |
+| `UDabdabaLawSubsystem` (`Law/DabdabaLawSubsystem.h`, world, server) | `void ReportCrime(APawn* Offender, FName CrimeId, const FVector& Location, AActor* Victim = nullptr)`, `int32 GetFirLevel(const APawn*) const`, `bool IsInSafeZone(const FVector&) const`, event `OnFirLevelChanged(APawn*, int32 NewLevel)`. |
+| `UDabdabaWantedComponent` (`Law/DabdabaWantedComponent.h`, on `ADabdabaCharacter`) | replicated `int32 FirLevel`, `bool bPoliceNearby`. |
+| `UDabdabaEconomySubsystem` (`Economy/DabdabaEconomySubsystem.h`, game instance, clients) | `const FDabdabaWallet& GetWallet() const`, `void RefreshWallet()`, `void BuyItem(FName ShopId, FName ItemId, int32 Quantity, EDabdabaCurrency PayFrom, FDabdabaRpcComplete OnComplete)`, event `OnWalletChanged(const FDabdabaWallet&)`. |
+| `UDabdabaJobSubsystem` (`Jobs/DabdabaJobSubsystem.h`, world, server) | `bool StartShift(ADabdabaCharacter*, FName JobId, FText& OutReason)`, `void EndShift(ADabdabaCharacter*)`, `FName GetActiveJob(const ADabdabaCharacter*) const`. |
 
 ### Phone, UI, Social, Platform (WS-G)
 
 | Class | Must provide |
 | --- | --- |
-| `UBharatPhoneComponent` (`Phone/BharatPhoneComponent.h`, on `ABharatPlayerController`) | Server-callable `static void PushNotification(APlayerController* Target, const FBharatPhoneNotification& Notification)`; `FBharatPhoneNotification { FName App; FText Title; FText Body; EBharatNotificationSeverity Severity; }` in `Phone/BharatPhoneTypes.h`. |
-| `UBharatAnalyticsSubsystem` (`Platform/BharatAnalyticsSubsystem.h`, game instance) | `void LogEvent(FName EventName, const TMap<FString, FString>& Params)` (respects consent). |
-| `UBharatRemoteConfigSubsystem` (`Platform/BharatRemoteConfigSubsystem.h`, game instance) | `int32 GetInt(FName Key, int32 Default) const`, `float GetFloat(...)`, `bool GetBool(...)`, `FString GetString(...)`, event `OnRemoteConfigUpdated`. |
-| `UBharatGraphicsTierSubsystem` (`Platform/BharatGraphicsTierSubsystem.h`, game instance) | `EBharatGraphicsTier GetTier() const`, `int32 GetMaxNpcs() const`, `int32 GetMaxCars() const`, `float GetDrawDistanceMeters() const`. |
+| `UDabdabaPhoneComponent` (`Phone/DabdabaPhoneComponent.h`, on `ADabdabaPlayerController`) | Server-callable `static void PushNotification(APlayerController* Target, const FDabdabaPhoneNotification& Notification)`; `FDabdabaPhoneNotification { FName App; FText Title; FText Body; EDabdabaNotificationSeverity Severity; }` in `Phone/DabdabaPhoneTypes.h`. |
+| `UDabdabaAnalyticsSubsystem` (`Platform/DabdabaAnalyticsSubsystem.h`, game instance) | `void LogEvent(FName EventName, const TMap<FString, FString>& Params)` (respects consent). |
+| `UDabdabaRemoteConfigSubsystem` (`Platform/DabdabaRemoteConfigSubsystem.h`, game instance) | `int32 GetInt(FName Key, int32 Default) const`, `float GetFloat(...)`, `bool GetBool(...)`, `FString GetString(...)`, event `OnRemoteConfigUpdated`. |
+| `UDabdabaGraphicsTierSubsystem` (`Platform/DabdabaGraphicsTierSubsystem.h`, game instance) | `EDabdabaGraphicsTier GetTier() const`, `int32 GetMaxNpcs() const`, `int32 GetMaxCars() const`, `float GetDrawDistanceMeters() const`. |
 
 ### History (WS-H) and backend additions (WS-C)
 
 | Item | Must provide |
 | --- | --- |
-| RPC `history_start_session` (client) | `{mission_id, party_user_ids[], return:{server_id, x, y, z, yaw}}` → `{session_id, host, port, ticket}`. Nakama deploys an Edgegap session server through the Edgegap API (`EDGEGAP_API_TOKEN` on the backend), or returns a fixed local server when `BHARAT_HISTORY_LOCAL_SERVER` is set. |
+| RPC `history_start_session` (client) | `{mission_id, party_user_ids[], return:{server_id, x, y, z, yaw}}` → `{session_id, host, port, ticket}`. Nakama deploys an Edgegap session server through the Edgegap API (`EDGEGAP_API_TOKEN` on the backend), or returns a fixed local server when `DABDABA_HISTORY_LOCAL_SERVER` is set. |
 | `history_start_session` limits | The reply also has `status` (`ready` or `starting`). One start a minute and five an hour per leader, otherwise `cooldown` (D-227). |
-| History session server | Reads `BHARAT_HISTORY_MISSION_ID` and `BHARAT_HISTORY_SESSION_ID`; the join URL option is `ticket`. `history_progress` returns lists of objects. Every damage path asks `UBharatLawSubsystem::CanPlayerHarm`, which asks `UBharatHistorySubsystem::IsDamageAllowed`; `ApplyBodyDamage` ignores actors that cannot be damaged. |
+| History session server | Reads `DABDABA_HISTORY_MISSION_ID` and `DABDABA_HISTORY_SESSION_ID`; the join URL option is `ticket`. `history_progress` returns lists of objects. Every damage path asks `UDabdabaLawSubsystem::CanPlayerHarm`, which asks `UDabdabaHistorySubsystem::IsDamageAllowed`; `ApplyBodyDamage` ignores actors that cannot be damaged. |
 | RPC `srv_history_session_ticket` (server) | `{ticket}` → `{user_id, mission_id, session_id, return}`; the session server checks each joining player. |
-| `UBharatHistorySubsystem` (`History/BharatHistorySubsystem.h`, world) | `bool CanStartMission(FName MissionId, FText& OutReason) const`, `void StartMission(FName MissionId)`, event `OnMissionCompleted`. |
+| `UDabdabaHistorySubsystem` (`History/DabdabaHistorySubsystem.h`, world) | `bool CanStartMission(FName MissionId, FText& OutReason) const`, `void StartMission(FName MissionId)`, event `OnMissionCompleted`. |

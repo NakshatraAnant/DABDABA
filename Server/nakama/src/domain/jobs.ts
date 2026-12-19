@@ -218,7 +218,7 @@ function courier(job: Job, t: PackageTask, task: Payload): TaskOutcome {
 	};
 }
 
-/** Checks a reported task and prices it. Throws BharatError for implausible or malformed facts. */
+/** Checks a reported task and prices it. Throws DabdabaError for implausible or malformed facts. */
 export function evaluateTask(job: Job, task: Payload, ctx: TaskContext): TaskOutcome {
 	const t = job.task;
 	switch (t.type) {

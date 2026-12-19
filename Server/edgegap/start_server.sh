@@ -7,41 +7,41 @@ fail() {
 	exit 64
 }
 
-PORT="${BHARAT_PORT:-7777}"
-KIND="${BHARAT_SESSION_KIND:-city}"
-MAX_PLAYERS="${BHARAT_MAX_PLAYERS:-100}"
-ROOT="${BHARAT_SERVER_ROOT:-/server}"
+PORT="${DABDABA_PORT:-7777}"
+KIND="${DABDABA_SESSION_KIND:-city}"
+MAX_PLAYERS="${DABDABA_MAX_PLAYERS:-100}"
+ROOT="${DABDABA_SERVER_ROOT:-/server}"
 
-[[ "$PORT" =~ ^[0-9]{2,5}$ ]] || fail "BHARAT_PORT must be a port number"
-[[ "$MAX_PLAYERS" =~ ^[0-9]{1,3}$ ]] || fail "BHARAT_MAX_PLAYERS must be a number"
-[[ -n "${BHARAT_NAKAMA_URL:-}" ]] || fail "BHARAT_NAKAMA_URL is not set"
-[[ -n "${BHARAT_NAKAMA_HTTP_KEY:-}" ]] || fail "BHARAT_NAKAMA_HTTP_KEY is not set"
+[[ "$PORT" =~ ^[0-9]{2,5}$ ]] || fail "DABDABA_PORT must be a port number"
+[[ "$MAX_PLAYERS" =~ ^[0-9]{1,3}$ ]] || fail "DABDABA_MAX_PLAYERS must be a number"
+[[ -n "${DABDABA_NAKAMA_URL:-}" ]] || fail "DABDABA_NAKAMA_URL is not set"
+[[ -n "${DABDABA_NAKAMA_HTTP_KEY:-}" ]] || fail "DABDABA_NAKAMA_HTTP_KEY is not set"
 
 case "$KIND" in
 	city)
-		[[ -n "${BHARAT_SERVER_ID:-}" ]] || fail "BHARAT_SERVER_ID is not set (characters belong to one city)"
-		MAP="${BHARAT_MAP:-/Game/Maps/Mumbai/Mumbai_WP}"
+		[[ -n "${DABDABA_SERVER_ID:-}" ]] || fail "DABDABA_SERVER_ID is not set (characters belong to one city)"
+		MAP="${DABDABA_MAP:-/Game/Maps/Mumbai/Mumbai_WP}"
 		;;
 	history)
-		MISSION="${BHARAT_HISTORY_MISSION_ID:-}"
-		[[ "$MISSION" =~ ^[a-z0-9_]+$ ]] || fail "BHARAT_HISTORY_MISSION_ID is missing or malformed"
-		# The game opens the mission level itself (UBharatHistorySessionLauncher); the small front-end map is only the first step.
-		MAP="${BHARAT_MAP:-/Game/Maps/Frontend/Frontend}"
+		MISSION="${DABDABA_HISTORY_MISSION_ID:-}"
+		[[ "$MISSION" =~ ^[a-z0-9_]+$ ]] || fail "DABDABA_HISTORY_MISSION_ID is missing or malformed"
+		# The game opens the mission level itself (UDabdabaHistorySessionLauncher); the small front-end map is only the first step.
+		MAP="${DABDABA_MAP:-/Game/Maps/Frontend/Frontend}"
 		;;
 	*)
-		fail "BHARAT_SESSION_KIND must be city or history"
+		fail "DABDABA_SESSION_KIND must be city or history"
 		;;
 esac
-[[ "$MAP" =~ ^/Game/[A-Za-z0-9_/]+$ ]] || fail "BHARAT_MAP is not a map path"
+[[ "$MAP" =~ ^/Game/[A-Za-z0-9_/]+$ ]] || fail "DABDABA_MAP is not a map path"
 
 BINARY=""
-for CANDIDATE in "$ROOT"/Bharat/Binaries/Linux/BharatServer "$ROOT"/Bharat/Binaries/Linux/BharatServer-Linux-Shipping; do
+for CANDIDATE in "$ROOT"/Dabdaba/Binaries/Linux/DabdabaServer "$ROOT"/Dabdaba/Binaries/Linux/DabdabaServer-Linux-Shipping; do
 	if [[ -x "$CANDIDATE" ]]; then
 		BINARY="$CANDIDATE"
 		break
 	fi
 done
-[[ -n "$BINARY" ]] || fail "no server binary in $ROOT/Bharat/Binaries/Linux"
+[[ -n "$BINARY" ]] || fail "no server binary in $ROOT/Dabdaba/Binaries/Linux"
 
 echo "start_server: $KIND on $MAP, port $PORT, up to $MAX_PLAYERS players"
 
@@ -51,7 +51,7 @@ stop() {
 	[[ "$CHILD" -gt 0 ]] && kill -TERM "$CHILD" 2>/dev/null || true
 }
 trap stop TERM INT
-"$BINARY" Bharat "$MAP?MaxPlayers=$MAX_PLAYERS" -server -log -stdout -FullStdOutLogOutput -unattended -nosteam -port="$PORT" &
+"$BINARY" Dabdaba "$MAP?MaxPlayers=$MAX_PLAYERS" -server -log -stdout -FullStdOutLogOutput -unattended -nosteam -port="$PORT" &
 CHILD=$!
 STATUS=0
 wait "$CHILD" || STATUS=$?

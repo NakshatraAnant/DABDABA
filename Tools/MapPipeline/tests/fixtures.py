@@ -82,7 +82,7 @@ class OsmWriter:
         return self.next_id
 
     def xml(self):
-        out = ['<?xml version="1.0" encoding="UTF-8"?>', '<osm version="0.6" generator="bharat-tests" timestamp="2026-12-01T00:00:00Z">']
+        out = ['<?xml version="1.0" encoding="UTF-8"?>', '<osm version="0.6" generator="dabdaba-tests" timestamp="2026-12-01T00:00:00Z">']
 
         def tags_xml(tags):
             return "".join('<tag k=%s v=%s/>' % (quoteattr(k), quoteattr(v)) for k, v in sorted(tags.items()))

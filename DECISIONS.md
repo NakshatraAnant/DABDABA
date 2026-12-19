@@ -4,15 +4,15 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 ## Project and tooling
 
-**D-001 Project and module name: `Bharat`.** The Technical design names `Game/Source/Bharat/` with "name to change with the game". The project file is `Game/Bharat.uproject`; the player-facing title stays "[Working title]" in a localised string (`Title.GameName`) so renaming the game is a one-line change. Renaming the C++ module later uses Core Redirects. **Confirm** the working title when you have one.
+**D-001 Project and module name: `Dabdaba` (first `Bharat`, renamed under D-701).** The Technical design names `Game/Source/Dabdaba/` with "name to change with the game". The project file is `Game/Dabdaba.uproject`; the player-facing title stays "DABDABA" in a localised string (`Title.GameName`) so renaming the game is a one-line change. Renaming the C++ module later uses Core Redirects. **Confirm** the working title when you have one.
 
-**D-002 Engine version 5.7.** `EngineAssociation` is `5.7`, the latest stable line we can target from December 2026 documentation. The project uses no 5.7-only API in a way that blocks 5.6; switching is a one-line change in `Bharat.uproject`. **Confirm** the version you install.
+**D-002 Engine version 5.7.** `EngineAssociation` is `5.7`, the latest stable line we can target from December 2026 documentation. The project uses no 5.7-only API in a way that blocks 5.6; switching is a one-line change in `Dabdaba.uproject`. **Confirm** the version you install.
 
-**D-003 Engine-free rules library (`BharatRules`).** Fines, prices, injuries, needs drain, wanted levels, ballistics falloff, TTK, fare meters and history playability rules are written as plain C++17 functions with no Unreal types, in a separate module that the game module calls. They are unit-tested natively with a g++ build (in Docker on machines without a compiler) and again through Unreal automation tests. Reason: this machine has no Unreal Engine, and a senior team keeps rules testable without booting the engine anyway.
+**D-003 Engine-free rules library (`DabdabaRules`).** Fines, prices, injuries, needs drain, wanted levels, ballistics falloff, TTK, fare meters and history playability rules are written as plain C++17 functions with no Unreal types, in a separate module that the game module calls. They are unit-tested natively with a g++ build (in Docker on machines without a compiler) and again through Unreal automation tests. Reason: this machine has no Unreal Engine, and a senior team keeps rules testable without booting the engine anyway.
 
 **D-004 One content source for client and server.** `data/tables/*.json` feeds both the Unreal DataTables (via generated JSON, built into `UDataTable` at runtime or baked by an editor script) and the Nakama backend (generated TypeScript). A price exists in exactly one place.
 
-**D-005 Own thin Nakama client.** The game talks to Nakama through a small client in `Source/Bharat/Backend` built on Unreal's `HTTP` and `WebSockets` modules instead of the Heroic Labs Unreal SDK plugin. Reason: no plugin to install or keep in step with engine versions, and the surface we need (auth, RPC, realtime chat) is small. Swapping to the official SDK later only touches `Backend/`.
+**D-005 Own thin Nakama client.** The game talks to Nakama through a small client in `Source/Dabdaba/Backend` built on Unreal's `HTTP` and `WebSockets` modules instead of the Heroic Labs Unreal SDK plugin. Reason: no plugin to install or keep in step with engine versions, and the surface we need (auth, RPC, realtime chat) is small. Swapping to the official SDK later only touches `Backend/`.
 
 **D-006 Server-to-backend calls use Nakama's runtime HTTP key.** Dedicated servers call `srv_*` RPCs with `http_key`; those RPCs reject any call that carries a user session, and client RPCs reject calls without one.
 
@@ -20,7 +20,7 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 **D-008 Cash and bank per character, Gold per account.** One character per server means Cash belongs to the character's life on that server. Gold is bought with real money by the account holder, so all of an account's characters share it.
 
-**D-009 Ledger in SQL functions.** Nakama's TypeScript runtime has no multi-statement transactions, so each money move is a single call to a PL/pgSQL function (`ledger_post_group`) that locks, checks and writes atomically. Migrations are plain `.sql` files applied in order at module start-up and tracked in `bharat_schema_migrations`. Nakama's built-in wallet is not used.
+**D-009 Ledger in SQL functions.** Nakama's TypeScript runtime has no multi-statement transactions, so each money move is a single call to a PL/pgSQL function (`ledger_post_group`) that locks, checks and writes atomically. Migrations are plain `.sql` files applied in order at module start-up and tracked in `dabdaba_schema_migrations`. Nakama's built-in wallet is not used.
 
 **D-010 Commits by the orchestrator.** Parallel workstreams (subagents) write into disjoint folders and do not commit. The lead reviews each one and commits it as a task, so `git` never sees concurrent writers.
 
@@ -66,19 +66,19 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 ## Online and platform
 
-**D-040 Proximity voice provider.** Voice sits behind `IBharatVoiceProvider`, with an Epic Online Services voice implementation (free) and a null provider. The Technical design leaves the provider choice to month 2, and the interface keeps that open.
+**D-040 Proximity voice provider.** Voice sits behind `IDabdabaVoiceProvider`, with an Epic Online Services voice implementation (free) and a null provider. The Technical design leaves the provider choice to month 2, and the interface keeps that open.
 
-**D-041 Firebase through a custom UPL plugin.** No official Unreal Firebase plugin exists. `Plugins/BharatPlatform` adds the Firebase Android SDK (Analytics, Crashlytics, Remote Config) through Gradle with Unreal Plugin Language and a small JNI bridge. Play Billing and Play Games sign-in use Unreal's built-in `OnlineSubsystemGooglePlay`.
+**D-041 Firebase through a custom UPL plugin.** No official Unreal Firebase plugin exists. `Plugins/DabdabaPlatform` adds the Firebase Android SDK (Analytics, Crashlytics, Remote Config) through Gradle with Unreal Plugin Language and a small JNI bridge. Play Billing and Play Games sign-in use Unreal's built-in `OnlineSubsystemGooglePlay`.
 
 **D-042 UI widgets built in C++.** Every mockup screen is a `UUserWidget` subclass that builds its widget tree in C++ (no Widget Blueprint needed to run), using a shared style set for the palette and fonts. Designers can subclass any screen in a Widget Blueprint to restyle it without code.
 
 **D-043 Lag test.** The 150 ms lag test runs a dedicated server and a client with Unreal packet simulation on both sides (`-PktLag=75` each way, 10 ms variance, 1% loss, so about 150 ms round trip) on an automatically generated `LagTest` map; `Scripts/run_lag_test.bat` starts both. Packet simulation is never set in the shipped config.
 
-**D-044 Report clips.** A dedicated server keeps a rolling 60-second in-memory replay; a report saves the clip to `BHARAT_CLIP_STORAGE_DIR` (an India-hosted disk or bucket in production) and deletes it after 30 days. Voice is not part of the clip, because voice never passes through the game server.
+**D-044 Report clips.** A dedicated server keeps a rolling 60-second in-memory replay; a report saves the clip to `DABDABA_CLIP_STORAGE_DIR` (an India-hosted disk or bucket in production) and deletes it after 30 days. Voice is not part of the clip, because voice never passes through the game server.
 
-**D-045 Cloth and shading per tier.** The Technical design says Chaos Cloth runs on High and Ultra; the Art document says the saree and dupatta are simulated only on Ultra. Both hold: garment cloth simulation is on for High and Ultra, and the saree and dupatta use full simulation only on Ultra (`bharat.ClothSaree`), with baked animation below that. Standard uses forward shading through its device profile (`r.Mobile.ShadingPath=0`) and High/Ultra use deferred. If a build shows the forward path is not compiled when the project default is deferred, set the project to compile both mobile shading paths (MANUAL_STEPS.md).
+**D-045 Cloth and shading per tier.** The Technical design says Chaos Cloth runs on High and Ultra; the Art document says the saree and dupatta are simulated only on Ultra. Both hold: garment cloth simulation is on for High and Ultra, and the saree and dupatta use full simulation only on Ultra (`dabdaba.ClothSaree`), with baked animation below that. Standard uses forward shading through its device profile (`r.Mobile.ShadingPath=0`) and High/Ultra use deferred. If a build shows the forward path is not compiled when the project default is deferred, set the project to compile both mobile shading paths (MANUAL_STEPS.md).
 
-**D-046 Modular components.** Systems attach their components to the shared actors (character, player state, controller, vehicle) through Unreal's Modular Gameplay framework (`BHARAT_INJECT_COMPONENT`), so no system edits another system's class to add itself.
+**D-046 Modular components.** Systems attach their components to the shared actors (character, player state, controller, vehicle) through Unreal's Modular Gameplay framework (`DABDABA_INJECT_COMPONENT`), so no system edits another system's class to add itself.
 
 **D-047 Test runners without Docker (supersedes the Docker part of D-011).** Docker Desktop cannot start on the build machine because WSL is not installed, which needs administrator rights and a reboot. Every suite therefore also runs on Node alone: C++ rule tests compile with clang built for WebAssembly (`@yowasp/clang`, the same warnings-as-errors flags), Python tests run in Pyodide (CPython 3.14 for WebAssembly), and the backend's SQL migrations and ledger functions run in PGlite (PostgreSQL compiled to WebAssembly) behind a fake Nakama runtime. Real Nakama + Postgres in Docker stays the CI path (`.github/workflows/ci.yml`) and the manual check in MANUAL_STEPS.md. Python test suites use `unittest` (pytest also runs them) and every `tests/` folder has an `__init__.py`.
 
@@ -152,7 +152,7 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 **D-216 Refunds.** Refunded Gold is taken back. Gold already spent becomes a debt that later Gold settles first.
 
-**D-217 Season pass.** Ten-week seasons start from `BHARAT_SEASON1_START`. Until the table lists rewards, free rewards come every 10th tier and paid ones every 5th.
+**D-217 Season pass.** Ten-week seasons start from `DABDABA_SEASON1_START`. Until the table lists rewards, free rewards come every 10th tier and paid ones every 5th.
 
 **D-218 Strikes.** Warning, 24 h mute, 3-day ban, 7-day ban, then permanent ban.
 
@@ -176,7 +176,7 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 ## Online core and character (WS-D)
 
-**D-301 Session check.** The city server checks every join in `PreLoginAsync`, without blocking. No answer within 15 s means refused. Guests can join only in non-Shipping builds with no Nakama key set, in the editor or with `-BharatAllowGuests`.
+**D-301 Session check.** The city server checks every join in `PreLoginAsync`, without blocking. No answer within 15 s means refused. Guests can join only in non-Shipping builds with no Nakama key set, in the editor or with `-DabdabaAllowGuests`.
 
 **D-302 Where a player appears.** New character: station. Collapsed at the last save: hospital. Back from a flashback: last position. Otherwise home, then last position, then station.
 
@@ -196,7 +196,7 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 **D-310 Reconnect.** A second connection for the same character replaces the first and continues from its state.
 
-**D-311 Relevancy.** Players and vehicles 250 m; actors tagged `BharatSmallObject` 80 m.
+**D-311 Relevancy.** Players and vehicles 250 m; actors tagged `DabdabaSmallObject` 80 m.
 
 **D-312 Edgegap versions.** A history version stops after at most 90 minutes. A city uses a separate version with no limit.
 
@@ -212,7 +212,7 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 **D-504 Purchases.** The client sends the total it showed; a mismatch is refused.
 
-**D-505 One damage gate.** All damage goes through `UBharatLawSubsystem::DealDamage`. History policy comes first, then `CanBeDamaged`, safe zones and new-player protection.
+**D-505 One damage gate.** All damage goes through `UDabdabaLawSubsystem::DealDamage`. History policy comes first, then `CanBeDamaged`, safe zones and new-player protection.
 
 **D-506 Evidence.** Witness statements last as long as CCTV clips. Open cases live in server memory and are lost on a restart.
 
@@ -244,7 +244,7 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 ## History missions (WS-H)
 
-**D-701 High-sensitivity rows get no mission.** Seven High rows name a mission type and stay data only until the founder decides: H026, H045, H059, H080, H095, H104, H114. No flagship place is High.
+**D-701 The game is named DABDABA.** Player-facing text says DABDABA. Code, folders and files use `Dabdaba` because C++ and Unreal names read better that way. The old name was Bharat; redirects in `DefaultEngine.ini` keep anything saved under it loading. The Android package name is `com.dabdaba.game`: it can still change, but never after the first Play upload.
 
 **D-702 Review flags.** Flagships at Medium places (H012, H040, H041, H052, H061, H072, H085, H090, H125) carry the legal and community review flags.
 
@@ -362,9 +362,21 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 **D-701 The game is named DABDABA (rename pending).** The README, `CLAUDE.md` and the documents use the name now. Still to do, as one task:
 
-- [ ] C++ modules, folders, classes and the project file (`Bharat`, `BharatRules`, `BharatEditor`, `Game/Bharat.uproject`), with redirects in `[CoreRedirects]`.
-- [ ] `Title.Name` in the three `BharatUI.csv` files.
-- [ ] `[Working title]` in `Game/Config`, `Game/Bharat.uproject` and `design/mockups/Title.dc.html`.
+- [ ] C++ modules, folders, classes and the project file (`Dabdaba`, `DabdabaRules`, `DabdabaEditor`, `Game/Dabdaba.uproject`), with redirects in `[CoreRedirects]`.
+- [ ] `Title.Name` in the three `DabdabaUI.csv` files.
+- [ ] `DABDABA` in `Game/Config`, `Game/Dabdaba.uproject` and `design/mockups/Title.dc.html`.
 - [ ] The Android package name, before the first Play upload. It can never change after that.
 
 **D-702 Dev Portal.** `Tools/DevPortal` builds static pages with no dependencies and serves them to this PC only. The RPC page is read from the backend code, so it cannot go out of date. The portal supplies the `support.js` that the mockups ask for and that the design pack left out.
+
+## Founder decisions for M11 to M15 (19 December 2026)
+
+**D-703 Accounts are 18+.** The content rating stays 16+. Sign-up needs 18+, and code that only served players under 18 goes.
+
+**D-704 No VIP XP bonus.** VIP is cosmetic and convenience only. This replaces D-424.
+
+**D-705 No rewarded ads at launch.** The code stays behind a remote-config flag that is off, and the launch build has no advertising ID permission.
+
+**D-706 Starting values confirmed.** 50 km/h in the city, 20 km/h in Bazaar Lanes, two vehicles per player.
+
+**D-707 Voice opens for players whose age the server has verified.**

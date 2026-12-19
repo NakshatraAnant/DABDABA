@@ -9,7 +9,7 @@ Build: ______  Date: ______  Tester: ______
 - [ ] `git status` clean, on `main`, tagged `closed-test-<n>`.
 - [ ] `node Tools/DataBuild/build.mjs --check` passes (generated data current).
 - [ ] CI `ci` workflow green (data, rules, Python, perf tools, backend incl. live Nakama tests).
-- [ ] CI `unreal` workflow green: editor compiles with no warnings; all `Bharat.*` automation tests pass.
+- [ ] CI `unreal` workflow green: editor compiles with no warnings; all `Dabdaba.*` automation tests pass.
 - [ ] `ledger_verify()` returns no mismatches on the staging database.
 
 ## 2. Backend (staging, Mumbai region)
@@ -22,7 +22,7 @@ Build: ______  Date: ______  Tester: ______
 ## 3. Game servers (Edgegap)
 
 - [ ] Linux server built from the tagged commit (`Scripts\build_server_linux.bat`), image pushed, app version created.
-- [ ] Server environment: `BHARAT_NAKAMA_URL`, `BHARAT_NAKAMA_HTTP_KEY`, `BHARAT_SERVER_ID`, `BHARAT_CLIP_STORAGE_DIR` set.
+- [ ] Server environment: `DABDABA_NAKAMA_URL`, `DABDABA_NAKAMA_HTTP_KEY`, `DABDABA_SERVER_ID`, `DABDABA_CLIP_STORAGE_DIR` set.
 - [ ] City server reachable from a 4G phone in India; ping under 60 ms in Mumbai.
 - [ ] History session server starts on demand from the Quit India plaque and returns players to the same spot.
 

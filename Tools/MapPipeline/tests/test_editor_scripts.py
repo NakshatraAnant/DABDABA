@@ -31,7 +31,7 @@ class FakeUnreal(types.ModuleType):
 class EditorScripts(PipelineFixture):
     def setUp(self):
         self.unreal = FakeUnreal()
-        lib = self.unreal.BharatEditorLibrary
+        lib = self.unreal.DabdabaEditorLibrary
         lib.get_pipeline_export_dir.return_value = self.ctx.export_dir
         for name in ("import_landscape_from_terrain_json", "build_static_mesh_from_json", "spawn_instanced_mesh_actor", "spawn_prism_volume"):
             getattr(lib, name).return_value = (mock.MagicMock(), "")
@@ -46,7 +46,7 @@ class EditorScripts(PipelineFixture):
         for p in patches:
             p.start()
             self.addCleanup(p.stop)
-        self.addCleanup(lambda: [sys.modules.pop(m, None) for m in list(sys.modules) if m.startswith("bharat_")])
+        self.addCleanup(lambda: [sys.modules.pop(m, None) for m in list(sys.modules) if m.startswith("dabdaba_")])
 
     def load(self, name):
         return importlib.import_module(name)
@@ -55,7 +55,7 @@ class EditorScripts(PipelineFixture):
         return sum(1 for c in self.sub.spawn_actor_from_class.call_args_list if c.args[0] is cls)
 
     def test_facade_and_wire_maths(self):
-        bc = self.load("bharat_editor_common")
+        bc = self.load("dabdaba_editor_common")
         run = {"start_cm": [0, 0, 100], "yaw_deg": 90.0, "modules": 2, "module_scale_x": 1.5, "floors": 2, "level_height_cm": 300}
         got = [(c, f, tuple(round(v, 3) for v in p)) for c, f, p in bc.facade_modules(run, 400.0)]
         self.assertEqual(got[0], (0, 0, (0.0, 300.0, 100.0)))
@@ -66,24 +66,24 @@ class EditorScripts(PipelineFixture):
         self.assertLess(pieces[0][2], 0.0)  # starts by sagging down
 
     def test_map_import_reads_the_export(self):
-        module = self.load("bharat_map_import")
+        module = self.load("dabdaba_map_import")
         manifest = self.ws("export/region_manifest.json")
         root = os.path.join(self.tmp, "repo")
-        bc = self.load("bharat_editor_common")
+        bc = self.load("dabdaba_editor_common")
         geo = importlib.import_module("mappipeline.geo")
         with mock.patch.object(bc, "repo_root", return_value=root), mock.patch.object(module, "pipeline_geo", return_value=geo):
             module.main()
         copied = os.listdir(os.path.join(root, "Game", "Content", "Data", "Roads", "TestSlice"))
         self.assertEqual(sorted(copied), sorted(os.path.basename(n) for n in manifest["road_graph"]))
-        self.assertEqual(self.unreal.BharatEditorLibrary.spawn_prism_volume.call_count, len(manifest["zones"]) + len(manifest["turf_blocks"]))
-        self.assertGreater(self.unreal.BharatEditorLibrary.build_static_mesh_from_json.call_count, 1)
+        self.assertEqual(self.unreal.DabdabaEditorLibrary.spawn_prism_volume.call_count, len(manifest["zones"]) + len(manifest["turf_blocks"]))
+        self.assertGreater(self.unreal.DabdabaEditorLibrary.build_static_mesh_from_json.call_count, 1)
         self.assertGreater(self.spawned(self.unreal.PCGVolume), 0)
         self.assertEqual(self.spawned(self.unreal.WaterBodyLake) >= len(manifest["ocean"]), True)
 
     def test_create_maps(self):
         self.unreal.EditorAssetLibrary.does_asset_exist.return_value = False
-        bc = self.load("bharat_editor_common")
-        module = self.load("bharat_create_maps")
+        bc = self.load("dabdaba_editor_common")
+        module = self.load("dabdaba_create_maps")
         with mock.patch.object(bc, "repo_root", return_value=REPO_ROOT):
             module.main()
         made = {c.args[0]: c.args[1] for c in self.sub.new_level.call_args_list}
@@ -94,7 +94,7 @@ class EditorScripts(PipelineFixture):
     def test_history_sites_set_the_contract_properties(self):
         from mappipeline.config import Config
         from mappipeline.history_import import import_history, load_rows
-        module = self.load("bharat_history_place")
+        module = self.load("dabdaba_history_place")
         sites = import_history(Config(), load_rows())["regions"]["mumbai_slice"]
         self.assertTrue(sites)
         for site in sites:
@@ -106,11 +106,11 @@ class EditorScripts(PipelineFixture):
         module.main()  # the fixture export has no sites: the step still runs and saves
 
     def test_import_data_reports_row_mismatch(self):
-        bc = self.load("bharat_editor_common")
-        module = self.load("bharat_import_data")
+        bc = self.load("dabdaba_editor_common")
+        module = self.load("dabdaba_import_data")
         info = mock.MagicMock()
-        info.get_editor_property.side_effect = {"table_id": "Zones", "file_name": "Zones.json", "row_struct_path": "/Script/Bharat.BharatZoneRow"}.get
-        self.unreal.BharatEditorLibrary.get_content_table_registrations.return_value = [info]
+        info.get_editor_property.side_effect = {"table_id": "Zones", "file_name": "Zones.json", "row_struct_path": "/Script/Dabdaba.DabdabaZoneRow"}.get
+        self.unreal.DabdabaEditorLibrary.get_content_table_registrations.return_value = [info]
         rows = self.unreal.DataTableFunctionLibrary.get_data_table_row_names
         with mock.patch.object(bc, "repo_root", return_value=REPO_ROOT):
             rows.return_value = ["z"] * 6

@@ -5,7 +5,7 @@
   "zones": ["sea_face"],
   "points_per_m2": 0.03,
   "point_extents_m": 1.0,
-  "exclude_actor_tags": ["BharatRoad", "BharatBuilding"],
+  "exclude_actor_tags": ["DabdabaRoad", "DabdabaBuilding"],
   "exclude_radius_m": 1.5,
   "seed_offset": 41,
   "spawn": [

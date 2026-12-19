@@ -20,11 +20,11 @@ done
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-CONTEXT="${BHARAT_SERVER_BUILD:-$REPO/Build/LinuxServer/LinuxServer}"
+CONTEXT="${DABDABA_SERVER_BUILD:-$REPO/Build/LinuxServer/LinuxServer}"
 API="${EDGEGAP_API_URL:-https://api.edgegap.com}"
 API="${API%/}"
 export EDGEGAP_REGISTRY="${EDGEGAP_REGISTRY:-registry.edgegap.com}"
-export BHARAT_MAX_PLAYERS="${BHARAT_MAX_PLAYERS:-100}"
+export DABDABA_MAX_PLAYERS="${DABDABA_MAX_PLAYERS:-100}"
 # Minutes after which Edgegap stops a deployment by itself. 90 suits history sessions; a city version needs 0 (no limit).
 export EDGEGAP_MAX_DURATION="${EDGEGAP_MAX_DURATION:-90}"
 
@@ -45,7 +45,7 @@ need EDGEGAP_APP_NAME EDGEGAP_APP_VERSION EDGEGAP_IMAGE
 IMAGE="$EDGEGAP_REGISTRY/$EDGEGAP_IMAGE:$EDGEGAP_APP_VERSION"
 
 if [[ "$BUILD" -eq 1 ]]; then
-	if [[ ! -d "$CONTEXT/Bharat/Binaries/Linux" ]]; then
+	if [[ ! -d "$CONTEXT/Dabdaba/Binaries/Linux" ]]; then
 		echo "No server build in $CONTEXT. Run Scripts/build_server_linux.bat first." >&2
 		exit 66
 	fi
@@ -68,7 +68,7 @@ if [[ "$YES" -ne 1 ]]; then
 	exit 0
 fi
 
-need EDGEGAP_API_TOKEN EDGEGAP_REGISTRY_USERNAME EDGEGAP_REGISTRY_TOKEN BHARAT_NAKAMA_URL BHARAT_NAKAMA_HTTP_KEY BHARAT_SERVER_ID
+need EDGEGAP_API_TOKEN EDGEGAP_REGISTRY_USERNAME EDGEGAP_REGISTRY_TOKEN DABDABA_NAKAMA_URL DABDABA_NAKAMA_HTTP_KEY DABDABA_SERVER_ID
 
 # Headers and bodies go through files readable only by this user, so no secret shows up in the process list.
 umask 077

@@ -119,7 +119,7 @@ def package_derivative(ctx, credit):
         z.writestr("LICENCE.txt", "This database is made available under the Open Database License: %s.\n"
                                   "It contains information from OpenStreetMap, which is made available here under the Open Database License (ODbL).\n"
                                   "%s\n" % (ODBL_URL, credit["map_data"]["attribution_long"]))
-        z.writestr("README.txt", "Cleaned OpenStreetMap data for region %s, produced by the Bharat map pipeline %s.\n"
+        z.writestr("README.txt", "Cleaned OpenStreetMap data for region %s, produced by the Dabdaba map pipeline %s.\n"
                                  "clean.json holds features (roads graph, buildings, water, parks, land use) in WGS 84 lon/lat.\n" % (ctx.region["id"], PIPELINE_VERSION))
     return path
 

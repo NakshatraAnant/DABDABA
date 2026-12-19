@@ -68,7 +68,7 @@ export function rotationWeekIndex(ms: number): number {
 
 /**
  * Season number. Seasons run season_pass.season_weeks weeks from `seasonOneStartMs`, which comes from
- * the BHARAT_SEASON1_START env (ISO date-time) and defaults to the first rotation of launch month.
+ * the DABDABA_SEASON1_START env (ISO date-time) and defaults to the first rotation of launch month.
  */
 export const DEFAULT_SEASON1_START = '2026-12-14T10:00:00+05:30';
 

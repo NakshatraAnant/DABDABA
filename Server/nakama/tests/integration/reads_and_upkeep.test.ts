@@ -306,7 +306,7 @@ describe('Play Integrity', () => {
 		appIntegrity: { appRecognitionVerdict: 'PLAY_RECOGNIZED' },
 		deviceIntegrity: { deviceRecognitionVerdict: ['MEETS_DEVICE_INTEGRITY'] },
 	});
-	const PACKAGE = 'in.example.bharat.test';
+	const PACKAGE = 'in.example.dabdaba.test';
 	const verdict = (userId: string) => h.pg.query('SELECT verdict, detail FROM integrity_checks WHERE user_id = $1', [userId]).rows[0];
 	const answer = (payload: unknown, code = 200) => {
 		h.nk.httpHandler = (url) => (url.includes('oauth2') ? { code: 200, headers: {}, body: '{"access_token":"t"}' } : { code, headers: {}, body: JSON.stringify({ tokenPayloadExternal: payload }) });

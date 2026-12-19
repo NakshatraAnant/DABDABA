@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Build and run BharatRules tests with g++ (warnings are errors)
+      - name: Build and run DabdabaRules tests with g++ (warnings are errors)
         run: bash Scripts/test_rules.sh
 
   python:
@@ -83,7 +83,7 @@ jobs:
           docker compose up -d --wait
       - name: Live tests against Nakama
         env:
-          BHARAT_NAKAMA_URL: http://127.0.0.1:7350
+          DABDABA_NAKAMA_URL: http://127.0.0.1:7350
         run: npm run test:live
       - name: Nakama logs on failure
         if: failure()

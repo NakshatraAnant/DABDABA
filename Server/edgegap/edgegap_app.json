@@ -30,10 +30,10 @@
 			}
 		],
 		"envs": [
-			{ "key": "BHARAT_NAKAMA_URL", "value": "${BHARAT_NAKAMA_URL}", "is_secret": false },
-			{ "key": "BHARAT_NAKAMA_HTTP_KEY", "value": "${BHARAT_NAKAMA_HTTP_KEY}", "is_secret": true },
-			{ "key": "BHARAT_SERVER_ID", "value": "${BHARAT_SERVER_ID}", "is_secret": false },
-			{ "key": "BHARAT_MAX_PLAYERS", "value": "${BHARAT_MAX_PLAYERS}", "is_secret": false }
+			{ "key": "DABDABA_NAKAMA_URL", "value": "${DABDABA_NAKAMA_URL}", "is_secret": false },
+			{ "key": "DABDABA_NAKAMA_HTTP_KEY", "value": "${DABDABA_NAKAMA_HTTP_KEY}", "is_secret": true },
+			{ "key": "DABDABA_SERVER_ID", "value": "${DABDABA_SERVER_ID}", "is_secret": false },
+			{ "key": "DABDABA_MAX_PLAYERS", "value": "${DABDABA_MAX_PLAYERS}", "is_secret": false }
 		]
 	}
 }

@@ -14,14 +14,14 @@ export interface RpcError {
 }
 
 export const SESSION_KEY = 'test-session-encryption-key';
-export const PLAY_PACKAGE = 'com.workingtitle.bharat';
+export const PLAY_PACKAGE = 'com.dabdaba.game';
 
 export class Harness {
 	pg: SyncPg;
 	nk: FakeNk;
 	db: Db;
 	now = Date.parse('2026-12-16T12:00:00+05:30');
-	env: Record<string, string> = { BHARAT_SESSION_ENCRYPTION_KEY: SESSION_KEY, BHARAT_HISTORY_LOCAL_SERVER: '127.0.0.1:7777', GOOGLE_PLAY_PACKAGE_NAME: PLAY_PACKAGE };
+	env: Record<string, string> = { DABDABA_SESSION_ENCRYPTION_KEY: SESSION_KEY, DABDABA_HISTORY_LOCAL_SERVER: '127.0.0.1:7777', GOOGLE_PLAY_PACKAGE_NAME: PLAY_PACKAGE };
 
 	constructor() {
 		this.pg = new SyncPg();

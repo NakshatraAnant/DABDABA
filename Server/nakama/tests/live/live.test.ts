@@ -1,4 +1,4 @@
-// Runs against a real development Nakama. Skipped unless BHARAT_NAKAMA_URL is set, with
+// Runs against a real development Nakama. Skipped unless DABDABA_NAKAMA_URL is set, with
 // NAKAMA_SERVER_KEY and NAKAMA_HTTP_KEY. It creates throw-away accounts: never aim it at production.
 // It covers what PGlite cannot: the goja runtime, Nakama's SQL driver, and truly parallel requests.
 import { randomUUID } from 'node:crypto';
@@ -8,7 +8,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 // Keys come from the same .env the local stack uses; variables already set win.
 if (existsSync('.env')) process.loadEnvFile('.env');
 
-const url = (process.env.BHARAT_NAKAMA_URL || '').replace(/\/+$/, '');
+const url = (process.env.DABDABA_NAKAMA_URL || '').replace(/\/+$/, '');
 const serverKey = process.env.NAKAMA_SERVER_KEY || '';
 const httpKey = process.env.NAKAMA_HTTP_KEY || '';
 

@@ -1,7 +1,7 @@
 // Thin wrapper over nk.sqlQuery / nk.sqlExec. Every value read back is normalised (bigint to number,
 // JSON text to objects) so the rest of the module never depends on driver details. Queries select
 // only text, integers, booleans and `jsonb::text`, which every Nakama version returns the same way.
-import { BharatError, fromDbError } from './errors';
+import { DabdabaError, fromDbError } from './errors';
 
 export type Row = { [column: string]: unknown };
 
@@ -81,4 +81,4 @@ export function json<T>(row: Row | null, key: string, fallback: T): T {
 	return v as T;
 }
 
-export { BharatError };
+export { DabdabaError };

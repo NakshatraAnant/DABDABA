@@ -8,7 +8,7 @@ The data source of truth is the `quit_india_radio_1942` row of `data/tables/hist
 
 A **fictional volunteer**, wearing the player's own character in period khadi, recruited by a fictional student (Madhav Kulkarni). The real people of the Congress Radio are shown as historians record them; the player never replaces them, never changes what they did and never prevents the raid.
 
-**No player violence.** Weapons are disabled for the whole session (`ABharatHistoryGameMode` sets `bWeaponsEnabled = false` in every player's loadout and `UBharatHistorySubsystem::IsDamageAllowed` refuses every damage event in a `nonviolent` mission). The police can question, search and detain the player; the player can only talk, hide, walk away or blend into a crowd.
+**No player violence.** Weapons are disabled for the whole session (`ADabdabaHistoryGameMode` sets `bWeaponsEnabled = false` in every player's loadout and `UDabdabaHistorySubsystem::IsDamageAllowed` refuses every damage event in a `nonviolent` mission). The police can question, search and detain the player; the player can only talk, hide, walk away or blend into a crowd.
 
 ## 2. Historical frame (checked against standard histories)
 
@@ -53,7 +53,7 @@ Each objective unlocks when everything in "Requires" is complete. The mission co
 | o03_witness_arrests | witness | 9 August: the morning after the arrests | `scene_flag_hoisting` | 90 s | o02 | Flag hoisting and tear gas in a cutscene; the player is never harmed in gameplay |
 | o04_speak_madhav | speak | Find Madhav near the tram stop | `npc_madhav` | 1 | o03 | Recruitment, d07–d09 |
 | o05_gather_parts | gather | Collect four transmitter parts from three shops | `item_radio_part` ×4 (valves, crystal, coil, microphone) | 4 | o04 | Parts are hidden in a concealment item (tiffin 0.5, basket 0.6, newspaper bundle 0.4) |
-| o06_carry_past_checks | stealth_avoid | Carry the parts past the police checks to the first station | `pt_station_1` | 1 | o05 | Two `ABharatHistoryPoliceCheck` posts on the route |
+| o06_carry_past_checks | stealth_avoid | Carry the parts past the police checks to the first station | `pt_station_1` | 1 | o05 | Two `ADabdabaHistoryPoliceCheck` posts on the route |
 | o07_assemble | interact | Assemble the transmitter with Nariman Printer | `transmitter` | 4 parts | o06 | Each interaction installs one carried part |
 | o08_first_broadcast | broadcast | First broadcast: hold 42.34 m | `transmitter` | 3 segments | o07 | Slot 60 s after activation ±45 s; no vans yet |
 | o09_keep_schedule | broadcast | Keep the evening schedule while the vans listen | `transmitter` | 4 segments | o08 | Three detection vans active; switch off between segments to break their lock |
@@ -88,11 +88,11 @@ There is no fail state for violence because violence is impossible.
 
 ## 7. Mechanics (all numbers in the `mechanics` block of the data row)
 
-**Broadcast minigame** (`HistoryMechanics.h`, `ABharatHistoryTransmitter`): after assembly, the transmitter goes on air; the dial starts near 41.9 m and drifts by up to 0.015 m/s while warm. The player turns the dial (server clamps to 0.05 m/s) to hold 42.34 m. Signal quality is `1 - |dial - 42.34| / 0.10`; a bulletin segment progresses only while quality ≥ 0.6, and takes 20 s of good signal. Switching off resets the continuous-on-air time.
+**Broadcast minigame** (`HistoryMechanics.h`, `ADabdabaHistoryTransmitter`): after assembly, the transmitter goes on air; the dial starts near 41.9 m and drifts by up to 0.015 m/s while warm. The player turns the dial (server clamps to 0.05 m/s) to hold 42.34 m. Signal quality is `1 - |dial - 42.34| / 0.10`; a bulletin segment progresses only while quality ≥ 0.6, and takes 20 s of good signal. Switching off resets the continuous-on-air time.
 
-**Detection vans** (`ABharatHistoryDetectionVan`): three vans take a bearing to the transmitter every 6 s while it is on air. A bearing's error starts at 12°, halves after 40 s of continuous transmission (never below 1.5°) and grows with distance (+100% per 1.5 km). Crossings of the vans' bearings give an estimate and an uncertainty; vans drive towards the estimate at 7 m/s. When the uncertainty and the miss are both under 60 m the station is fixed. Players beat the vans by keeping segments short, switching off when a lookout warns, and moving the station.
+**Detection vans** (`ADabdabaHistoryDetectionVan`): three vans take a bearing to the transmitter every 6 s while it is on air. A bearing's error starts at 12°, halves after 40 s of continuous transmission (never below 1.5°) and grows with distance (+100% per 1.5 km). Crossings of the vans' bearings give an estimate and an uncertainty; vans drive towards the estimate at 7 m/s. When the uncertainty and the miss are both under 60 m the station is fixed. Players beat the vans by keeping segments short, switching off when a lookout warns, and moving the station.
 
-**Police checks** (`ABharatHistoryPoliceCheck`): each constable has an 18 m, ±55° view with line of sight. Suspicion rises with proximity, with the number of hidden parts (reduced by concealment), and 2.5× when running; each person in the crowd nearby removes 7% (up to 60%). Above 0.5 the constable questions the player (d13–d15); at 1.0 he searches. A search finds the parts unless the server's roll falls below the concealment value.
+**Police checks** (`ADabdabaHistoryPoliceCheck`): each constable has an 18 m, ±55° view with line of sight. Suspicion rises with proximity, with the number of hidden parts (reduced by concealment), and 2.5× when running; each person in the crowd nearby removes 7% (up to 60%). Above 0.5 the constable questions the player (d13–d15); at 1.0 he searches. A search finds the parts unless the server's roll falls below the concealment value.
 
 ## 8. Loadouts, weather, languages
 

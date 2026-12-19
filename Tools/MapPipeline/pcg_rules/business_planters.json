@@ -5,7 +5,7 @@
   "zones": ["business_strip"],
   "points_per_m2": 0.02,
   "point_extents_m": 0.6,
-  "exclude_actor_tags": ["BharatRoad", "BharatBuilding"],
+  "exclude_actor_tags": ["DabdabaRoad", "DabdabaBuilding"],
   "exclude_radius_m": 1.0,
   "seed_offset": 71,
   "spawn": [

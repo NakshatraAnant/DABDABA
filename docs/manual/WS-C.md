@@ -24,7 +24,7 @@ With the stack running, in a second terminal (PowerShell):
 
 ```
 cd Server/nakama
-$env:BHARAT_NAKAMA_URL = "http://127.0.0.1:7350"
+$env:DABDABA_NAKAMA_URL = "http://127.0.0.1:7350"
 npm run test:live
 ```
 
@@ -35,7 +35,7 @@ Expect 4 passed. They cover parallel payments on the real runtime, which the off
 1. In the Edgegap dashboard, create the application and version for the history session server. Name its port `gameport` (UDP).
 2. Restrict the deployment locations to Mumbai.
 3. Create an API token. Put it in the backend's secret store as `EDGEGAP_API_TOKEN`, and set `EDGEGAP_APP_NAME` and `EDGEGAP_APP_VERSION`.
-4. Remove `BHARAT_HISTORY_LOCAL_SERVER`, start one mission, and check that the reply holds a host and port.
+4. Remove `DABDABA_HISTORY_LOCAL_SERVER`, start one mission, and check that the reply holds a host and port.
 
 ## 4. Google Play Billing
 

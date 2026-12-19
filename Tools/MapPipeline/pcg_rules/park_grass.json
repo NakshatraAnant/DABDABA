@@ -6,7 +6,7 @@
   "landuse": ["park"],
   "points_per_m2": 0.6,
   "point_extents_m": 0.25,
-  "exclude_actor_tags": ["BharatRoad", "BharatBuilding", "BharatWater"],
+  "exclude_actor_tags": ["DabdabaRoad", "DabdabaBuilding", "DabdabaWater"],
   "exclude_radius_m": 0.3,
   "seed_offset": 83,
   "spawn": [

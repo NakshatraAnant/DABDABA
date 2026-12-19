@@ -11,7 +11,7 @@ EXIT_OK, EXIT_ERROR, EXIT_CONFIG, EXIT_GUARD = 0, 1, 2, 3
 
 
 def build_parser():
-    p = argparse.ArgumentParser(prog="python -m mappipeline", description="Bharat OSM + DEM map pipeline")
+    p = argparse.ArgumentParser(prog="python -m mappipeline", description="Dabdaba OSM + DEM map pipeline")
     p.add_argument("stage", help="one of: %s, guard, all, list" % ", ".join(STAGE_ORDER))
     p.add_argument("--region", default="mumbai_slice", help="region id from config/regions (default mumbai_slice)")
     p.add_argument("--workspace", help="output folder (default Tools/MapPipeline/build/<region>)")

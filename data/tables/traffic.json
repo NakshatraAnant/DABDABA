@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Ambient traffic, signals, road physics and climate for WS-E (Vehicles/, World/, Law/BharatTrafficLaw*). Speed limits in zone_traffic must equal fines.json speed_limits_kmh (DECISIONS D-404). Climate is Mumbai (Colaba) monthly normals, rounded.",
+  "note": "Ambient traffic, signals, road physics and climate for WS-E (Vehicles/, World/, Law/DabdabaTrafficLaw*). Speed limits in zone_traffic must equal fines.json speed_limits_kmh (DECISIONS D-404). Climate is Mumbai (Colaba) monthly normals, rounded.",
   "settings": [
     {
       "id": "default",

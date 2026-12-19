@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Injuries per body part, crash injuries and treatment (docs/01_Game_design.md 'Injuries' and 'Death'; DECISIONS.md D-027). Treatment items are prices.json ids priced by Nakama through srv_charge. Crash bands: the fastest band of the exposure at or below the impact speed applies; open = two- and three-wheelers and pedestrians (helmet matters), enclosed = cars (seatbelt matters). Rules and tests: Game/Source/BharatRules/*/InjuryRules.*.",
+  "note": "Injuries per body part, crash injuries and treatment (docs/01_Game_design.md 'Injuries' and 'Death'; DECISIONS.md D-027). Treatment items are prices.json ids priced by Nakama through srv_charge. Crash bands: the fastest band of the exposure at or below the impact speed applies; open = two- and three-wheelers and pedestrians (helmet matters), enclosed = cars (seatbelt matters). Rules and tests: Game/Source/DabdabaRules/*/InjuryRules.*.",
   "injuries": [
     {
       "id": "bleeding_minor",

@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Dabdaba Platform",
+	"Description": "Android platform services for DABDABA: Firebase Analytics, Crashlytics, Remote Config and Messaging, Play Integrity, Play Age Signals and Google Mobile Ads rewarded ads through Gradle (UPL) and a JNI bridge. Desktop and editor builds use a logging implementation (DECISIONS.md D-041).",
+	"Category": "Platform",
+	"CreatedBy": "DABDABA",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "DabdabaPlatform",
+			"Type": "Runtime",
+			"LoadingPhase": "PreDefault",
+			"TargetDenyList": [
+				"Server"
+			]
+		}
+	]
+}

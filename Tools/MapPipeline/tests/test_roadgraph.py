@@ -1,4 +1,4 @@
-"""The runtime road graph must load in FBharatRoadGraphJson: same-file references, metres, Unreal tile numbers."""
+"""The runtime road graph must load in FDabdabaRoadGraphJson: same-file references, metres, Unreal tile numbers."""
 
 import os
 
@@ -23,7 +23,7 @@ class TestRoadGraph(PipelineFixture):
         size = self.config.tile_size
         signals = 0
         for name, d in docs.items():
-            self.assertEqual(d["schema"], "bharat.roadgraph/1")
+            self.assertEqual(d["schema"], "dabdaba.roadgraph/1")
             self.assertEqual(name, "tile_%d_%d.json" % (d["tile"]["x"], d["tile"]["y"]))
             ids = {s["id"] for s in d["signals"]}
             signals += len(ids)

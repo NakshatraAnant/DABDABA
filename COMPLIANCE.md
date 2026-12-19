@@ -41,7 +41,7 @@ Status: **Built** = implemented in this repository; **Founder** = an action only
 | --- | --- | --- |
 | No real logos, car designs, police insignia, State Emblem | Built | Fictional names in all data tables (D-036); art briefs in MANUAL_STEPS.md |
 | No real politicians, celebrities or criminals as characters | Built | Cast is fictional (docs/03); name filter blocks real public figures |
-| History missions follow the sensitivity rules | Built | `BharatRules` history rules + tests over all 128 dataset rows; mission validation |
+| History missions follow the sensitivity rules | Built | `DabdabaRules` history rules + tests over all 128 dataset rows; mission validation |
 | Medium/High sensitivity missions get legal review against BNS 196 and 299 plus community readers | Lawyer | Flag on each mission row (`review_required`) |
 | ASI / DGCA permissions before scanning monuments | Founder | Use public reference photos for modelling only until permitted |
 

@@ -2,7 +2,7 @@
 
 Run after the region is exported and imported (docs/manual/WS-H.md):
     python -m mappipeline all --region quit_india_1942
-    bharat_create_maps.py, bharat_map_import.py with --region quit_india_1942
+    dabdaba_create_maps.py, dabdaba_map_import.py with --region quit_india_1942
     history_mission_quit_india.py
 
 It removes modern street furniture from the import, places mission points, the transmitter, police checks, vans and
@@ -17,12 +17,12 @@ STEP = "quit_india"
 CUBE = "/Engine/BasicShapes/Cube.Cube"
 CYLINDER = "/Engine/BasicShapes/Cylinder.Cylinder"
 ROLE_TAGS = {
-    "Ally": ["Bharat.History.Ally"],
-    "Escort": ["Bharat.History.Escort", "Bharat.History.Ally"],
-    "Civilian": ["Bharat.History.Civilian"],
+    "Ally": ["Dabdaba.History.Ally"],
+    "Escort": ["Dabdaba.History.Escort", "Dabdaba.History.Ally"],
+    "Civilian": ["Dabdaba.History.Civilian"],
 }
-PERIOD_TAG = "Bharat.History.Period"
-TODAY_TAG = "Bharat.History.Today"
+PERIOD_TAG = "Dabdaba.History.Period"
+TODAY_TAG = "Dabdaba.History.Today"
 GOLDEN_ANGLE = math.pi * (3.0 - math.sqrt(5.0))
 
 
@@ -106,9 +106,9 @@ class Builder:
         return hit.to_tuple()[4].z if hit else 0.0
 
     def native(self, name):
-        cls = self.unreal.load_class(None, "/Script/Bharat." + name)
+        cls = self.unreal.load_class(None, "/Script/Dabdaba." + name)
         if not cls:
-            raise self.bc.ImportFailed(name + " not found: build the Bharat module first")
+            raise self.bc.ImportFailed(name + " not found: build the Dabdaba module first")
         return cls
 
     def place(self, cls, item, label, folder, tags, height_cm=0.0):
@@ -116,11 +116,11 @@ class Builder:
         return self.bc.spawn(cls, (at[0], at[1], self.ground(at) + height_cm), item.get("yaw", 0.0), STEP, label, "QuitIndia/" + folder, tags)
 
     def points(self, items, tag):
-        cls = self.native("BharatHistoryMissionPoint")
+        cls = self.native("DabdabaHistoryMissionPoint")
         for p in items:
             actor = self.place(cls, p, p["id"], "Points", [tag], 100.0)
             actor.set_editor_property("PointId", self.unreal.Name(p["id"]))
-            actor.set_editor_property("Kind", getattr(self.unreal.BharatHistoryPointKind, p["kind"]))
+            actor.set_editor_property("Kind", getattr(self.unreal.DabdabaHistoryPointKind, p["kind"]))
             actor.set_editor_property("ItemId", self.unreal.Name(p.get("item", "None")))
             actor.set_editor_property("Radius", p["radius_m"] * 100.0)
             if p.get("item"):
@@ -175,11 +175,11 @@ class Builder:
         bc.clear_generated(STEP)
         removed = self.remove_modern()
         self.points(plan["points"], PERIOD_TAG)
-        self.machine("BharatHistoryTransmitter", plan["transmitter"], "Transmitter", "Radio", (0.6, 0.4, 0.4))
+        self.machine("DabdabaHistoryTransmitter", plan["transmitter"], "Transmitter", "Radio", (0.6, 0.4, 0.4))
         for van in plan["vans"]:
-            self.machine("BharatHistoryDetectionVan", van, van["id"], "Vans", (4.5, 1.9, 2.2))
+            self.machine("DabdabaHistoryDetectionVan", van, van["id"], "Vans", (4.5, 1.9, 2.2))
         for check in plan["police_checks"]:
-            self.place(self.native("BharatHistoryPoliceCheck"), check, check["id"], "Police", [PERIOD_TAG])
+            self.place(self.native("DabdabaHistoryPoliceCheck"), check, check["id"], "Police", [PERIOD_TAG])
         self.people()
         self.light()
         self.game_mode()
@@ -202,7 +202,7 @@ class Builder:
         items = today["points"] + [today["heritage_site"], today["memorial"]]
         by_place = [(location_cm(self.plan, self.frame, i), heights[id(i)]) for i in items]
         self.points(today["points"], TODAY_TAG)
-        site = self.place(self.native("BharatHeritageSite"), today["heritage_site"], "Heritage_" + self.plan["place_id"], "Today", [TODAY_TAG])
+        site = self.place(self.native("DabdabaHeritageSite"), today["heritage_site"], "Heritage_" + self.plan["place_id"], "Today", [TODAY_TAG])
         site.set_editor_property("PlaceId", unreal.Name(self.plan["place_id"]))
         site.set_editor_property("TriggerRadius", today["heritage_site"]["radius_m"] * 100.0)
         memorial = today["memorial"]
@@ -220,7 +220,7 @@ def main():
 
     import unreal
 
-    import bharat_editor_common as bc
+    import dabdaba_editor_common as bc
 
     root = bc.repo_root()
     pipeline = os.path.join(root, "Tools", "MapPipeline")

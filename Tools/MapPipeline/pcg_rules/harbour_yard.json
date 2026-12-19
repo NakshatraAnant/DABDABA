@@ -5,7 +5,7 @@
   "zones": ["harbour_docks"],
   "points_per_m2": 0.04,
   "point_extents_m": 1.5,
-  "exclude_actor_tags": ["BharatRoad", "BharatBuilding", "BharatWater"],
+  "exclude_actor_tags": ["DabdabaRoad", "DabdabaBuilding", "DabdabaWater"],
   "exclude_radius_m": 2.0,
   "seed_offset": 53,
   "spawn": [

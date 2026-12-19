@@ -83,15 +83,15 @@ class QuitIndiaLevel(unittest.TestCase):
 
     def test_people_carry_protective_tags(self):
         people = qi.people_plan(self.plan, self.frame)
-        self.assertEqual(sum("Bharat.History.Civilian" in p["tags"] for p in people), 62)
+        self.assertEqual(sum("Dabdaba.History.Civilian" in p["tags"] for p in people), 62)
         self.assertEqual([p["label"] for p in people if "o10_escort_recording" in p["tags"]], ["courier_00"])
-        self.assertFalse(any("Bharat.History.Enemy" in p["tags"] for p in people))
+        self.assertFalse(any("Dabdaba.History.Enemy" in p["tags"] for p in people))
 
     def test_modern_actors_are_removed(self):
         rule = self.plan["remove_from_import"]
-        self.assertTrue(qi.should_remove(["BharatProp", "Prop.bench"], rule))
+        self.assertTrue(qi.should_remove(["DabdabaProp", "Prop.bench"], rule))
         self.assertTrue(qi.should_remove(["X", "Brand.chai"], rule))
-        self.assertFalse(qi.should_remove(["BharatSafeZone", "BharatSafeZoneWorship"], rule))
+        self.assertFalse(qi.should_remove(["DabdabaSafeZone", "DabdabaSafeZoneWorship"], rule))
 
     def test_script_runs_end_to_end(self):
         unreal = FakeUnreal()
@@ -103,16 +103,16 @@ class QuitIndiaLevel(unittest.TestCase):
         sub.get_all_level_actors.return_value = []
         unreal.WorldPartitionBlueprintLibrary.get_actor_descs.return_value = []
         with mock.patch.dict(sys.modules, {"unreal": unreal}):
-            self.addCleanup(sys.modules.pop, "bharat_editor_common", None)
-            import bharat_editor_common as bc
+            self.addCleanup(sys.modules.pop, "dabdaba_editor_common", None)
+            import dabdaba_editor_common as bc
             with mock.patch.object(bc, "region_config", return_value=self.region):
                 qi.main()
         spawned = [c.args[0] for c in sub.spawn_actor_from_class.call_args_list]
         points = len(self.plan["points"]) + len(self.plan["today"]["points"])
-        self.assertEqual(spawned.count("/Script/Bharat.BharatHistoryMissionPoint"), points)
-        self.assertEqual(spawned.count("/Script/Bharat.BharatHistoryDetectionVan"), 3)
-        self.assertEqual(spawned.count("/Script/Bharat.BharatHistoryPoliceCheck"), 3)
-        self.assertEqual(spawned.count("/Script/Bharat.BharatHeritageSite"), 1)
+        self.assertEqual(spawned.count("/Script/Dabdaba.DabdabaHistoryMissionPoint"), points)
+        self.assertEqual(spawned.count("/Script/Dabdaba.DabdabaHistoryDetectionVan"), 3)
+        self.assertEqual(spawned.count("/Script/Dabdaba.DabdabaHistoryPoliceCheck"), 3)
+        self.assertEqual(spawned.count("/Script/Dabdaba.DabdabaHeritageSite"), 1)
         self.assertEqual([c.args[0] for c in sub.load_level.call_args_list], [self.plan["map"], self.plan["today_map"]])
 
 

@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	DabdabaPlatform Unreal Plugin Language file (DECISIONS.md D-041).
+	Adds through Gradle: Firebase Analytics, Crashlytics (+NDK), Remote Config and Messaging; Play Integrity;
+	Play Age Signals; Google Mobile Ads (rewarded only). Adds Java bridge methods and JNI natives to GameActivity.
+	Needs Build/Android/google-services.json and the AdMob app id in DefaultEngine.ini (docs/manual/WS-G.md).
+-->
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+	<init>
+		<log text="DabdabaPlatform UPL: Firebase, Play Integrity, Age Signals, Mobile Ads"/>
+		<setStringFromProperty result="AdMobAppId" ini="Engine" section="/Script/Dabdaba.DabdabaPlatformSettings" property="AdMobAppId" default="ca-app-pub-3940256099942544~3347511713"/>
+	</init>
+
+	<prebuildCopies>
+		<copyFile src="$S(ProjectDir)/Build/Android/google-services.json" dst="$S(BuildDir)/gradle/app/google-services.json"/>
+	</prebuildCopies>
+
+	<baseBuildGradleAdditions>
+		<insert>
+allprojects {
+	repositories {
+		google()
+		mavenCentral()
+	}
+}
+		</insert>
+	</baseBuildGradleAdditions>
+
+	<buildscriptGradleAdditions>
+		<insert>
+	dependencies {
+		classpath 'com.google.gms:google-services:4.4.2'
+		classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.2'
+	}
+		</insert>
+	</buildscriptGradleAdditions>
+
+	<buildGradleAdditions>
+		<insert>
+apply plugin: 'com.google.gms.google-services'
+apply plugin: 'com.google.firebase.crashlytics'
+
+dependencies {
+	implementation platform('com.google.firebase:firebase-bom:33.7.0')
+	implementation 'com.google.firebase:firebase-analytics'
+	implementation 'com.google.firebase:firebase-crashlytics'
+	implementation 'com.google.firebase:firebase-crashlytics-ndk'
+	implementation 'com.google.firebase:firebase-config'
+	implementation 'com.google.firebase:firebase-messaging'
+	implementation 'com.google.android.play:integrity:1.4.0'
+	implementation 'com.google.android.play:age-signals:0.0.1-beta02'
+	implementation 'com.google.android.gms:play-services-ads:23.6.0'
+}
+
+android {
+	buildTypes {
+		release {
+			firebaseCrashlytics {
+				nativeSymbolUploadEnabled true
+			}
+		}
+	}
+}
+		</insert>
+	</buildGradleAdditions>
+
+	<androidManifestUpdates>
+		<addPermission android:name="android.permission.POST_NOTIFICATIONS"/>
+		<addElements tag="application">
+			<meta-data android:name="firebase_analytics_collection_enabled" android:value="false"/>
+			<meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false"/>
+			<meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false"/>
+			<meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false"/>
+		</addElements>
+		<setElement result="AdMobMeta" value="meta-data"/>
+		<addAttribute tag="$AdMobMeta" name="android:name" value="com.google.android.gms.ads.APPLICATION_ID"/>
+		<addAttribute tag="$AdMobMeta" name="android:value" value="$S(AdMobAppId)"/>
+		<addElement tag="application" name="AdMobMeta"/>
+	</androidManifestUpdates>
+
+	<proguardAdditions>
+		<insert>
+-keep class com.google.firebase.** { *; }
+-keep class com.google.android.play.core.integrity.** { *; }
+-keep class com.google.android.play.agesignals.** { *; }
+-keep class com.google.android.gms.ads.** { *; }
+		</insert>
+	</proguardAdditions>
+
+	<gameActivityImportAdditions>
+		<insert>
+import android.os.Bundle;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.EnumMap;
+import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.crashlytics.FirebaseCrashlytics;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfigValue;
+import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.android.play.core.integrity.IntegrityManagerFactory;
+import com.google.android.play.core.integrity.IntegrityTokenRequest;
+import com.google.android.play.agesignals.AgeSignalsManagerFactory;
+import com.google.android.play.agesignals.AgeSignalsRequest;
+import com.google.android.play.agesignals.AgeSignalsResult;
+import com.google.android.play.agesignals.model.AgeSignalsVerificationStatus;
+import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.RequestConfiguration;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.FullScreenContentCallback;
+import com.google.android.gms.ads.rewarded.RewardedAd;
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
+import com.google.ads.mediation.admob.AdMobAdapter;
+		</insert>
+	</gameActivityImportAdditions>
+
+	<gameActivityClassAdditions>
+		<insert>
+	// ---- DabdabaPlatform bridge (Plugins/DabdabaPlatform). Results return through the native methods below. ----
+	public native void nativeDabdabaOnRemoteConfig(int requestId, boolean ok, String[] keys, String[] values);
+	public native void nativeDabdabaOnIntegrity(int requestId, boolean ok, String token, String error);
+	public native void nativeDabdabaOnAgeSignals(int requestId, int status, int ageLower, int ageUpper);
+	public native void nativeDabdabaOnAdLoaded(int requestId, boolean ok, String error);
+	public native void nativeDabdabaOnAdFinished(int requestId, boolean rewarded, String impressionId, String error);
+
+	private final Map&lt;String, RewardedAd&gt; dabdabaRewardedAds = new HashMap&lt;String, RewardedAd&gt;();
+	private boolean dabdabaPersonalisedAds = false;
+
+	public void AndroidThunkJava_DabdabaSetAnalyticsEnabled(boolean enabled) {
+		FirebaseAnalytics.getInstance(this).setAnalyticsCollectionEnabled(enabled);
+	}
+
+	public void AndroidThunkJava_DabdabaSetConsentMode(boolean analytics, boolean adPersonalisation) {
+		Map&lt;FirebaseAnalytics.ConsentType, FirebaseAnalytics.ConsentStatus&gt; consent = new EnumMap&lt;FirebaseAnalytics.ConsentType, FirebaseAnalytics.ConsentStatus&gt;(FirebaseAnalytics.ConsentType.class);
+		consent.put(FirebaseAnalytics.ConsentType.ANALYTICS_STORAGE, analytics ? FirebaseAnalytics.ConsentStatus.GRANTED : FirebaseAnalytics.ConsentStatus.DENIED);
+		consent.put(FirebaseAnalytics.ConsentType.AD_STORAGE, adPersonalisation ? FirebaseAnalytics.ConsentStatus.GRANTED : FirebaseAnalytics.ConsentStatus.DENIED);
+		consent.put(FirebaseAnalytics.ConsentType.AD_USER_DATA, adPersonalisation ? FirebaseAnalytics.ConsentStatus.GRANTED : FirebaseAnalytics.ConsentStatus.DENIED);
+		consent.put(FirebaseAnalytics.ConsentType.AD_PERSONALIZATION, adPersonalisation ? FirebaseAnalytics.ConsentStatus.GRANTED : FirebaseAnalytics.ConsentStatus.DENIED);
+		FirebaseAnalytics.getInstance(this).setConsent(consent);
+	}
+
+	public void AndroidThunkJava_DabdabaLogEvent(String name, String[] keys, String[] values) {
+		Bundle params = new Bundle();
+		for (int i = 0; i &lt; keys.length &amp;&amp; i &lt; values.length; ++i) {
+			params.putString(keys[i], values[i]);
+		}
+		FirebaseAnalytics.getInstance(this).logEvent(name, params);
+	}
+
+	public void AndroidThunkJava_DabdabaSetUserProperty(String name, String value) {
+		FirebaseAnalytics.getInstance(this).setUserProperty(name, value);
+	}
+
+	public void AndroidThunkJava_DabdabaSetUserId(String userId) {
+		FirebaseAnalytics.getInstance(this).setUserId(userId);
+		FirebaseCrashlytics.getInstance().setUserId(userId);
+	}
+
+	public void AndroidThunkJava_DabdabaSetCrashEnabled(boolean enabled) {
+		FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(enabled);
+	}
+
+	public void AndroidThunkJava_DabdabaCrashLog(String message) {
+		FirebaseCrashlytics.getInstance().log(message);
+	}
+
+	public void AndroidThunkJava_DabdabaSetCrashKey(String key, String value) {
+		FirebaseCrashlytics.getInstance().setCustomKey(key, value);
+	}
+
+	public void AndroidThunkJava_DabdabaRecordNonFatal(String domain, String message) {
+		FirebaseCrashlytics.getInstance().recordException(new RuntimeException(domain + ": " + message));
+	}
+
+	public void AndroidThunkJava_DabdabaFetchRemoteConfig(final int requestId, int minIntervalSeconds) {
+		final FirebaseRemoteConfig config = FirebaseRemoteConfig.getInstance();
+		config.setConfigSettingsAsync(new FirebaseRemoteConfigSettings.Builder().setMinimumFetchIntervalInSeconds(minIntervalSeconds).build());
+		config.fetchAndActivate().addOnCompleteListener(task -> {
+			Map&lt;String, FirebaseRemoteConfigValue&gt; all = config.getAll();
+			String[] keys = new String[all.size()];
+			String[] values = new String[all.size()];
+			int i = 0;
+			for (Map.Entry&lt;String, FirebaseRemoteConfigValue&gt; entry : all.entrySet()) {
+				keys[i] = entry.getKey();
+				values[i] = entry.getValue().asString();
+				++i;
+			}
+			nativeDabdabaOnRemoteConfig(requestId, task.isSuccessful(), keys, values);
+		});
+	}
+
+	public void AndroidThunkJava_DabdabaRequestIntegrity(final int requestId, String nonce, long cloudProjectNumber) {
+		try {
+			IntegrityTokenRequest.Builder builder = IntegrityTokenRequest.builder().setNonce(nonce);
+			if (cloudProjectNumber &gt; 0) {
+				builder.setCloudProjectNumber(cloudProjectNumber);
+			}
+			IntegrityManagerFactory.create(getApplicationContext()).requestIntegrityToken(builder.build())
+				.addOnSuccessListener(response -&gt; nativeDabdabaOnIntegrity(requestId, true, response.token(), ""))
+				.addOnFailureListener(e -&gt; nativeDabdabaOnIntegrity(requestId, false, "", e.toString()));
+		} catch (Exception e) {
+			nativeDabdabaOnIntegrity(requestId, false, "", e.toString());
+		}
+	}
+
+	public void AndroidThunkJava_DabdabaRequestAgeSignals(final int requestId) {
+		try {
+			AgeSignalsManagerFactory.create(getApplicationContext()).checkAgeSignals(AgeSignalsRequest.builder().build())
+				.addOnSuccessListener(result -&gt; {
+					int status = 0;
+					Integer status_ = result.userStatus();
+					if (status_ != null) {
+						if (status_ == AgeSignalsVerificationStatus.VERIFIED) status = 1;
+						else if (status_ == AgeSignalsVerificationStatus.SUPERVISED) status = 2;
+					}
+					Integer lower = result.ageLower();
+					Integer upper = result.ageUpper();
+					nativeDabdabaOnAgeSignals(requestId, status, lower != null ? lower : 0, upper != null ? upper : 0);
+				})
+				.addOnFailureListener(e -&gt; nativeDabdabaOnAgeSignals(requestId, 3, 0, 0));
+		} catch (Exception e) {
+			nativeDabdabaOnAgeSignals(requestId, 3, 0, 0);
+		}
+	}
+
+	public void AndroidThunkJava_DabdabaInitAds(boolean personalised, String maxRating) {
+		dabdabaPersonalisedAds = personalised;
+		String rating = RequestConfiguration.MAX_AD_CONTENT_RATING_T;
+		if ("G".equals(maxRating)) rating = RequestConfiguration.MAX_AD_CONTENT_RATING_G;
+		else if ("PG".equals(maxRating)) rating = RequestConfiguration.MAX_AD_CONTENT_RATING_PG;
+		else if ("MA".equals(maxRating)) rating = RequestConfiguration.MAX_AD_CONTENT_RATING_MA;
+		MobileAds.setRequestConfiguration(MobileAds.getRequestConfiguration().toBuilder().setMaxAdContentRating(rating).build());
+		MobileAds.initialize(this, status -&gt; {});
+	}
+
+	public void AndroidThunkJava_DabdabaLoadRewarded(final int requestId, final String unitId) {
+		runOnUiThread(() -&gt; {
+			AdRequest.Builder builder = new AdRequest.Builder();
+			if (!dabdabaPersonalisedAds) {
+				Bundle extras = new Bundle();
+				extras.putString("npa", "1");
+				builder.addNetworkExtrasBundle(AdMobAdapter.class, extras);
+			}
+			RewardedAd.load(GameActivity.this, unitId, builder.build(), new RewardedAdLoadCallback() {
+				@Override
+				public void onAdLoaded(RewardedAd ad) {
+					dabdabaRewardedAds.put(unitId, ad);
+					nativeDabdabaOnAdLoaded(requestId, true, "");
+				}
+				@Override
+				public void onAdFailedToLoad(LoadAdError error) {
+					nativeDabdabaOnAdLoaded(requestId, false, error.getMessage());
+				}
+			});
+		});
+	}
+
+	public boolean AndroidThunkJava_DabdabaIsRewardedReady(String unitId) {
+		return dabdabaRewardedAds.containsKey(unitId);
+	}
+
+	public void AndroidThunkJava_DabdabaShowRewarded(final int requestId, final String unitId) {
+		runOnUiThread(() -&gt; {
+			final RewardedAd ad = dabdabaRewardedAds.remove(unitId);
+			if (ad == null) {
+				nativeDabdabaOnAdFinished(requestId, false, "", "ad_not_loaded");
+				return;
+			}
+			final boolean[] rewarded = new boolean[] { false };
+			final String impression = ad.getResponseInfo() != null &amp;&amp; ad.getResponseInfo().getResponseId() != null ? ad.getResponseInfo().getResponseId() : "";
+			ad.setFullScreenContentCallback(new FullScreenContentCallback() {
+				@Override
+				public void onAdDismissedFullScreenContent() {
+					nativeDabdabaOnAdFinished(requestId, rewarded[0], impression, rewarded[0] ? "" : "dismissed_early");
+				}
+				@Override
+				public void onAdFailedToShowFullScreenContent(AdError error) {
+					nativeDabdabaOnAdFinished(requestId, false, "", error.getMessage());
+				}
+			});
+			ad.show(GameActivity.this, rewardItem -&gt; rewarded[0] = true);
+		});
+	}
+
+	public void AndroidThunkJava_DabdabaSetPush(boolean enabled, String[] topics) {
+		if (enabled &amp;&amp; android.os.Build.VERSION.SDK_INT &gt;= 33
+			&amp;&amp; checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+			requestPermissions(new String[] { "android.permission.POST_NOTIFICATIONS" }, 0x4248);
+		}
+		FirebaseMessaging messaging = FirebaseMessaging.getInstance();
+		messaging.setAutoInitEnabled(enabled);
+		for (String topic : topics) {
+			if (enabled) messaging.subscribeToTopic(topic); else messaging.unsubscribeFromTopic(topic);
+		}
+		if (!enabled) {
+			messaging.deleteToken();
+		}
+	}
+		</insert>
+	</gameActivityClassAdditions>
+</root>

@@ -4,7 +4,7 @@
     "Graphics tiers from docs/02_Technical_design.md: Standard 720p (4-6 GB), High 900p (6-8 GB), Ultra 1080p+ (8 GB+).",
     "RAM sets the ceiling, a known chipset can lower it, and the 15-second benchmark lowers it further (D-605).",
     "chipset_hints are case-insensitive substrings of the Android SoC model; the highest tier that matches wins.",
-    "Caps must match the bharat.* CVars in Game/Config/DefaultDeviceProfiles.ini; the profile is applied, the table explains it."
+    "Caps must match the dabdaba.* CVars in Game/Config/DefaultDeviceProfiles.ini; the profile is applied, the table explains it."
   ],
   "tiers": [
     {

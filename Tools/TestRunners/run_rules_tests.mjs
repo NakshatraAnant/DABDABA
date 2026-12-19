@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds and runs the BharatRules native tests with clang compiled to WebAssembly (DECISIONS.md D-047).
+// Builds and runs the DabdabaRules native tests with clang compiled to WebAssembly (DECISIONS.md D-047).
 // Same flags as Scripts/test_rules.sh: warnings are errors.
 // Usage: node run_rules_tests.mjs [--only Prefix1,Prefix2] [test-name-filter]
 //   --only compiles just the .cpp files whose names start with a prefix (plus the shared GameClock, RulesCommon
@@ -15,7 +15,7 @@ import { WASI } from 'node:wasi';
 import { runClang } from '@yowasp/clang';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const RULES = path.join(ROOT, 'Game', 'Source', 'BharatRules');
+const RULES = path.join(ROOT, 'Game', 'Source', 'DabdabaRules');
 
 function collect(dir, exts, out = {}) {
   if (!fs.existsSync(dir)) return out;

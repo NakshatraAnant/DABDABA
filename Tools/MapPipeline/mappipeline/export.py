@@ -1,4 +1,4 @@
-"""Export stage: per-tile JSON manifests for the Unreal editor import (Game/Content/Python/bharat_map_import.py).
+"""Export stage: per-tile JSON manifests for the Unreal editor import (Game/Content/Python/dabdaba_map_import.py).
 
 Every coordinate in the export is Unreal space: centimetres, X = east, Y = south, Z = up, relative to the city centre
 (the level origin of the city's World Partition map). The boundary guard checks the whole export before it is final.

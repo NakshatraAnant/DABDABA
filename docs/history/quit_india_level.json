@@ -5,9 +5,9 @@
   "region": "quit_india_1942",
   "map": "/Game/Maps/History/QuitIndia1942/QuitIndia1942",
   "today_map": "/Game/Maps/History/QuitIndia1942/QuitIndia1942_Today",
-  "game_mode": "/Script/Bharat.BharatHistoryGameMode",
+  "game_mode": "/Script/Dabdaba.DabdabaHistoryGameMode",
   "sun": { "pitch": -12, "yaw": 245, "intensity": 1.2 },
-  "remove_from_import": { "tags": ["BharatProp", "BharatPCG"], "tag_prefixes": ["Brand."] },
+  "remove_from_import": { "tags": ["DabdabaProp", "DabdabaPCG"], "tag_prefixes": ["Brand."] },
   "anchors": {
     "maidan": { "at": [18.962, 72.81], "note": "Gowalia Tank Maidan, the dataset coordinates of H122" },
     "shops": { "at": [18.9572, 72.8165], "approximate": true },

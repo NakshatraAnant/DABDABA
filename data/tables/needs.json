@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Body needs (docs/01_Game_design.md, 'Body needs'). Values run 0 (empty) to 100 (satisfied). drain_real_seconds is the real time from 100 to 0 while awake and at rest. Below low_threshold the 'low' effects apply; below critical_threshold the 'critical' effects apply instead. Rules and tests: Game/Source/BharatRules/*/NeedsRules.*.",
+  "note": "Body needs (docs/01_Game_design.md, 'Body needs'). Values run 0 (empty) to 100 (satisfied). drain_real_seconds is the real time from 100 to 0 while awake and at rest. Below low_threshold the 'low' effects apply; below critical_threshold the 'critical' effects apply instead. Rules and tests: Game/Source/DabdabaRules/*/NeedsRules.*.",
   "needs": [
     {
       "id": "hunger", "name": "Hunger", "fixed_by": "Food stalls, restaurants, home cooking",

@@ -6,7 +6,7 @@
 # Hosting: player data must stay in India (DPDP Act; docs/02_Technical_design.md). In production run
 # both services, their volumes and their backups in a Mumbai region, use a managed PostgreSQL 16 with
 # point-in-time recovery, put TLS in front of 7350, and never expose 5432 or 7351 to the internet.
-name: bharat-backend
+name: dabdaba-backend
 
 services:
   postgres:

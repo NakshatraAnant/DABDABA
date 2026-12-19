@@ -73,9 +73,9 @@ export function fakeNk(pg: SyncPg): FakeNk {
 
 export const silentLogger: nkruntime.Logger = {
 	info() {},
-	/** BHARAT_TEST_LOG=1 prints rejected calls with their detail, for debugging a failing test. */
+	/** DABDABA_TEST_LOG=1 prints rejected calls with their detail, for debugging a failing test. */
 	warn(...args: unknown[]) {
-		if (process.env.BHARAT_TEST_LOG) console.log(...args);
+		if (process.env.DABDABA_TEST_LOG) console.log(...args);
 	},
 	error() {},
 	debug() {},

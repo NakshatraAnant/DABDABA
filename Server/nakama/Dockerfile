@@ -1,4 +1,4 @@
-# Nakama with the Bharat module baked in. Build: docker build -t bharat-nakama .
+# Nakama with the Dabdaba module baked in. Build: docker build -t dabdaba-nakama .
 # src/generated/data.ts must be current first: node ../../Tools/DataBuild/build.mjs
 ARG NAKAMA_VERSION=3.26.0
 

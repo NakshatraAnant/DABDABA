@@ -11,7 +11,7 @@ describe('module boot against real PostgreSQL', () => {
 	});
 
 	it('applies every migration once and again without changes', () => {
-		const first = h.pg.query('SELECT count(*)::int AS n FROM bharat_schema_migrations').rows[0].n as number;
+		const first = h.pg.query('SELECT count(*)::int AS n FROM dabdaba_schema_migrations').rows[0].n as number;
 		expect(first).toBeGreaterThanOrEqual(6);
 		const again = h.db.query('SELECT 1 AS x');
 		expect(again.length).toBe(1);

@@ -38,7 +38,7 @@ Copy `mission_template.json` into the `missions` list and replace every `<value>
 | `speak`, `interact` | a player uses the point `count` times | |
 | `gather` | `count` items with the target's item id are picked up | |
 | `stealth_avoid` | everyone carrying contraband reaches the point | `searched_with_contraband` |
-| `escort` | the pawn tagged `Bharat.History.Escort` plus the objective id reaches the point | `escort_searched_with_contraband`, `escort_lost` |
+| `escort` | the pawn tagged `Dabdaba.History.Escort` plus the objective id reaches the point | `escort_searched_with_contraband`, `escort_lost` |
 | `defend` | players have held the point for `duration_s` | `defend_point_lost` after 15 s empty |
 | `capture` | players hold the point for `duration_s` with no enemy in it | |
 | `broadcast` | `count` segments go out on the right wavelength | `broadcast_slot_missed`, `direction_fix_before_history` |
@@ -48,14 +48,14 @@ Other triggers, such as `navigation_off_course`, are raised by the level with `T
 
 ## 4. Build the level
 
-Place one `ABharatHistoryMissionPoint` for every point id the row uses, and tag actors so the rules protect the right ones:
+Place one `ADabdabaHistoryMissionPoint` for every point id the row uses, and tag actors so the rules protect the right ones:
 
 | Tag | Use |
 | --- | --- |
-| `Bharat.History.Civilian`, `.PlaceOfWorship`, `.SacredFigure` | Can never be damaged, in any mission |
-| `Bharat.History.Enemy`, `.EnemyVessel`, `.MilitaryStructure` | The only things players can damage, and only in fighting missions |
-| `Bharat.History.Ally`, `.Escort` | No friendly fire |
-| `Bharat.History.Period`, `.Today` | Hidden or shown when the ending switches to the present day |
+| `Dabdaba.History.Civilian`, `.PlaceOfWorship`, `.SacredFigure` | Can never be damaged, in any mission |
+| `Dabdaba.History.Enemy`, `.EnemyVessel`, `.MilitaryStructure` | The only things players can damage, and only in fighting missions |
+| `Dabdaba.History.Ally`, `.Escort` | No friendly fire |
+| `Dabdaba.History.Period`, `.Today` | Hidden or shown when the ending switches to the present day |
 
 Anything without a tag cannot be damaged.
 

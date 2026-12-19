@@ -9,18 +9,18 @@ These need the Unreal Editor, art or a device. The code is written but has never
 3. Run the tests:
 
 ```
-UnrealEditor-Cmd.exe <repo>\Game\Bharat.uproject -unattended -nullrhi -ExecCmds="Automation RunTests Bharat.World+Bharat.Vehicles+Bharat.TrafficLaw; Quit"
+UnrealEditor-Cmd.exe <repo>\Game\Dabdaba.uproject -unattended -nullrhi -ExecCmds="Automation RunTests Dabdaba.World+Dabdaba.Vehicles+Dabdaba.TrafficLaw; Quit"
 ```
 
 ## 2. Roads
 
-Road-graph tiles come from the map pipeline and land in `Game/Content/Data/Roads/<Map>/tile_<x>_<y>.json` (schema `bharat.roadgraph/1`). `<Map>` must equal the level's name. `DefaultGame.ini` already packages that folder.
+Road-graph tiles come from the map pipeline and land in `Game/Content/Data/Roads/<Map>/tile_<x>_<y>.json` (schema `dabdaba.roadgraph/1`). `<Map>` must equal the level's name. `DefaultGame.ini` already packages that folder.
 
-Check in play: `Bharat.Traffic.Roads` draws the lanes and `Bharat.Zones.Where` names the zone.
+Check in play: `Dabdaba.Traffic.Roads` draws the lanes and `Dabdaba.Zones.Where` names the zone.
 
 ## 3. Traffic and crowd art
 
-Create a data asset of class `BharatTrafficVisualSet` at `/Game/World/Traffic/DA_TrafficVisuals`.
+Create a data asset of class `DabdabaTrafficVisualSet` at `/Game/World/Traffic/DA_TrafficVisuals`.
 
 | Field | What to put there |
 | --- | --- |
@@ -35,7 +35,7 @@ Until it exists, traffic shows plain boxes. Designs must be fictional: no real b
 
 ## 4. Vehicle Blueprints
 
-Make one Blueprint per vehicle, parent `BharatVehiclePawn`, and set **Vehicle Row Id** to its id. Mass, engine, gears and wheels come from the data; do not set them by hand.
+Make one Blueprint per vehicle, parent `DabdabaVehiclePawn`, and set **Vehicle Row Id** to its id. Mass, engine, gears and wheels come from the data; do not set them by hand.
 
 | Skeleton item | Name |
 | --- | --- |
@@ -52,34 +52,34 @@ Assign the input mapping context and the eight input actions (throttle, brake, s
 
 1. Place one time-of-day actor in the level. Assign the sun, moon, sky light and height fog, all set to **Movable**. Set **North Yaw Degrees** if north is not -Y.
 2. Create the material parameter collection `/Game/World/Weather/MPC_Weather` with scalars `Rain`, `Wetness`, `Puddles`, `FloodLevelM`, `Haze` and `TemperatureC`. Use them in the road, roof and rain materials.
-3. Check with `Bharat.Weather.Show`, `Bharat.Weather.Rain` and `Bharat.TimeOfDay.Sun`.
+3. Check with `Dabdaba.Weather.Show`, `Dabdaba.Weather.Rain` and `Dabdaba.TimeOfDay.Sun`.
 
 ## 6. Place in the map
 
-- **Signals:** `BharatTrafficSignalActor` on each signal pole. Leave Signal Id empty to take the nearest signal, and set Group to the approach it faces. The material needs scalars `Red`, `Amber`, `Green` and `Walk`.
-- **Cameras:** `BharatTrafficCamera` at major junctions, +X pointing at the stop line. Bind the light and sound to `OnFlash`.
-- **Traffic police:** `BharatTrafficLawOfficer` at busy junctions, with a mesh in a fictional uniform and an animation Blueprint that reads `GetPose`.
-- **No parking:** `BharatTrafficLawNoParkingZone` wherever the map data has none.
-- **Fuel and garages:** `BharatFuelPump` and `BharatVehicleServicePoint`. Drag each garage's Exit marker to a clear 6 m spot facing the road, and turn off Stores Vehicles on roadside puncture shops. CNG pumps need their fuel list changed to `fuel_cng_kg`.
+- **Signals:** `DabdabaTrafficSignalActor` on each signal pole. Leave Signal Id empty to take the nearest signal, and set Group to the approach it faces. The material needs scalars `Red`, `Amber`, `Green` and `Walk`.
+- **Cameras:** `DabdabaTrafficCamera` at major junctions, +X pointing at the stop line. Bind the light and sound to `OnFlash`.
+- **Traffic police:** `DabdabaTrafficLawOfficer` at busy junctions, with a mesh in a fictional uniform and an animation Blueprint that reads `GetPose`.
+- **No parking:** `DabdabaTrafficLawNoParkingZone` wherever the map data has none.
+- **Fuel and garages:** `DabdabaFuelPump` and `DabdabaVehicleServicePoint`. Drag each garage's Exit marker to a clear 6 m spot facing the road, and turn off Stores Vehicles on roadside puncture shops. CNG pumps need their fuel list changed to `fuel_cng_kg`.
 
 ## 7. RTO
 
-1. Place a `BharatRtoDesk` inside the RTO office.
-2. Place four `BharatRtoCourse` actors, with Course Id `course_mcwog`, `course_mcwg`, `course_auto` and `course_lmv`.
+1. Place a `DabdabaRtoDesk` inside the RTO office.
+2. Place four `DabdabaRtoCourse` actors, with Course Id `course_mcwog`, `course_mcwg`, `course_auto` and `course_lmv`.
 3. Add gates in driving order, +X forwards. Include one hill start for the car, one signalled turn for each course, and no-foot-down gates for two-wheelers.
 4. Give every cone actor the tag `RtoCone` and make it simulate physics with hit events on.
-5. Have someone who knows the state's rules check the 34 questions and their Hindi text (`Bharat.Vehicles.RtoPaper 1` prints a paper with answers).
+5. Have someone who knows the state's rules check the 34 questions and their Hindi text (`Dabdaba.Vehicles.RtoPaper 1` prints a paper with answers).
 
 ## 8. Screens
 
 The UI team connects these, all on the player controller:
 
-- `BharatRtoTestComponent`: quiz and driving-test events.
-- `BharatVehicleInteractionComponent`: `ServerTakeOutVehicle` and `ServerStoreVehicle` at a garage, messages, papers, police fines, `ServerSetPhoneInUse` when the phone opens or closes, and `ServerCollectFuelReward` after a verified `fuel_topup` ad.
+- `DabdabaRtoTestComponent`: quiz and driving-test events.
+- `DabdabaVehicleInteractionComponent`: `ServerTakeOutVehicle` and `ServerStoreVehicle` at a garage, messages, papers, police fines, `ServerSetPhoneInUse` when the phone opens or closes, and `ServerCollectFuelReward` after a verified `fuel_topup` ad.
 
 ## 9. Try it with two players and on a phone
 
-1. `Bharat.Vehicles.Spawn bike_commuter_100`, then ride, fall, pick it up and refuel.
+1. `Dabdaba.Vehicles.Spawn bike_commuter_100`, then ride, fall, pick it up and refuel.
 2. Jump a red light in front of a camera. One challan should reach the phone, and the FIR level must not change. Do it again next to a traffic officer: the level becomes 1.
 3. Let a police player check papers and fine an offence they saw. The officer gets one bonus.
 4. Compare signal lights on two phones at one junction. They must match.

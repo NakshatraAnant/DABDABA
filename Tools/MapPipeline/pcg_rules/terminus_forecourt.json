@@ -5,7 +5,7 @@
   "zones": ["terminus_square"],
   "points_per_m2": 0.04,
   "point_extents_m": 0.5,
-  "exclude_actor_tags": ["BharatRoad", "BharatBuilding", "BharatLandmark"],
+  "exclude_actor_tags": ["DabdabaRoad", "DabdabaBuilding", "DabdabaLandmark"],
   "exclude_radius_m": 1.0,
   "seed_offset": 67,
   "spawn": [
