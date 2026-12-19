@@ -1,0 +1,13 @@
+[
+  {
+    "Name": "default",
+    "FieldOfView": 69,
+    "InVehicleFieldOfView": 75,
+    "BloomThreshold": 1.2,
+    "ChromaticAberration": 0,
+    "Vignette": 0.12,
+    "FilmGrain": 0.08,
+    "MotionBlur": 0,
+    "PresetBlendSeconds": 8
+  }
+]

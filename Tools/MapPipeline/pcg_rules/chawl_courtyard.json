@@ -2,6 +2,7 @@
   "id": "chawl_courtyard",
   "description": "Courtyard life in Chawl Blocks: water drums, clothes lines, bicycles, potted tulsi.",
   "asset": "/Game/PCG/Rules/PCG_ChawlCourtyard",
+  "detail": 1,
   "zones": ["chawl_blocks"],
   "points_per_m2": 0.08,
   "point_extents_m": 0.5,

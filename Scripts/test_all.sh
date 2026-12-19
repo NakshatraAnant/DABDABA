@@ -32,6 +32,8 @@ run rules node Tools/TestRunners/run_rules_tests.mjs
 run unreal-static node Tools/TestRunners/check_unreal_includes.mjs
 run map-pipeline node Tools/TestRunners/run_python_tests.mjs Tools/MapPipeline
 run history-tools node Tools/TestRunners/run_python_tests.mjs docs/history/tools
+run look in_dir Tools/LookCheck npm test
+run look-assets node Tools/LookCheck/check_materials.mjs
 run perf in_dir Tools/Perf node --test
 run dev-portal in_dir Tools/DevPortal npm test
 

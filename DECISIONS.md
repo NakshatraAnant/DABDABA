@@ -423,3 +423,19 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-829 Creator names.** The creator asks for a first name and a family name in two fields. Characters made earlier keep their names.
 
 **D-830 Street races are not built,** so the own-page milestone for a first win waits for them.
+
+**D-831 Global lighting: the moving sun and sky, for now.** Method A is a dynamic sun and sky light, with the sky captured again every 30 seconds on High and 12 on Ultra, and baked occlusion. Method B is light baked at four hours and blended. Both are built, behind `dabdaba.Look.GlobalLight`. A was chosen because chapters and weather change the light freely, and B adds a texture to every building. **This still has to be measured on phones** (docs/manual/M13_look.md, step 4).
+
+**D-832 Exposure is manual.** Each preset sets its own, so a passing headlight never darkens the street.
+
+**D-833 Chapters bring their own weather.** It replaces the city's on the server and on every phone. The site today keeps the chapter's date and hour, so only the century changes. The sun uses the year 2026 for every era: its path on a date hardly changes over the centuries.
+
+**D-834 The server decides how wet people are.** It knows who is under a roof. Rain, wind, flood level and vehicle wear need no messages, because each phone works them out from the server clock and the seed.
+
+**D-835 Clutter has three levels.** Standard shows level 1, High 1 and 2, Ultra all three. Hidden clutter still takes memory, so level 2 and 3 props must stay small.
+
+**D-836 Crowd rings.** Full people to 60 m, simple Mass Entity walkers to 150 m, flat cards to 400 m or the tier's draw distance. The far crowd is on each phone only and nobody can touch it.
+
+**D-837 Skin in crowds.** At least 80% of the crowd has medium to deep brown skin, checked by the data build.
+
+**D-838 Taxis and lorries are not dressed yet,** because they are not in the vehicle table. Their paint surfaces exist.

@@ -1,0 +1,522 @@
+[
+  {
+    "Name": "era_bombay_1942",
+    "Id": "era_bombay_1942",
+    "HistoryMission": "quit_india_radio_1942",
+    "DisplayName": "Bombay, 1942",
+    "Latitude": 18.962,
+    "Longitude": 72.81,
+    "Month": 8,
+    "Day": 9,
+    "Hour": 8,
+    "Rain": 0.35,
+    "Haze": 0.3,
+    "SunScale": 0.5,
+    "SunTint": [
+      1,
+      0.94,
+      0.84
+    ],
+    "FogDensity": 0.03,
+    "FogColour": [
+      0.68,
+      0.66,
+      0.6
+    ],
+    "ExposureBias": 0.6,
+    "Saturation": 0.72,
+    "Contrast": 0.96,
+    "Lut": "/Game/World/Look/LUT/LUT_era_bombay_1942.LUT_era_bombay_1942",
+    "Palette": [
+      "#F0E8D6",
+      "#8A7B66",
+      "#5F6A66",
+      "#B59A6C"
+    ],
+    "MaterialSwaps": [
+      "ground=wet_macadam",
+      "wall=lime_plaster",
+      "stone=black_basalt"
+    ]
+  },
+  {
+    "Name": "era_chola",
+    "Id": "era_chola",
+    "HistoryMission": "flagship_02_chola_fleet",
+    "DisplayName": "Chola fleet",
+    "Latitude": 10.766,
+    "Longitude": 79.843,
+    "Month": 7,
+    "Day": 10,
+    "Hour": 10,
+    "Rain": 0.25,
+    "Haze": 0.15,
+    "SunScale": 0.6,
+    "SunTint": [
+      0.92,
+      0.96,
+      1
+    ],
+    "FogDensity": 0.025,
+    "FogColour": [
+      0.48,
+      0.58,
+      0.68
+    ],
+    "ExposureBias": 0.4,
+    "Saturation": 1.02,
+    "Contrast": 1,
+    "Lut": "/Game/World/Look/LUT/LUT_era_chola.LUT_era_chola",
+    "Palette": [
+      "#12405F",
+      "#2E6F8E",
+      "#C79A3B",
+      "#4C3A28"
+    ],
+    "MaterialSwaps": [
+      "ground=wet_sand",
+      "wall=ship_teak",
+      "stone=granite"
+    ]
+  },
+  {
+    "Name": "era_dandi",
+    "Id": "era_dandi",
+    "HistoryMission": "flagship_11_dandi",
+    "DisplayName": "Dandi",
+    "Latitude": 21.328,
+    "Longitude": 72.627,
+    "Month": 4,
+    "Day": 6,
+    "Hour": 7.2,
+    "Rain": 0,
+    "Haze": 0.4,
+    "SunScale": 0.95,
+    "SunTint": [
+      1,
+      0.88,
+      0.72
+    ],
+    "FogDensity": 0.025,
+    "FogColour": [
+      0.9,
+      0.82,
+      0.68
+    ],
+    "ExposureBias": 0.4,
+    "Saturation": 0.78,
+    "Contrast": 0.98,
+    "Lut": "/Game/World/Look/LUT/LUT_era_dandi.LUT_era_dandi",
+    "Palette": [
+      "#F2ECDD",
+      "#C9B48D",
+      "#8FA0A0",
+      "#6E5B45"
+    ],
+    "MaterialSwaps": [
+      "ground=salt_flat",
+      "wall=lime_plaster",
+      "stone=kota_stone"
+    ]
+  },
+  {
+    "Name": "era_haldighati",
+    "Id": "era_haldighati",
+    "HistoryMission": "flagship_05_haldighati",
+    "DisplayName": "Haldighati",
+    "Latitude": 24.892,
+    "Longitude": 73.698,
+    "Month": 6,
+    "Day": 18,
+    "Hour": 9,
+    "Rain": 0,
+    "Haze": 0.55,
+    "SunScale": 1.1,
+    "SunTint": [
+      1,
+      0.93,
+      0.78
+    ],
+    "FogDensity": 0.035,
+    "FogColour": [
+      0.88,
+      0.78,
+      0.56
+    ],
+    "ExposureBias": 0,
+    "Saturation": 0.95,
+    "Contrast": 1.04,
+    "Lut": "/Game/World/Look/LUT/LUT_era_haldighati.LUT_era_haldighati",
+    "Palette": [
+      "#D3A53F",
+      "#B98A3A",
+      "#8A6B43",
+      "#F1E6CC"
+    ],
+    "MaterialSwaps": [
+      "ground=turmeric_soil",
+      "wall=dry_stone",
+      "stone=pale_sandstone"
+    ]
+  },
+  {
+    "Name": "era_jhansi",
+    "Id": "era_jhansi",
+    "HistoryMission": "flagship_10_jhansi",
+    "DisplayName": "Jhansi",
+    "Latitude": 25.457,
+    "Longitude": 78.575,
+    "Month": 4,
+    "Day": 3,
+    "Hour": 18.2,
+    "Rain": 0,
+    "Haze": 0.6,
+    "SunScale": 1,
+    "SunTint": [
+      1,
+      0.72,
+      0.46
+    ],
+    "FogDensity": 0.045,
+    "FogColour": [
+      0.86,
+      0.56,
+      0.36
+    ],
+    "ExposureBias": 0.6,
+    "Saturation": 1.02,
+    "Contrast": 1.04,
+    "Lut": "/Game/World/Look/LUT/LUT_era_jhansi.LUT_era_jhansi",
+    "Palette": [
+      "#C26A2D",
+      "#6C5A4A",
+      "#A78B6A",
+      "#2E2723"
+    ],
+    "MaterialSwaps": [
+      "ground=bundelkhand_dust",
+      "wall=fort_granite",
+      "stone=granite"
+    ]
+  },
+  {
+    "Name": "era_kohima",
+    "Id": "era_kohima",
+    "HistoryMission": "flagship_12_kohima_ina",
+    "DisplayName": "Kohima",
+    "Latitude": 25.666,
+    "Longitude": 94.105,
+    "Month": 4,
+    "Day": 18,
+    "Hour": 6.5,
+    "Rain": 0.3,
+    "Haze": 0.5,
+    "SunScale": 0.5,
+    "SunTint": [
+      0.88,
+      0.95,
+      0.96
+    ],
+    "FogDensity": 0.07,
+    "FogColour": [
+      0.6,
+      0.68,
+      0.66
+    ],
+    "ExposureBias": 0.8,
+    "Saturation": 0.8,
+    "Contrast": 0.96,
+    "Lut": "/Game/World/Look/LUT/LUT_era_kohima.LUT_era_kohima",
+    "Palette": [
+      "#39493A",
+      "#6B5C43",
+      "#8C9A93",
+      "#2B2A25"
+    ],
+    "MaterialSwaps": [
+      "ground=trench_mud",
+      "wall=corrugated_tin",
+      "stone=hill_shale"
+    ]
+  },
+  {
+    "Name": "era_maurya",
+    "Id": "era_maurya",
+    "HistoryMission": "flagship_01_kalinga",
+    "DisplayName": "Mauryan, Kalinga",
+    "Latitude": 20.192,
+    "Longitude": 85.841,
+    "Month": 11,
+    "Day": 15,
+    "Hour": 15.5,
+    "Rain": 0,
+    "Haze": 0.5,
+    "SunScale": 1.1,
+    "SunTint": [
+      1,
+      0.92,
+      0.78
+    ],
+    "FogDensity": 0.025,
+    "FogColour": [
+      0.86,
+      0.74,
+      0.55
+    ],
+    "ExposureBias": 0.1,
+    "Saturation": 0.92,
+    "Contrast": 1.04,
+    "Lut": "/Game/World/Look/LUT/LUT_era_maurya.LUT_era_maurya",
+    "Palette": [
+      "#B8894D",
+      "#8C5E33",
+      "#E3D2B0",
+      "#5B4A36"
+    ],
+    "MaterialSwaps": [
+      "ground=dry_ochre",
+      "wall=wood_palisade",
+      "stone=polished_sandstone"
+    ]
+  },
+  {
+    "Name": "era_panipat",
+    "Id": "era_panipat",
+    "HistoryMission": "flagship_04_first_panipat",
+    "DisplayName": "Panipat",
+    "Latitude": 29.39,
+    "Longitude": 76.97,
+    "Month": 4,
+    "Day": 21,
+    "Hour": 9.5,
+    "Rain": 0,
+    "Haze": 0.5,
+    "SunScale": 1.1,
+    "SunTint": [
+      1,
+      0.94,
+      0.82
+    ],
+    "FogDensity": 0.04,
+    "FogColour": [
+      0.8,
+      0.72,
+      0.6
+    ],
+    "ExposureBias": 0,
+    "Saturation": 0.98,
+    "Contrast": 1.06,
+    "Lut": "/Game/World/Look/LUT/LUT_era_panipat.LUT_era_panipat",
+    "Palette": [
+      "#8E2F24",
+      "#3F6B45",
+      "#C9A66B",
+      "#57524A"
+    ],
+    "MaterialSwaps": [
+      "ground=dry_loam",
+      "wall=tent_canvas",
+      "stone=red_sandstone"
+    ]
+  },
+  {
+    "Name": "era_plassey",
+    "Id": "era_plassey",
+    "HistoryMission": "flagship_08_plassey",
+    "DisplayName": "Plassey",
+    "Latitude": 23.801,
+    "Longitude": 88.25,
+    "Month": 6,
+    "Day": 23,
+    "Hour": 13,
+    "Rain": 0.65,
+    "Haze": 0.2,
+    "SunScale": 0.35,
+    "SunTint": [
+      0.86,
+      0.94,
+      0.9
+    ],
+    "FogDensity": 0.04,
+    "FogColour": [
+      0.52,
+      0.6,
+      0.56
+    ],
+    "ExposureBias": 0.8,
+    "Saturation": 0.9,
+    "Contrast": 0.98,
+    "Lut": "/Game/World/Look/LUT/LUT_era_plassey.LUT_era_plassey",
+    "Palette": [
+      "#2F5B3C",
+      "#4B5652",
+      "#9C3A2E",
+      "#C6B98F"
+    ],
+    "MaterialSwaps": [
+      "ground=wet_clay",
+      "wall=lime_brick",
+      "stone=laterite"
+    ]
+  },
+  {
+    "Name": "era_saraighat",
+    "Id": "era_saraighat",
+    "HistoryMission": "flagship_06_saraighat",
+    "DisplayName": "Saraighat",
+    "Latitude": 26.186,
+    "Longitude": 91.694,
+    "Month": 3,
+    "Day": 15,
+    "Hour": 7,
+    "Rain": 0.05,
+    "Haze": 0.6,
+    "SunScale": 0.6,
+    "SunTint": [
+      0.96,
+      0.94,
+      0.9
+    ],
+    "FogDensity": 0.06,
+    "FogColour": [
+      0.7,
+      0.74,
+      0.75
+    ],
+    "ExposureBias": 0.6,
+    "Saturation": 0.84,
+    "Contrast": 0.94,
+    "Lut": "/Game/World/Look/LUT/LUT_era_saraighat.LUT_era_saraighat",
+    "Palette": [
+      "#8B9697",
+      "#5E6B5A",
+      "#B89B62",
+      "#3B3A33"
+    ],
+    "MaterialSwaps": [
+      "ground=river_silt",
+      "wall=bamboo_mat",
+      "stone=laterite"
+    ]
+  },
+  {
+    "Name": "era_seringapatam",
+    "Id": "era_seringapatam",
+    "HistoryMission": "flagship_09_seringapatam",
+    "DisplayName": "Seringapatam",
+    "Latitude": 12.422,
+    "Longitude": 76.69,
+    "Month": 5,
+    "Day": 4,
+    "Hour": 13,
+    "Rain": 0,
+    "Haze": 0.45,
+    "SunScale": 1.05,
+    "SunTint": [
+      1,
+      0.92,
+      0.8
+    ],
+    "FogDensity": 0.035,
+    "FogColour": [
+      0.76,
+      0.72,
+      0.64
+    ],
+    "ExposureBias": 0.1,
+    "Saturation": 0.96,
+    "Contrast": 1.04,
+    "Lut": "/Game/World/Look/LUT/LUT_era_seringapatam.LUT_era_seringapatam",
+    "Palette": [
+      "#B5693A",
+      "#4D5A3C",
+      "#8E8778",
+      "#D9C08C"
+    ],
+    "MaterialSwaps": [
+      "ground=red_earth",
+      "wall=fort_granite",
+      "stone=granite"
+    ]
+  },
+  {
+    "Name": "era_sinhagad",
+    "Id": "era_sinhagad",
+    "HistoryMission": "flagship_07_pratapgad_sinhagad",
+    "DisplayName": "Sinhagad",
+    "Latitude": 17.936,
+    "Longitude": 73.578,
+    "Month": 11,
+    "Day": 10,
+    "Hour": 16.5,
+    "Rain": 0,
+    "Haze": 0.4,
+    "SunScale": 0.8,
+    "SunTint": [
+      1,
+      0.9,
+      0.78
+    ],
+    "FogDensity": 0.03,
+    "FogColour": [
+      0.6,
+      0.68,
+      0.66
+    ],
+    "ExposureBias": 0.5,
+    "Saturation": 1,
+    "Contrast": 1,
+    "Lut": "/Game/World/Look/LUT/LUT_era_sinhagad.LUT_era_sinhagad",
+    "Palette": [
+      "#3E5B3A",
+      "#23272A",
+      "#7A8B5C",
+      "#C8C2AE"
+    ],
+    "MaterialSwaps": [
+      "ground=sahyadri_grass",
+      "wall=basalt_block",
+      "stone=black_basalt"
+    ]
+  },
+  {
+    "Name": "era_tarain",
+    "Id": "era_tarain",
+    "HistoryMission": "flagship_03_tarain",
+    "DisplayName": "Tarain",
+    "Latitude": 29.8,
+    "Longitude": 76.92,
+    "Month": 1,
+    "Day": 20,
+    "Hour": 8.5,
+    "Rain": 0,
+    "Haze": 0.45,
+    "SunScale": 0.95,
+    "SunTint": [
+      1,
+      0.9,
+      0.78
+    ],
+    "FogDensity": 0.035,
+    "FogColour": [
+      0.84,
+      0.77,
+      0.64
+    ],
+    "ExposureBias": 0.3,
+    "Saturation": 0.9,
+    "Contrast": 1,
+    "Lut": "/Game/World/Look/LUT/LUT_era_tarain.LUT_era_tarain",
+    "Palette": [
+      "#CDB58A",
+      "#A5844F",
+      "#B8402A",
+      "#E9DEC6"
+    ],
+    "MaterialSwaps": [
+      "ground=dry_loam",
+      "wall=mud_brick",
+      "stone=pale_sandstone"
+    ]
+  }
+]

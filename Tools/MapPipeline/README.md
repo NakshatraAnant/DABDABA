@@ -26,7 +26,7 @@ Exit codes: 0 success, 1 a stage failed, 2 bad configuration or arguments, 3 the
 | roads | Road, kerb and marking meshes, junctions, signals |
 | water | Sea, lake and river bodies |
 | buildings | Extruded shells, building kit per zone, facade runs |
-| props | Poles, wires, lamps, trees, stalls, fictional hoardings |
+| props | Poles, wires, lamps, trees, stalls, fictional hoardings; clutter on walls and roofs by zone (`config/clutter.json`) |
 | navigation | Lanes, turns, pavements, crossings, parking |
 | history | Places `data/india_history_places.json` sites and heritage boards under the rules in `docs/05_History_and_heritage.md` |
 | export | Tile manifests, region manifest and the runtime road graph (`export/roads/tile_<x>_<y>.json`, schema `dabdaba.roadgraph/1`) |

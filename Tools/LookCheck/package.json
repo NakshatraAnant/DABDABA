@@ -1,0 +1,11 @@
+{
+  "name": "dabdaba-look-check",
+  "private": true,
+  "type": "module",
+  "description": "Checks material data exported from Unreal against physical ranges and the texel density standard (docs/07_Look_bible.md).",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "node check_materials.mjs",
+    "test": "node --test"
+  }
+}

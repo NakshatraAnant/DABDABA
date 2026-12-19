@@ -2,6 +2,7 @@
   "id": "sea_face_promenade",
   "description": "Promenade dressing on the Sea Face: tetrapods at the waterline, bins, low palms.",
   "asset": "/Game/PCG/Rules/PCG_SeaFacePromenade",
+  "detail": 1,
   "zones": ["sea_face"],
   "points_per_m2": 0.03,
   "point_extents_m": 1.0,

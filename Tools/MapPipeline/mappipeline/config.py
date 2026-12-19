@@ -43,6 +43,7 @@ class Config:
         self.layers = get("layers")
         self.kits = get("building_kits")
         self.props = get("props")
+        self.clutter = get("clutter")
         self.brands = get("fictional_brands")
         self.sources = get("sources")
         self.history = get("history")

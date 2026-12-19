@@ -2,6 +2,7 @@
   "id": "bazaar_clutter",
   "description": "Market clutter in Bazaar Lanes: crates, sacks, baskets, tarps against walls.",
   "asset": "/Game/PCG/Rules/PCG_BazaarClutter",
+  "detail": 1,
   "zones": ["bazaar_lanes"],
   "points_per_m2": 0.12,
   "point_extents_m": 0.5,

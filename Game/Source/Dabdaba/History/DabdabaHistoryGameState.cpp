@@ -8,6 +8,7 @@
 #include "GameFramework/PlayerController.h"
 #include "History/DabdabaHistoryMissionDefinition.h"
 #include "History/DabdabaHistorySubsystem.h"
+#include "Look/DabdabaLookSubsystem.h"
 #include "Net/UnrealNetwork.h"
 
 namespace
@@ -115,6 +116,10 @@ void ADabdabaHistoryGameState::ShowRightTime()
 {
 	// The mission id, the phase and the objectives can arrive in separate updates; each one calls this again.
 	const bool bToday = IsPresentDay();
+	if (GetMission() && GetWorld() && !bLookShown)
+	{
+		ShowLook(bToday);
+	}
 	if (!GetMission() || bToday == bShowingToday || !GetWorld())
 	{
 		return;
@@ -128,8 +133,18 @@ void ADabdabaHistoryGameState::ShowRightTime()
 	}
 }
 
+void ADabdabaHistoryGameState::ShowLook(bool bToday)
+{
+	if (UDabdabaLookSubsystem* Look = UDabdabaLookSubsystem::Get(this))
+	{
+		bLookShown = true;
+		Look->SetHistoryScene(MissionId, bToday);
+	}
+}
+
 void ADabdabaHistoryGameState::ShowSite(bool bToday)
 {
+	ShowLook(bToday);
 	const UDabdabaHistoryMissionDefinition* Mission = GetMission();
 	bShowingToday = bToday;
 	ShowTaggedActors(GetWorld(), DabdabaHistoryTags::Period, !bToday);

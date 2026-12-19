@@ -2,6 +2,7 @@
   "id": "terminus_forecourt",
   "description": "Station forecourt in Terminus Square: luggage, newspaper stands, bollards. Safe zone: no weapons props.",
   "asset": "/Game/PCG/Rules/PCG_TerminusForecourt",
+  "detail": 1,
   "zones": ["terminus_square"],
   "points_per_m2": 0.04,
   "point_extents_m": 0.5,

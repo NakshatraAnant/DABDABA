@@ -11,6 +11,7 @@
 
 class UStaticMesh;
 class USkeletalMesh;
+class UAnimationSharingSetup;
 class UAnimInstance;
 class UStateTree;
 
@@ -78,6 +79,18 @@ public:
 	/** Daily routine State Tree (schema in docs/manual/WS-E.md). Without it pedestrians use the built-in routine. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Crowd")
 	TSoftObjectPtr<UStateTree> PedestrianStateTree;
+
+	/** Walkers shared by the near crowd (the Animation Sharing plugin, docs/manual/M13_look.md). Optional. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Crowd")
+	TSoftObjectPtr<UAnimationSharingSetup> SharedAnimation;
+
+	/** Simple people for 60 to 150 m, whose walk is played by the material. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Crowd")
+	TArray<TSoftObjectPtr<UStaticMesh>> FarWalkerMeshes;
+
+	/** One flat card, 1.7 m high, for people farther away. Its material picks a person from an atlas. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Crowd")
+	TSoftObjectPtr<UStaticMesh> CrowdCard;
 
 	static UDabdabaTrafficVisualSet* Load();
 };

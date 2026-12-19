@@ -1,0 +1,35 @@
+{
+  "$comment": "Street clutter on walls, roofs and wires, by zone (docs/07_Look_bible.md, Places in the launch slice). Chances are per building, wall or stall. Detail 1 shows on every phone, 2 on High and Ultra, 3 on Ultra only.",
+  "zones": {
+    "terminus_square": { "water_tank": 0.3, "roof_tarp": 0.1, "signboard": 0.25, "laundry": 0.0, "extra_cables": 1, "cable_drops": 0.3, "sacks": 0.2 },
+    "bazaar_lanes":    { "water_tank": 0.5, "roof_tarp": 0.4, "signboard": 0.8, "laundry": 0.15, "extra_cables": 4, "cable_drops": 0.9, "sacks": 0.6 },
+    "chawl_blocks":    { "water_tank": 0.9, "roof_tarp": 0.3, "signboard": 0.15, "laundry": 0.7, "extra_cables": 3, "cable_drops": 0.8, "sacks": 0.0 },
+    "sea_face":        { "water_tank": 0.4, "roof_tarp": 0.02, "signboard": 0.08, "laundry": 0.05, "extra_cables": 0, "cable_drops": 0.0, "sacks": 0.0 },
+    "harbour_docks":   { "water_tank": 0.4, "roof_tarp": 0.5, "signboard": 0.2, "laundry": 0.05, "extra_cables": 2, "cable_drops": 0.4, "sacks": 0.3 },
+    "business_strip":  { "water_tank": 0.2, "roof_tarp": 0.0, "signboard": 0.35, "laundry": 0.0, "extra_cables": 0, "cable_drops": 0.0, "sacks": 0.0 }
+  },
+  "meshes": {
+    "water_tank": "/Game/World/Props/Roof/SM_WaterTank_Black",
+    "roof_tarp":  "/Game/World/Props/Roof/SM_Tarp_Blue",
+    "signboard":  "/Game/World/Props/Signs/SM_Signboard_Wall",
+    "laundry":    "/Game/World/Props/Chawl/SM_Laundry_Line",
+    "sacks":      "/Game/World/Props/Market/SM_Sacks_Pile"
+  },
+  "detail": { "water_tank": 1, "signboard": 1, "laundry": 1, "sacks": 2, "roof_tarp": 2, "cable_drops": 2 },
+  "max_laundry_floors": 4,
+  "min_wall_m": 3.0,
+  "clear_in_front_m": 2.5,
+  "drop_reach_m": 14.0,
+  "signs": [
+    { "id": "sign_anand_stores", "script": "devanagari", "text": "आनंद किराणा भंडार" },
+    { "id": "sign_mithai_ghar", "script": "devanagari", "text": "मिठाई घर" },
+    { "id": "sign_cycle_repair", "script": "devanagari", "text": "सायकल दुरुस्ती" },
+    { "id": "sign_cutting_chai", "script": "devanagari", "text": "कटिंग चाय" },
+    { "id": "sign_lucky_tailors", "script": "latin", "text": "LUCKY STAR TAILORS" },
+    { "id": "sign_new_light_electricals", "script": "latin", "text": "NEW LIGHT ELECTRICALS" },
+    { "id": "sign_mobile_repair", "script": "latin", "text": "MOBILE REPAIR 10 MINUTES" },
+    { "id": "sign_paper_mart", "script": "latin", "text": "HARBOUR PAPER MART" },
+    { "id": "sign_itr_bazaar", "script": "urdu", "text": "عطر بازار" },
+    { "id": "sign_kitab_ghar", "script": "urdu", "text": "کتاب گھر" }
+  ]
+}

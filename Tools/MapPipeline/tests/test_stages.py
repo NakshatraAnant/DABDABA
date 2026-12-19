@@ -281,6 +281,33 @@ class TestPropsNavigationExport(PipelineFixture):
                 if it["type"] in ("stall", "pole", "lamp", "bench"):
                     self.assertFalse(geo.point_in_polygon(tuple(it["location_cm"][:2]), ring))
 
+    def test_clutter_follows_the_zones(self):
+        props = self.ws("props.json")
+        buildings = {b["id"]: b for b in self.ws("buildings.json")["buildings"]}
+        items = [it for lst in props["items"].values() for it in lst if "detail" in it]
+        self.assertTrue({"water_tank", "signboard"} <= {it["type"] for it in items})
+        signs = {s["id"] for s in self.config.clutter["signs"]}
+        for it in items:
+            self.assertIn(it["detail"], (1, 2, 3))
+            if "building" in it:
+                b = buildings[it["building"]]
+                self.assertFalse(b["worship"])
+                self.assertGreater(self.config.clutter["zones"][b["zone"]][it["type"]], 0.0)
+            if it["type"] in ("signboard", "laundry"):  # They hang outside their own wall.
+                self.assertFalse(geo.point_in_polygon(tuple(it["location_cm"][:2]), [tuple(p) for p in b["footprint"]]))
+            if it["type"] == "signboard":
+                self.assertIn(it["sign_id"], signs)
+
+    def test_every_zone_has_clutter_for_each_tier(self):
+        from mappipeline.export import load_pcg_rules
+
+        rules = load_pcg_rules()
+        for zone in self.config.clutter["zones"]:
+            own = [r for r in rules if zone in r["zones"]]
+            self.assertTrue(own, zone)
+        self.assertEqual({r["detail"] for r in rules}, {1, 2, 3})
+        self.assertEqual(len({r["seed_offset"] for r in rules}), len(rules))
+
     def test_navigation(self):
         nav = self.ws("navigation.json")
         self.assertTrue(nav["lanes"])

@@ -1,0 +1,158 @@
+[
+  {
+    "Name": "skin_01",
+    "Id": "skin_01",
+    "CrowdWeight": 1,
+    "Roughness": 0.52,
+    "ScatterTint": [
+      0.86,
+      0.42,
+      0.3
+    ],
+    "Tan": 0.16,
+    "SweatGloss": 0.28
+  },
+  {
+    "Name": "skin_02",
+    "Id": "skin_02",
+    "CrowdWeight": 1,
+    "Roughness": 0.512,
+    "ScatterTint": [
+      0.832,
+      0.4,
+      0.284
+    ],
+    "Tan": 0.152,
+    "SweatGloss": 0.28
+  },
+  {
+    "Name": "skin_03",
+    "Id": "skin_03",
+    "CrowdWeight": 3,
+    "Roughness": 0.504,
+    "ScatterTint": [
+      0.804,
+      0.38,
+      0.268
+    ],
+    "Tan": 0.144,
+    "SweatGloss": 0.28
+  },
+  {
+    "Name": "skin_04",
+    "Id": "skin_04",
+    "CrowdWeight": 6,
+    "Roughness": 0.496,
+    "ScatterTint": [
+      0.776,
+      0.36,
+      0.252
+    ],
+    "Tan": 0.136,
+    "SweatGloss": 0.28
+  },
+  {
+    "Name": "skin_05",
+    "Id": "skin_05",
+    "CrowdWeight": 10,
+    "Roughness": 0.488,
+    "ScatterTint": [
+      0.748,
+      0.34,
+      0.236
+    ],
+    "Tan": 0.128,
+    "SweatGloss": 0.28
+  },
+  {
+    "Name": "skin_06",
+    "Id": "skin_06",
+    "CrowdWeight": 14,
+    "Roughness": 0.48,
+    "ScatterTint": [
+      0.72,
+      0.32,
+      0.22
+    ],
+    "Tan": 0.12,
+    "SweatGloss": 0.28
+  },
+  {
+    "Name": "skin_07",
+    "Id": "skin_07",
+    "CrowdWeight": 16,
+    "Roughness": 0.472,
+    "ScatterTint": [
+      0.692,
+      0.3,
+      0.204
+    ],
+    "Tan": 0.112,
+    "SweatGloss": 0.28
+  },
+  {
+    "Name": "skin_08",
+    "Id": "skin_08",
+    "CrowdWeight": 15,
+    "Roughness": 0.464,
+    "ScatterTint": [
+      0.664,
+      0.28,
+      0.188
+    ],
+    "Tan": 0.104,
+    "SweatGloss": 0.28
+  },
+  {
+    "Name": "skin_09",
+    "Id": "skin_09",
+    "CrowdWeight": 13,
+    "Roughness": 0.456,
+    "ScatterTint": [
+      0.636,
+      0.26,
+      0.172
+    ],
+    "Tan": 0.096,
+    "SweatGloss": 0.28
+  },
+  {
+    "Name": "skin_10",
+    "Id": "skin_10",
+    "CrowdWeight": 10,
+    "Roughness": 0.448,
+    "ScatterTint": [
+      0.608,
+      0.24,
+      0.156
+    ],
+    "Tan": 0.088,
+    "SweatGloss": 0.28
+  },
+  {
+    "Name": "skin_11",
+    "Id": "skin_11",
+    "CrowdWeight": 7,
+    "Roughness": 0.44,
+    "ScatterTint": [
+      0.58,
+      0.22,
+      0.14
+    ],
+    "Tan": 0.08,
+    "SweatGloss": 0.28
+  },
+  {
+    "Name": "skin_12",
+    "Id": "skin_12",
+    "CrowdWeight": 4,
+    "Roughness": 0.432,
+    "ScatterTint": [
+      0.552,
+      0.2,
+      0.124
+    ],
+    "Tan": 0.072,
+    "SweatGloss": 0.28
+  }
+]

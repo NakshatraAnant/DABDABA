@@ -16,6 +16,7 @@
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StreamableManager.h"
 #include "Engine/World.h"
+#include "Look/DabdabaCharacterLookComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Net/DabdabaPlayerState.h"
 #include "Net/UnrealNetwork.h"
@@ -318,7 +319,7 @@ FDabdabaAppearance UDabdabaAppearanceLibrary::MakeRandomAppearance(const UObject
 
 	FDabdabaAppearance Out;
 	Out.FacePreset = Stream.RandRange(0, FMath::Max(0, Limits.FacePresets - 1));
-	Out.SkinTone = Stream.RandRange(0, FMath::Max(0, Limits.SkinTones - 1));
+	Out.SkinTone = FMath::Clamp(UDabdabaCharacterLookComponent::PickCrowdTone(WorldContext, Stream.FRand()), 0, FMath::Max(0, Limits.SkinTones - 1));
 	Out.BodyType = Stream.RandRange(0, FMath::Max(0, Limits.BodyTypes - 1));
 	Out.HeightCm = Stream.FRandRange(static_cast<float>(Limits.HeightMinCm) + 5.f, static_cast<float>(Limits.HeightMaxCm) - 15.f);
 	const float HeightM = Out.HeightCm / 100.f;

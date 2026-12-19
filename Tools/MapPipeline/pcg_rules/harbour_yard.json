@@ -2,6 +2,7 @@
   "id": "harbour_yard",
   "description": "Dock yard dressing in Harbour Docks: pallets, drums, coiled rope, containers on open ground.",
   "asset": "/Game/PCG/Rules/PCG_HarbourYard",
+  "detail": 1,
   "zones": ["harbour_docks"],
   "points_per_m2": 0.04,
   "point_extents_m": 1.5,

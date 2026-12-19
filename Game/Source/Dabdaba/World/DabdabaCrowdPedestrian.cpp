@@ -8,6 +8,9 @@
 #include "Components/StateTreeComponent.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
+#include "Look/DabdabaCharacterLookComponent.h"
+#include "Look/DabdabaLookSubsystem.h"
+#include "Look/DabdabaSharedAnimation.h"
 #include "Net/UnrealNetwork.h"
 #include "Rules/TrafficRules.h"
 #include "StateTree.h"
@@ -59,6 +62,7 @@ void ADabdabaCrowdPedestrian::BeginPlay()
 
 void ADabdabaCrowdPedestrian::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	FDabdabaSharedAnimation::Leave(*this);
 	if (PromotedFrom.IsValid() && GetNetMode() != NM_DedicatedServer)
 	{
 		if (UDabdabaCrowdSubsystem* Crowd = GetWorld()->GetSubsystem<UDabdabaCrowdSubsystem>())
@@ -80,12 +84,17 @@ void ADabdabaCrowdPedestrian::ApplyAppearance(bool bStartBrain)
 		{
 			if (USkeletalMesh* Skeletal = Visuals->PedestrianMeshes[Rng.NextIndex(Visuals->PedestrianMeshes.Num())].LoadSynchronous())
 			{
+				FDabdabaSharedAnimation::Leave(*this);
 				Mesh->SetSkeletalMesh(Skeletal);
 			}
 		}
-		if (UClass* AnimClass = Visuals->PedestrianAnimClass.LoadSynchronous())
+		// Only this phone's own walkers share poses. A promoted one can be hit and fall, so it moves by itself.
+		if (!bStartBrain || !FDabdabaSharedAnimation::Join(*this, *Mesh))
 		{
-			Mesh->SetAnimInstanceClass(AnimClass);
+			if (UClass* AnimClass = Visuals->PedestrianAnimClass.LoadSynchronous())
+			{
+				Mesh->SetAnimInstanceClass(AnimClass);
+			}
 		}
 		if (UStateTree* Tree = bStartBrain ? Visuals->PedestrianStateTree.LoadSynchronous() : nullptr)
 		{
@@ -93,6 +102,11 @@ void ADabdabaCrowdPedestrian::ApplyAppearance(bool bStartBrain)
 			StateTree->StartLogic();
 			bStateTreeRunning = true;
 		}
+	}
+	if (const UDabdabaLookSubsystem* Look = GetNetMode() != NM_DedicatedServer ? UDabdabaLookSubsystem::Get(this) : nullptr)
+	{
+		Mesh->OverrideMinLOD(FMath::RoundToInt32(Look->Feature(TEXT("npc_min_lod"))));
+		UDabdabaCharacterLookComponent::ApplyTone(*Mesh, UDabdabaCharacterLookComponent::PickCrowdTone(this, static_cast<float>(Rng.NextUnit())));
 	}
 }
 
@@ -132,6 +146,7 @@ void ADabdabaCrowdPedestrian::InitAgent(const FDabdabaTrafficAgentRef& InRef, ui
 void ADabdabaCrowdPedestrian::ReleaseAgent()
 {
 	AgentRef = FDabdabaTrafficAgentRef();
+	FDabdabaSharedAnimation::Leave(*this);
 	if (bStateTreeRunning)
 	{
 		StateTree->StopLogic(TEXT("Released"));
@@ -190,6 +205,7 @@ void ADabdabaCrowdPedestrian::OnRep_KnockedDown()
 		return;
 	}
 	StopMoving();
+	FDabdabaSharedAnimation::Leave(*this);
 	Capsule->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	SetActorTickEnabled(false);
 	if (GetNetMode() != NM_DedicatedServer && Mesh->GetSkeletalMeshAsset() && Mesh->GetPhysicsAsset())

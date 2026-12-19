@@ -1,0 +1,205 @@
+[
+  {
+    "Name": "sky_recapture_seconds",
+    "Id": "sky_recapture_seconds",
+    "Standard": 0,
+    "High": 30,
+    "Ultra": 12,
+    "Note": "0 keeps a baked sky light"
+  },
+  {
+    "Name": "volumetric_fog",
+    "Id": "volumetric_fog",
+    "Standard": 0,
+    "High": 0,
+    "Ultra": 1,
+    "Note": "Light shafts",
+    "Cvar": "r.VolumetricFog"
+  },
+  {
+    "Name": "material_quality",
+    "Id": "material_quality",
+    "Standard": 0,
+    "High": 2,
+    "Ultra": 1,
+    "Note": "Quality switch in the master materials: 0 low, 2 medium, 1 high",
+    "Cvar": "r.MaterialQualityLevel"
+  },
+  {
+    "Name": "wet_reflections",
+    "Id": "wet_reflections",
+    "Standard": 0,
+    "High": 1,
+    "Ultra": 1,
+    "Note": "Screen-space reflections on wet roads",
+    "Cvar": "r.Mobile.ScreenSpaceReflections"
+  },
+  {
+    "Name": "lut",
+    "Id": "lut",
+    "Standard": 1,
+    "High": 1,
+    "Ultra": 1,
+    "Note": "Colour grade of the preset or era"
+  },
+  {
+    "Name": "bloom",
+    "Id": "bloom",
+    "Standard": 0,
+    "High": 1,
+    "Ultra": 1,
+    "Note": "Subtle bloom"
+  },
+  {
+    "Name": "street_lights",
+    "Id": "street_lights",
+    "Standard": 6,
+    "High": 16,
+    "Ultra": 32,
+    "Note": "Street lamps near the player that are real lights; the rest only glow"
+  },
+  {
+    "Name": "rain_scale",
+    "Id": "rain_scale",
+    "Standard": 0.25,
+    "High": 0.6,
+    "Ultra": 1,
+    "Note": "Share of the rain particles"
+  },
+  {
+    "Name": "rain_splash",
+    "Id": "rain_splash",
+    "Standard": 0,
+    "High": 1,
+    "Ultra": 1,
+    "Note": "Splashes on the ground"
+  },
+  {
+    "Name": "puddle_ripples",
+    "Id": "puddle_ripples",
+    "Standard": 0,
+    "High": 1,
+    "Ultra": 1,
+    "Note": "Rings in puddles"
+  },
+  {
+    "Name": "rain_streaks",
+    "Id": "rain_streaks",
+    "Standard": 0,
+    "High": 1,
+    "Ultra": 1,
+    "Note": "Water running down walls and glass"
+  },
+  {
+    "Name": "flood_surface",
+    "Id": "flood_surface",
+    "Standard": 1,
+    "High": 1,
+    "Ultra": 1,
+    "Note": "Standing water in low streets. Always on: it stalls vehicles"
+  },
+  {
+    "Name": "wind_motion",
+    "Id": "wind_motion",
+    "Standard": 0,
+    "High": 1,
+    "Ultra": 2,
+    "Note": "0 still, 1 materials sway, 2 cloth simulation too"
+  },
+  {
+    "Name": "clutter_detail",
+    "Id": "clutter_detail",
+    "Standard": 1,
+    "High": 2,
+    "Ultra": 3,
+    "Note": "Highest detail level of street clutter that is shown"
+  },
+  {
+    "Name": "skin_shading",
+    "Id": "skin_shading",
+    "Standard": 0,
+    "High": 1,
+    "Ultra": 2,
+    "Note": "0 simple, 1 subsurface profile, 2 with pores and fine wrinkles"
+  },
+  {
+    "Name": "wet_people",
+    "Id": "wet_people",
+    "Standard": 0,
+    "High": 1,
+    "Ultra": 1,
+    "Note": "Rain on clothes and skin, and sweat"
+  },
+  {
+    "Name": "wrinkle_normals",
+    "Id": "wrinkle_normals",
+    "Standard": 0,
+    "High": 0,
+    "Ultra": 1,
+    "Note": "Wrinkles on clothes that follow the pose"
+  },
+  {
+    "Name": "player_min_lod",
+    "Id": "player_min_lod",
+    "Standard": 2,
+    "High": 1,
+    "Ultra": 0,
+    "Note": "Lowest MetaHuman level used for players"
+  },
+  {
+    "Name": "npc_min_lod",
+    "Id": "npc_min_lod",
+    "Standard": 3,
+    "High": 2,
+    "Ultra": 1,
+    "Note": "Lowest MetaHuman level used for crowds"
+  },
+  {
+    "Name": "shared_animation",
+    "Id": "shared_animation",
+    "Standard": 1,
+    "High": 1,
+    "Ultra": 1,
+    "Note": "Nearby walkers share animation"
+  },
+  {
+    "Name": "far_crowd",
+    "Id": "far_crowd",
+    "Standard": 40,
+    "High": 120,
+    "Ultra": 240,
+    "Note": "People of the far crowd (Mass Entity)"
+  },
+  {
+    "Name": "impostor_crowd",
+    "Id": "impostor_crowd",
+    "Standard": 60,
+    "High": 200,
+    "Ultra": 400,
+    "Note": "Flat card people beyond the far crowd"
+  },
+  {
+    "Name": "paint_clearcoat",
+    "Id": "paint_clearcoat",
+    "Standard": 0,
+    "High": 1,
+    "Ultra": 2,
+    "Note": "0 none, 1 fake, 2 real clear coat"
+  },
+  {
+    "Name": "vehicle_dents",
+    "Id": "vehicle_dents",
+    "Standard": 0,
+    "High": 1,
+    "Ultra": 1,
+    "Note": "Dents and scratches"
+  },
+  {
+    "Name": "vehicle_accessories",
+    "Id": "vehicle_accessories",
+    "Standard": 0,
+    "High": 1,
+    "Ultra": 1,
+    "Note": "Garlands, charms and fringes on vehicles"
+  }
+]

@@ -56,6 +56,8 @@ jobs:
         with:
           node-version: 22
       - run: node --test Tools/Perf
+      - name: Look check (values and texel density of the exported materials)
+        run: node --test Tools/LookCheck && node Tools/LookCheck/check_materials.mjs
 
   backend:
     name: Nakama backend

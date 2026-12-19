@@ -80,11 +80,35 @@ FDabdabaWeatherState UDabdabaWeatherSubsystem::SampleAt(int64 ServerUnixSeconds)
 	return FromSample(dabdaba::rules::WeatherAt(ServerUnixSeconds, Climate, WorldSeed, Config));
 }
 
+void UDabdabaWeatherSubsystem::SetSceneWeather(float Rain, float Haze, float Wet, int32 Month)
+{
+	const int32 SafeMonth = FMath::Clamp(Month, 1, 12);
+	const dabdaba::rules::FMonthClimate& Usual = Climate[SafeMonth - 1];
+	FDabdabaWeatherState Scene;
+	Scene.RainIntensity = FMath::Clamp(Rain, 0.f, 1.f);
+	Scene.Haze = FMath::Clamp(Haze, 0.f, 1.f);
+	Scene.Wetness = FMath::Clamp(Wet, 0.f, 1.f);
+	Scene.PuddleDepthM = 0.03f * Scene.Wetness;
+	// Low streets fill only in a downpour.
+	Scene.FloodLevelM = Scene.RainIntensity >= 0.65f ? 0.45f * Scene.RainIntensity : 0.f;
+	Scene.TemperatureC = static_cast<float>(0.5 * (Usual.TempMinC + Usual.TempMaxC));
+	Scene.Humidity = Scene.RainIntensity > 0.f ? 0.95f : static_cast<float>(Usual.Humidity);
+	Scene.Season = static_cast<EDabdabaSeason>(dabdaba::rules::SeasonForMonth(SafeMonth));
+	SceneState = Scene;
+	Refresh();
+}
+
+void UDabdabaWeatherSubsystem::ClearSceneWeather()
+{
+	SceneState.Reset();
+	Refresh();
+}
+
 void UDabdabaWeatherSubsystem::Refresh()
 {
 	const UDabdabaTimeSubsystem* Time = GetWorld() ? GetWorld()->GetSubsystem<UDabdabaTimeSubsystem>() : nullptr;
 	const int64 Now = Time ? Time->GetServerUnixSeconds() : FDateTime::UtcNow().ToUnixTimestamp();
-	State = SampleAt(Now);
+	State = SceneState.IsSet() ? SceneState.GetValue() : SampleAt(Now);
 	if (DebugRain >= 0.f)
 	{
 		State.RainIntensity = FMath::Clamp(DebugRain, 0.f, 1.f);

@@ -1,0 +1,63 @@
+[
+  {
+    "Name": "auto",
+    "Id": "auto",
+    "Vehicles": [
+      "auto_cng"
+    ],
+    "Stickers": [
+      "sticker_lemon_art",
+      "sticker_horn_please",
+      "sticker_lotus_frame",
+      "sticker_city_skyline"
+    ],
+    "Accessories": [
+      "garland=DashFront",
+      "lemon_chilli=BumperFront",
+      "fringe=RoofFront"
+    ]
+  },
+  {
+    "Name": "two_wheeler",
+    "Id": "two_wheeler",
+    "Vehicles": [
+      "bike_commuter_100",
+      "scooter_110",
+      "cruiser_350",
+      "sports_200"
+    ],
+    "Stickers": [
+      "sticker_stars",
+      "sticker_flame"
+    ],
+    "Accessories": [
+      "lemon_chilli=BumperFront"
+    ]
+  },
+  {
+    "Name": "private",
+    "Id": "private",
+    "Vehicles": [
+      "car_hatch",
+      "car_sedan",
+      "car_suv"
+    ],
+    "Stickers": [
+      "sticker_stars"
+    ],
+    "Accessories": [
+      "garland=DashFront",
+      "lemon_chilli=BumperFront"
+    ]
+  },
+  {
+    "Name": "service",
+    "Id": "service",
+    "Vehicles": [
+      "police_jeep",
+      "ambulance"
+    ],
+    "Stickers": [],
+    "Accessories": []
+  }
+]

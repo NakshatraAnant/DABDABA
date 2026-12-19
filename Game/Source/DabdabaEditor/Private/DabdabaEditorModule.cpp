@@ -142,6 +142,10 @@ void FDabdabaEditorModule::RegisterMenus()
 		LOCTEXT("PlaceHistoryTip", "Places plaques, memorials and mission triggers from the history importer."), TEXT("dabdaba_history_place.py"));
 	AddScriptEntry(TEXT("DabdabaBakeData"), LOCTEXT("BakeData", "Bake Content DataTables"),
 		LOCTEXT("BakeDataTip", "Bakes Content/Data/Generated/*.json into /Game/Data/DT_<Table> assets."), TEXT("dabdaba_import_data.py"));
+	AddScriptEntry(TEXT("DabdabaBuildLook"), LOCTEXT("BuildLook", "Build Look Assets"),
+		LOCTEXT("BuildLookTip", "Builds the master materials, their surfaces, the parameter collections and the open map's lights from data/tables/look.json."), TEXT("dabdaba_look_setup.py"));
+	AddScriptEntry(TEXT("DabdabaExportLook"), LOCTEXT("ExportLook", "Export Look Data"),
+		LOCTEXT("ExportLookTip", "Writes the colour, roughness, metal and texel density of every surface for the look check in CI."), TEXT("dabdaba_look_export.py"));
 }
 
 #undef LOCTEXT_NAMESPACE

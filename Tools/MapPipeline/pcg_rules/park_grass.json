@@ -2,6 +2,7 @@
   "id": "park_grass",
   "description": "Grass tufts and shrubs on park land use, any zone.",
   "asset": "/Game/PCG/Rules/PCG_ParkGrass",
+  "detail": 2,
   "zones": ["*"],
   "landuse": ["park"],
   "points_per_m2": 0.6,

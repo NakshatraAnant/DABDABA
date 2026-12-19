@@ -1,0 +1,170 @@
+[
+  {
+    "Name": "dawn",
+    "Id": "dawn",
+    "DisplayName": "Dawn",
+    "SunScale": 0.8,
+    "SkyScale": 0.9,
+    "SunTint": [
+      1,
+      0.82,
+      0.74
+    ],
+    "FogDensity": 0.035,
+    "FogFalloff": 0.45,
+    "FogColour": [
+      0.78,
+      0.7,
+      0.74
+    ],
+    "ExposureBias": 0.9,
+    "Saturation": 0.92,
+    "Contrast": 0.96,
+    "Bloom": 0.25,
+    "Lut": "/Game/World/Look/LUT/LUT_dawn.LUT_dawn"
+  },
+  {
+    "Name": "noon",
+    "Id": "noon",
+    "DisplayName": "Harsh noon",
+    "SunScale": 1.15,
+    "SkyScale": 1,
+    "SunTint": [
+      1,
+      0.98,
+      0.94
+    ],
+    "FogDensity": 0.008,
+    "FogFalloff": 0.2,
+    "FogColour": [
+      0.74,
+      0.82,
+      0.92
+    ],
+    "ExposureBias": 0,
+    "Saturation": 0.9,
+    "Contrast": 1.08,
+    "Bloom": 0.15,
+    "Lut": "/Game/World/Look/LUT/LUT_noon.LUT_noon"
+  },
+  {
+    "Name": "golden",
+    "Id": "golden",
+    "DisplayName": "Golden hour",
+    "SunScale": 1,
+    "SkyScale": 0.85,
+    "SunTint": [
+      1,
+      0.78,
+      0.52
+    ],
+    "FogDensity": 0.03,
+    "FogFalloff": 0.25,
+    "FogColour": [
+      0.96,
+      0.7,
+      0.46
+    ],
+    "ExposureBias": 0.6,
+    "Saturation": 1.04,
+    "Contrast": 1,
+    "Bloom": 0.35,
+    "Lut": "/Game/World/Look/LUT/LUT_golden.LUT_golden"
+  },
+  {
+    "Name": "blue_hour",
+    "Id": "blue_hour",
+    "DisplayName": "Blue hour",
+    "SunScale": 0.5,
+    "SkyScale": 0.7,
+    "SunTint": [
+      0.8,
+      0.82,
+      1
+    ],
+    "FogDensity": 0.018,
+    "FogFalloff": 0.25,
+    "FogColour": [
+      0.3,
+      0.38,
+      0.62
+    ],
+    "ExposureBias": 2,
+    "Saturation": 1,
+    "Contrast": 1,
+    "Bloom": 0.4,
+    "Lut": "/Game/World/Look/LUT/LUT_blue_hour.LUT_blue_hour"
+  },
+  {
+    "Name": "night",
+    "Id": "night",
+    "DisplayName": "Night",
+    "SunScale": 0,
+    "SkyScale": 0.25,
+    "SunTint": [
+      0.7,
+      0.78,
+      1
+    ],
+    "FogDensity": 0.014,
+    "FogFalloff": 0.25,
+    "FogColour": [
+      0.16,
+      0.17,
+      0.24
+    ],
+    "ExposureBias": 3.2,
+    "Saturation": 0.96,
+    "Contrast": 1.05,
+    "Bloom": 0.45,
+    "Lut": "/Game/World/Look/LUT/LUT_night.LUT_night"
+  },
+  {
+    "Name": "monsoon",
+    "Id": "monsoon",
+    "DisplayName": "Monsoon",
+    "SunScale": 0.18,
+    "SkyScale": 1.1,
+    "SunTint": [
+      0.86,
+      0.94,
+      0.9
+    ],
+    "FogDensity": 0.045,
+    "FogFalloff": 0.15,
+    "FogColour": [
+      0.56,
+      0.63,
+      0.6
+    ],
+    "ExposureBias": 0.9,
+    "Saturation": 0.86,
+    "Contrast": 0.94,
+    "Bloom": 0.2,
+    "Lut": "/Game/World/Look/LUT/LUT_monsoon.LUT_monsoon"
+  },
+  {
+    "Name": "haze",
+    "Id": "haze",
+    "DisplayName": "Pre-monsoon haze",
+    "SunScale": 0.8,
+    "SkyScale": 1,
+    "SunTint": [
+      1,
+      0.9,
+      0.74
+    ],
+    "FogDensity": 0.06,
+    "FogFalloff": 0.12,
+    "FogColour": [
+      0.86,
+      0.76,
+      0.58
+    ],
+    "ExposureBias": 0.15,
+    "Saturation": 0.82,
+    "Contrast": 0.9,
+    "Bloom": 0.25,
+    "Lut": "/Game/World/Look/LUT/LUT_haze.LUT_haze"
+  }
+]

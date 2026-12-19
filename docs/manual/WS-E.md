@@ -50,8 +50,8 @@ Assign the input mapping context and the eight input actions (throttle, brake, s
 
 ## 5. Time and weather
 
-1. Place one time-of-day actor in the level. Assign the sun, moon, sky light and height fog, all set to **Movable**. Set **North Yaw Degrees** if north is not -Y.
-2. Create the material parameter collection `/Game/World/Weather/MPC_Weather` with scalars `Rain`, `Wetness`, `Puddles`, `FloodLevelM`, `Haze` and `TemperatureC`. Use them in the road, roof and rain materials.
+1. **Tools > Dabdaba > Build Look Assets** places the time-of-day actor, the sun, moon, sky light and fog, and makes `MPC_Weather`: see [M13](M13_look.md), step 1. Set **North Yaw Degrees** on the actor if north is not -Y.
+2. Colours, fog and sun strength come from `data/tables/look.json`, not from the actor.
 3. Check with `Dabdaba.Weather.Show`, `Dabdaba.Weather.Rain` and `Dabdaba.TimeOfDay.Sun`.
 
 ## 6. Place in the map

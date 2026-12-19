@@ -68,6 +68,14 @@
 			"Enabled": true
 		},
 		{
+			"Name": "Niagara",
+			"Enabled": true
+		},
+		{
+			"Name": "AnimationSharing",
+			"Enabled": true
+		},
+		{
 			"Name": "WebSockets",
 			"Enabled": true
 		},

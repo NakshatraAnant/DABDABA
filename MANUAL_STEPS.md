@@ -67,6 +67,7 @@ Do these in order. Designs must be fictional: no real brands, car designs, polic
 4. **Fonts, interface art, sounds, upscaler:** [WS-G](docs/manual/WS-G.md).
 5. **1942 characters, props and dialogue:** [WS-H](docs/manual/WS-H.md), steps 4 and 5.
 6. **Story campaign:** [M12](docs/manual/M12_story.md), steps 2 to 6. Points, guards, fonts, pages, family mark, levels and sound.
+7. **The look:** [M13](docs/manual/M13_look.md), steps 1 to 9. Master materials, light, rain, clutter, people and vehicles.
 
 ## Part 6. Play it locally
 

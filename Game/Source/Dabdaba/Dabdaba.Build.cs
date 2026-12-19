@@ -23,7 +23,7 @@ public class Dabdaba : ModuleRules
 			"UMG", "Slate", "SlateCore", "CommonUI", "CommonInput",
 			"HTTP", "Json", "JsonUtilities", "WebSockets",
 			"OnlineSubsystem", "OnlineSubsystemUtils", "VoiceChat",
-			"Water",
+			"Water", "Niagara", "AnimationSharing", "MassEntity",
 			"DabdabaRules"
 		});
 

@@ -1,0 +1,18 @@
+{
+  "id": "harbour_nets",
+  "description": "Second layer of Harbour Docks: fishing nets, ice boxes, floats and fish crates.",
+  "asset": "/Game/PCG/Rules/PCG_HarbourNets",
+  "detail": 2,
+  "zones": ["harbour_docks"],
+  "points_per_m2": 0.06,
+  "point_extents_m": 0.4,
+  "exclude_actor_tags": ["DabdabaRoad", "DabdabaBuilding", "DabdabaWater", "DabdabaSafeZoneWorship"],
+  "exclude_radius_m": 0.6,
+  "seed_offset": 103,
+  "spawn": [
+    { "mesh": "/Game/World/Props/Docks/SM_Net_Pile", "weight": 3, "scale": [0.9, 1.1], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Docks/SM_IceBox", "weight": 2, "scale": [0.9, 1.1], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Docks/SM_Float_Orange", "weight": 2, "scale": [0.9, 1.1], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Docks/SM_Crate_Fish", "weight": 3, "scale": [0.9, 1.1], "random_yaw": true }
+  ]
+}

@@ -18,6 +18,7 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "InputActionValue.h"
+#include "Look/DabdabaLookSubsystem.h"
 #include "Net/DabdabaPlayerController.h"
 #include "Net/DabdabaPlayerState.h"
 #include "Net/DabdabaRelevancySubsystem.h"
@@ -74,6 +75,7 @@ void ADabdabaCharacter::BeginPlay()
 {
 	UGameFrameworkComponentManager::SendGameFrameworkComponentExtensionEvent(this, UGameFrameworkComponentManager::NAME_GameActorReady);
 	Super::BeginPlay();
+	UDabdabaLookSubsystem::SetUpCamera(FollowCamera, false);
 }
 
 void ADabdabaCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)

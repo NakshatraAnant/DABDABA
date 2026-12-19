@@ -28,6 +28,8 @@
 #include "Law/DabdabaEvidenceSubsystem.h"
 #include "Law/DabdabaFactionComponent.h"
 #include "Law/DabdabaGameplayHelpers.h"
+#include "Look/DabdabaLookSubsystem.h"
+#include "Look/DabdabaVehicleLook.h"
 #include "Net/DabdabaPlayerController.h"
 #include "Law/DabdabaLawSubsystem.h"
 #include "Net/DabdabaPlayerState.h"
@@ -98,6 +100,7 @@ ADabdabaVehiclePawn::ADabdabaVehiclePawn(const FObjectInitializer& ObjectInitial
 	CameraBoom->bInheritPitch = false;
 	ChaseCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("ChaseCamera"));
 	ChaseCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
+	CreateDefaultSubobject<UDabdabaVehicleLookComponent>(TEXT("Look"));
 }
 
 ADabdabaVehiclePawn* ADabdabaVehiclePawn::SpawnVehicle(UWorld* World, FName RowId, const FString& OwnedId, const FTransform& Transform, const FString& OwnerId)
@@ -252,6 +255,7 @@ void ADabdabaVehiclePawn::PostInitializeComponents()
 void ADabdabaVehiclePawn::BeginPlay()
 {
 	Super::BeginPlay();
+	UDabdabaLookSubsystem::SetUpCamera(ChaseCamera, true);
 	if (HasAuthority())
 	{
 		GetMesh()->OnComponentHit.AddDynamic(this, &ADabdabaVehiclePawn::HandleMeshHit);

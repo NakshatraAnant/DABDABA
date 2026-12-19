@@ -63,7 +63,7 @@ The skin materials draw the mark. Add these to the face and the body master mate
 
 ## 5. Levels of the two chapters
 
-1. **Kalinga:** build the level named in `level` for `flagship_01_kalinga`, and the present-day Dhauli level named in `ending_level`.
+1. **Kalinga:** build the level named in `level` for `flagship_01_kalinga`, and dress the same terrain as Dhauli today. Step 3 separates the two.
 2. **Quit India:** [WS-H](WS-H.md), steps 2 to 4. Kamla is 12, so check every hiding place at a child's height.
 3. Tag actors that exist only in the past `Dabdaba.History.Period` and those only in the present `Dabdaba.History.Today`.
 4. The Kalinga aftermath shows grief, not injury. No body may be touched, searched or harmed, and no weapon is in the player's hands.

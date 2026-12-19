@@ -47,6 +47,8 @@ protected:
 	/** Streamed levels are not replicated, so the server and each client switch between the past and today themselves. */
 	void ShowRightTime();
 	void ShowSite(bool bToday);
+	/** Light, air and weather of the chapter or of its site today. Runs on the server too, because rain changes grip. */
+	void ShowLook(bool bToday);
 	const class UDabdabaHistoryMissionDefinition* GetMission() const;
 	bool IsAnyActive(const TArray<FName>& Ids) const;
 
@@ -59,4 +61,6 @@ protected:
 	UPROPERTY(Transient) TObjectPtr<class ULevelStreamingDynamic> TodayLevel;
 
 	bool bShowingToday = false;
+	/** The chapter's own look was applied. */
+	bool bLookShown = false;
 };

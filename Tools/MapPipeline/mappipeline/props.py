@@ -6,7 +6,7 @@ Placement is deterministic per tile: every tile has its own SplitMix64 stream se
 
 import math
 
-from . import geo
+from . import clutter, geo
 from .roads import edge_layout
 from .rng import SplitMix64, tile_seed
 from .terrain import Heightfield
@@ -204,7 +204,7 @@ def place(ctx, scaled, roads, buildings, heightfield):
                 "brand_id": brand["id"], "brand_name": brand["name"], "brand_texture": brand["texture"], "building": b["id"], "junction": j["id"]}
         p.items.setdefault(tid, []).append(item)
 
-    return p.items, p.wires
+    return clutter.place(ctx, buildings, p.items, p.wires)
 
 
 def run(ctx):

@@ -279,3 +279,12 @@ These names and signatures are fixed so workstreams can call each other before t
 | History session server | Reads `DABDABA_HISTORY_MISSION_ID` and `DABDABA_HISTORY_SESSION_ID`; the join URL option is `ticket`. `history_progress` returns lists of objects. Every damage path asks `UDabdabaLawSubsystem::CanPlayerHarm`, which asks `UDabdabaHistorySubsystem::IsDamageAllowed`; `ApplyBodyDamage` ignores actors that cannot be damaged. |
 | RPC `srv_history_session_ticket` (server) | `{ticket}` → `{user_id, mission_id, session_id, return}`; the session server checks each joining player. |
 | `UDabdabaHistorySubsystem` (`History/DabdabaHistorySubsystem.h`, world) | `bool CanStartMission(FName MissionId, FText& OutReason) const`, `void StartMission(FName MissionId)`, event `OnMissionCompleted`. |
+
+### Look (M13)
+
+- `UDabdabaLookSubsystem::Get(Ctx)`: `Feature(Id)` reads a tier switch from `look.json`; `GetGrade()`, `GetWind()`, `GetSun(...)`. `SetScene` / `ClearScene` fix place, date and weather; call them on the server **and** on every client. Chapters use `SetHistoryScene(MissionId, bToday)`.
+- `UDabdabaWeatherSubsystem::SetSceneWeather` belongs to the look subsystem. Nothing else calls it.
+- Material parameters: `MPC_Weather` (rain, wetness, puddles, flood) and `MPC_Look` (wind, switches). The lists in `dabdaba_look_setup.py` must match the C++; a test compares them.
+- Custom primitive data on vehicles: 0 dirt, 1 mud, 2 dents, 3 fade, 4 sticker.
+- Actor tags: `Clutter.<1-3>` detail level, `Surface.<slot>` takes the chapter's surface, `Prop.lamp` gets real light at night.
+- A switch with a `cvar` is set by the device profile. Change both; a data test compares them.

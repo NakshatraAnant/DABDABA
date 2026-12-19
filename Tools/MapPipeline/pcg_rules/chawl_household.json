@@ -1,0 +1,18 @@
+{
+  "id": "chawl_household",
+  "description": "Second layer of Chawl Blocks: buckets, brooms, cooking gas cylinders and a cricket wicket of bricks.",
+  "asset": "/Game/PCG/Rules/PCG_ChawlHousehold",
+  "detail": 2,
+  "zones": ["chawl_blocks"],
+  "points_per_m2": 0.07,
+  "point_extents_m": 0.4,
+  "exclude_actor_tags": ["DabdabaRoad", "DabdabaBuilding", "DabdabaWater", "DabdabaSafeZoneWorship"],
+  "exclude_radius_m": 0.6,
+  "seed_offset": 101,
+  "spawn": [
+    { "mesh": "/Game/World/Props/Chawl/SM_Bucket_Plastic", "weight": 4, "scale": [0.9, 1.1], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Chawl/SM_Broom", "weight": 2, "scale": [0.9, 1.1], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Chawl/SM_GasCylinder_Plain", "weight": 1, "scale": [0.9, 1.1], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Chawl/SM_Wicket_Bricks", "weight": 1, "scale": [0.9, 1.1], "random_yaw": true }
+  ]
+}

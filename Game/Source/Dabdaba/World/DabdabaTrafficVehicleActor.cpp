@@ -7,7 +7,9 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
+#include "Look/DabdabaVehicleLook.h"
 #include "World/DabdabaTrafficSubsystem.h"
+#include "World/DabdabaWorldTypes.h"
 
 ADabdabaTrafficVehicleActor::ADabdabaTrafficVehicleActor()
 {
@@ -74,6 +76,12 @@ void ADabdabaTrafficVehicleActor::AssignAgent(const FDabdabaTrafficAgentRef& InR
 			Body->SetStaticMesh(Cube);
 			Body->SetRelativeScale3D(PlaceholderSize(VehicleRow, bTwoWheeler) / 100.0);
 		}
+	}
+	if (GetNetMode() != NM_DedicatedServer)
+	{
+		// The same agent looks the same on every phone, and most city vehicles carry a few knocks.
+		const uint64 Seed = FDabdabaTrafficPopulation::AgentSeed(FDabdabaWorldStatics::GetSettings(this), AgentRef);
+		UDabdabaVehicleLookComponent::ApplyWear(*Body, this, VehicleRow, UDabdabaVehicleLookComponent::WearFor(this, VehicleRow, Seed, 0.02f * static_cast<float>(Seed % 11ull)));
 	}
 	SetActorHiddenInGame(false);
 	SetActorEnableCollision(true);

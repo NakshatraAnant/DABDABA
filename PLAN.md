@@ -144,10 +144,10 @@ Work is split into workstreams that write to disjoint folders so they can run in
 
 ## M13 Make it look real
 
-- [ ] M13.1 Look data and rules: solar position, presets, wetness, eras, zone clutter. Files: `data/tables/look.json`, `DabdabaRules/*/{Solar,Wetness}Rules`.
-- [ ] M13.2 Runtime: sun and sky, weather effects, era looks, per-tier switches. Files: `Game/Source/Dabdaba/Look`.
-- [ ] M13.3 Editor tools: master materials, PCG clutter, PBR validator. Files: `Game/Content/Python/dabdaba_look_*.py`, `Tools/LookCheck`.
-- [ ] M13.4 Characters, crowds and vehicle paint settings.
+- [x] M13.1 Look data and rules: solar position, presets, wetness, eras, zone clutter. Files: `data/tables/look.json`, `DabdabaRules/*/LookRules`.
+- [x] M13.2 Runtime: sun and sky, weather effects, era looks, per-tier switches. Files: `Game/Source/Dabdaba/Look`.
+- [x] M13.3 Editor tools: master materials, PCG clutter, PBR validator. Files: `Game/Content/Python/dabdaba_look_*.py`, `Tools/LookCheck`.
+- [x] M13.4 Characters, crowds and vehicle paint settings.
 
 ## M14 Photo-match
 

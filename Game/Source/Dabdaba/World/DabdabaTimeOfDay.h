@@ -16,8 +16,8 @@ class ASkyLight;
 /**
  * Drives the sun from the game clock: a physical sun at Mumbai's real latitude and longitude, so sunrise, sunset and
  * shadow angles change through the year (docs/04_Art_and_UI.md). Runs on clients only; the dedicated server has no
- * lights. Also dims a moon light at night, thickens fog with the weather's haze and re-captures the sky light now
- * and then (High and Ultra; Standard uses a baked sky light).
+ * lights. Colour, strength and fog come from UDabdabaLookSubsystem (data/tables/look.json). Also shows a moon light at
+ * night and captures the sky light again now and then (High and Ultra; Standard uses a baked sky light).
  */
 UCLASS(ClassGroup = (Dabdaba), meta = (BlueprintSpawnableComponent))
 class DABDABA_API UDabdabaTimeOfDayComponent : public UActorComponent
@@ -59,14 +59,6 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dabdaba|TimeOfDay")
 	float MoonLux = 0.12f;
 
-	/** Fog density at haze 0 and haze 1. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dabdaba|TimeOfDay")
-	FVector2D FogDensityRange = FVector2D(0.005, 0.06);
-
-	/** Seconds between sky light re-captures (0 = never; Standard tier keeps a baked sky). */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dabdaba|TimeOfDay")
-	float SkyRecaptureSeconds = 30.f;
-
 	UFUNCTION(BlueprintPure, Category = "Dabdaba|TimeOfDay")
 	float GetSunElevationDeg() const { return static_cast<float>(LastSun.ElevationDeg); }
 
@@ -90,6 +82,8 @@ private:
 	dabdaba::rules::FSolarPosition LastSun;
 	float SecondsSinceApply = 0.f;
 	float SecondsSinceCapture = 0.f;
+	/** Sun height at the last sky capture: a chapter can move the sun at once. */
+	double CapturedElevationDeg = -1000.0;
 };
 
 /** Level actor that carries the time-of-day component (drop one in the city map and assign the lights). */

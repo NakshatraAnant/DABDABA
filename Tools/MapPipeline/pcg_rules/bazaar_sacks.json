@@ -1,0 +1,18 @@
+{
+  "id": "bazaar_sacks",
+  "description": "Second layer of Bazaar Lanes: sack piles, handcarts, gunny bales and plastic stools between the stalls.",
+  "asset": "/Game/PCG/Rules/PCG_BazaarSacks",
+  "detail": 2,
+  "zones": ["bazaar_lanes"],
+  "points_per_m2": 0.1,
+  "point_extents_m": 0.4,
+  "exclude_actor_tags": ["DabdabaRoad", "DabdabaBuilding", "DabdabaWater", "DabdabaSafeZoneWorship"],
+  "exclude_radius_m": 0.6,
+  "seed_offset": 97,
+  "spawn": [
+    { "mesh": "/Game/World/Props/Market/SM_Sacks_Pile", "weight": 4, "scale": [0.9, 1.1], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Market/SM_Handcart", "weight": 1, "scale": [0.9, 1.1], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Market/SM_Bale_Gunny", "weight": 2, "scale": [0.9, 1.1], "random_yaw": true },
+    { "mesh": "/Game/World/Props/Market/SM_Stool_Plastic", "weight": 3, "scale": [0.9, 1.1], "random_yaw": true }
+  ]
+}

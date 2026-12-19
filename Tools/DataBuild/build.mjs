@@ -35,8 +35,8 @@ export function loadSources(tableDir = TABLE_DIR) {
   return sources;
 }
 
-/** Scripts and page texts: the backend only needs their ids, which campaign.json holds. */
-const CLIENT_ONLY = new Set(['campaign.json', 'campaign_dialogue.json', 'campaign_reviews.json', 'bahi_pages.json']);
+/** What only a phone needs. Scripts and page texts: the backend needs just their ids, which campaign.json holds. */
+const CLIENT_ONLY = new Set(['campaign.json', 'campaign_dialogue.json', 'campaign_reviews.json', 'bahi_pages.json', 'look.json']);
 
 const pick = (obj, dotted) => (dotted ? dotted.split('.').reduce((o, k) => (o ? o[k] : undefined), obj) : obj);
 

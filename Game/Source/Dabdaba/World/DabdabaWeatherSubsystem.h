@@ -101,6 +101,13 @@ public:
 	/** Debug: forces rain intensity (negative clears the override). Local only. */
 	void SetDebugRainOverride(float Intensity) { DebugRain = Intensity; Refresh(); }
 
+	/**
+	 * Fixed weather for a history chapter or a photo-match shot: replaces the city's weather completely. The server and
+	 * every client call it, so tyre grip and rain agree (UDabdabaLookSubsystem::SetScene).
+	 */
+	void SetSceneWeather(float Rain, float Haze, float Wet, int32 Month);
+	void ClearSceneWeather();
+
 	UPROPERTY(BlueprintAssignable, Category = "Dabdaba|Weather")
 	FDabdabaWeatherChanged OnWeatherChanged;
 
@@ -110,6 +117,7 @@ private:
 	void PushToMaterials();
 
 	FDabdabaWeatherState State;
+	TOptional<FDabdabaWeatherState> SceneState;
 	dabdaba::rules::FClimateTable Climate{};
 	dabdaba::rules::FWeatherConfig Config;
 	uint64 WorldSeed = 0;

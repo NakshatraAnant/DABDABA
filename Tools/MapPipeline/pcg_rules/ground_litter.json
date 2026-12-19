@@ -2,6 +2,7 @@
   "id": "ground_litter",
   "description": "Small debris on bare ground everywhere outside roads and buildings: leaves, paper, stones.",
   "asset": "/Game/PCG/Rules/PCG_GroundLitter",
+  "detail": 3,
   "zones": ["*"],
   "points_per_m2": 0.05,
   "point_extents_m": 0.3,

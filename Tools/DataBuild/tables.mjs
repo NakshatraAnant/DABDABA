@@ -56,5 +56,12 @@ export const TABLES = [
   { id: 'BahiPages', file: 'bahi_pages.json', path: 'pages', key: 'id', drop: ['en', 'hi', 'hi_f'] },
   { id: 'BahiScripts', file: 'bahi_pages.json', path: 'scripts', key: 'id' },
   { id: 'BahiMaterials', file: 'bahi_pages.json', path: 'materials', key: 'id' },
+  { id: 'LookPresets', file: 'look.json', path: 'presets', key: 'id' },
+  { id: 'LookEras', file: 'look.json', path: 'eras', key: 'id' },
+  { id: 'LookFeatures', file: 'look.json', path: 'features', key: 'id' },
+  { id: 'LookSkin', file: 'look.json', path: 'skin', key: 'id' },
+  { id: 'LookVehicleDress', file: 'look.json', path: 'vehicle_dress', key: 'id' },
+  { id: 'LookBookmarks', file: 'look.json', path: 'bookmarks', key: 'id' },
+  { id: 'LookCamera', file: 'look.json', path: 'camera', single: true },
   { id: 'Zones', file: 'zones.json', path: 'zones', key: 'id' },
 ];

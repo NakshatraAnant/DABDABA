@@ -113,24 +113,27 @@ class Importer:
     def props(self, tile, layer):
         by_mesh = {}
         for item in tile["props"]:
-            by_mesh.setdefault((item["type"], item["mesh"], item.get("brand_id", "")), []).append(
+            by_mesh.setdefault((item["type"], item["mesh"], item.get("brand_id") or item.get("sign_id", ""), item.get("detail", 0)), []).append(
                 unreal.Transform(location=bc.vec(item["location_cm"]), rotation=bc.yaw(item["yaw_deg"]), scale=unreal.Vector(1, 1, 1)))
-        for (kind, mesh, brand), transforms in sorted(by_mesh.items(), key=lambda kv: kv[0]):
+        for (kind, mesh, brand, detail), transforms in sorted(by_mesh.items(), key=lambda kv: kv[0]):
             if self.has_art(mesh):
-                # Hoardings are grouped per brand so the brand's material can be set once on the actor.
-                tags = ["DabdabaProp", "Prop." + kind] + (["Brand." + brand] if brand else [])
+                # Hoardings and signboards are grouped by what they say, so the material can be set once on the actor.
+                # UDabdabaLookSubsystem hides Clutter.2 and Clutter.3 on weaker phones.
+                tags = ["DabdabaProp", "Prop." + kind] + (["Brand." + brand] if brand else []) + (["Clutter.%d" % detail] if detail else [])
                 self.instances("_".join(p for p in (tile["tile"], kind, brand) if p), mesh, transforms, "Generated/Props", tags, layer)
-        wires = []
+        wires = {}
         for wire in tile["wires"]:
             for middle, yaw, pitch, length in bc.wire_segments(wire["from_cm"], wire["to_cm"], wire["sag_cm"]):
                 # The engine cylinder is 100 cm along Z; pitch it onto the wire direction. Wires are 3 cm thick to survive 720p.
                 rotation = unreal.Rotator(roll=0.0, pitch=pitch - 90.0, yaw=yaw)
-                wires.append(unreal.Transform(location=bc.vec(middle), rotation=rotation, scale=unreal.Vector(0.03, 0.03, length / 100.0)))
-        self.instances(tile["tile"] + "_wires", CYLINDER, wires, "Generated/Props", ("DabdabaProp", "Prop.wire"), layer)
+                wires.setdefault(wire.get("detail", 0), []).append(unreal.Transform(location=bc.vec(middle), rotation=rotation, scale=unreal.Vector(0.03, 0.03, length / 100.0)))
+        for detail, pieces in sorted(wires.items()):
+            tags = ["DabdabaProp", "Prop.wire"] + (["Clutter.%d" % detail] if detail else [])
+            self.instances("%s_wires%s" % (tile["tile"], detail or ""), CYLINDER, pieces, "Generated/Props", tags, layer)
 
     def pcg(self, tile, graphs, layer):
         for v in tile["pcg_volumes"]:
-            actor = bc.spawn(unreal.PCGVolume, v["center_cm"], 0.0, STEP, "PCG_%s_%s" % (v["rule"], tile["tile"]), "Generated/PCG", ("DabdabaPCG",), layer)
+            actor = bc.spawn(unreal.PCGVolume, v["center_cm"], 0.0, STEP, "PCG_%s_%s" % (v["rule"], tile["tile"]), "Generated/PCG", ("DabdabaPCG", "Clutter.%d" % v["detail"]), layer)
             # A new volume's brush is a 200 cm cube.
             actor.set_actor_scale3d(unreal.Vector(*(e / 100.0 for e in v["extent_cm"])))
             component = actor.get_component_by_class(unreal.PCGComponent)

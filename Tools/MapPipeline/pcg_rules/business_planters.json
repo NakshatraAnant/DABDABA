@@ -2,6 +2,7 @@
   "id": "business_planters",
   "description": "Tidy Business Strip dressing: planters, ATM kiosks, signboards for fictional banks.",
   "asset": "/Game/PCG/Rules/PCG_BusinessPlanters",
+  "detail": 2,
   "zones": ["business_strip"],
   "points_per_m2": 0.02,
   "point_extents_m": 0.6,

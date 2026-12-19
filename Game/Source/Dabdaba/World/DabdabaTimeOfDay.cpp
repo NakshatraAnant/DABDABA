@@ -12,6 +12,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
+#include "Look/DabdabaLookSubsystem.h"
 #include "World/DabdabaWeatherSubsystem.h"
 #include "World/DabdabaWorldTypes.h"
 
@@ -61,9 +62,13 @@ void UDabdabaTimeOfDayComponent::TickComponent(float DeltaTime, ELevelTick TickT
 		ApplyForServerTime(Time->GetServerUnixSeconds());
 	}
 	SecondsSinceCapture += DeltaTime;
-	if (SkyLight && SkyRecaptureSeconds > 0.f && SecondsSinceCapture >= SkyRecaptureSeconds)
+	const UDabdabaLookSubsystem* Look = UDabdabaLookSubsystem::Get(this);
+	const float RecaptureSeconds = Look && !UDabdabaLookSubsystem::UsesBakedLight() ? Look->Feature(TEXT("sky_recapture_seconds")) : 0.f;
+	const bool bJumped = FMath::Abs(LastSun.ElevationDeg - CapturedElevationDeg) > 10.0;
+	if (SkyLight && RecaptureSeconds > 0.f && (bJumped || SecondsSinceCapture >= RecaptureSeconds))
 	{
 		SecondsSinceCapture = 0.f;
+		CapturedElevationDeg = LastSun.ElevationDeg;
 		if (USkyLightComponent* SkyComponent = SkyLight->GetLightComponent())
 		{
 			if (SkyComponent->Mobility == EComponentMobility::Movable)
@@ -94,10 +99,12 @@ float UDabdabaTimeOfDayComponent::DaylightFactor(double ElevationDeg)
 
 void UDabdabaTimeOfDayComponent::ApplyForServerTime(int64 ServerUnixSeconds)
 {
-	LastSun = dabdaba::rules::SolarPositionForGameTime(ServerUnixSeconds, LatitudeDeg, LongitudeDeg);
+	const UDabdabaLookSubsystem* Look = UDabdabaLookSubsystem::Get(this);
+	LastSun = Look ? Look->GetSun(ServerUnixSeconds, LatitudeDeg, LongitudeDeg) : dabdaba::rules::SolarPositionForGameTime(ServerUnixSeconds, LatitudeDeg, LongitudeDeg);
+	const FDabdabaLookGrade Grade = Look ? Look->GetGrade() : FDabdabaLookGrade();
+	const bool bBaked = UDabdabaLookSubsystem::UsesBakedLight();
 	const UDabdabaWeatherSubsystem* Weather = GetWorld() ? GetWorld()->GetSubsystem<UDabdabaWeatherSubsystem>() : nullptr;
 	const float Rain = Weather ? Weather->GetRainIntensity() : 0.f;
-	const float Haze = Weather ? Weather->GetHaze() : 0.f;
 
 	const float Daylight = DaylightFactor(LastSun.ElevationDeg);
 	if (Sun)
@@ -105,11 +112,12 @@ void UDabdabaTimeOfDayComponent::ApplyForServerTime(int64 ServerUnixSeconds)
 		Sun->SetActorRotation(SunRotation(LastSun, NorthYawDegrees));
 		if (ULightComponent* Light = Sun->GetLightComponent())
 		{
-			// Monsoon cloud cuts direct sunlight sharply; haze softens it a little.
-			const float Cloud = 1.f - 0.75f * Rain - 0.25f * Haze;
-			Light->SetIntensity(NoonSunLux * Daylight * FMath::Max(Cloud, 0.1f));
-			Light->SetUseTemperature(true);
-			Light->SetTemperature(SunTemperatureK(LastSun.ElevationDeg));
+			// The presets already hold the dimming of cloud and haze, and the colour of the hour. With baked light the
+			// streets carry their own shadows and the sun lights only what moves.
+			Light->SetIntensity(NoonSunLux * Daylight * Grade.SunScale * (bBaked ? 0.35f : 1.f));
+			Light->SetUseTemperature(false);
+			Light->SetLightColor(Grade.SunTint);
+			Light->SetCastShadows(!bBaked);
 			Light->SetVisibility(LastSun.ElevationDeg > -6.0);
 		}
 	}
@@ -130,9 +138,16 @@ void UDabdabaTimeOfDayComponent::ApplyForServerTime(int64 ServerUnixSeconds)
 	{
 		if (UExponentialHeightFogComponent* FogComponent = Fog->GetComponent())
 		{
-			const float HazeAmount = FMath::Clamp(Haze + 0.5f * Rain, 0.f, 1.f);
-			FogComponent->SetFogDensity(FMath::Lerp(static_cast<float>(FogDensityRange.X), static_cast<float>(FogDensityRange.Y), HazeAmount));
+			FogComponent->SetFogDensity(Grade.FogDensity);
+			FogComponent->SetFogHeightFalloff(Grade.FogFalloff);
+			// Fog has no light of its own: it dims with the day, or night streets would glow.
+			FogComponent->SetFogInscatteringColor(Grade.FogColour * FMath::Max(Daylight, 0.06f));
+			FogComponent->SetVolumetricFog(Look && Look->Feature(TEXT("volumetric_fog")) > 0.f);
 		}
+	}
+	if (USkyLightComponent* SkyComponent = SkyLight ? SkyLight->GetLightComponent() : nullptr)
+	{
+		SkyComponent->SetIntensity(Grade.SkyScale);
 	}
 }
 

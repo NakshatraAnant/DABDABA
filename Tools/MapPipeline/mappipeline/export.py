@@ -47,7 +47,7 @@ def pcg_volumes(tile, rules, areas, terrain_meta):
         if share <= 0.0:
             continue
         out.append({
-            "rule": rule["id"], "graph": rule["asset"], "zone_share": round(share, 3),
+            "rule": rule["id"], "graph": rule["asset"], "zone_share": round(share, 3), "detail": rule["detail"],
             "seed": (tile_seed(0, tile["id"]) + rule.get("seed_offset", 0)) % 2147483647,
             "center_cm": [round((x0 + x1) * 50.0, 1), round(-(y0 + y1) * 50.0, 1), round((zmin + zmax) / 2.0, 1)],
             "extent_cm": [round((x1 - x0) * 50.0, 1), round((y1 - y0) * 50.0, 1), round((zmax - zmin) / 2.0, 1)],
@@ -182,7 +182,7 @@ def build(ctx):
         "ocean": [b for b in water["bodies"] if b["kind"] == "ocean"],
         "kits": buildings["kits"],
         "fallback_module_mesh": buildings["fallback_module_mesh"],
-        "prop_meshes": ctx.config.props["meshes"],
+        "prop_meshes": {**ctx.config.props["meshes"], **ctx.config.clutter["meshes"]},
         "materials": ctx.config.materials,
         "pcg_rules": rules,
         "clean_report": clean["report"],
