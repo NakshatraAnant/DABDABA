@@ -6,7 +6,7 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 
 **D-001 Project and module name: `Dabdaba` (first `Bharat`, renamed under D-801).** The Technical design names `Game/Source/Dabdaba/` with "name to change with the game". The project file is `Game/Dabdaba.uproject`; the player-facing title stays "DABDABA" in a localised string (`Title.GameName`) so renaming the game is a one-line change. Renaming the C++ module later uses Core Redirects. **Confirm** the working title when you have one.
 
-**D-002 Engine version 5.7.** `EngineAssociation` is `5.7`, the latest stable line we can target from December 2026 documentation. The project uses no 5.7-only API in a way that blocks 5.6; switching is a one-line change in `Dabdaba.uproject`. **Confirm** the version you install.
+**D-002 Engine version 5.7 (replaced by D-852: now 5.8).** `EngineAssociation` is `5.7`, the latest stable line we can target from December 2026 documentation. The project uses no 5.7-only API in a way that blocks 5.6; switching is a one-line change in `Dabdaba.uproject`. **Confirm** the version you install.
 
 **D-003 Engine-free rules library (`DabdabaRules`).** Fines, prices, injuries, needs drain, wanted levels, ballistics falloff, TTK, fare meters and history playability rules are written as plain C++17 functions with no Unreal types, in a separate module that the game module calls. They are unit-tested natively with a g++ build (in Docker on machines without a compiler) and again through Unreal automation tests. Reason: this machine has no Unreal Engine, and a senior team keeps rules testable without booting the engine anyway.
 
@@ -463,3 +463,28 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-849 Animation never decides anything.** Players can start only social clips themselves, and the server checks those requests again. Jobs, arrests and first aid start their clips on the server after the game has decided. Hit flinches follow health that has already changed.
 
 **D-850 History clips follow the history rules.** Fighting clips are marked `army` and are refused for any chapter that is not a battle between armies. Witness and non-violent clips never fight. Names that point to a figure or place of worship are refused by the data build.
+
+## First playable (founder, 22 December 2026)
+
+**D-851 Founder decisions for the first playable run.**
+- **First target:** an app installed directly on phones, not a store release.
+- **First chapter:** Kalinga. Quit India moves to after launch, as `ART_PRODUCTION.md` recommends.
+- **Stand-in art:** simple shapes, Unreal's own mannequins, and free assets whose licence allows use in a commercial Unreal game. Nothing is bought.
+- **Characters:** mannequins until Gate 6. MetaHumans come only after the frame rate is proven.
+- **Off:** voice, store purchases and ads.
+- **Servers:** the founder's PC only, with no paid hosting.
+- **Git:** work on `feat/first-playable`, push that branch, and never push to `main`.
+- **No new features until Gate 5 passes.** Code is written only to compile, run, perform or pass tests.
+
+**D-852 Engine moves from 5.7 to 5.8 (founder-approved, one change).**
+- **Why:** Google Play requires target API 36 for new apps and updates from 31 August 2026. 5.7 has no official API 36 support: users report patching Gradle and billing themselves.
+- **Why 5.8:** the 5.8.2 hotfix notes say "Bumped up Target SDK to API 36", and 5.8.4 is its latest hotfix.
+- **Why not 5.9:** 5.9.0 came out on 10 December 2026, with no hotfix and no Android notes confirmed. Revisit it at 5.9.1 if Gate 1 has not started.
+- **What changed:** `EngineAssociation` is 5.8, `TargetSDKVersion` is 36, and `Scripts/env.bat` points to `UE_5.8`.
+- **Not settled:** Epic's Android page still says SDK 35 is recommended for 5.8, so the built manifest decides it (task G0-2).
+- **No change to CLAUDE.md was needed,** because it says "Unreal Engine 5" without a minor version.
+
+**D-853 Gate 0 stops on hardware.** This PC has 7.7 GB of memory, integrated Intel graphics, a 15 W i3, and no Unreal, Visual Studio, Android tools or WSL.
+- **The three options** (more memory, a new desktop, a rented cloud PC) are in `artifacts/gates/0/RESULT.md`. All of them cost money, so the founder chooses.
+- **Recommended:** a desktop, because phones need a local PC at Gate 5 anyway.
+- **Until then,** no game code is written.

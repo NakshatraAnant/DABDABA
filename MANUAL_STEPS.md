@@ -1,32 +1,102 @@
 # Manual steps
 
-Everything that needs you, the Unreal Editor, a phone, an online account or a person's judgement. Work from top to bottom: later parts depend on earlier ones. Each part links to a detailed guide in `docs/manual/`.
+Everything that needs you, the Unreal Editor, a phone, an online account or a person's judgement.
 
-**Nothing has been compiled in Unreal or run on a real server yet.** The build machine had no Unreal Engine, C++ compiler or working Docker. Expect compile errors in part 2. Claude Code can fix them once Unreal is installed.
+Labels:
+- **(cost)** spends money.
+- **(public)** publishes something outside this PC.
 
-Items marked **(cost)** or **(public)** spend money or publish something. Decide those yourself.
+Decide both yourself. Each step gives the place to go, the value to use, how to check it worked, and about how long it takes.
+
+## Blocking now: Gate 0
+
+The run is stopped at Gate 0 ([result](artifacts/gates/0/RESULT.md)). This PC has 7.7 GB of memory and Intel graphics built into the processor, and none of the build tools are installed. Nothing else can start until steps 0.1 to 0.7 are done.
+
+**0.1 Choose the build PC (cost).**
+- **Do:** pick option A, B or C from the table in the [Gate 0 result](artifacts/gates/0/RESULT.md).
+- **Recommended:** B, a desktop with an RTX 5060 Ti 16 GB and 64 GB of memory, about ₹1.7 to 2.3 lakh. The cheapest way to start is A: 2 × 16 GB DDR4-3200 SO-DIMM for this laptop, about ₹12,000 to ₹22,000.
+- **Check:** in PowerShell, `(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB` prints 31 or more.
+- **Wait:** 1 to 7 days for delivery.
+
+Do steps 0.2 to 0.7 on the PC you will build on.
+
+**0.2 WSL, so Docker can start.**
+- **Do:** open PowerShell as administrator (Start, type PowerShell, then **Run as administrator**). Run the command below, then restart the PC:
+
+  ```powershell
+  wsl --install
+  ```
+
+- **Then:** open Docker Desktop and accept its prompts.
+- **Check:** `wsl --status` shows default version 2, and `docker info` prints `Server Version`.
+- **Wait:** about 20 minutes.
+
+**0.3 Python 3.11 or later.**
+- **Do:** download from python.org/downloads. In the installer, tick **Add python.exe to PATH**.
+- **Check:** `python --version` prints 3.11 or later.
+- **Wait:** about 5 minutes.
+
+**0.4 Visual Studio 2022 Community.** It is free for individuals.
+- **Do:** download from visualstudio.microsoft.com. In the installer, open **Workloads** and tick **Desktop development with C++** and **Game development with C++**. Then open **Individual components** and tick the newest **MSVC v143 x64/x86 build tools** and the newest **Windows 11 SDK**.
+- **Check:** **Visual Studio Installer** lists "Visual Studio Community 2022" as installed.
+- **Wait:** about 1 hour. It needs about 40 GB.
+
+**0.5 Unreal Engine 5.8, with Android (D-852).**
+- **Do:** open the **Epic Games Launcher**, then **Unreal Engine > Library**. Click the **+** next to **Engine Versions** and choose the newest **5.8.x**. Click **Install**, then **Options**: tick **Android** under Target Platforms, and leave **Editor symbols for debugging** unticked to save about 60 GB.
+- **Check:** the folder `C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64` contains `UnrealEditor.exe`. If you installed it elsewhere, set `UE_ROOT` to that folder: **Start > Edit the system environment variables > Environment Variables > New**.
+- **Wait:** 1 to 2 hours. It needs about 60 GB.
+
+**0.6 Android tools.**
+- **Do, first:** install Android Studio from developer.android.com/studio. Epic lists the Koala 2024.1.2 Patch 1 release for 5.8.
+- **Do, then:** in a normal command prompt, run `"C:\Program Files\Epic Games\UE_5.8\Engine\Extras\Android\SetupAndroid.bat"`. It installs the SDK, the build tools and NDK r27c.
+- **Do, last:** in Android Studio open **More Actions > SDK Manager**. On **SDK Platforms**, tick **Android 16 (API 36)**. On **SDK Tools**, tick **Android SDK Platform-Tools**. Click **Apply**.
+- **Check:** `%LOCALAPPDATA%\Android\Sdk\platforms` contains `android-36`, and `%LOCALAPPDATA%\Android\Sdk\ndk` contains a `27.2…` folder.
+- **Wait:** about 45 minutes.
+
+**0.7 Run Gate 0 again.**
+- **Do:** run the command below, then tell Claude Code "Gate 0 again".
+
+  ```powershell
+  bash Scripts/test_all.sh
+  ```
+
+- **Check:** every line says PASS.
+
+## Start now: the long waits
+
+None of these blocks Gate 1, but each takes weeks, so start them in parallel with the PC setup.
+
+1. **Two historians for Kalinga, plus a community reading (cost).**
+   - **Do:** send them the Kalinga script and history files in [M12](docs/manual/M12_story.md), step 7.
+   - **Check:** their signed notes are in `docs/history/reviews/`. Until then, Kalinga keeps its "needs historian review" mark and is shown only to your test group.
+   - **Wait:** 3 to 8 weeks.
+2. **A lawyer (cost).** Ask about:
+   - the privacy policy, the data list and its retention periods (`legal/`);
+   - the 18+ age check by birth year typed in, under the DPDP Act;
+   - Online Gaming Act status, GST, and sections 196 and 299 of the BNS for the history missions;
+   - the real people shown in Quit India.
+
+   **Wait:** 2 to 6 weeks.
+3. **The name search for DABDABA and every fictional brand.**
+   - **Do:** start free on the public search at ipindia.gov.in, under **Trade Marks > Public Search**, in classes 9, 28 and 41. Then have an attorney confirm it **(cost)**.
+   - **Wait:** 1 to 3 weeks.
+4. **The Google Play Console account (cost, US$25 once).**
+   - **Do:** sign up at play.google.com/console. Identity checks take days.
+   - **Watch out:** a **personal** account created after 13 November 2023 must run a closed test with at least **12 testers opted in for 14 days in a row** before it can release to the public. An **organisation** account avoids that, but needs a free D-U-N-S number, which takes up to 30 days.
+   - **Timing:** this run installs the app directly on phones, so Play is not needed yet, but start the account now.
+   - **Wait:** 2 days to 5 weeks.
+5. **Phones.**
+   - **Do:** have at least one 4 to 6 GB Android phone (Standard tier) for Gate 5. A 6 to 8 GB and an 8 GB+ phone are needed later.
+   - **Check:** each phone runs Android 10 or newer, the game's minimum.
 
 ## Part 1. Set up the PC
 
-1. Install Python 3.11 or later.
-2. Install WSL: open PowerShell as administrator, run the line below, and restart. Then start Docker Desktop.
+Done by Gate 0, steps 0.2 to 0.6 above.
 
-   ```powershell
-   wsl --install
-   ```
+1. **The dedicated server for Edgegap only.** Building a Linux server needs Unreal built from source and Epic's Linux toolchain, which is about 250 GB more disk. **Leave this until hosting is approved.** On your PC, Gates 2 to 5 run the server from the editor with `-server` (`Scripts\run_lag_test.bat` shows how).
+2. **WSL:** see step 0.2. This number stays for the Dev Portal's help link.
 
-3. Install Visual Studio 2022 with **Desktop development with C++** and **Game development with C++**.
-4. Install Unreal Engine 5.7 from the Epic Games Launcher, with **Android** under Options. If it is not in `C:\Program Files\Epic Games\UE_5.7`, set the `UE_ROOT` environment variable to its folder.
-5. Install Android Studio, then run `Engine\Extras\Android\SetupAndroid.bat` in the engine folder.
-6. The dedicated server needs an engine **built from source**; the launcher version cannot build server targets. Link your GitHub account to Epic, get the 5.7 source, build it, and install Epic's Linux cross-compile toolchain for 5.7. You can leave this until part 6.
-
-Check: this runs every test that needs no Unreal, and each line should say PASS.
-
-```powershell
-bash Scripts/test_all.sh
-```
-
-## Part 2. First compile
+## Part 2. First compile (Gate 1)
 
 1. Build the editor. Fix errors until it succeeds, or ask Claude Code to.
 
@@ -44,14 +114,14 @@ bash Scripts/test_all.sh
 
 Do not order art or build maps until these succeed.
 
-## Part 3. Backend on your PC
+## Part 3. Backend on your PC (Gate 2)
 
 Guide: [WS-C](docs/manual/WS-C.md), steps 1 and 2.
 
 1. Start Nakama and PostgreSQL with Docker. Check that the Nakama version in `.env` is a current 3.x release: 3.26.0 was written from memory.
 2. Run the live tests and expect 4 passed. They are the only check of parallel payments on the real server, so do not launch without them.
 
-## Part 4. Maps
+## Part 4. Maps (Gate 3)
 
 Guide: [WS-B](docs/manual/WS-B.md).
 
@@ -75,15 +145,15 @@ Do these in order. Designs must be fictional: no real brands, car designs, polic
 8. **Character animation:** [M16](docs/manual/M16_animation.md), steps 1 to 7. Free base animations, retargeting, the Animation Blueprint, traversal, then the Fab packs and motion capture.
 9. **The photo-match test:** [M14](docs/manual/M14_photo_match.md). It needs finished art, 12 photos of yours and five people from Mumbai. A Shipping build refuses to start until every shot passes.
 
-## Part 6. Play it locally
+## Part 6. Play it locally (Gate 4)
 
-1. Build the server with the source engine (`Scripts\build_server_linux.bat`), or run one from the editor.
+1. Run the server from the editor with `-server` (see `Scripts\run_lag_test.bat`). The Linux build for Edgegap waits for hosting.
 2. Two players on one PC: [WS-D](docs/manual/WS-D.md), step 5. Then the 150 ms lag test, step 6.
 3. Traffic, police and fines: [WS-E](docs/manual/WS-E.md), step 9, and [WS-F](docs/manual/WS-F.md), step 9.
-4. The Quit India mission: [WS-H](docs/manual/WS-H.md), step 7.
+4. The Quit India mission: [WS-H](docs/manual/WS-H.md), step 7. Moved to after launch (D-851).
 5. The Prologue, Act 1 and Kalinga, with a new account.
 
-## Part 7. On phones
+## Part 7. On phones (Gate 5)
 
 You need at least one phone per graphics tier: 4–6 GB, 6–8 GB and 8 GB or more of memory.
 

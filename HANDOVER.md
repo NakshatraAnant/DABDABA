@@ -1,5 +1,9 @@
 # Handover
 
+## What can be played today?
+
+**Nothing.** No part of the game has been compiled. This PC cannot build it: it has 7.7 GB of memory and Intel graphics built into the processor, and no Unreal. The run to a first playable is stopped at Gate 0 until there is a build PC. See [artifacts/gates/0/RESULT.md](artifacts/gates/0/RESULT.md) for the options and prices, and [MANUAL_STEPS.md](MANUAL_STEPS.md) for what to do first. The only things that run are the offline tests, which all pass, and the Dev Portal.
+
 All planned code for milestones M0 to M15 is written. **None of the Unreal code has ever been compiled**, because this PC has no Unreal Engine. The backend has only run against a test database, never a real Nakama server. Treat this as a first full draft that needs a compile, art and play testing, not as a game ready to release.
 
 Start with [MANUAL_STEPS.md](MANUAL_STEPS.md). It lists everything you need to do, in order. [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) says what must be true before launch.
@@ -8,7 +12,7 @@ Start with [MANUAL_STEPS.md](MANUAL_STEPS.md). It lists everything you need to d
 
 | Question | Answer |
 | --- | --- |
-| What can be played today? | **Nothing yet.** The Prologue, Act 1, Kalinga and Quit India are written from start to end: 12 missions. They need a compiled game, maps and art. 30 more missions are outlines |
+| What is written? | The Prologue, Act 1, Kalinga and Quit India, from start to end: 12 missions. They need a compiled game, maps and art. 30 more missions are outlines. Kalinga is the first chapter; Quit India moves to after launch (D-851) |
 | What is checked? | Rules, data, backend logic, map tools and the Dev Portal, by automatic tests on this PC |
 | What needs Unreal? | Compiling, 99 automation tests, maps, materials, the Animation Blueprint, screens and packaging |
 | What needs artists? | Every model, animation, sound and voice: [ART_PRODUCTION.md](ART_PRODUCTION.md) and [SCAN_PLAN.md](SCAN_PLAN.md) |
@@ -36,7 +40,7 @@ Start with [MANUAL_STEPS.md](MANUAL_STEPS.md). It lists everything you need to d
 
 ## Test results
 
-Last run on 19 December 2026 with `bash Scripts/test_all.sh`.
+Last run on 22 December 2026 with `bash Scripts/test_all.sh`.
 
 | Suite | Result |
 | --- | --- |
@@ -44,7 +48,7 @@ Last run on 19 December 2026 with `bash Scripts/test_all.sh`.
 | Game rules | 223 of 223 pass |
 | Map and editor scripts | 95 of 95 pass |
 | History tools | 9 of 9 pass |
-| Data build | 26 of 26 pass |
+| Data build | 33 of 33 pass |
 | Dev Portal | 11 of 11 pass |
 | Material checker, static Unreal check, performance tools | Pass |
 | Unreal compile, shaders and 99 Unreal tests | **Not run** |

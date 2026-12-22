@@ -165,3 +165,22 @@ Work is split into workstreams that write to disjoint folders so they can run in
 - [x] M16.2 Animation catalogue (`data/tables/animations.json`), checked against the art plan.
 - [x] M16.3 Anim instance, procedural layer node, action clip player, job and arrest hooks, console commands, automation tests.
 - [ ] M16.4 Animation Blueprint, retargeting and clips in the editor ([M16](docs/manual/M16_animation.md)).
+
+## First playable: Gates 0 to 7 (branch `feat/first-playable`)
+
+Rules: go in order; a gate passes only on saved proof in `artifacts/gates/<n>/RESULT.md`. Until Gate 5 passes, the only code written is what makes existing code compile, run, perform or pass its tests (D-851).
+
+- [ ] **Gate 0. Machine ready.** Specs, tools, engine against Google Play, plugins on Android, offline tests, Git LFS. **Blocked 22 Dec 2026:** 7.7 GB memory, no Unreal, no build tools ([result](artifacts/gates/0/RESULT.md)).
+- [ ] **Gate 1. The game compiles.** DabdabaRules, Dabdaba, DabdabaEditor; editor opens clean; about 99 `Dabdaba.*` automation tests pass; Build Look Assets compiles shaders.
+- [ ] **Gate 2. The backend really runs.** Nakama and PostgreSQL in Docker with a confirmed 3.x release; live tests with parallel payments; `ledger_verify()`; game client sign-in, age gate, consent, character, wallet, reconnect; database and server restarts during a payment.
+- [ ] **Gate 3. A rough Mumbai.** Launch slice imported; Bazaar Lanes to Terminus Square first; collision, navigation, lanes, signals, fictional signs, worship safe zones, OpenStreetMap credit.
+- [ ] **Gate 4. Playable on the PC.** Sign in, spawn, eat, auto-driver job, fare, red-light fine, persistence; dedicated server with two clients; 150 ms and 2% loss; cheating attempts refused; three clean runs.
+- [ ] **Gate 5. Playable on a phone.** Development APK (arm64, Vulkan, API 36, 16 KB pages); phone to PC server over Wi-Fi; touch, safe areas, interruptions; 20-minute capture on the cheapest phone at a steady 30 fps on Standard; size, load time, memory.
+- [ ] **Gate 6. The story is playable.** Prologue, Act 1 and Kalinga with stand-in art, English and Hindi subtitles, checkpoints and saves; witness-only aftermath; lighting methods measured (D-831).
+- [ ] **Gate 7. Prove the look, then plan the money.** The 50-metre Bazaar Lanes corner; order list; import and measure; updated budget. STOP for the founder.
+
+Tasks found along the way:
+
+- [ ] G0-1 Update Vitest in `Server/nakama` from 3 to a version without the advisories GHSA-82fw-gwwq-j7x9 and GHSA-qxg6-89mg-rqv8 (test-only dependency; the update is a major version, so run the 142 tests after it).
+- [ ] G0-2 At Gate 5, check the packaged manifest says `targetSdkVersion 36`, and the APK passes the 16 KB alignment check.
+- [ ] G0-3 At Gate 5, remove `RECORD_AUDIO` from the requested permissions while voice is off (founder decision), and restore it when voice is turned on.

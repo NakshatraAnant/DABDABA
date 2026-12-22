@@ -18,7 +18,7 @@ The data build checks that the art plan pays for exactly these mocap and Fab cou
 
 ## 1. Get the base animations (free)
 
-1. In the Epic Games Launcher, open **Unreal Engine > Samples** and add **Game Animation Sample Project** for 5.7. Create it in a folder **outside** this repository.
+1. In the Epic Games Launcher, open **Unreal Engine > Samples** and add **Game Animation Sample Project** for 5.8. Create it in a folder **outside** this repository.
 2. Open it. In the Content Browser, right-click `Characters/UEFN_Mannequin/Animations` and choose **Asset Actions > Migrate**. Migrate it into `Game/Content/Characters/Animations/Locomotion/GASP`. Do the same for the Pose Search databases and schemas in `Blueprints/Data` (or wherever the sample keeps them in your version).
 3. Check the licence in the sample's documentation: Epic content is for use in Unreal Engine projects. Do not put these files in any other engine.
 

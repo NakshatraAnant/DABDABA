@@ -1,0 +1,12 @@
+Gate 0 machine report, 2026-12-22
+CPU: 12th Gen Intel(R) Core(TM) i3-1215U cores 6 threads 8
+RAM GB: 7.7
+GPU: Intel(R) UHD Graphics driver 32.0.101.7088
+OS: Microsoft Windows 11 Home Single Language 10.0.26300
+C: free 193.9 GB
+node --version: v24.16.0
+git --version: git version 2.55.0.windows.5
+git lfs version: git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)
+docker --version: Docker version 29.7.2, build a7dcaa6
+wsl: not installed (wsl.exe --status)
+python, java, adb, Visual Studio, Unreal, Android SDK: not found

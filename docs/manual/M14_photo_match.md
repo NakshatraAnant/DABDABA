@@ -21,7 +21,7 @@ Each camera has the tag `LookShot.<shot name>`. The tool finds it by that tag.
 Close the editor, then run:
 
 ```
-"C:\Program Files\Epic Games\UE_5.7\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%CD%\Game\Dabdaba.uproject" -run=DabdabaLookCapture -unattended
+"C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%CD%\Game\Dabdaba.uproject" -run=DabdabaLookCapture -unattended
 ```
 
 It starts the game once for each tier and saves to `Game/Saved/LookCapture/<tier>/`. The log names any picture that is missing.

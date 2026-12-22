@@ -59,13 +59,20 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 
 ## In progress
 
-Nothing. Every task in `PLAN.md` that this PC can do is done. M16.4 needs the Unreal Editor.
+**First playable, branch `feat/first-playable`. Current gate: 0, stopped.**
+
+| Gate | State | Last proof | Next step |
+| --- | --- | --- | --- |
+| 0 Machine ready | **Stopped** on 22 Dec 2026: 7.7 GB memory, Intel UHD graphics, no Unreal, Visual Studio, Android tools or WSL | [artifacts/gates/0/RESULT.md](artifacts/gates/0/RESULT.md): offline tests 12 of 12 suites pass; engine moved to 5.8 for API 36 (D-852) | Founder picks a build PC (cost), then `MANUAL_STEPS.md` steps 0.2 to 0.6 |
+| 1 to 7 | Not started | | |
+
+How to resume: on the build PC, run `bash Scripts/test_all.sh`, then ask Claude Code to "repeat Gate 0, then go on to Gate 1". Gate 1 starts with `Scripts\build_editor_win64.bat`.
 
 ## Next
 
-1. Install Unreal and compile (`MANUAL_STEPS.md`, parts 1 and 2), then fix what the compiler finds.
-2. Run the live Nakama tests (part 3).
-3. Work through the rest of `MANUAL_STEPS.md`. Known gaps are in `HANDOVER.md`.
+1. Gate 0 again on a PC with 32 GB or more and the tools from `MANUAL_STEPS.md` steps 0.2 to 0.6.
+2. Gate 1: compile DabdabaRules, Dabdaba, DabdabaEditor with `Scripts\build_editor_win64.bat`, then `Scripts\run_automation_tests.bat`.
+3. Gate 2: the backend in Docker and the live tests.
 
 ## Test status
 
@@ -77,5 +84,5 @@ Nothing. Every task in `PLAN.md` that this PC can do is done. M16.4 needs the Un
 | History rules and tools | `node Tools/TestRunners/run_rules_tests.mjs --only History` and `run_python_tests.mjs docs/history/tools` | 44/44 and 9/9 pass |
 | All C++ rules | `node Tools/TestRunners/run_rules_tests.mjs` | 223/223 pass |
 | Dev Portal | `npm test` in `Tools/DevPortal` | 11/11 pass |
-| Everything above | `bash Scripts/test_all.sh` | pass |
+| Everything above | `bash Scripts/test_all.sh` | 12 of 12 suites pass (22 Dec 2026) |
 | Unreal compile + automation | `Scripts\build_editor_win64.bat`, `Scripts\run_automation_tests.bat` | not run: Unreal Engine not installed |

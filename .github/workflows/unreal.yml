@@ -1,4 +1,4 @@
-# Unreal Engine compile and automation tests. Needs a self-hosted Windows runner with UE 5.7 (plus Android SDK/NDK and
+# Unreal Engine compile and automation tests. Needs a self-hosted Windows runner with UE 5.8 (plus Android SDK/NDK and
 # the Linux cross-compile toolchain for the packaging jobs). Register the runner with the labels below (MANUAL_STEPS.md).
 name: unreal
 
