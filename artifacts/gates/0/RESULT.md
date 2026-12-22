@@ -106,7 +106,7 @@ I could not confirm the status of these from Epic's pages: the 5.8 release notes
 | B. A new desktop | Ryzen 7 9700X, RTX 5060 Ti 16 GB, 64 GB DDR5, 2 TB NVMe | About ₹1.7 to 2.3 lakh. CPU about ₹27,000 ([Kuro](https://kurogaming.com/p/amd-ryzen-7-9700x-processor-with-radeon-graphics)), GPU about ₹66,000 to ₹1,13,000 ([Pixlboard](https://www.pixlboard.in/price/rtx-5060-ti)), 64 GB memory about ₹60,000 ([PriceLatitude](https://pricelatitude.com/ram-pricing/india)), the rest about ₹30,000 | Every gate, for years | Memory prices are unusually high this year |
 | C. A rented cloud PC with a graphics card | AWS g5.2xlarge in Mumbai, Windows: 8 vCPU, 32 GB, NVIDIA A10G 24 GB | About $1.82 an hour, about ₹155 ([trucost](https://trucost.cloud/instances/ec2/ap-south-1/g5.2xlarge)), plus disk. 160 hours a month is about ₹25,000 to ₹28,000 | Gates 1 to 4 without buying hardware | Phones cannot plug into it, so Gate 5 still needs a local PC. Pay only while it runs, and turn it off. Needs an AWS account **(cost)** |
 
-**My recommendation: B,** if you can afford it. It pays for itself after about seven months of option C, and it is needed for Gate 5 anyway, because phones connect over USB and local Wi-Fi.
+**Chosen by the founder: A (D-854).** My recommendation was B, if you can afford it. It pays for itself after about seven months of option C, and it is needed for Gate 5 anyway, because phones connect over USB and local Wi-Fi.
 
 If not, do **A now** (cheapest, starts Gate 1 and 2 this week) and decide on B before Gate 3.
 

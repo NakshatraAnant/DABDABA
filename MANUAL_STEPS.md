@@ -12,11 +12,16 @@ Decide both yourself. Each step gives the place to go, the value to use, how to 
 
 The run is stopped at Gate 0 ([result](artifacts/gates/0/RESULT.md)). This PC has 7.7 GB of memory and Intel graphics built into the processor, and none of the build tools are installed. Nothing else can start until steps 0.1 to 0.7 are done.
 
-**0.1 Choose the build PC (cost).**
-- **Do:** pick option A, B or C from the table in the [Gate 0 result](artifacts/gates/0/RESULT.md).
-- **Recommended:** B, a desktop with an RTX 5060 Ti 16 GB and 64 GB of memory, about ₹1.7 to 2.3 lakh. The cheapest way to start is A: 2 × 16 GB DDR4-3200 SO-DIMM for this laptop, about ₹12,000 to ₹22,000.
-- **Check:** in PowerShell, `(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB` prints 31 or more.
-- **Wait:** 1 to 7 days for delivery.
+**0.1 Fit 32 GB of memory in this laptop (cost, chosen in D-854).**
+- **Buy:** a matched kit of 2 × 16 GB DDR4-3200 SO-DIMM (laptop memory, 260 pins). It costs about ₹12,000 to ₹22,000. Buy from a seller that takes returns: Dell officially lists 16 GB for this model, although users report 32 GB works.
+- **Fit:**
+  1. Shut down the laptop and unplug it.
+  2. Remove the bottom cover screws and lift the cover from the hinge side with a plastic pry tool.
+  3. Release the two clips on the existing 8 GB module and take it out. Keep it.
+  4. Push in both new modules at an angle until they click.
+  5. Refit the cover.
+- **Check:** the first start may show a black screen for a minute while it trains the memory. Then in PowerShell, `(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB` prints about 31.7. Run Windows Memory Diagnostic once (Start, type "Windows Memory Diagnostic", **Restart now and check for problems**). It should report no errors.
+- **Wait:** 1 to 7 days for delivery, then 20 minutes to fit and 30 minutes for the memory check.
 
 Do steps 0.2 to 0.7 on the PC you will build on.
 

@@ -63,14 +63,14 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 
 | Gate | State | Last proof | Next step |
 | --- | --- | --- | --- |
-| 0 Machine ready | **Stopped** on 22 Dec 2026: 7.7 GB memory, Intel UHD graphics, no Unreal, Visual Studio, Android tools or WSL | [artifacts/gates/0/RESULT.md](artifacts/gates/0/RESULT.md): offline tests 12 of 12 suites pass; engine moved to 5.8 for API 36 (D-852) | Founder picks a build PC (cost), then `MANUAL_STEPS.md` steps 0.2 to 0.6 |
+| 0 Machine ready | **Stopped** on 22 Dec 2026: 7.7 GB memory, Intel UHD graphics, no Unreal, Visual Studio, Android tools or WSL | [artifacts/gates/0/RESULT.md](artifacts/gates/0/RESULT.md): offline tests 12 of 12 suites pass; engine moved to 5.8 for API 36 (D-852) | Founder fits 2 × 16 GB in this laptop (D-854, step 0.1), then `MANUAL_STEPS.md` steps 0.2 to 0.6 |
 | 1 to 7 | Not started | | |
 
-How to resume: on the build PC, run `bash Scripts/test_all.sh`, then ask Claude Code to "repeat Gate 0, then go on to Gate 1". Gate 1 starts with `Scripts\build_editor_win64.bat`.
+How to resume: on this laptop with 32 GB, run `bash Scripts/test_all.sh`, then ask Claude Code to "repeat Gate 0, then go on to Gate 1". Gate 1 starts with `Scripts\build_editor_win64.bat`.
 
 ## Next
 
-1. Gate 0 again on a PC with 32 GB or more and the tools from `MANUAL_STEPS.md` steps 0.2 to 0.6.
+1. Gate 0 again on this laptop with 32 GB fitted and the tools from `MANUAL_STEPS.md` steps 0.2 to 0.6.
 2. Gate 1: compile DabdabaRules, Dabdaba, DabdabaEditor with `Scripts\build_editor_win64.bat`, then `Scripts\run_automation_tests.bat`.
 3. Gate 2: the backend in Docker and the live tests.
 

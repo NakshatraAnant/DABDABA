@@ -488,3 +488,13 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 - **The three options** (more memory, a new desktop, a rented cloud PC) are in `artifacts/gates/0/RESULT.md`. All of them cost money, so the founder chooses.
 - **Recommended:** a desktop, because phones need a local PC at Gate 5 anyway.
 - **Until then,** no game code is written.
+
+**D-854 Build PC: option A, more memory in this laptop (founder, 22 December 2026).**
+- **What to buy:** a matched 2 × 16 GB DDR4-3200 SO-DIMM kit that replaces the single 8 GB module, for 32 GB in dual channel. The founder buys and fits it; nothing was bought by Claude Code.
+- **Will it work:** Dell officially lists 16 GB for the Vostro 3520. The i3-1215U supports up to 64 GB, the board reports 64 GB, and Dell's community staff and users report that a matched 2 × 16 GB pair works.
+- **So:** buy from a seller that takes returns, and keep the old module.
+- **Expected limits:**
+  - The editor will be slow on Intel UHD graphics.
+  - The first shader build may take many hours.
+  - Gate 3 map work and Android cooking will be the hardest.
+- **When to revisit:** if a gate cannot finish on this laptop, the RESULT.md for that gate will say so, and option B comes back.

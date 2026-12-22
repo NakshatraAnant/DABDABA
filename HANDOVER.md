@@ -2,7 +2,7 @@
 
 ## What can be played today?
 
-**Nothing.** No part of the game has been compiled. This PC cannot build it: it has 7.7 GB of memory and Intel graphics built into the processor, and no Unreal. The run to a first playable is stopped at Gate 0 until there is a build PC. See [artifacts/gates/0/RESULT.md](artifacts/gates/0/RESULT.md) for the options and prices, and [MANUAL_STEPS.md](MANUAL_STEPS.md) for what to do first. The only things that run are the offline tests, which all pass, and the Dev Portal.
+**Nothing.** No part of the game has been compiled. This PC cannot build it: it has 7.7 GB of memory and Intel graphics built into the processor, and no Unreal. The run to a first playable is stopped at Gate 0 until 32 GB of memory is fitted in this laptop (D-854) and the build tools are installed. See [artifacts/gates/0/RESULT.md](artifacts/gates/0/RESULT.md) for the options and prices, and [MANUAL_STEPS.md](MANUAL_STEPS.md) for what to do first. The only things that run are the offline tests, which all pass, and the Dev Portal.
 
 All planned code for milestones M0 to M15 is written. **None of the Unreal code has ever been compiled**, because this PC has no Unreal Engine. The backend has only run against a test database, never a real Nakama server. Treat this as a first full draft that needs a compile, art and play testing, not as a game ready to release.
 
