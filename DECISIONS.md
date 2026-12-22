@@ -453,3 +453,13 @@ Choices made where the design documents are silent or ambiguous. Each entry give
 **D-844 The launch art does not fit the budget.** I estimate ₹58.6 lakh against ₹50 lakh, and the prices are estimates. I left the numbers as they are and marked a First set that fits with its reserve. Some items moved to after launch, such as the second landmark, street animals and festival effects.
 
 **D-845 Landmarks are designed, not scanned.** The station, the docks and places of worship are left out of the scan plan, because they need permission or must stay fictional.
+
+**D-846 Motion matching where the phone can afford it.** Your own character always uses motion matching (Pose Search, part of Unreal). Other people use it on High and Ultra up close, and blend spaces otherwise. Far characters update less often, and off-screen ones play montages only. The rules are in `AnimLodFor` and tested.
+
+**D-847 Procedural layers instead of more clips.** Feet on kerbs, lean, look-at, breathing, shivering, flinches, rider lean and cabin sway are made in code each frame. They need no artist, work on every skeleton, and react to the game: stamina, rain, injuries and the vehicle.
+
+**D-848 The animation list is data, and the art plan pays for it.** The data build fails when the mocap or Fab counts in `data/art_plan.json` differ from `animations.json`. That raised the launch estimate to ₹58.8 lakh. Clean-up of the priority 2 and 3 captures moved to the Second set, so the First set still fits.
+
+**D-849 Animation never decides anything.** Players can start only social clips themselves, and the server checks those requests again. Jobs, arrests and first aid start their clips on the server after the game has decided. Hit flinches follow health that has already changed.
+
+**D-850 History clips follow the history rules.** Fighting clips are marked `army` and are refused for any chapter that is not a battle between armies. Witness and non-violent clips never fight. Names that point to a figure or place of worship are refused by the data build.

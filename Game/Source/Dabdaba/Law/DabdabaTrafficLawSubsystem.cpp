@@ -2,6 +2,7 @@
 
 #include "Law/DabdabaTrafficLawSubsystem.h"
 
+#include "Animation/DabdabaActionAnimComponent.h"
 #include "Backend/DabdabaBackendJson.h"
 #include "Backend/DabdabaServerBackendSubsystem.h"
 #include "Character/DabdabaCharacter.h"
@@ -391,6 +392,11 @@ void UDabdabaTrafficLawSubsystem::IssueChallan(ADabdabaCharacter* Offender, FNam
 		return;
 	}
 	FinedUntil.Add(Key, Now + FDabdabaWorldStatics::GetSettings(this).ChallanCooldownS);
+	// A constable writing it by hand is seen doing so; cameras need no clip.
+	if (UDabdabaActionAnimComponent* Actions = IssuedBy ? IssuedBy->FindComponentByClass<UDabdabaActionAnimComponent>() : nullptr)
+	{
+		Actions->PlayFromServer(TEXT("job_police_write_challan"));
+	}
 
 	const ADabdabaVehiclePawn* Vehicle = Cast<ADabdabaVehiclePawn>(Offender->GetCurrentVehicle());
 	if (!Vehicle)

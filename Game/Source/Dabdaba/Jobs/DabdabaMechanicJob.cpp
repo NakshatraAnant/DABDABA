@@ -120,6 +120,7 @@ void UDabdabaMechanicJob::StartMinigame()
 {
 	WorkStartS = NowS();
 	Taps.Reset();
+	PlayAnimation(RepairKind == TEXT("puncture") ? FName(TEXT("job_mech_puncture")) : RepairKind == TEXT("body_panel") ? FName(TEXT("job_mech_slide_under")) : FName(TEXT("job_mech_bonnet")));
 	const int32 Steps = FMath::Clamp(FDabdabaTuning::GetInt(this, TEXT("jobs.mechanic_steps")), 1, 20);
 	const double Interval = FMath::Max(0.5f, FDabdabaTuning::Get(this, TEXT("jobs.mechanic_step_interval_s")));
 	FDabdabaJobTaskState State;

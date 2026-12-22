@@ -106,6 +106,7 @@ void UDabdabaDeliveryJob::TickJob(float DeltaSeconds)
 			Facts->SetNumberField(TEXT("duration_s"), FMath::Max(1.0, Trip.DurationS(NowS())));
 			Facts->SetBoolField(TEXT("raining"), bRained);
 			Report(Facts);
+			PlayAnimation(TEXT("job_delivery_handover"));
 		}
 		Reset();
 	}

@@ -10,7 +10,7 @@ Start with [MANUAL_STEPS.md](MANUAL_STEPS.md). It lists everything you need to d
 | --- | --- |
 | What can be played today? | **Nothing yet.** The Prologue, Act 1, Kalinga and Quit India are written from start to end: 12 missions. They need a compiled game, maps and art. 30 more missions are outlines |
 | What is checked? | Rules, data, backend logic, map tools and the Dev Portal, by automatic tests on this PC |
-| What needs Unreal? | Compiling, 96 automation tests, maps, materials, screens and packaging |
+| What needs Unreal? | Compiling, 99 automation tests, maps, materials, the Animation Blueprint, screens and packaging |
 | What needs artists? | Every model, animation, sound and voice: [ART_PRODUCTION.md](ART_PRODUCTION.md) and [SCAN_PLAN.md](SCAN_PLAN.md) |
 | What needs phones? | Frame rate, the choice of lighting method and the photo-match test |
 | What needs reviewers? | Two historians and a community reading for each chapter, a lawyer, native speakers and five people from Mumbai |
@@ -30,6 +30,7 @@ Start with [MANUAL_STEPS.md](MANUAL_STEPS.md). It lists everything you need to d
 | Story | 42 missions in data, 12 of them playable, with choices, endings, the Bahi app and the ancestor's face |
 | Look | Real sun, seven kinds of light, rain, floods, wet people, worn vehicles, street clutter, crowds, 13 era looks, a material checker |
 | Photo-match | Capture tool for 12 shots, the Look page with a blind test, and a release gate |
+| Animation | 172 animations in data: 17 made in code every frame, 20 free from Epic's Game Animation Sample, 61 from Fab, 73 to capture, faces from MetaHuman Animator. Motion matching where the phone can afford it. [M16](docs/manual/M16_animation.md) |
 | Dev Portal | Local pages for progress, documents, story, look, data and backend: `Scripts/dev_up` |
 | Release | Build scripts, CI, Edgegap files, privacy and store documents |
 
@@ -40,13 +41,13 @@ Last run on 19 December 2026 with `bash Scripts/test_all.sh`.
 | Suite | Result |
 | --- | --- |
 | Backend | 142 of 142 pass |
-| Game rules | 209 of 209 pass |
+| Game rules | 223 of 223 pass |
 | Map and editor scripts | 95 of 95 pass |
 | History tools | 9 of 9 pass |
 | Data build | 26 of 26 pass |
 | Dev Portal | 11 of 11 pass |
 | Material checker, static Unreal check, performance tools | Pass |
-| Unreal compile, shaders and 96 Unreal tests | **Not run** |
+| Unreal compile, shaders and 99 Unreal tests | **Not run** |
 | Live Nakama tests | **Not run** |
 | Phones, Google Play, Firebase, Edgegap, real map data | **Not tried** |
 

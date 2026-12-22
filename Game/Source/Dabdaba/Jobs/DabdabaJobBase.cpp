@@ -2,6 +2,7 @@
 
 #include "Jobs/DabdabaJobBase.h"
 
+#include "Animation/DabdabaActionAnimComponent.h"
 #include "Character/DabdabaCharacter.h"
 #include "Engine/World.h"
 #include "Jobs/DabdabaJobComponent.h"
@@ -192,3 +193,14 @@ bool UDabdabaJobBase::CheckTrip(const FDabdabaTripMeter& Trip)
 }
 
 #undef LOCTEXT_NAMESPACE
+
+void UDabdabaJobBase::PlayAnimation(FName ClipId) const
+{
+	if (ADabdabaCharacter* Worker = GetWorker())
+	{
+		if (UDabdabaActionAnimComponent* Actions = Worker->FindComponentByClass<UDabdabaActionAnimComponent>())
+		{
+			Actions->PlayFromServer(ClipId);
+		}
+	}
+}

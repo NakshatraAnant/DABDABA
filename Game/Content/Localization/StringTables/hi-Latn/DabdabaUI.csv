@@ -1202,3 +1202,8 @@ Key,SourceString
 "Reason.objective_not_found","Woh kadam nahi mila."
 "Reason.choice_not_found","Woh faisla nahi mila."
 "Reason.choice_made","Aap pehle hi faisla kar chuke hain."
+"Action.Error.Unknown","Yeh kriya uplabdh nahi hai."
+"Action.Error.NotRequestable","Ise aap khud shuru nahi kar sakte."
+"Action.Error.InVehicle","Gaadi mein nahi."
+"Action.Error.Busy","Pehle jo kar rahe hain, woh poora karein."
+"Action.Error.Downed","Gire hue hone par nahi."

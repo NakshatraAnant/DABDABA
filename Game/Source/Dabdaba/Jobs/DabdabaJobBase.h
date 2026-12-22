@@ -60,6 +60,9 @@ public:
 	ADabdabaCharacter* GetWorker() const;
 	UDabdabaJobSubsystem* GetJobs() const;
 
+	/** Plays a clip of data/tables/animations.json on the worker, if the animation rules allow it now. Looks only. */
+	void PlayAnimation(FName ClipId) const;
+
 protected:
 	const FDabdabaJobRow& Row() const;
 	/** Publishes the HUD state. */

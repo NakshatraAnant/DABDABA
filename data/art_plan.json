@@ -83,11 +83,12 @@
       {"p":2,"name":"Cricket bat, compact pistol, revolver, shotgun, SMG, armour vest","n":6,"src":"artist","how":"Fictional designs","tier":"weapon","unit":10000,"refs":[]}
     ] },
     { "id": "animation", "title": "Animation", "rows": [
-      {"p":1,"name":"Walking, running, climbing, driving and riding base set","n":1,"src":"fab","how":"Unreal Game Animation Sample; Fab: motorcycle riding, car driving","tier":"animation","unit":40000,"refs":[]},
-      {"p":1,"name":"Motion capture, two days: daily life, auto posture, head loads, bargaining, jobs, police work, crowd idles and emotes","n":2,"src":"record","how":"Studio in Mumbai or Hyderabad; actors sign a release","tier":"animation","unit":75000,"refs":["/Game/Characters/Animations/Emotes"]},
-      {"p":1,"name":"Clean-up of captured clips, 40 emotes included","n":90,"src":"artist","how":"Animator; the emote names are in emotes.json","tier":"animation","unit":1200,"refs":[]},
-      {"p":2,"name":"Faces for the spoken lines of the story","n":94,"src":"record","how":"MetaHuman Animator with an iPhone, filmed in the voice sessions","tier":"animation","unit":500,"refs":[]},
-      {"p":2,"name":"Combat, injury, arrest and weapon handling","n":30,"src":"fab","how":"Fab: pistol and rifle pack, melee pack, injured walk","tier":"animation","unit":800,"refs":[]}
+      {"p":1,"name":"Walking, running, climbing, driving and riding base set","n":1,"src":"fab","how":"Unreal Game Animation Sample (free with Unreal); Fab: motorcycle riding, car driving","tier":"animation","unit":40000,"refs":["/Game/Characters/Animations/Locomotion","/Game/Characters/Animations/Vehicle"]},
+      {"p":1,"name":"Motion capture, two days: daily life, auto posture, head loads, bargaining, jobs, police work, crowd idles and emotes","n":2,"src":"record","how":"Studio in Mumbai or Hyderabad; actors sign a release","tier":"animation","unit":75000,"refs":["/Game/Characters/Animations/Emotes","/Game/Characters/Animations/Jobs","/Game/Characters/Animations/Social","/Game/Characters/Animations/Crowd"]},
+      {"p":1,"name":"Clean-up of captured clips, 40 emotes included","anim_count":"mocap_first_and_emotes","n":94,"src":"artist","how":"Animator; the clips are the priority 1 mocap rows of data/tables/animations.json and emotes.json","tier":"animation","unit":1200,"refs":[]},
+      {"p":2,"name":"Clean-up of the captured clips needed later","anim_count":"mocap_later","n":19,"src":"artist","how":"Animator; the priority 2 and 3 mocap rows of data/tables/animations.json, captured on the same two days","tier":"animation","unit":1200,"refs":[]},
+      {"p":2,"name":"Faces for the spoken lines of the story","n":94,"src":"record","how":"MetaHuman Animator with an iPhone, filmed in the voice sessions","tier":"animation","unit":500,"refs":["/Game/Characters/Animations/Face"]},
+      {"p":2,"name":"Combat, injury, arrest and weapon handling","anim_count":"fab_combat","n":30,"src":"fab","how":"Fab: pistol and rifle pack, melee pack, injured walk; the clip list is data/tables/animations.json (pack combat)","tier":"animation","unit":800,"refs":["/Game/Characters/Animations/Combat","/Game/Characters/Animations/Arrest","/Game/Characters/Animations/Injury"]}
     ] },
     { "id": "effects", "title": "Effects and colour", "rows": [
       {"p":1,"name":"Rain, ground splashes, spray behind wheels, roof drips","n":4,"src":"artist","how":"Niagara; parameters are in docs/manual/M13_look.md","tier":"effect","unit":8000,"refs":["/Game/World/Weather/NS_Rain"]},
@@ -122,7 +123,7 @@
       {"p":1,"name":"Spear, bamboo bow, broad sword","n":3,"src":"artist","how":"Checked by a historian","tier":"weapon","unit":8000,"refs":[]},
       {"p":1,"name":"People: Ashoka, commander, Naga, captain, a woman of Kalinga, guide","n":6,"src":"metahuman","how":"The player's ancestor is made from the player's own face","tier":"npc","unit":7000,"refs":[]},
       {"p":1,"name":"Elephant and horse, with riders' gear","n":2,"src":"fab","how":"Fab: Asian elephant animated, horse animated","tier":"car_or_auto","unit":20000,"refs":[]},
-      {"p":1,"name":"Ancient fighting, marching, carrying the wounded, grieving","n":20,"src":"fab","how":"Fab: spear and shield animations; grief is captured on the mocap days","tier":"animation","unit":1500,"refs":[]}
+      {"p":1,"name":"History fighting, marching, riding, rowing and carrying the wounded, for every chapter","anim_count":"fab_history","n":15,"src":"fab","how":"Fab: spear, shield, sword, bow, musket and cannon crew animations; grief and the scribe are captured on the mocap days; the list is data/tables/animations.json (pack history)","tier":"animation","unit":1500,"refs":["/Game/Characters/Animations/History"]}
     ] },
     { "id": "ch_quit_india", "title": "Chapter: Quit India Radio (Bombay, 1942)", "rows": [
       {"p":1,"name":"1942 streets: period shopfronts, gas lamps, posters, tram, the maidan","n":1,"src":"artist","how":"Built from the colonial, Deco and chawl kits. Posters use text checked by historians","tier":"set","unit":90000,"refs":[]},

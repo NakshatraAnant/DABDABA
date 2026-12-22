@@ -28,6 +28,7 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 | M13 Make it look real | 4 of 4 | Data, rules, map and editor scripts tested. Unreal code and shaders never compiled; no art yet |
 | M14 Photo-match | 2 of 2 | Scoring, gate and Look page tested. Capture tool never compiled; no pictures yet |
 | M15 Art plan and handover | 2 of 2 | Costs add up and every asset path in the game is covered, by test. Prices are estimates |
+| M16 Character animation | 3 of 4 | Rules and catalogue tested. Unreal code never compiled; no clips or Animation Blueprint yet |
 
 ## Done
 
@@ -54,10 +55,11 @@ How to resume: read `CLAUDE.md`, this file, `PLAN.md`, `docs/dev/CONTRACTS.md` a
 - M13: the look. Light presets, real sun, manual exposure, weather effects, wet people, vehicle wear, era looks, zone clutter, near and far crowds, master material script, material check in CI. The lighting method still needs a phone test. See `docs/manual/M13_look.md`.
 - M14: photo-match. Capture commandlet for 12 shots on each tier and preset, Dev Portal Look page with a blind test, `RELEASE_CHECKLIST.md` checked by the data build. See `docs/manual/M14_photo_match.md`.
 - M15: `ART_PRODUCTION.md` (written from `data/art_plan.json`), `SCAN_PLAN.md`, final `HANDOVER.md` and `MANUAL_STEPS.md`.
+- M16: character animation. Engine-free rules (gait, events, stride warping, lean, two-bone IK, foot placement, look-at, breathing, shivering, flinches, rider lean, steering hands, cabin sway, level of detail per tier), a catalogue of 172 animations tied to the art plan, `UDabdabaAnimInstance`, the Dabdaba Procedural Layer node, a server-checked action clip player hooked into jobs and arrests, console commands and automation tests. See `docs/manual/M16_animation.md`.
 
 ## In progress
 
-Nothing. Every task in `PLAN.md` that this PC can do is done.
+Nothing. Every task in `PLAN.md` that this PC can do is done. M16.4 needs the Unreal Editor.
 
 ## Next
 
@@ -73,7 +75,7 @@ Nothing. Every task in `PLAN.md` that this PC can do is done.
 | Map pipeline (Python) | `node Tools/TestRunners/run_python_tests.mjs Tools/MapPipeline` | 95/95 pass |
 | Nakama backend | `npm run verify` in `Server/nakama` | 142/142 pass; live tests not run |
 | History rules and tools | `node Tools/TestRunners/run_rules_tests.mjs --only History` and `run_python_tests.mjs docs/history/tools` | 44/44 and 9/9 pass |
-| All C++ rules | `node Tools/TestRunners/run_rules_tests.mjs` | 209/209 pass |
+| All C++ rules | `node Tools/TestRunners/run_rules_tests.mjs` | 223/223 pass |
 | Dev Portal | `npm test` in `Tools/DevPortal` | 11/11 pass |
 | Everything above | `bash Scripts/test_all.sh` | pass |
 | Unreal compile + automation | `Scripts\build_editor_win64.bat`, `Scripts\run_automation_tests.bat` | not run: Unreal Engine not installed |

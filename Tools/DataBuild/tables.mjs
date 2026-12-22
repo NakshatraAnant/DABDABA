@@ -42,6 +42,8 @@ export const TABLES = [
   { id: 'LawRules', file: 'wanted.json', path: '', single: true },
   { id: 'JobsRules', file: 'jobs.json', path: '', single: true },
   { id: 'Emotes', file: 'emotes.json', path: 'emotes', key: 'id' },
+  { id: 'Animations', file: 'animations.json', path: 'clips', key: 'id' },
+  { id: 'AnimSettings', file: 'animations.json', path: 'settings', single: true },
   { id: 'Events', file: 'events.json', path: 'events', key: 'id' },
   { id: 'DeviceTiers', file: 'device_tiers.json', path: 'tiers', key: 'id' },
   { id: 'HistoryMissions', file: 'history_missions.json', path: 'missions', key: 'id' },

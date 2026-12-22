@@ -2,6 +2,7 @@
 
 #include "Law/DabdabaArrestComponent.h"
 
+#include "Animation/DabdabaActionAnimComponent.h"
 #include "Character/DabdabaCharacter.h"
 #include "Combat/DabdabaCombatComponent.h"
 #include "Core/DabdabaComponentInjection.h"
@@ -161,6 +162,10 @@ void UDabdabaArrestComponent::FinishCuff()
 		return;
 	}
 	TargetArrest->AuthoritySetCuffed(true, Cast<APawn>(GetOwner()));
+	if (UDabdabaActionAnimComponent* Actions = GetOwner()->FindComponentByClass<UDabdabaActionAnimComponent>())
+	{
+		Actions->PlayFromServer(TEXT("job_police_cuff"));
+	}
 	Tell(LOCTEXT("Cuffed", "Suspect cuffed. Escort them to the lock-up."));
 }
 
@@ -268,6 +273,10 @@ EDabdabaArrestBlock UDabdabaArrestComponent::AuthorityFrisk(APawn* Target)
 	if (!bFound)
 	{
 		Tell(LOCTEXT("Clean", "Nothing illegal found."));
+	}
+	if (UDabdabaActionAnimComponent* Actions = GetOwner()->FindComponentByClass<UDabdabaActionAnimComponent>())
+	{
+		Actions->PlayFromServer(TEXT("job_police_frisk"));
 	}
 	return EDabdabaArrestBlock::None;
 }

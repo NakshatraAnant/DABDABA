@@ -1202,3 +1202,8 @@ Key,SourceString
 "Reason.objective_not_found","वह क़दम नहीं मिला।"
 "Reason.choice_not_found","वह फ़ैसला नहीं मिला।"
 "Reason.choice_made","आप पहले ही फ़ैसला कर चुके हैं।"
+"Action.Error.Unknown","यह क्रिया उपलब्ध नहीं है।"
+"Action.Error.NotRequestable","इसे आप खुद शुरू नहीं कर सकते।"
+"Action.Error.InVehicle","गाड़ी में नहीं।"
+"Action.Error.Busy","पहले जो कर रहे हैं, वह पूरा करें।"
+"Action.Error.Downed","गिरे हुए होने पर नहीं।"

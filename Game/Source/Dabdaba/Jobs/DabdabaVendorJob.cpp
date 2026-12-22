@@ -115,6 +115,10 @@ void UDabdabaVendorJob::PlaceCart()
 	Cart = World->SpawnActor<ADabdabaVendorCart>(CartClass, Ground.ImpactPoint, FRotator(0.f, Worker->GetActorRotation().Yaw, 0.f), SpawnParams);
 	if (Cart)
 	{
+		PlayAnimation(TEXT("job_vendor_call_out"));
+	}
+	if (Cart)
+	{
 		Cart->SetVendor(Worker);
 		PublishBoard();
 		EditState().Stage = EDabdabaJobStage::Selling;
@@ -210,7 +214,9 @@ void UDabdabaVendorJob::HandleAction(const FDabdabaJobActionRequest& Request)
 			return;
 		}
 		--EditState().QueueLength;
-		Sell(Available[FMath::RandHelper(Available.Num())], 1, nullptr);
+		const FName Item = Available[FMath::RandHelper(Available.Num())];
+		Sell(Item, 1, nullptr);
+		PlayAnimation(Item.ToString().Contains(TEXT("chai")) ? FName(TEXT("job_vendor_chai_pour")) : FName(TEXT("job_vendor_wrap")));
 		break;
 	}
 	case EDabdabaJobAction::AbandonTask:

@@ -158,3 +158,10 @@ Work is split into workstreams that write to disjoint folders so they can run in
 
 - [x] M15.1 `ART_PRODUCTION.md`, `SCAN_PLAN.md`.
 - [x] M15.2 Final `HANDOVER.md` and `MANUAL_STEPS.md`.
+
+## M16 Character animation
+
+- [x] M16.1 Engine-free animation rules: gait, events, stride warping, lean, springs, two-bone IK, foot placement, look-at, breathing, hit flinches, vehicle poses, level of detail.
+- [x] M16.2 Animation catalogue (`data/tables/animations.json`), checked against the art plan.
+- [x] M16.3 Anim instance, procedural layer node, action clip player, job and arrest hooks, console commands, automation tests.
+- [ ] M16.4 Animation Blueprint, retargeting and clips in the editor ([M16](docs/manual/M16_animation.md)).

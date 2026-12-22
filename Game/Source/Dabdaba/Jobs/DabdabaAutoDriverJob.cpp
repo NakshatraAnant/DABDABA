@@ -140,6 +140,7 @@ void UDabdabaAutoDriverJob::Accept(bool bBargain, double Percent)
 {
 	bBargained = bBargain;
 	AgreedPercent = Percent;
+	PlayAnimation(bBargain ? FName(TEXT("soc_bargain")) : FName(TEXT("job_auto_meter_flag")));
 	Trip.Start(GetTravelLocation(), NowS());
 	FDabdabaJobTaskState State;
 	State.Stage = EDabdabaJobStage::ToDropoff;

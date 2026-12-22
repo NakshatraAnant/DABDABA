@@ -163,6 +163,7 @@ void UDabdabaGuideJob::FinishTour()
 	Facts->SetNumberField(TEXT("npc_visitors"), FMath::Min(CityVisitors, MaxVisitors - Players.Num()));
 	Facts->SetArrayField(TEXT("visitor_character_ids"), PlayerIds);
 	Report(Facts);
+	PlayAnimation(TEXT("job_guide_gather"));
 	Reset();
 	Tell(FText::Format(LOCTEXT("Finished", "The tour is over. Players who stayed with you: {0}."), Players.Num()));
 }

@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TABLES } from './tables.mjs';
 import { artPlanErrors, renderArtPlan } from './art_plan.mjs';
+import { validateAnimations } from './validate_animations.mjs';
 import { flattenRow } from './flatten.mjs';
 import { fingerprintsOnDisk, paths, photoMatchProblems, readScores, validateScores } from './photo_match.mjs';
 import { checklistErrors, checklistItems } from './release_checklist.mjs';
@@ -107,7 +108,7 @@ function main() {
   const checklist = fs.readFileSync(path.join(ROOT, 'RELEASE_CHECKLIST.md'), 'utf8');
   const artPlan = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/art_plan.json'), 'utf8'));
   const assetLimits = JSON.parse(fs.readFileSync(path.join(ROOT, 'Tools/Perf/budgets.json'), 'utf8')).assets;
-  const errors = [...validate(sources), ...artPlanErrors(artPlan, assetLimits), ...validateScores(answers, shots), ...checklistErrors(checklist, problems)];
+  const errors = [...validate(sources), ...artPlanErrors(artPlan, assetLimits), ...validateAnimations(sources, artPlan), ...validateScores(answers, shots), ...checklistErrors(checklist, problems)];
   if (errors.length) {
     console.error(`Data validation failed (${errors.length}):`);
     for (const e of errors) console.error(`  - ${e}`);

@@ -97,6 +97,7 @@ void UDabdabaCourierJob::TickJob(float DeltaSeconds)
 		if (CheckTrip(Trip))
 		{
 			Report(BuildFacts(false));
+			PlayAnimation(TEXT("job_delivery_handover"));
 		}
 		Reset();
 	}

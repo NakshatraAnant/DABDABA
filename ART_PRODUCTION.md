@@ -2,7 +2,7 @@
 
 <!-- Written by Tools/DataBuild from data/art_plan.json. Change that file, then run node Tools/DataBuild/build.mjs. -->
 
-**All launch art costs about ₹58.6 lakh, which is ₹8.6 lakh more than the ₹50.0 lakh budget.** The First set alone needs ₹50.0 lakh. Both figures include a 15% reserve. Servers, lawyers, historians, test phones and marketing are not in them, so the budget does not cover everything as planned.
+**All launch art costs about ₹58.8 lakh, which is ₹8.8 lakh more than the ₹50.0 lakh budget.** The First set alone needs ₹50.0 lakh. Both figures include a 15% reserve. Servers, lawyers, historians, test phones and marketing are not in them, so the budget does not cover everything as planned.
 
 Ways to close the gap:
 
@@ -10,7 +10,7 @@ Ways to close the gap:
 | --- | ---: |
 | Release Quit India as the first chapter after launch, not at launch | ₹3,77,000 |
 | Dress the six zones yourself with the PCG tools | ₹2,10,000 |
-| Order the Second set only after the closed test | ₹7,50,600 |
+| Order the Second set only after the closed test | ₹7,73,400 |
 
 My advice is the first and the third. Kalinga alone shows what the history chapters are.
 
@@ -18,18 +18,18 @@ My advice is the first and the third. Kalinga alone shows what the history chapt
 
 | Part | Cost |
 | --- | ---: |
-| First: needed for the Prologue, Act 1, both chapters and the photo-match test | ₹43,46,400 |
-| Second: needed before launch, after the first set works on phones | ₹7,50,600 |
-| Reserve, 15% | ₹7,64,550 |
-| **Launch total** | **₹58,61,550** |
+| First: needed for the Prologue, Act 1, both chapters and the photo-match test | ₹43,43,700 |
+| Second: needed before launch, after the first set works on phones | ₹7,73,400 |
+| Reserve, 15% | ₹7,67,565 |
+| **Launch total** | **₹58,84,665** |
 | After launch, without the levels and people of the other 11 chapters | ₹4,58,800 |
 
 | Launch cost by source | Cost |
 | --- | ---: |
-| Fab or Megascans | ₹8,03,000 |
+| Fab or Megascans | ₹7,95,500 |
 | Street scan | ₹4,94,200 |
 | MetaHuman | ₹3,10,000 |
-| Artist | ₹29,38,800 |
+| Artist | ₹29,66,400 |
 | Recorded | ₹5,51,000 |
 
 ## How to work
@@ -187,15 +187,16 @@ My advice is the first and the third. Kalinga alone shows what the history chapt
 
 ## Animation
 
-₹3,69,000
+₹3,96,600
 
 | Asset | Number | Source | What to search, scan or order | Limits: Standard / High / Ultra | Order | Cost |
 | --- | ---: | --- | --- | --- | --- | ---: |
-| Walking, running, climbing, driving and riding base set | 1 | Fab or Megascans | Unreal Game Animation Sample; Fab: motorcycle riding, car driving | 30 frames a second, compressed; far people share | First | ₹40,000 |
+| Walking, running, climbing, driving and riding base set | 1 | Fab or Megascans | Unreal Game Animation Sample (free with Unreal); Fab: motorcycle riding, car driving | 30 frames a second, compressed; far people share | First | ₹40,000 |
 | Motion capture, two days: daily life, auto posture, head loads, bargaining, jobs, police work, crowd idles and emotes | 2 | Recorded | Studio in Mumbai or Hyderabad; actors sign a release | 30 frames a second, compressed; far people share | First | ₹1,50,000 |
-| Clean-up of captured clips, 40 emotes included | 90 | Artist | Animator; the emote names are in emotes.json | 30 frames a second, compressed; far people share | First | ₹1,08,000 |
+| Clean-up of captured clips, 40 emotes included | 94 | Artist | Animator; the clips are the priority 1 mocap rows of data/tables/animations.json and emotes.json | 30 frames a second, compressed; far people share | First | ₹1,12,800 |
+| Clean-up of the captured clips needed later | 19 | Artist | Animator; the priority 2 and 3 mocap rows of data/tables/animations.json, captured on the same two days | 30 frames a second, compressed; far people share | Second | ₹22,800 |
 | Faces for the spoken lines of the story | 94 | Recorded | MetaHuman Animator with an iPhone, filmed in the voice sessions | 30 frames a second, compressed; far people share | Second | ₹47,000 |
-| Combat, injury, arrest and weapon handling | 30 | Fab or Megascans | Fab: pistol and rifle pack, melee pack, injured walk | 30 frames a second, compressed; far people share | Second | ₹24,000 |
+| Combat, injury, arrest and weapon handling | 30 | Fab or Megascans | Fab: pistol and rifle pack, melee pack, injured walk; the clip list is data/tables/animations.json (pack combat) | 30 frames a second, compressed; far people share | Second | ₹24,000 |
 
 ## Effects and colour
 
@@ -245,7 +246,7 @@ My advice is the first and the third. Kalinga alone shows what the history chapt
 
 ## Chapter: Kalinga (261 BCE) and Dhauli today
 
-₹3,20,000
+₹3,12,500
 
 | Asset | Number | Source | What to search, scan or order | Limits: Standard / High / Ultra | Order | Cost |
 | --- | ---: | --- | --- | --- | --- | ---: |
@@ -255,7 +256,7 @@ My advice is the first and the third. Kalinga alone shows what the history chapt
 | Spear, bamboo bow, broad sword | 3 | Artist | Checked by a historian | 4k / 10k / 20k triangles; 512 / 1K / 2K | First | ₹24,000 |
 | People: Ashoka, commander, Naga, captain, a woman of Kalinga, guide | 6 | MetaHuman | The player's ancestor is made from the player's own face | 5k / 12k / 25k triangles; 512 / 1K / 1K | First | ₹42,000 |
 | Elephant and horse, with riders' gear | 2 | Fab or Megascans | Fab: Asian elephant animated, horse animated | 15k / 40k / 80k triangles; 1K / 2K / 2K | First | ₹40,000 |
-| Ancient fighting, marching, carrying the wounded, grieving | 20 | Fab or Megascans | Fab: spear and shield animations; grief is captured on the mocap days | 30 frames a second, compressed; far people share | First | ₹30,000 |
+| History fighting, marching, riding, rowing and carrying the wounded, for every chapter | 15 | Fab or Megascans | Fab: spear, shield, sword, bow, musket and cannon crew animations; grief and the scribe are captured on the mocap days; the list is data/tables/animations.json (pack history) | 30 frames a second, compressed; far people share | First | ₹22,500 |
 
 ## Chapter: Quit India Radio (Bombay, 1942)
 

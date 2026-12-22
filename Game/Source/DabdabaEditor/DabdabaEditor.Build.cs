@@ -15,7 +15,7 @@ public class DabdabaEditor : ModuleRules
 			"Core", "CoreUObject", "Engine", "UnrealEd", "Json", "JsonUtilities", "AssetTools", "AssetRegistry",
 			"Landscape", "LandscapeEditor", "Foliage", "WorldPartitionEditor", "DataLayerEditor", "PCG", "Water",
 			"EditorScriptingUtilities", "PythonScriptPlugin", "Projects", "ToolMenus", "Slate", "SlateCore",
-			"MeshDescription", "StaticMeshDescription", "Dabdaba", "DabdabaRules"
+			"MeshDescription", "StaticMeshDescription", "AnimGraph", "AnimGraphRuntime", "BlueprintGraph", "Dabdaba", "DabdabaRules"
 		});
 	}
 }

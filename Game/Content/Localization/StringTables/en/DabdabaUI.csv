@@ -1202,3 +1202,8 @@ Key,SourceString
 "Reason.objective_not_found","That step was not found."
 "Reason.choice_not_found","That choice was not found."
 "Reason.choice_made","You have already decided."
+"Action.Error.Unknown","That action is not available."
+"Action.Error.NotRequestable","You can't start that yourself."
+"Action.Error.InVehicle","Not while in a vehicle."
+"Action.Error.Busy","Finish what you are doing first."
+"Action.Error.Downed","Not while you are down."
